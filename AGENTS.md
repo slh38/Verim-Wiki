@@ -68,7 +68,7 @@ Verim şeması ve uygulamaları zamanla "günü kurtaracak" biçimde büyümüş
 ## Ortam
 
 - Windows 10, PowerShell 5.1. Python 3.12 sanal ortamı: `verim-wiki/.venv` (mkdocs-material, pyodbc, pyyaml).
-- Yerel SQL Server 2025 (`.`; Windows kimlik doğrulama): `VerimSQL`, `Verim_21`, `Verim_1-altın` restore edilmiş. Kasım 2026'da gelen müşteriler müşteri önekiyle restore edildi (`adim_*`, `brango_*`, `elitra_*`, `zelmira_*`, `dbmobilya_*`; her biri kendi `<önek>_VerimSQL`'i ile). Wiki kaynağı olanlar `config/sources.json`'da; diğerleri nokta kontrol için. Yedekler `C:\DATA\<müşteri>\` altında (SQL Server servisi Masaüstü'nü okuyamaz). Restore'dan önce disk alanına bak: dosyalar yedekteki boyutla (log dahil) açılır.
+- Yerel SQL Server 2025 (`.`; Windows kimlik doğrulama): `VerimSQL`, `Verim_21`, `Verim_1-altın` restore edilmiş. Kasım 2026'da gelen müşteriler müşteri önekiyle restore edildi (`adim_*`, `brango_*`, `elitra_*`, `zelmira_*`, `dbmobilya_*`; her biri kendi `<önek>_VerimSQL`'i ile). Wiki kaynağı olanlar `config/sources.json`'da; diğerleri nokta kontrol için. Orijinal yedekler `Desktop\sqldata\<müşteri>\` altında. SQL Server servisi Masaüstü'nü okuyamaz: restore edilecek yedeği önce `C:\DATA\<müşteri>\` klasörüne kopyala, restore'dan sonra kopyayı sil (2026-11-19'da bütün kopyalar silindi, `C:\DATA` boş). Restore'dan önce disk alanına bak: dosyalar yedekteki boyutla (log dahil) açılır; tıpış tıpış `Verim_21` logu 239 GB.
 - Çok firmalı yapı: bir `Verim_<Firma_ID>` = şirket × mali yıl; aynı yılda birden çok firma olabilir (`VerimSQL.FIRMA`).
 - Test sunucusu `192.168.1.171,555` (SQL 2014 Express, `sa`): `VerimSQL`, `Verim_1`, `Verim_2`, `Verim_3`, `Verim_8`.
 - Site: `cd verim-wiki; .venv\Scripts\mkdocs.exe serve` → http://127.0.0.1:8000
