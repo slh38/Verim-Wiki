@@ -25,7 +25,7 @@
 1. ✅ tıpış tıpış 18 Kasım yedekleri: yerel `Verim_21` güncellendi, 12→18 Kasım farkı `data/compare/tipis-20261112-20261118.json`.
 2. ✅ `VerimSQL.KULLANICI` ve yetki tabloları → [Giriş ve yetki](yetki.md).
 3. ✅ Şu ana kadarki bütün SQL inceleme yapısının gözden geçirilmesi → [Genel kontrol](../inceleme/04-genel-kontrol.md).
-4. ⬜ Eksik yoksa GitHub'a gönderme. **Önce git geçmişindeki kimlik bilgisi temizliği yapılmalı.**
+4. ✅ GitHub: geçmişsiz tek commit olarak private repoya gönderildi (`slh38/Verim-Wiki`, 2026-11-19). Eski geçmiş yalnız yerelde `yerel-eski-gecmis` dalında; **bu dal asla gönderilmez.**
 5. ⬜ İlk verilen yedeklerdeki stok tablolarının kontrolü: hem atlanan yer var mı, hem API'de ne yapacağımız.
 6. ⬜ Stok modülü planı (`docs/api/stok.md`): API + rapor.
 7. ⬜ Kod iskeleti (API), ardından web arayüzü (rapor).
