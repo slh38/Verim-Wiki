@@ -196,6 +196,7 @@ kaynaklar:
   - __STOKKART_Insert / __STOKKART_Update / __STOKKART_Delete / __J_STOK_UPDATE / TGR_STOKKART_InsteadOf_Delete / TGR_STOKKART_After_Delete
   - TGR_FaturaDT_After_Insert/Update (GIREN/CIKAN)
   - Hesaplanan kolon tanımları (sys.computed_columns)
+  - "veri kontrolü 2026-11-19: Verim_21 MEVCUT = FATURADT+STOKFISIDT giren−çıkan 35.680/35.699 kartta; Altın, Elitra, Adım çok farklı (docs/api/stok.md)"
 ---
 
 ## Ne işe yarar
