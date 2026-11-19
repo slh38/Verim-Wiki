@@ -1,0 +1,112 @@
+DEGISENSATIR:
+  durum: taslak
+  ozet: Değişen/silinen hareket satırları kuyruğu — StokFisiDTAfter* trigger'ları yazar; stok toplamlarının sonradan yeniden hesaplanması için.
+FN$StokFisiStokKontrol:
+  durum: taslak
+  ozet: Fişin sevk kontrol (SEVKKONTROL) toplamlarını döndürür.
+  tanim_hash: bbcd8a029b
+SP$StokFisiAltStokBilgileriniYaz:
+  durum: taslak
+  ozet: Stok fişinin varyant (ALTSTOK) satırlarını UUID üzerinden STOKFISIDT'ye bağlar ve giren/çıkan miktarı düzeltir. SP$FisStokToplamlari çağırır.
+  tanim_hash: 1634dd21ef
+SP$StokFisiStokToplamlari:
+  durum: taslak
+  ozet: Fişteki stokların GIREN/CIKAN, alış miktarı, döviz maliyeti, konsinye ve kalite toplamlarını tüm FATURADT + STOKFISIDT hareketlerinden yeniden hesaplar. Eski sürüm (V1) UNION yüzünden aynı hareketleri
+    tek sayar; V8 sürümü düzeltilmiş ve depo transferini işler.
+  tanim_hash: 5845aa238a
+STOKFISIDT_DEL:
+  durum: taslak
+  ozet: Silinen stok fişi satırlarının arşivi.
+STOKFISI_DEL:
+  durum: taslak
+  ozet: Silinen stok fişlerinin arşivi.
+StokFisiDTAfterDelete:
+  durum: taslak
+  ozet: Silinen satırı DEGISENSATIR kuyruğuna yazar.
+  tanim_hash: 70034fa148
+StokFisiDTAfterUpdate:
+  durum: taslak
+  ozet: Stoğu değişen satırın eski stoğunu DEGISENSATIR kuyruğuna yazar.
+  tanim_hash: 4d648bca61
+TGR_STOKFISIDT_After_Delete:
+  durum: taslak
+  ozet: Silinen satırın etkisini STOKKART ve bağlı toplamlardan geri alır; ayna satırı siler; STOKFISIDT_DEL'e arşivler.
+  tanim_hash: 09a9c901ac
+TGR_STOKFISIDT_After_Insert:
+  durum: taslak
+  ozet: Depo transferinde karşı depoya ayna satır yazar; diğer fişlerde STOKKART giren/çıkan/maliyet, depo talebi gerçekleşen, üretim harcanan, indirim-masraf-hizmet borç/alacak günceller; geçici FaturaDT
+    ID'lerini çözer.
+  tanim_hash: 96cd8af265
+TGR_STOKFISIDT_After_Update:
+  durum: taslak
+  ozet: Satır değişince STOKKART ve bağlı toplamlara farkı uygular; transferde ayna satırı eşitler.
+  tanim_hash: c8a0987eb8
+TGR_STOKFISIDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Satır silinmeden önce ALTSTOK, SERIHRKT ve LOTHAREKET kayıtlarını siler (çok satır güvenli).
+  tanim_hash: 9069ab8321
+TGR_STOKFISI_After_Insert:
+  durum: taslak
+  ozet: ST_UretimRezerve fişi eklenince URETIM.RezerveStokFisi_FID'yi doldurur.
+  tanim_hash: a7aa7cd789
+TGR_StokFisi_After_Delete:
+  durum: taslak
+  ozet: Silinen stok fişini STOKFISI_DEL'e arşivler; üretim fişiyse URETIM'deki giriş/çıkış/rezerv fiş bağlarını ve gerçekleşen üretim miktarını düzeltir.
+  tanim_hash: 232f85148c
+TGR_StokFisi_InsteadOf_Delete:
+  durum: taslak
+  ozet: Stok fişi silinirken önce satırlarını siler.
+  tanim_hash: c7d334abf3
+View_STOKFISI:
+  durum: taslak
+  ozet: Stok fişi listesi — STOKFISI + özel kod, işlem açıklaması, üretim.
+  tanim_hash: 5f83e8d667
+View_STOKFISIDT:
+  durum: taslak
+  ozet: Stok fişi satırları.
+  tanim_hash: 635bfec3f4
+__CikisStokFisiDTKaydet:
+  durum: taslak
+  ozet: Faturanın sevkiyat barkodlarından takım bileşenlerinin çıkış satırlarını yazar ve __REZERVSTOK'u günceller.
+  tanim_hash: c2f95e058e
+__CikisStokFisiKaydet:
+  durum: taslak
+  ozet: Fatura/irsaliyeye bağlı üretim çıkış stok fişi başlığı açar.
+  tanim_hash: 2c69926918
+__GirisStokFisiDTKaydet:
+  durum: taslak
+  ozet: Üretim giriş fişine sipariş satırının takım ürününü giriş satırı olarak yazar.
+  tanim_hash: c7709ca511
+__GirisStokFisiKaydet:
+  durum: taslak
+  ozet: Fatura/irsaliyeye bağlı (takım ürün) üretim giriş stok fişi başlığı açar.
+  tanim_hash: 543b7124d9
+__STOKFISIDT_DELETE:
+  durum: taslak
+  ozet: Silinen üretim giriş satırının etkisini __URETIM, __URETIMASAMA, __SIPARISURETIM ve __REZERVSTOK'tan geri alır (__SECENEKLER.SevkiyatTuru'na göre).
+  tanim_hash: 0a44dd20ad
+__STOKFISIDT_INSERT:
+  durum: taslak
+  ozet: İrsaliyeye bağlı olmayan üretim giriş fişinde üretilen miktarı sipariş üretimlerine (__SIPARISURETIM) dağıtır, __REZERVSTOK ve SIPARISDT üretim miktarlarını günceller; STOKFISI.TARIH'i satır tarihiyle
+    ezer.
+  tanim_hash: 313d1c1f45
+__STOKFISIDT_UPDATE:
+  durum: taslak
+  ozet: Miktar farkını sipariş üretimlerine ve rezerve aynı mantıkla yansıtır.
+  tanim_hash: bf5e0c95bd
+__STOKFISI_DELETE:
+  durum: taslak
+  ozet: Silinen üretim fişinin __URETIM bağını ve ilgili sevkiyat barkodlarını, sair fişin __DEPOTRANSFER bağını temizler.
+  tanim_hash: 21f340d7a7
+__StokFisiDTDelete:
+  durum: taslak
+  ozet: Bir stok fişinin tüm satırlarını ve fişi siler.
+  tanim_hash: d3a44310cd
+__StokFisiDTInsertUpdate:
+  durum: taslak
+  ozet: STOKFISIDT satırını parametrelerle ekler ya da günceller (ID verilirse günceller).
+  tanim_hash: 2757ba2cd1
+__TekliCikisStokFisiDTKaydet:
+  durum: taslak
+  ozet: Sevkiyatı olmayan takım ürün satırı için bileşenlerin çıkış satırlarını (TAKIMURUN oranlarıyla) yazar.
+  tanim_hash: 8a5c68d190

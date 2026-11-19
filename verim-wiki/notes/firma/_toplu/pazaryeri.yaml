@@ -1,0 +1,459 @@
+GELENRESIM:
+  durum: taslak
+  ozet: Verim çekirdek web siparişi aktarımı — gelen ürün görseli. Hiçbir veritabanında kullanılmıyor (pazar yeri entegrasyonu 🟧 __ tablolarla ve doğrudan SIPARIS/FATURA'ya yazıyor).
+GELENSIPARIS:
+  durum: taslak
+  ozet: Verim çekirdek web siparişi aktarım başlığı (cari bilgisi, tutar, Siparis_FID'e dönüşüm, SiparisKaynagi; WebPass kolonu açık metin şifre). Hiçbir veritabanında kullanılmıyor.
+GELENSIPARISDT:
+  durum: taslak
+  ozet: Çekirdek web siparişi aktarım satırları. Kullanılmıyor.
+GELENSTOK:
+  durum: taslak
+  ozet: Çekirdek web'den gelen stok kartı aktarımı. Kullanılmıyor.
+GELENTAHSIL:
+  durum: taslak
+  ozet: Çekirdek web siparişi tahsilat aktarımı. Kullanılmıyor.
+TRENDYOLKATEGORI:
+  durum: taslak
+  ozet: Çekirdek Trendyol kategori listesi. Boş — yerine 🟧 __TY_KATEGORI kullanılıyor.
+TRENDYOLMARKA:
+  durum: taslak
+  ozet: Çekirdek Trendyol marka listesi. Boş — yerine 🟧 __TY_BRAND kullanılıyor.
+View_Fiyat_4Web:
+  durum: taslak
+  ozet: 'Web için fiyat listesi: FIYAT''ın tamamı UNION cariye özel fiyatlar — ikinci parça birincinin alt kümesi olduğundan UNION onu tekilleştirir; sonuç FIYAT''ın aynısı (gereksiz UNION).'
+  tanim_hash: ea19d71980
+View_STOKKART_4Web:
+  durum: taslak
+  ozet: Web için stok kartı — STOKKART alanları, CEVIRIALAN'dan İngilizce/Almanca ad ve açıklama (yoksa Türkçe), özel kod adları, stok türü (VerimSQL.ISLEMKODU).
+  tanim_hash: 5e1934fd40
+View_STOKRESIM_4Web:
+  durum: taslak
+  ozet: Web için stok resim listesi (STOKRESIM).
+  tanim_hash: 8d380a3aea
+WEBAKTIFPASIF:
+  durum: taslak
+  ozet: Cari başına web (B2B portal) erişimi aktif/pasif bayrağı (CariKart_FID, WebAktifPasif). V1 ve V3'te birer-üçer kayıt.
+WEBMARKAKATEGORI:
+  durum: taslak
+  ozet: Çekirdek web marka-kategori eşleşmesi. Boş.
+WEBSECENEK:
+  durum: taslak
+  ozet: Çekirdek web mağaza ayarı (mağaza adı, fiyat grupları, depo). Boş.
+WEBSTOKACIKLAMA:
+  durum: taslak
+  ozet: Çekirdek web stok açıklaması. Boş (yerine STOKNOT ve 🟧 __STOKKARTSEO).
+WEBSTOKDETAY:
+  durum: taslak
+  ozet: Çekirdek web stok detayı. Boş.
+WEBSTOKKATEGORI:
+  durum: taslak
+  ozet: Çekirdek web stok-kategori eşleşmesi. Boş.
+__AKAKCE:
+  durum: taslak
+  ozet: '🟧 Akakçe ürün XML''i: kategori yolu (''A>B>C''), resim URL''si, HTML''i temizlenmiş açıklama, 5 fiyat seviyesi, teslim süresi; stok OZELKOD4=''XML'' ürünlerde MAXSTOK, diğerlerinde NetMiktar.'
+  tanim_hash: a9902443fb
+__AKAKCESECENEKLER:
+  durum: taslak
+  ozet: 🟧 Akakçe (fiyat karşılaştırma) bağlantı ayarları — kullanıcı, şifre (açık metin), hesap kodu öneki.
+__ALTERNATIFSTOK_PRODUCTALTERNATIVES:
+  durum: taslak
+  ozet: 🟧 Verim alternatif stok ↔ eski web sitesi ürün alternatifi ID eşleşmesi. Boş.
+__ALTSTOKSBLN_PRODUCTSIZEOPTNS:
+  durum: taslak
+  ozet: 🟧 Verim varyant şablonu (ALTSTOKSABLONU) ↔ eski web sitesi beden seçeneği ID eşleşmesi (V21 363 satır).
+__AMAZONSECENEKLER:
+  durum: taslak
+  ozet: 🟧 Amazon SP-API bağlantı ayarları (refresh token, client id/secret, seller id — açık metin), cari hesap kodu öneki, mağaza adı.
+__AMAZONSTOK:
+  durum: taslak
+  ozet: 🟧 Amazon'a gönderilecek stok kartları (StokKart_FID, Aktif). V21'de 98 ürün.
+__AMAZON_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __AMAZONSTOK eklenince aktifse __AKTARIM'a (0, 'insert', 'AMAZON') yazar.
+  tanim_hash: bd858792b5
+__AMAZON_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __AMAZONSTOK değişince __AKTARIM'a 'AMAZON' insert/update işi düşürür.
+  tanim_hash: 4781d54f29
+__BOYUT1_PRODUCTSIZEOPTIONVALUE:
+  durum: taslak
+  ozet: 🟧 Verim varyant boyut 1 değeri ↔ eski web sitesi beden değeri ID eşleşmesi (V21 797).
+__BOYUT2_PRODUCTSIZEOPTIONVALUE:
+  durum: taslak
+  ozet: 🟧 Verim varyant boyut 2 değeri ↔ eski web sitesi seçenek değeri ID eşleşmesi (V21 2.014).
+__CICEKSEPETIATTRIBUTES:
+  durum: taslak
+  ozet: 🟧 Çiçeksepeti ürün özellikleri. Boş.
+__CICEKSEPETISECENEKLER:
+  durum: taslak
+  ozet: 🟧 Çiçeksepeti bağlantı ayarları (API key açık metin, tedarikçi ID, hesap kodu öneki).
+__CICEKSEPETISTOK:
+  durum: taslak
+  ozet: 🟧 Çiçeksepeti ürün eşleştirmesi (kategori, teslimat tipi/aralığı, Çiçeksepeti kodu, onay durumu, deneme sayısı). Boş.
+__Categories:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi kategori biçiminde STOKKATEGORI + __KATEGORI.
+  tanim_hash: 5c290c5877
+__EPTTSECENEKLER:
+  durum: taslak
+  ozet: 🟧 PTT AVM bağlantı ayarları (mağaza ID, kullanıcı, şifre açık metin, hesap kodu öneki).
+__EPTT_KATEGORI:
+  durum: taslak
+  ozet: 🟧 PTT AVM kategori ağacı (üst/alt kategori ID, ad) — V21 3.735 kayıt.
+__EPTT_STOK:
+  durum: taslak
+  ozet: 🟧 PTT AVM ürün bilgisi (kategori, ölçüler, desi, garanti, KDV'li/KDV'siz fiyat, mevcut, açıklamalar). Boş.
+__EPTT_STOK_INSERT:
+  durum: taslak
+  ozet: 🟧 __EPTT_STOK eklenince aktifse (aktiflik UrunDurumu kolonundan okunur) __AKTARIM'a (0, 'insert', 'EPTT') yazar.
+  tanim_hash: 9110e2ebae
+__EPTT_STOK_UPDATE:
+  durum: taslak
+  ozet: 🟧 __EPTT_STOK değişince __AKTARIM'a 'EPTT' insert/update işi düşürür (Trendyol trigger'ı ile aynı kalıp).
+  tanim_hash: 002174d1f1
+__ETICARETSECENEKLER:
+  durum: taslak
+  ozet: '🟧 E-ticaret sitesi genel ayarları: site adresi/IP, FTP kullanıcı/şifre, e-posta sunucusu ve şifresi, site veritabanı bağlantısı (DataSource, InitialCatalog, UserId, Password) — hepsi açık metin;
+    kargo, fiyat modülü, bekleme süresi.'
+__GG:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor ürün listesi (fiyat grupları 'GGAliciOder' / 'GGUcretsizKargo'). Platform kapalı.
+  tanim_hash: 25ad7a4dcf
+__GGSECENEKLER:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor bağlantı ayarları (rol, API key/secret açık metin), varsayılan kargo ayarları. GittiGidiyor 2022'de kapandı — kullanılmıyor.
+__GG_AYAR:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor ek ayarları. Boş (platform kapalı).
+__GG_KARGO:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor kargo listesi. Boş.
+__GG_KATEGORI:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor kategori listesi. Boş.
+__GG_STOK:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor ürün eşleştirmesi (ürün ID, kategori, listeleme gün sayısı, ücretsiz kargo, yayında). Boş.
+__GG_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __GG_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'GG') yazar (platform kapalı; ölü yol).
+  tanim_hash: 1752d18752
+__GG_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __GG_STOK değişince __AKTARIM'a GittiGidiyor işi düşürür (ölü yol).
+  tanim_hash: 31a2e23628
+__GG_VARIANTS:
+  durum: taslak
+  ozet: 🟧 GittiGidiyor varyantları. Boş.
+__HB:
+  durum: taslak
+  ozet: '🟧 Hepsiburada ürün listesi: HB fiyat grubu (INNER JOIN — fiyatı olmayan ürün çıkmaz), kategori 1–3, desi, garanti, Mevcut = NetMiktar − MINSTOK.'
+  tanim_hash: 72e053919d
+__HBRakipFiyat:
+  durum: taslak
+  ozet: 🟧 Hepsiburada'da izlenen rakiplerin fiyat geçmişi (piyasa, satış, sepet fiyatı, indirim oranı, tarih). Boş.
+__HBRakipler:
+  durum: taslak
+  ozet: 🟧 Hepsiburada'da izlenen rakip mağazalar (V21 63).
+__HBSECENEKLER:
+  durum: taslak
+  ozet: 🟧 Hepsiburada bağlantı ayarları (kullanıcı, şifre açık metin, merchant ID; ayrıca test ortamı kimlikleri), hesap kodu öneki.
+__HBUrunBilgisi:
+  durum: taslak
+  ozet: 🟧 Hepsiburada fiyat takibi yapılan ürünler (ürün adresi, min/max hedef fiyat, değişim miktarı, sepet/mağaza indirimi ayarları). Boş.
+__HBUrunFiyat:
+  durum: taslak
+  ozet: '🟧 Hepsiburada otomatik fiyat değişikliği kaydı: ürün, rakip, rakip fiyatı ve kendi fiyatı (Fiyat/OncekiFiyat). V21 75.826 satır — fiyat takip botu çalışmış.'
+__HBUrunRakipDurumu:
+  durum: taslak
+  ozet: 🟧 Ürün başına izlenen HB rakibi ve aktiflik (V21 81).
+__HB_ALTSTOK:
+  durum: taslak
+  ozet: 🟧 Varyant (boyut1 × boyut2) ↔ Hepsiburada SKU ve barkod eşleştirmesi (V21 27.159, SKU %100).
+__HB_STOK_INSERT:
+  durum: taslak
+  ozet: 🟧 __HB_STOK eklenince hbAktif=1 ise __AKTARIM'a (0, 'insert', 'HB') yazar.
+  tanim_hash: fc57f8318a
+__HB_STOK_UPDATE:
+  durum: taslak
+  ozet: '🟧 Ölü trigger: yeni aktiflik değerini yanlış değişkene okuduğu için (@HB_Aktif hep NULL) hiçbir zaman kuyruğa iş düşürmez. HB''de aktif/pasif değişikliği gönderilmez.'
+  tanim_hash: 38ab07fee8
+__HbExcelYapisiOlustur:
+  durum: taslak
+  ozet: '🟧 Bir stok kartı için Hepsiburada toplu ürün yükleme Excel satırlarını üretir (varyant başına satır, barkod, marka, desi, KDV, garanti, 5 resim URL''si: @siteName + ''/uploads/productsimages/…'').
+    Global geçici tablo ##HbExcel kullanır → eşzamanlı çağrıda çakışır, hata olursa tablo kalır.'
+  tanim_hash: a864a0f14c
+__IDEFIX:
+  durum: taslak
+  ozet: 🟧 idefix ürün listesi (fiyat grubu 'IdefixFiyati', stok NetMiktar).
+  tanim_hash: 308330c699
+__IDEFIXSECENEKLER:
+  durum: taslak
+  ozet: 🟧 idefix bağlantı ayarları (vendor ID, API key/secret açık metin), hesap kodu öneki.
+__IDEFIX_STOK:
+  durum: taslak
+  ozet: 🟧 idefix'e gönderilecek stok kartları (StokKart_FID, Aktif). V21 241.
+__IDEFIX_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __IDEFIX_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'IDEFIX') yazar.
+  tanim_hash: 1a3fa11f6e
+__IDEFIX_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __IDEFIX_STOK değişince __AKTARIM'a 'IDEFIX' insert/update işi düşürür.
+  tanim_hash: b8a69c54a1
+__KOCTASSECENEKLER:
+  durum: taslak
+  ozet: 🟧 Koçtaş pazar yeri bağlantı ayarları (API key açık metin). Boş.
+__MARKA_Delete2:
+  durum: taslak
+  ozet: 🟧 __MARKA satırı silinince aynı OzelList_Id'li tüm satırları siler (yinelenen temizliği; tek satır varsayar).
+  tanim_hash: 4b1a50cdfc
+__MN_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __MODANISA_STOK değişince __AKTARIM'a 'MODANISA' insert/update işi düşürür.
+  tanim_hash: b5bbab80d8
+__MODANISA:
+  durum: taslak
+  ozet: 🟧 Modanisa ürün listesi (fiyat grubu 'ModanisaFiyati', STOKNOT açıklaması).
+  tanim_hash: fc2afc28d5
+__MODANISASECENEKLER:
+  durum: taslak
+  ozet: 🟧 Modanisa bağlantı ayarları (kullanıcı, şifre açık metin, firma adı).
+__MODANISA_STOK:
+  durum: taslak
+  ozet: 🟧 Modanisa ürün eşleştirmesi (marka, kategori, menşe ülke, sezon). Boş.
+__N11:
+  durum: taslak
+  ozet: 🟧 N11 ürün listesi — iki fiyat grubu ('N11AliciOder' alıcı öder kargo, 'N11UcretsizKargo'), stok NetMiktar.
+  tanim_hash: f7a9adbb7a
+__N11SECENEKLER:
+  durum: taslak
+  ozet: 🟧 N11 bağlantı ayarları (app key/secret açık metin, kargo), hesap kodu öneki.
+__N11_ATTRIBUTES:
+  durum: taslak
+  ozet: 🟧 N11 kategori özellik seçenekleri (AttrId, AttrOption) — V21 976.
+__N11_AYAR:
+  durum: taslak
+  ozet: 🟧 N11 ek ayarları. Boş.
+__N11_BARKOD:
+  durum: taslak
+  ozet: 🟧 N11'e gönderilen barkodlar (V21 19).
+__N11_KATEGORI:
+  durum: taslak
+  ozet: 🟧 N11 kategori listesi. Boş.
+__N11_STOK:
+  durum: taslak
+  ozet: 🟧 N11 ürün eşleştirmesi — iki mağaza için ayrı kolonlar (N11_Aktif/N11_Aktif_2, N11_ID/N11_ID_2, Kargo/Kargo_2, indirim değeri/tipi/tarihleri _2), üst ürün ID, ürün durumu. V21 13.
+__N11_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __N11_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'n11') yazar.
+  tanim_hash: 18ab8cde99
+__N11_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __N11_STOK değişince __AKTARIM'a 'n11' insert/update işi düşürür. Yalnız 1. mağazanın aktifliğine (N11_Aktif) bakar; N11_Aktif_2 değişikliği kuyruğa düşmez.
+  tanim_hash: 3c175d77db
+__NN_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __MODANISA_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'MODANISA') yazar (adı 'NN' — yazım hatası, Modanisa trigger'ı).
+  tanim_hash: 6743569c5e
+__ODUYOSECENEKLER:
+  durum: taslak
+  ozet: 🟧 Oduyo (kargo entegratörü, muhtemelen) bağlantı ayarları (URL, kullanıcı, API key/şifre). Boş.
+__PAZARAMASECENEKLER:
+  durum: taslak
+  ozet: 🟧 Pazarama bağlantı ayarları (client id/secret açık metin), hesap kodu öneki.
+__PAZARAMA_STOK:
+  durum: taslak
+  ozet: 🟧 Pazarama'ya gönderilecek stok kartları (Aktif, StokKart_FID). V21 250.
+__PRODUCT_PRODUCTSIZE:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi ürün ↔ beden (ProductId, ProductSizeId) eşleşmesi — V21 17.386.
+__PZRM:
+  durum: taslak
+  ozet: 🟧 Pazarama ürün listesi (fiyat grubu 'PazaramaFiyati'; takım ürün stoğu bileşenlerden).
+  tanim_hash: 0d5d21a406
+__PZRM_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __PAZARAMA_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'PAZARAMA') yazar.
+  tanim_hash: 6f2d54fc0f
+__PZRM_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __PAZARAMA_STOK değişince __AKTARIM'a 'PAZARAMA' insert/update işi düşürür.
+  tanim_hash: a132d2136b
+__PiyasaDurumAnalizi:
+  durum: taslak
+  ozet: '🟧 Rakip fiyat analizi: HB ve Trendyol''da izlenen ürünler için en düşük/en yüksek hedef fiyat, kendi güncel fiyatı (''Hepsiburada Fiyatı'' / ''Trendyol Fiyatı'' fiyat grubu adıyla) ve son görülen
+    rakip fiyatı/adı. İmleçlerle çalışır, sadece okur.'
+  tanim_hash: 75eae305fb
+__ProductAlternatives:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde alternatif ürünler (ALTERNATIFSTOK).
+  tanim_hash: a381e01cdc
+__ProductCategories:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde ürün-kategori ilişkisi.
+  tanim_hash: e566ebd3c4
+__ProductImages:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde ürün görselleri (STOKRESIM).
+  tanim_hash: 4fc41d7742
+__ProductMarks:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde markalar (__MARKA).
+  tanim_hash: 661e85f7c5
+__ProductSizeOptions:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde beden seçenekleri (varyant şablonları).
+  tanim_hash: 4acf60e982
+__ProductSizeOptionsValues:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde beden seçenek değerleri.
+  tanim_hash: 9ec183f5c9
+__ProductSizes:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde ürün bedenleri (__BOYUT).
+  tanim_hash: 17a82ebdde
+__ProductUnits:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde satış birimleri.
+  tanim_hash: d2e17aef19
+__ProductUnits_FytBrmLst:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi biçiminde birim listesi (BIRIMTANIM).
+  tanim_hash: 67bf03cb80
+__ProductWizardGroups:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi ürün sihirbazı grupları (STOKETIKETSABLON).
+  tanim_hash: e9603d56b0
+__ProductWizardItems:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi ürün sihirbazı öğeleri.
+  tanim_hash: e6f358dd08
+__ProductWizardLookups:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi ürün sihirbazı seçenek listeleri.
+  tanim_hash: 8e27aeed57
+__ProductWizardValues:
+  durum: taslak
+  ozet: 🟧 Eski web sitesi ürün sihirbazı değerleri.
+  tanim_hash: 2500dd14d5
+__Products:
+  durum: taslak
+  ozet: '🟧 Eski web sitesi (Products şeması) biçiminde ürün listesi: WebStokKart_ID, SEO, rozetler, stok (MEVCUT − REZERVMIKAR). KDV kimliği 18→1, 8→2, 19→3 sabit eşlenmiş; güncel %20/%10 oranları eşlenmediği
+    için KdvId olarak oranın kendisi (20/10) gider.'
+  tanim_hash: 2a8cc1c1fa
+__SEFAMERVE:
+  durum: taslak
+  ozet: 🟧 Sefamerve ürün listesi (fiyat grubu 'SefamerveFiyati').
+  tanim_hash: e2cf499964
+__SEFAMERVESECENEKLER:
+  durum: taslak
+  ozet: 🟧 Sefamerve bağlantı ayarları (merchant ID, token açık metin). Boş.
+__SEFAMERVE_STOK:
+  durum: taslak
+  ozet: 🟧 Sefamerve ürün eşleştirmesi (marka, kategori). Boş.
+__SENKRON:
+  durum: taslak
+  ozet: '🟧 Dosya senkron tanımları (XML, Görsel, AltStok, marka görselleri): yerel ağ klasörü → site FTP klasörü. V21 6 kayıt.'
+__SM_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __SEFAMERVE_STOK eklenince aktifse __AKTARIM'a (0, 'insert', 'SFMRV') yazar.
+  tanim_hash: afc570aa66
+__SM_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __SEFAMERVE_STOK değişince __AKTARIM'a 'SFMRV' insert/update işi düşürür.
+  tanim_hash: b875e96b6f
+__STOKKARTSEO:
+  durum: taslak
+  ozet: 🟧 Stok kartı SEO bilgisi (başlık, açıklama, anahtar kelimeler, meta etiketler) — __TICIMAX ve __Products okur. V21 1.721, V1 11.
+__STOKRESIM_PRODUCTIMAGES:
+  durum: taslak
+  ozet: 🟧 Verim stok resmi ↔ eski web sitesi görsel ID eşleşmesi (V21 27.438).
+__TICIMAX:
+  durum: taslak
+  ozet: '🟧 Ticimax''a gönderilecek ürünler (WebteYayinla=1): fiyat ''SatisFiyati1'', piyasa fiyatı (yoksa satış+10), Akakçe fiyatı, SEO, rozetler. OZELKOD4=''XML'' ürünlerde barkod=URETICIKODU, stok=MAXSTOK.'
+  tanim_hash: 7485c60581
+__TICIMAXALTSTOK:
+  durum: taslak
+  ozet: 🟧 Ticimax varyant listesi (boyut1 × boyut2, varyant barkodu, Ticimax varyant ID'si, stok, piyasa fiyatı).
+  tanim_hash: f27fc73fff
+__TICIMAXSECENEKLER:
+  durum: taslak
+  ozet: 🟧 Ticimax bağlantı ayarları (site, üye kodu = API anahtarı), hesap kodu öneki, 'SadeceSiparis' (yalnız sipariş çek, ürün gönderme).
+__TRRakipFiyat:
+  durum: taslak
+  ozet: 🟧 Trendyol rakip fiyat geçmişi. Boş.
+__TRRakipler:
+  durum: taslak
+  ozet: 🟧 Trendyol'da izlenen rakip mağazalar (Platform_Id, RakipAdi) — V21 281.
+__TRUrunBilgisi:
+  durum: taslak
+  ozet: 🟧 Trendyol fiyat takibi yapılan ürünler (ürün adresi, min/max hedef fiyat, değişim miktarı) — V21 9.
+__TRUrunFiyat:
+  durum: taslak
+  ozet: 🟧 Trendyol otomatik fiyat değişikliği kaydı (ürün, rakip, fiyat, önceki fiyat). Boş.
+__TRUrunRakipDurumu:
+  durum: taslak
+  ozet: 🟧 Ürün başına izlenen Trendyol rakibi, aktiflik ve barkod (V21 320).
+__TY:
+  durum: taslak
+  ozet: '🟧 Trendyol''a gönderilecek ürünler: barcode/productMainId/stockCode = stok ID''si, quantity = NetMiktar − MINSTOK, salePrice = ''TrendyolFiyati'' grubu, listPrice = salePrice + 10.'
+  tanim_hash: bfc6cf2b99
+__TY_ATTRIBUTE:
+  durum: taslak
+  ozet: 🟧 Stok kartı başına Trendyol kategori özellikleri ve seçilen değerler (Beden, Renk, Yaş Grubu…; zorunlu/varyant/özel değer bayrakları, Verim varyant boyutu eşleşmesi) — V21 142.125.
+__TY_BRAND:
+  durum: taslak
+  ozet: 🟧 Trendyol marka listesinin yerel kopyası (TYBrand_ID, ad) — V21 595.498 satır.
+__TY_KATEGORI:
+  durum: taslak
+  ozet: 🟧 Trendyol kategori ağacının yerel kopyası (ID, üst ID, ad) — V21 3.878.
+__TY_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __TY_STOK eklenince Aktif=1 ise __AKTARIM'a (0, 'insert', 'TRENDYOL') yazar.
+  tanim_hash: 6e3d57a1eb
+__TY_STOKKART_UPDATE:
+  durum: taslak
+  ozet: '🟧 __TY_STOK değişince (Aktif=1 ya da 1→0): insert gönderildiyse ''update'' işi ekler, hiç insert yoksa insert ekler, ikisi de gönderildiyse update''i Aktarim=0 ile yeniden kuyruğa alır.'
+  tanim_hash: 207da348a5
+__TrendyolBarkodUret:
+  durum: taslak
+  ozet: 🟧 Varyantlı stok için tüm boyut1 × boyut2 kombinasyonlarının BARKOD tablosundaki barkodlarını listeler. Şablonda yalnız boyut1 varsa (boyut2 yok) iç döngü hiç çalışmaz ve barkod dönmez.
+  tanim_hash: 3cd93d531b
+__WOO:
+  durum: taslak
+  ozet: 🟧 WooCommerce ürün listesi (fiyat grubu 'WooFiyati', stok NetMiktar, Woo marka ID'si).
+  tanim_hash: a6c5dcaa65
+__WOOSECENEKLER:
+  durum: taslak
+  ozet: 🟧 WooCommerce bağlantı ayarları (site, consumer key/secret açık metin).
+__WOO_STOK:
+  durum: taslak
+  ozet: 🟧 WooCommerce'e gönderilecek stok kartları (WooAktif, WooProductId). V21 15, V1 39.
+__WOO_STOKKART_INSERT:
+  durum: taslak
+  ozet: 🟧 __WOO_STOK eklenince aktifse __AKTARIM'a 'woo' işi yazar.
+  tanim_hash: d9af2dbaa9
+__WOO_STOKKART_UPDATE:
+  durum: taslak
+  ozet: 🟧 __WOO_STOK değişince __AKTARIM'a 'woo' işi düşürür. Pasife alma koşulu `@WOO_Aktif = 9` yazılmış (bit 9 olamaz) → WooCommerce'te ürünü pasife almak kuyruğa düşmez.
+  tanim_hash: a4c65ec421
+__WPSECENEKLER:
+  durum: taslak
+  ozet: 🟧 WhatsApp mesaj şablonu (Mesaj) — V1'de 1 kayıt.
+__XML:
+  durum: taslak
+  ozet: '🟧 XML entegrasyon tanımları: tedarikçi XML''i alma (''Al'', ör. ürün çekme URL''si, süre) ya da ürün XML''i verme (''Ver'', filtre ör. ''OzelKod5_FID = 42''). V21 2 tanım.'
+__XMLAlan:
+  durum: taslak
+  ozet: 🟧 XML alanı ↔ Verim tablo.alan eşleşmesi (ör. 'UrunAdi-0' → STOKKART.ACIKLAMA, fiyat → FIYAT.BirimFiyati, resim → STOKRESIM.DosyaAdi) ve alan türü (Veri, İndirilebilir, KarşılaştırmaVerisi).
+__XMLDisBaglanti:
+  durum: taslak
+  ozet: 🟧 XML alanının Verim'de başka tabloya (OZELLIST, BIRIMTANIMDT) kod ile bağlanma kuralı (marka/birim çözümleme).
+__XMLTablo:
+  durum: taslak
+  ozet: 🟧 XML tanımında kullanılan Verim tabloları, anahtarları ve ana tablo eşleşme alanı (STOKKART.STOKKODU).
+__XMLZorunluAlan:
+  durum: taslak
+  ozet: 🟧 XML tanımı için zorunlu alan listesi (V21 28).

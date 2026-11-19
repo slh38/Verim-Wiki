@@ -1,0 +1,128 @@
+CARIBANKA:
+  durum: taslak
+  ozet: Carinin banka hesapları (banka, şube, hesap no, IBAN).
+CARIBIRIM:
+  durum: taslak
+  ozet: Cari firmadaki birimler/kişiler (birim adı, ilgili kişi, cep, dahili, e-posta). İncelenen DB'lerde veri yok.
+CARIEXTR_Joinli:
+  durum: taslak
+  ozet: CARIEXTR'nin plasiyer, özel kod ve şube adlarıyla birleştirilmiş (join'li) sürümü.
+  tanim_hash: bd0840cd7e
+CARIRESM:
+  durum: taslak
+  ozet: Cari kartı resmi/logosu (binary).
+CARISEVKNOTU:
+  durum: taslak
+  ozet: Cariye ait tarihli sevkiyat notları. Veri yok.
+CARIUYARI:
+  durum: taslak
+  ozet: Cari seçildiğinde ekranda gösterilecek uyarı mesajları (Tipi, Mesaj).
+CariHesapExtresi:
+  durum: taslak
+  ozet: Tek carinin hesap ekstresi (FN$CariHesapExtresi'nin eski/adı farklı kopyası).
+  tanim_hash: 561564c86f
+FN$CariHesapExtreOzeti:
+  durum: taslak
+  ozet: Tek carinin hareketlerini (7 kaynak) sadece tutar alanlarıyla döndürür — bakiye hesabı için hafif ekstre.
+  tanim_hash: adff7f25e8
+FN$CariHesapExtresi:
+  durum: taslak
+  ozet: Tek carinin hesap ekstresi (fatura, kasa, banka, dekont, çek bordrosu… birleşik) — GeraPOSWeb CariHesapExtresi ekranının kaynağı.
+  tanim_hash: fd33f19409
+FN$CariHesapExtresi_Joinli:
+  durum: taslak
+  ozet: FN$CariHesapExtresi'nin plasiyer/özel kod adlarıyla birleştirilmiş sürümü.
+  tanim_hash: e566e1d172
+FN$CariHesapOzeti:
+  durum: taslak
+  ozet: Bir carinin seçilen yıl için aylık borç/alacak ve bakiye özeti (CARIEXTR + çek bordrosu).
+  tanim_hash: 6e3dc70d11
+FN$CariTaksitDetay:
+  durum: taslak
+  ozet: Carinin taksit planı satırları ve bunlara karşılık kasa/banka tahsilatları.
+  tanim_hash: d431d50ec4
+FN$CariTaksitOdemeTahsil:
+  durum: taslak
+  ozet: Carinin taksitli ödeme/tahsilat hareketleri (kasa, banka, POS tahsilat).
+  tanim_hash: 58076a26c2
+FN$CariValor:
+  durum: taslak
+  ozet: Carinin vade/valör analizi — borç, alacak, geciken bakiye, geciken gün ve ortalama gecikme (CARIEXTR'den).
+  tanim_hash: 975e255070
+FN$CariValorAlacak:
+  durum: taslak
+  ozet: FN$CariValor'un alacak (tedarikçi) yönlü sürümü.
+  tanim_hash: 38da58f8bb
+FN$CariValorOzel:
+  durum: taslak
+  ozet: FN$CariValor'un özel hesaplama sürümü (farklı vade kuralı).
+  tanim_hash: f31e9f5f9d
+FN$CariValorTarih:
+  durum: taslak
+  ozet: FN$CariValor'un belirli bir vade tarihine göre hesaplayan sürümü.
+  tanim_hash: 4f456eeed3
+FN$DigerKartHareketleri:
+  durum: taslak
+  ozet: Bir İndirim/Masraf/Hizmet kartının fatura ve stok fişi satırlarındaki hareketleri.
+  tanim_hash: d6df77c6d4
+PLASORANI:
+  durum: taslak
+  ozet: Plasiyer prim oranları (stok grubu / özel kod bazında). Veri yok.
+SP$CariKoduVeyaAdiDegistir:
+  durum: taslak
+  ozet: Cari kodu/adı değişince belgelerdeki kopyalarını (fatura, irsaliye, sipariş, kasa, banka, dekont, çek, taksit, periyodik fatura) günceller.
+  tanim_hash: 0f2e54f47a
+TGR_ADRES_After_Update:
+  durum: taslak
+  ozet: ADRES güncellenince Upt_Flg aktarım bayrağını yönetir (1→2 geçişinde 1'e döndürür, aksi halde 2 yapar).
+  tanim_hash: 42a41928b8
+TGR_CARIKART_After_Delete:
+  durum: taslak
+  ozet: Cari silinince cariye özel FIYAT ve ADRES kayıtlarını siler, rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: b85fca5e3e
+View_BABS:
+  durum: taslak
+  ozet: Ba-Bs formu için cari bazında fatura toplamları (vergi no, KDV hariç tutar, müstahsil stopajı).
+  tanim_hash: cbdd75aa15
+View_CARIKART:
+  durum: taslak
+  ozet: Cari listesi ekranı view'ı — CARIKART + fiyat grubu, özel kodlar, plasiyer, hesap planı ve cari türü açıklaması.
+  tanim_hash: 8bb1813739
+View_CariEkstre_Web:
+  durum: taslak
+  ozet: Web/B2B portalı için cari ekstre (CARIEXTR'nin web sürümü, aynı 7 kaynak).
+  tanim_hash: 9b32d5db32
+View_CariRiskToplamlari:
+  durum: taslak
+  ozet: Cari risk toplamı — teminatlar, tahsil edilecek/ödenecek çek ve senetler, faturalanmamış irsaliyeler; risk limiti kontrolü için.
+  tanim_hash: 96975d9fe0
+View_INDMASHIZ:
+  durum: taslak
+  ozet: İndirim/masraf/hizmet kartları listesi — muhasebe hesap planı bağlantıları ve grup adlarıyla.
+  tanim_hash: c2937aeb71
+__CARIKART:
+  durum: taslak
+  ozet: Cari seçim listesi — kod, ad, bakiye, risk limiti ve View_CariRiskToplamlari'ndan risk toplamı.
+  tanim_hash: 80787551c2
+__CITYS:
+  durum: taslak
+  ozet: Dünya şehirleri sözlüğü (CityId, CityName, CountryId) — pazar yeri adres eşlemesi için; tüm DB'lerde aynı 4.756 kayıt.
+__CM:
+  durum: taslak
+  modul: uretim
+  ozet: Üretim aşaması çıkış toplamları (miktar, Miktar2, Miktar3) — üretim aşama takibi için.
+  tanim_hash: dac5feccf3
+__DISTRICT:
+  durum: taslak
+  ozet: İlçe sözlüğü (DistrictId, CityId, DistrictName) — pazar yeri adres eşlemesi; 1.008 kayıt.
+__G:
+  durum: taslak
+  modul: uretim
+  ozet: Üretim aşaması giriş toplamları (Uretim_FID bazında GIREN, Miktar2, Miktar3).
+  tanim_hash: 27f6d270c9
+__ILLER:
+  durum: taslak
+  ozet: İl/şehir sözlüğü (IlAdi, UlkeKodu); 4.091 kayıt.
+__ULKELER:
+  durum: taslak
+  ozet: Ülke sözlüğü (kısa kod, ad, telefon kodu); 246 kayıt.

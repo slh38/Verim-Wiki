@@ -1,0 +1,280 @@
+ADRESLER:
+  durum: taslak
+  ozet: Genel adres defteri (ad, şirket, telefon, e-posta). Boş.
+AKTARIM:
+  durum: taslak
+  ozet: 'Eski (DOS dönemi) Verim dosyalarından aktarım için alan düzeni: dosya adı (STOKKART, CARIKART, DEKNTISL, KASAISL…), alan, uzunluk, ondalık. Yalnız yerelde (147).'
+AKTARIM2:
+  durum: taslak
+  ozet: AKTARIM'ın ikinci sürümü (151 satır, aynı yapı).
+ALANADI:
+  durum: taslak
+  ozet: Kolon adı → ekran başlığı çevirisi (Türkçe, İngilizce, Kürtçe…). 1.591 satır; masaüstü arayüz için.
+ALTTOPLA:
+  durum: taslak
+  ozet: Listelerde alt toplam alınacak alanlar (tablo, alan, SUM/COUNT). Yerel 31, test 2.
+ALTTOPLA2:
+  durum: taslak
+  ozet: Hareket listeleri için alt toplam alanları (FATURADT, CARIEXTR, KASAISLEM…). Yalnız yerelde (22).
+ANIMSAT:
+  durum: taslak
+  ozet: Hatırlatma/görev tablosunun sistem kopyası (firma DB'deki ANIMSAT ile aynı yapı). Boş.
+A_ODEME:
+  durum: taslak
+  ozet: 'El terminali/hızlı satış ara tablosu: ödemeler (Pos Tahsilat, Tahsilat). Yerelde 4 deneme kaydı.'
+A_SATIS:
+  durum: taslak
+  ozet: El terminali/hızlı satış ara tablosu (barkod, miktar, fiyat, plasiyer, fiş no). Boş.
+BASLIK:
+  durum: taslak
+  ozet: 'Masaüstü uygulamanın (Delphi + DevExpress) form bileşen başlıkları ve çevirileri: FormAdi, ComponentAdi, ComponentTipi (TLabel, TdxBarButton, TMenuItem…), Türkçe/İngilizce/Hollandaca/Kürtçe. 3.898
+    satır.'
+BILANCOSABLON:
+  durum: taslak
+  ozet: 'Bilanço şablonu: aktif ve pasif satırları, açıklama, işaret (+/−) ve satıra giren hesap kodu listeleri (HesapAA/AE/PA/PE, tırnaklı virgüllü liste). 119 satır.'
+BIRIMLER:
+  durum: taslak
+  ozet: Birim seçim listesi (Metre, Adet). 2 satır; asıl birimler firma DB'de.
+BOSOLAMAZ:
+  durum: taslak
+  ozet: Firma/kullanıcı bazında zorunlu alan tanımları (tablo, alan, büyük/küçük harf tipi). Boş.
+BUGUN:
+  durum: taslak
+  ozet: 'Açılış ekranındaki ''Bugün'' panosu kalemleri: grup (Stok, Kasa, Web, Faturalar…), açıklama (''Eksi olan stoklar'', ''En çok satılanlar''), sayaç/tutar ve bunları üreten SQL metinleri (RAPORSQL1,
+    DETAYSQL). 13 satır.'
+CEVIRI:
+  durum: taslak
+  ozet: Menü ve modül adı çevirileri (169 satır).
+CHARLIST:
+  durum: taslak
+  ozet: Kullanıcı tanımlı grafik/sorgu listesi (yalnız testte, 6).
+CHARSERI:
+  durum: taslak
+  ozet: CHARLIST grafiklerinin seri SQL'leri ve tarih alanı (yalnız testte, 6).
+DEPARTMAN:
+  durum: taslak
+  ozet: Terazi/yazar kasa departman tanımı (SÜT, ET, TEMİZLİK; tartılı/tartısız, KDV). Yalnız yerelde (12).
+DEPOYETKISI:
+  durum: taslak
+  ozet: Kullanıcı × firma × depo erişim yetkisi. Yerel 319, test 81.
+DIL:
+  durum: taslak
+  ozet: Arayüz dilleri (Türkçe, İngilizce, Almanca, Flemenkçe, Kürtçe).
+DISPLAYFORMAT:
+  durum: taslak
+  ozet: Tablo × alan sayı gösterim biçimi ('#,##.00'). Yerel 10, test 73.
+DISPLAYLABEL:
+  durum: taslak
+  ozet: Alan başlığı özelleştirme. Boş.
+DOKUMTSR:
+  durum: taslak
+  ozet: 'Döküm (yazdırma) tasarımları: FastReport dosyası (.frx), açıklama, hangi belge türü (TABLOADI: FT_Satis, J_FT_Satis, J_GeraPOS_Ozel, S_BARKOD…), kullanıcı ve firmalar listesi. Yerel 168, test 179.
+    J_ önekliler yerel (__) belge tasarımları.'
+DOVIZLER:
+  durum: taslak
+  ozet: Döviz listesi (simge, kuruş adı, açıklama). 162 satır; içinde 'aaa' deneme kaydı ve eski YTL var. KULLAN yalnız 1 satırda işaretli.
+DOVIZLER2:
+  durum: taslak
+  ozet: ISO 4217 döviz listesi şablonu. Boş.
+DataDiff:
+  durum: taslak
+  ozet: Veri karşılaştırma aracı için tablo adı listesi. Boş.
+DataDiff3:
+  durum: taslak
+  ozet: DataDiff'in kopyası. Boş.
+ETIKET:
+  durum: taslak
+  ozet: 'Lisans paketleri: paket kodu (MDL: DEMO, BASICFULLL, BASICPROTK…), etiket (''Verim Full'', ''Pro + Taksit'', ''Pro + Üretim'') ve 41 sayısal kod (A0-A40; muhtemelen pakete açılan menü/modül kodları).
+    72 satır.'
+ETicaretEntegrasyon:
+  durum: taslak
+  ozet: Firma başına e-ticaret satıcı ID'si ve API anahtar/gizli anahtarı (kimlik bilgisi). Boş.
+ETicaretVersiyon:
+  durum: taslak
+  ozet: Firma başına e-ticaret entegrasyon sürümü. Boş.
+FILTREYETKI:
+  durum: taslak
+  ozet: 'Kullanıcı bazında liste filtresi: tablo/view, SQL filtre ifadesi ((OzelKod_FID=''…''), (SUBESI=''SANAL POS'')), tür (''Varsayilan'' ya da ''Yetki'' — yetki filtresi kullanıcının göreceği kayıtları
+    kısıtlar), kayıt limiti. Yerel 32, test 2.'
+FIRMAYETKISI:
+  durum: taslak
+  ozet: Kullanıcı × firma erişim yetkisi (Yetkisi bit). Girişte kullanıcının ilk yetkili firması buradan seçilir. Yerel 167, test 57.
+FORMBOYUTU:
+  durum: taslak
+  ozet: Kullanıcı başına form genişlik/yüksekliği (arayüz tercihi).
+FTPUSER:
+  durum: taslak
+  ozet: FTP yükleme kullanıcısı (kullanıcı adı, parola, ekstre/sipariş/yedek yükleme aralığı). Boş.
+GELIRTABLOSU:
+  durum: taslak
+  ozet: 'Gelir tablosu şablonu: satır, hesap kodu, bağlı hesaplar ve fark hesapları listesi (tırnaklı virgüllü). 53 satır.'
+GRIDBOY:
+  durum: taslak
+  ozet: Kullanıcı başına modül ekranı bölücü yüksekliği (arayüz tercihi).
+GRIDSEC:
+  durum: taslak
+  ozet: Izgara görünüm ayarları (çizgi, satır yüksekliği, yazı tipi).
+GRUPADI:
+  durum: taslak
+  ozet: Kullanıcı grubu adları. Boş.
+HESAPPLANISABLON:
+  durum: taslak
+  ozet: Yeni firmaya kopyalanan standart Tekdüzen hesap planı (308 ana hesap, TABLODURUMU A/B dolu). Firma DB'deki HESAPPLANI bundan oluşturulur.
+ILCELERLIST:
+  durum: taslak
+  ozet: İlçe listesi. Boş.
+ILLERLIST:
+  durum: taslak
+  ozet: İl listesi. Boş.
+KANTAR:
+  durum: taslak
+  ozet: Kantar tartım kaydı (plaka, dorse, 1. ve 2. tartım, net ağırlık, randıman, cari, stok, irsaliye). Boş (mezbaha/hububat için tasarlanmış).
+KOSULLUBICIM:
+  durum: taslak
+  ozet: Listelerde koşullu renklendirme (liste, alan, koşul, değer, renk). Yalnız yerelde (24).
+KULLANICIGRUBU:
+  durum: taslak
+  ozet: Kullanıcı ↔ grup ilişkisi. Boş.
+KULLANICIVARSAYILAN:
+  durum: taslak
+  ozet: 'Kullanıcı × firma varsayılanları: kasa, depo, plasiyer, şube, perakende cari, yazıcı, fatura yazdırma. Girişte (__ParoladanFirmaVeKullaniciIDGetir) ve firma DB''de __BAKIMONARIMFATURALANDIR okunur.
+    Yerel 99, test 26.'
+KULLANICIZAMANI2:
+  durum: taslak
+  ozet: KULLANICIZAMANI'nın eski kopyası (yerelde 13 oturum kaydı).
+MESAJBOX:
+  durum: taslak
+  ozet: Uygulama mesaj metinleri ve çevirileri (822 satır).
+MRKZKURU:
+  durum: taslak
+  ozet: Merkez Bankası kurları (12 döviz, alış/satış metin olarak). Eski ve güncellenmeyen değerler; güncel kurlar firma DB'deki KURTBL'de.
+MUHBAGGRUBU:
+  durum: taslak
+  ozet: Muhasebe bağlantı grupları (KesilenCekler, BagKur, Stopaj…) — firma DB'deki MUHBAGLANTISI kurallarının şablonu. 96 satır.
+MUHRAPORU:
+  durum: taslak
+  ozet: Muhasebe raporu ara tablosu (belge adı, seri no, tarih). Boş.
+MUHSABLON:
+  durum: taslak
+  ozet: 'Muhasebe şablonu: kart türü (Stok, Banka) başına hesap adları ve indeks. 33 satır.'
+MUSTERI:
+  durum: taslak
+  ozet: Lisans müşterisi kaydı (paket, kullanıcı sayısı, destek/yedekleme üyelik tarihi, iletişim, sürüm). Yalnız testte, boş.
+RAPORDEGISKENDEGER:
+  durum: taslak
+  ozet: Rapor değişkeni kayıtlı değerleri. Yalnız testte, boş.
+RAPORLAR:
+  durum: taslak
+  ozet: 'Kullanıcı tanımlı SQL raporları (ad, SQL metni RAPORA/RAPORB, grup): ''Çiftlemiş barkodlar'', ''Bu yıl hareket görmeyenler'', ''İşi biten cari güncelle''. Bazıları güncelleme yapan SQL içeriyor
+    olabilir. Yerel 7, test 16.'
+RAPORMENU:
+  durum: taslak
+  ozet: 'Hazır rapor menüsü: grup (Stok, Cari, Muhasebe, Fatura…), rapor adı, FastReport dosyası (.fr3). 150 satır.'
+RAPORYETKI:
+  durum: taslak
+  ozet: Kullanıcı × rapor yetkisi. Boş.
+RPRDEGISKENI:
+  durum: taslak
+  ozet: RAPORLAR'ın parametreleri (tanım, tip Tarih/Metin, hazır değer '=Bugün').
+RTBASLIK:
+  durum: taslak
+  ozet: BASLIK'ın başka sürüm/yerleşim için kopyası (yalnız yerelde, 1.736).
+RTLGRUP:
+  durum: taslak
+  ozet: Ekran düzeni grubu (GENEL, 8×2). Yalnız yerelde.
+SP$YetkiGuncelle:
+  durum: taslak
+  ozet: YETKISABLONU'ndaki her yetkiyi, yetkisi olan her kullanıcı × firmaya eksikse 'True' (izinli) olarak ekler. Üç iç içe imleç; yeni yetkiler herkese açık gelir.
+  tanim_hash: 6bac3d9105
+STRBRLT:
+  durum: taslak
+  ozet: Barkod/terazi okuma ara tablosu. Boş.
+SUBEYETKI:
+  durum: taslak
+  ozet: Kullanıcı × firma × şube erişim yetkisi. Yerel 849, test 5.
+SUZPLAN:
+  durum: taslak
+  ozet: 'Kayıtlı süzgeç (filtre) planları: liste grubu, en çok 4 koşul (alan S1-4, işleç ''eşit/büyük/ile başlar'', değer, ve/veya). Ör. ''e-Fatura yollanamamış faturalar''. Yerel 44, test 61.'
+TEMARENGI:
+  durum: taslak
+  ozet: Arayüz bileşen renkleri (Edit, DBGrid, ToolBar; Delphi renk kodu).
+TERCIHLER:
+  durum: taslak
+  ozet: Kullanıcı tercih bayrakları (yerelde 1 satır, FaturaStokSeviye).
+TOPLAM:
+  durum: taslak
+  ozet: Eski toplam/sayaç tablosu (firma, tür, no). Boş.
+ULKELIST:
+  durum: taslak
+  ozet: Ülke listesi. Boş.
+USERS:
+  durum: taslak
+  ozet: Eski (DOS dönemi) kullanıcı ve modül yetki tablosu (kullanıcı adı, parola alanları, modül bayrakları). Boş.
+ViewProcGuncel:
+  durum: taslak
+  ozet: Sürüm güncellemesinde çalıştırılacak view/prosedür tanımları (definition, tür, öncelik). Yalnız testte, boş.
+YETKI:
+  durum: taslak
+  ozet: 'Eski yetki tablosu: modül başına üç bayrak (KASAKART, KASAKART1, KASAKART2… muhtemelen görme/ekleme/silme). Yerelde 2 satır; yerini KULLANICIYETKI almış.'
+YETKISABLONU:
+  durum: taslak
+  ozet: 'Yetki ağacının şablonu: YetkiSirasi (''96.13.07''), kod, grup, ekrandaki işlem (Silme, Değiştirme, Ekleme, İzleme, OnayKaldir). Yerel 730, test 906 satır (sürüm farkı). KULLANICIYETKI bundan çoğaltılır.'
+__ASAMAYETKI:
+  durum: taslak
+  ozet: 🟧 Kullanıcı × firma × aşama yetkisi (sipariş/üretim aşamaları). Yalnız testte (17).
+__BELGESERISISABLON:
+  durum: taslak
+  ozet: 🟧 __GeraBelgeSerisiOlustur'un seri açacağı 121 grup × işlem kodu listesi.
+__BuyukHarfler:
+  durum: taslak
+  ozet: 🟧 Metindeki yalnız A-Z büyük harflerini döner ('MH_TahsilFisi' → 'MHTF'); Türkçe harfleri (Ç, Ş, İ…) atar. master..spt_values ile özyinelemeli CTE.
+  tanim_hash: 44549397fe
+__COKLAMISYETKITEMIZLE:
+  durum: taslak
+  ozet: 🟧 Bir firmada her kullanıcının çift yetki satırlarını siler; her çalıştırmada grup başına yalnız bir kopya (en büyük ID) silinir.
+  tanim_hash: 86c5404a21
+__GeraBelgeSerisiOlustur:
+  durum: taslak
+  ozet: 🟧 Kullanıcı × firma için __BELGESERISISABLON'daki her türe BELGESERISI yoksa açar; seri = işlem kodunun büyük harfleri + sıfır dolgu + '/' (10 karakter).
+  tanim_hash: dac6ee182c
+__HbExcelYapisiOlustur:
+  durum: taslak
+  ozet: 🟧 Hepsiburada toplu ürün Excel'i satırı (stok adı, barkod, marka, desi, KDV, garanti, 5 resim URL'si; varyantlıysa boyut). STOKKART/BARKOD gibi firma tablolarını okuduğu için VerimSQL'de çalışamaz;
+    yanlışlıkla buraya da oluşturulmuş, asıl kopyası firma DB'de (bkz. pazar yeri).
+  tanim_hash: 0a71c268b9
+__KullaniciYetkileriniDuzenle:
+  durum: taslak
+  ozet: 🟧 Tek kullanıcı × firma için eksik yetkileri şablondan Yetki = 1 ile ekler (SP$YetkiGuncelle'nin hedefli hâli).
+  tanim_hash: 64d4502422
+__ParoladanFirmaVeKullaniciIDGetir:
+  durum: taslak
+  ozet: '🟧 GeraPOS girişi: parola ile kullanıcıyı bulup ilk yetkili firmasını ve varsayılanlarını döner; @HangiBolum ile tema/perakende cari okur ya da günceller. Bkz. KULLANICI.'
+  tanim_hash: 27cbe6db8f
+__SUBEBILGI:
+  durum: taslak
+  ozet: '🟧 Şube aktarım kuyruğu: şube, tablo adı, merkez/şube kayıt ID''si, işlem kodu, durum (0 = aktarılmadı). Boş.'
+__SubeAfterInsert:
+  durum: taslak
+  ozet: 🟧 __SUBELER'e şube eklenince __YeniSubeAktarimOlustur'u çağırır (tek satır varsayar).
+  tanim_hash: 8af22308f8
+__YeniSubeAktarimOlustur:
+  durum: taslak
+  ozet: 🟧 İlk şubenin __SUBEBILGI satırlarını yeni şube için Durumu = 0 olarak kopyalar.
+  tanim_hash: fc7f114cf2
+__ZAMANINSERT:
+  durum: taslak
+  ozet: '🟧 KULLANICIZAMANI INSTEAD OF INSERT: eklemeyi yutar (yerine etkisiz bir UPDATE çalışır). Oturum süresi kaydını kapatıyor.'
+  tanim_hash: d41433a271
+__ZAMANUPDATE:
+  durum: taslak
+  ozet: '🟧 KULLANICIZAMANI INSTEAD OF UPDATE: güncellemeyi yutar.'
+  tanim_hash: 7dd3239ab5
+object_name:
+  durum: taslak
+  ozet: ViewProcGuncel ile aynı yapı (nesne tanımı, güncelleme tipi, öncelik). Yalnız testte, boş.
+G_ODEME:
+  durum: taslak
+  ozet: "A_ODEME ile aynı yapı (el terminali/hızlı satış ödemeleri ara tablosu). Yerelde 2 deneme kaydı."
+G_SATIS:
+  durum: taslak
+  ozet: "A_SATIS ile aynı yapı (hızlı satış satırları ara tablosu). Yerelde 3 deneme kaydı (ürün adları 'Delphi', 'C Sharp', 'Elma')."

@@ -1,0 +1,63 @@
+__GETIR:
+  durum: taslak
+  modul: yemek
+  ozet: Eşleştirme ekranı — tüm stoklar ve varsa Getir Yemek ürünü (ID, ad, açıklama, onay, fiyat).
+  tanim_hash: 1e119c0e9f
+__GETIRALTOZELLIK:
+  durum: taslak
+  modul: yemek
+  ozet: Eşleştirme ekranı — ürün opsiyonları ve varsa Getir option ID'si.
+  tanim_hash: 60dfd01f05
+__GETIRCARSI:
+  durum: taslak
+  ozet: Getir Çarşı'ya gönderilecek stok/fiyat listesi — Getir ID, NetMiktar (stok), fiyat ve piyasa fiyatı. Fiyat grubu adlarına sabit bağlı ('Getir Carsi', 'Piyasa Fiyati'); bu adlar FIYATGRUBU'nda birebir
+    yoksa fiyat NULL gelir.
+  tanim_hash: 06493bf182
+__GETIRCARSISECENEKLER:
+  durum: taslak
+  ozet: Getir Çarşı (market/pazar yeri) bağlantı ayarları — kullanıcı adı, şifre (açık metin), tekil işletme ID. Boş.
+__GETIRCARSISTOK:
+  durum: taslak
+  ozet: Verim stok kartı ↔ Getir Çarşı ürün ID eşleştirmesi. Boş.
+__GETIROZELLIK:
+  durum: taslak
+  modul: yemek
+  ozet: Restoran ürün opsiyonu ↔ Getir Yemek option ID eşleştirmesi. Boş.
+__GETIRSECENEKLER:
+  durum: taslak
+  modul: yemek
+  ozet: Getir Yemek ayarları — aktif, uygulama ve restoran gizli anahtarları (açık metin), yeni müşteri carilerinin hesap kodu öneki. Boş.
+__GETIRSTOK:
+  durum: taslak
+  modul: yemek
+  ozet: Getir Yemek menü ürünleri ve Verim stok eşleştirmesi (Getir ürün ID, ad, açıklama, onay durumu, fiyat). Boş.
+__TYYEMEK:
+  durum: taslak
+  ozet: Eşleştirme ekranı — tüm stoklar ve varsa Trendyol Yemek ürün/restoran ID'si.
+  tanim_hash: a5fe39ef7b
+__TYYEMEKSECENEKLER:
+  durum: taslak
+  ozet: Trendyol Yemek ayarları — satıcı ID, API key, API secret (açık metin), teslim süresi (dk). Boş.
+__TYYEMEKSTOK:
+  durum: taslak
+  ozet: Verim stok kartı ↔ Trendyol Yemek ürünü eşleştirmesi (ürün ID, restoran ID). Boş.
+__View_YEMEKSEPETISTOKKART:
+  durum: taslak
+  ozet: Eşleştirme ekranı — tüm stoklar ve varsa Yemeksepeti ürün ID'si.
+  tanim_hash: 1cd451f39f
+__YEMEKSEPETIOZELLIK:
+  durum: taslak
+  ozet: Restoran ürün opsiyonu (__STOKFATURASABLONU) ↔ Yemeksepeti 'option' ID eşleştirmesi. Boş.
+__YEMEKSEPETIOZELLIKALTOZELLIK:
+  durum: taslak
+  ozet: Eşleştirme ekranı — ürün opsiyonları (__STOKFATURASABLONU + seçenek adı) ve varsa Yemeksepeti option ID'si.
+  tanim_hash: 16087386b9
+__YEMEKSEPETISECENEKLER:
+  durum: taslak
+  ozet: Yemeksepeti (eski entegrasyon, v1) bağlantı ayarları — kullanıcı adı, şifre, katalog adı, kategori ID. Şifre açık metin. İncelenen DB'lerde boş.
+__YEMEKSEPETISTOKKART:
+  durum: taslak
+  ozet: Verim stok kartı ↔ Yemeksepeti menü ürünü eşleştirmesi (Yemeksepeti ürün ID'si ve adı). Boş.
+__YEMEKSEPETIV2SECENEKLER:
+  durum: taslak
+  ozet: Yemeksepeti v2 (Delivery Hero POS entegrasyonu) ayarları — kullanıcı adı, şifre, RemoteId (restoran ID'si), Secret, ChainCode. Kimlik bilgileri açık metin. Boş.

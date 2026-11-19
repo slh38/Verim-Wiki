@@ -1,0 +1,311 @@
+BANKAFISI:
+  durum: taslak
+  ozet: Toplu banka fişi başlığı (birden çok banka işlemini gruplar). Yalnız V1'de (56).
+BANKAKREDI:
+  durum: taslak
+  ozet: Banka kredisi tanımı (anapara, taksit, faiz). Boş.
+BANKAKREDIDT:
+  durum: taslak
+  ozet: Banka kredisi taksit satırları. Boş.
+BNKMUHKD:
+  durum: taslak
+  ozet: Banka işlem türü ↔ muhasebe hesap kodu eşlemesi. Boş.
+CEKBORDRODT:
+  durum: taslak
+  ozet: 'Çek bordrosu satırı — bordrodaki her çek için bir satır (çek bilgisi, devir hesabı: cari/banka/kasa, CanDelete). Insert trigger''ı CEKKART''ı açar/günceller ve tahsil/ödeme türlerinde kasa/banka
+    kaydı yazar; silinince çek önceki durumuna döner. V21 468, V8 1.635.'
+DEKONTFISI:
+  durum: taslak
+  ozet: Toplu dekont/virman fişi başlığı (toplam borç = toplam alacak). V1'de 272 fiş ('FİŞ…' seri; maaş/prim dağıtımı açıklamaları), V21'de 1 fiş (1 Ocak toplu virman, 6,34 milyon).
+FN$GiderHareketleri:
+  durum: taslak
+  ozet: Bir gider/masraf kartının (INDMASHIZ) tüm hareketleri — fatura, dekont, kasa, banka, çek bordrosu, POS tahsil birleşimi (satır ID'li UNION).
+  tanim_hash: 5311e5f6f8
+FN$KasaBakiyeHesapla:
+  durum: taslak
+  ozet: Bir kasanın döviz bazında toplam giren/çıkan/bakiyesi (View_KasaBakiyeleri).
+  tanim_hash: d30470ed55
+FN$KurBilgisi:
+  durum: taslak
+  ozet: Verilen tarih ve döviz için KURTBL.SERBESTKURU. Yalnız tam tarih eşleşmesi — o gün kur yoksa NULL döner.
+  tanim_hash: 3bbdaa6da5
+FN$KurBilgisi3:
+  durum: taslak
+  ozet: FN$KurBilgisi'nin varyantı (aynı tam tarih eşleşmesi).
+  tanim_hash: 9c5a0c5c1c
+FN$MasrafHareketOzeti:
+  durum: taslak
+  ozet: Bir kartın yıl içinde aylık alış/satış/iade miktar ve tutar özeti.
+  tanim_hash: d990f4720a
+FN$ParayiYaziyaCevir:
+  durum: taslak
+  ozet: Tutarı Türkçe yazıya çevirir (fatura/çek baskısı).
+  tanim_hash: cdb3915ffd
+FN$ParayiYaziyaCevirEng:
+  durum: taslak
+  ozet: Tutarı İngilizce yazıya çevirir.
+  tanim_hash: 3b7731c30b
+KASAFISI:
+  durum: taslak
+  ozet: Toplu kasa fişi başlığı (KS_TahsilFisi / KS_OdemeFisi; açıklamalar maaş/prim ödemesi). Yalnız V1'de (47).
+NAKITAKIM:
+  durum: taslak
+  ozet: Nakit akım planı. Boş.
+PARASAY:
+  durum: taslak
+  ozet: Kasa para sayımı başlığı (gün sonu sayım). Boş.
+PARASAYDT:
+  durum: taslak
+  ozet: Para sayımı satırları (kupür × adet). Boş.
+POSHAREKET:
+  durum: taslak
+  ozet: POS hareketi (çekirdek). Boş.
+POSPLAN:
+  durum: taslak
+  ozet: POS hesabının taksit → hesaba geçme günü planı (BankaKart_FID, TAKSITNO, GUN). V1'de 60 satır.
+POSTAHSIL:
+  durum: taslak
+  ozet: POS tahsilatı başlığı (kart, cari, tutar, taksit). Insert trigger'ı cariye ve taksit planına yazar. Hiçbir veritabanında başlık kalmamış; V1'de 14.412 başlık silinmiş (POSTAHSIL_DEL) ve satırları
+    yetim kalmış (bkz. POSTAHSILDT).
+PUANHAREKET:
+  durum: taslak
+  ozet: Sadakat puanı hareketi. Boş.
+SP$BakimCekDevirDurumlariniYazTOPLU:
+  durum: taslak
+  ozet: Bakım — tüm çeklerin durum ve son devir bilgilerini bordro satırlarından yeniden yazar (imleçle).
+  tanim_hash: 79c478e1de
+SP$SilmiCekBordro:
+  durum: taslak
+  ozet: 'Bordro silinebilir mi (CanDelete) kontrolü. Hatalı: imleç filtresiz tüm CEKBORDRODT''yi dolaşır, sonuç yalnız bir satırın bayrağına dayanır.'
+  tanim_hash: 8c96791e9c
+SP$TaksitOdemeleriniDagit:
+  durum: taslak
+  ozet: Bir carinin taksit ödemelerini vadeye göre açık taksit satırlarına dağıtır (eski yöntem; trigger'larda yorum satırında, yerine SP$BakimTaksitToplamlariWithID).
+  tanim_hash: b157ee6dd6
+SP$TaksitTahsilatlariniDagit:
+  durum: taslak
+  ozet: Bir carinin taksit tahsilatlarını vadeye göre açık taksit satırlarına dağıtır (eski yöntem).
+  tanim_hash: 1f4b06ad0e
+TAKSITPLANI:
+  durum: taslak
+  ozet: Taksitli satış/alış planı başlığı (anapara, taksit sayısı, ilk taksit tarihi, kalan). V21'de 4 kayıt (2021, pazar yeri siparişine bağlı 'Taksitli Satış'; HESAPKODU 'HB…', 'TRD…').
+TAKSITPLANIDT:
+  durum: taslak
+  ozet: Taksit satırları (vade, tutar, ödenen FISEAITTOPLAM, KALAN_BORC/KALAN_ALACAK) — kasa/banka/POS taksit tahsilatları trigger'la düşer.
+TAKSITSABLON:
+  durum: taslak
+  ozet: Taksit şablonu (taksit sayısı/aralığı). Boş.
+TEMINAT:
+  durum: taslak
+  ozet: Cari teminatları (alınan/verilen; açık kredi, banka teminat mektubu, teminat senedi, ipotek; tutar, vade). Vadesi geçmemiş teminatlar cari riske girer (View_CariRiskToplamlari). Yalnız V1'de (3.902).
+TGR_BANKAISLEM_After_Delete:
+  durum: taslak
+  ozet: Banka işlemi silinince banka kartı, cari, taksit, INDMASHIZ toplamlarını geri alır, FATURA ve POSTAHSILDT'yi (hesaba geçme) günceller; karşı banka/kasa kaydını, masraf dekontunu, çek bordrosunu
+    ve proje bağını siler; BANKAISLEM_DEL arşivi.
+  tanim_hash: bcd6d678f9
+TGR_BANKAISLEM_After_Insert:
+  durum: taslak
+  ozet: Banka kartı borç/alacak (+masraf), cari (ters yön), virmanda karşı banka kaydı, taksit/kredi carisi, INDMASHIZ. Virman karşılığında SERINO NULL.
+  tanim_hash: 6fdc720eb2
+TGR_BANKAISLEM_After_Update:
+  durum: taslak
+  ozet: Banka işlemi değişince banka kartı, cari ve karşı kayıt farklarını uygular.
+  tanim_hash: 9e412a5d44
+TGR_CEKBORDRODT_After_Delete:
+  durum: taslak
+  ozet: Bordro satırı silinince çeki önceki bordro durumuna döndürür; ilk giriş satırıysa CEKKART'ı ve muhasebe hareketini siler; CEKBORDRODT_DEL arşivi.
+  tanim_hash: cb84790b1b
+TGR_CEKBORDRODT_After_Insert:
+  durum: taslak
+  ozet: Bordro satırı eklenince CEKKART'ı oluşturur/günceller (durum, devir hesabı) ve tahsil/ödeme türlerinde kasa/banka kaydı yazar.
+  tanim_hash: dd5e84b534
+TGR_CEKBORDRODT_After_Update:
+  durum: taslak
+  ozet: Bordro satırı değişince CEKKART bilgilerini eşitler.
+  tanim_hash: 48e400a0ce
+TGR_CEKBORDRO_After_Delete:
+  durum: taslak
+  ozet: Bordro silinince satırlarını, kasa/banka kayıtlarını ve proje bağını siler, cariden düşer, CEKBORDRO_DEL arşivi.
+  tanim_hash: 102fc58904
+TGR_CEKBORDRO_After_Insert:
+  durum: taslak
+  ozet: Bordro eklenince cari borç/alacak ve kasa/banka tahsil-ödeme türlerinde KASAISLEM/BANKAISLEM kaydı.
+  tanim_hash: 6f29dded5c
+TGR_CEKBORDRO_After_Update:
+  durum: taslak
+  ozet: Bordro değişince cari, kasa/banka kayıtları ve BAGLIPROJEDT'yi eşitler.
+  tanim_hash: f2516e2858
+TGR_CekBordroDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Bordro satırlarını imleçle tek tek siler (After_Delete'in tek satır varsayımı için).
+  tanim_hash: a5173d287e
+TGR_CekKart_After_Delete:
+  durum: taslak
+  ozet: Silinen çeki CEKKART_DEL'e arşivler.
+  tanim_hash: c9c2267c76
+TGR_CekKart_After_Update:
+  durum: taslak
+  ozet: Çekin eski hâlini CEKKART_upt geçmiş tablosuna yazar.
+  tanim_hash: 800313ebc2
+TGR_DEKONTFISI_After_Delete:
+  durum: taslak
+  ozet: Silinen dekont fişini DEKONTFISI_DEL'e arşivler.
+  tanim_hash: 55d5d95989
+TGR_DEKONTISL_After_Delete:
+  durum: taslak
+  ozet: Dekont satırı silinince cari borç/alacağından düşer.
+  tanim_hash: 7e0cae6d31
+TGR_DEKONTISL_After_Update:
+  durum: taslak
+  ozet: Upt_Flg yönetimi; cari değiştiyse eskisinden düşüp yenisine ekler, değişmediyse farkı yazar (NULL↔değer geçişinde eski cari düşülmez).
+  tanim_hash: b2ce50e180
+TGR_DekontIsl_After_Insert:
+  durum: taslak
+  ozet: Dekont satırının borç/alacağını cariye aynı yönde ekler.
+  tanim_hash: 113c3d06bf
+TGR_KASAISLEM_After_Delete:
+  durum: taslak
+  ozet: Kasa işlemi silinince kasa kartı, cari, taksit ve INDMASHIZ toplamlarını geri alır, FATURA'yı günceller; karşı kasa/banka kaydını, bağlı masraf dekontunu (DEKONTISL), çek bordrosunu ve proje bağını
+    siler; KASAISLEM_DEL arşivi.
+  tanim_hash: 16e8c898c4
+TGR_KASAISLEM_After_Insert:
+  durum: taslak
+  ozet: Kasa kartı giren/çıkan (yalnız kasa dövizinde), virman/döviz karşılık kaydı, bankaya yatan/çekilende BANKAISLEM, cari (ters yön), taksit/kredi carisi, INDMASHIZ.
+  tanim_hash: 291c8a2b81
+TGR_KASAISLEM_After_Update:
+  durum: taslak
+  ozet: Kasa işlemi değişince kasa kartı, cari ve karşı kayıt farklarını uygular.
+  tanim_hash: c2c85db7f6
+TGR_KASAISLEM_InsteadOf_Delete:
+  durum: taslak
+  ozet: Kasa işlemlerini imleçle tek tek siler (çok satır güvenli).
+  tanim_hash: 4b62ca9a99
+TGR_KASAKART_InsteadOf_Update:
+  durum: taslak
+  ozet: Kasa kartı güncellenirken döviz değiştiyse giren/çıkanı yeni dövizdeki hareketlerden yeniden hesaplar; değişmediyse gelen değerleri yazar (NULL → 0).
+  tanim_hash: 7f8a5b8375
+TGR_KURTBL_After_Insert:
+  durum: taslak
+  ozet: Serbest kuru NULL olan kur kaydını eklendiği anda siler.
+  tanim_hash: a1342d901d
+TGR_POSTAHSILDT_After_Delete:
+  durum: taslak
+  ozet: Silinen POS taksit satırını POSTAHSILDT_DEL'e arşivler.
+  tanim_hash: 77ea9a790b
+TGR_POSTAHSIL_After_Delete:
+  durum: taslak
+  ozet: 'POS tahsilatı silinince satırlarını siler, cari ve taksitleri geri alır, arşivler. Tek satır varsayar: toplu silmede yalnız bir başlığın satırları silinir (V1''de 132.920 yetim satır).'
+  tanim_hash: d925749216
+TGR_POSTAHSIL_After_Insert:
+  durum: taslak
+  ozet: POS tahsilatı eklenince cariye ve taksit planına (kredi carisi) yazar.
+  tanim_hash: 48b670fbb6
+TGR_POSTAHSIL_After_Update:
+  durum: taslak
+  ozet: POS tahsilatı değişince cari ve taksit farklarını uygular.
+  tanim_hash: cdf2ec42dc
+TGR_TAKSITPLANI_After_Insert:
+  durum: taslak
+  ozet: Taksit planı eklenince cariye kredi borç/alacak yazar.
+  tanim_hash: 9e7709894e
+TGR_TAKSITPLANI_After_Update:
+  durum: taslak
+  ozet: Taksit planı değişince cari farkını uygular.
+  tanim_hash: f3b7ec74e8
+TGR_TaksitPlaniDT_After_Update:
+  durum: taslak
+  ozet: Taksit satırı değişince başlığın toplam/kalan alanlarını yeniden hesaplar.
+  tanim_hash: 2080a050dd
+TGR_TaksitPlaniDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Taksit satırlarını imleçle tek tek siler.
+  tanim_hash: b837d4f032
+TGR_TaksitPlani_After_Delete:
+  durum: taslak
+  ozet: Taksit planı silinince cariden düşer ve arşivler.
+  tanim_hash: a03920eda6
+TGR_TaksitPlani_InsteadOf_Delete:
+  durum: taslak
+  ozet: Taksit planını silerken önce satırlarını siler.
+  tanim_hash: b1a807fbc4
+View_BANKAISLEM:
+  durum: taslak
+  ozet: Banka işlemleri listesi (kart, cari, işlem türü açıklamasıyla).
+  tanim_hash: a5106b908b
+View_BANKAKART:
+  durum: taslak
+  ozet: Banka kartları listesi (bakiye ile).
+  tanim_hash: 08512e15a7
+View_BANKAKREDIDT:
+  durum: taslak
+  ozet: Banka kredisi taksitleri listesi.
+  tanim_hash: 0ec90de30f
+View_CEKBORDRO:
+  durum: taslak
+  ozet: Çek bordroları listesi.
+  tanim_hash: 88b01ffff5
+View_CEKKART:
+  durum: taslak
+  ozet: Çek kartları listesi (durum, devir hesabı).
+  tanim_hash: 61a0a68a0e
+View_CekBordroDT:
+  durum: taslak
+  ozet: Bordro satırları listesi.
+  tanim_hash: bbb4997dd3
+View_DEKONTISL:
+  durum: taslak
+  ozet: Dekont satırları listesi.
+  tanim_hash: f554375522
+View_KASAISLEM:
+  durum: taslak
+  ozet: Kasa işlemleri listesi.
+  tanim_hash: b9faad4a20
+View_KasaBakiyeleri:
+  durum: taslak
+  ozet: Kasa × döviz bazında toplam giriş (BORC), çıkış (ALACAK) ve bakiye — KASAISLEM'den hesaplanır; KASAKART toplamlarının doğrulama kaynağı.
+  tanim_hash: c43092c47c
+View_NAKITHAREKET:
+  durum: taslak
+  ozet: Kasa + banka hareketleri tek listede (Belge_ID, tablo adı, KIMLIK = '3'+ID / … ; plasiyer, şube, faiz günü). Nakit akış raporu kaynağı.
+  tanim_hash: 533fd2abdb
+View_POSTAHSIL:
+  durum: taslak
+  ozet: POS tahsilatları ve taksit satırları listesi.
+  tanim_hash: 553cbce1a4
+__BANKALAR:
+  durum: taslak
+  ozet: 🟧 Banka listesi (ad/kod). Boş.
+__BankaIslemAl:
+  durum: taslak
+  ozet: '🟧 GeraPOS: faturanın kartlı ödemesini BANKAISLEM''e yazar (fatura bilgilerini kopyalar, ISLEMTIPI faturadan türetilir), TABLODEGKISI''ne kullanıcı kaydı atar. Restoranda her kartlı adisyon ödemesi
+    buradan.'
+  tanim_hash: 86ac730586
+__BankaIslemInsert:
+  durum: taslak
+  ozet: 🟧 BANKAISLEM'e tüm kolonları parametre alarak tek satır ekler (GeraPOS'un genel banka işlemi kaydı).
+  tanim_hash: 4b3fd9f20a
+__KasaIslemAl:
+  durum: taslak
+  ozet: '🟧 GeraPOS: faturanın nakit ödemesini KASAISLEM''e yazar; Rota (vardiya), şube, plasiyer faturadan kopyalanır; ISLEMTIPI ''Tahsil''/''Odeme'' (çekirdekteki ''Ödeme'' değil). Restoranda her nakit
+    adisyon ödemesi buradan.'
+  tanim_hash: 42be762d83
+__KasaIslemInsert:
+  durum: taslak
+  ozet: 🟧 KASAISLEM'e tüm kolonları parametre alarak tek satır ekler.
+  tanim_hash: 2c5049e8b7
+__KasaKartSil:
+  durum: taslak
+  ozet: 🟧 Kasa kartını, taksit planı/plasiyer/kasa işlemi/kasa fişi/çek bordrosu/banka işleminde kullanılmıyorsa siler; kullanılıyorsa hangi tabloda olduğunu döndürür.
+  tanim_hash: bfffb02e79
+__KasadanBankaya:
+  durum: taslak
+  ozet: '🟧 Kasadan bankaya yatırma / bankadan kasaya çekme: yalnız KASAISLEM yazar (KS_BankayaYatan / KS_BankadanCekilen); banka tarafını KASAISLEM trigger''ı açar. TABLODEGKISI''ne kullanıcı kaydı.'
+  tanim_hash: 6d7e82e6a3
+__ToDoviz:
+  durum: taslak
+  ozet: 🟧 TL tutarı verilen döviz simgesine KURTBL kuruyla çevirir.
+  tanim_hash: 6c73f7118b
+__ToTL:
+  durum: taslak
+  ozet: 🟧 Döviz tutarını KURTBL kuruyla TL'ye çevirir.
+  tanim_hash: aa61fe24e0

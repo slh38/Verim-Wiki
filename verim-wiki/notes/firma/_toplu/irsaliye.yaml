@@ -1,0 +1,66 @@
+FN$CarininIrsaliyeSevkToplami:
+  durum: taslak
+  ozet: Bir carinin irsaliyelerinin sevk kontrol (SEVKKONTROL) toplamları.
+  tanim_hash: 715b4054d0
+FN$IrsaliyeDetayi:
+  durum: taslak
+  ozet: Bir irsaliyenin satırlarını (FATURADT.Irsaliye_FID) işlem açıklamasıyla döndürür.
+  tanim_hash: 8bcf76877d
+FN$SevkIrsaliyeToplamlari:
+  durum: taslak
+  ozet: Bir irsaliyenin sevk kontrol toplamları (SEVKKONTROL).
+  tanim_hash: 7a7d7962fc
+IRSALIYE_DEL:
+  durum: taslak
+  ozet: Silinen irsaliyelerin arşivi (TGR_Irsaliye_After_Delete).
+SP$IrsaliyeAltStokBilgileriniYaz:
+  durum: taslak
+  ozet: İrsaliyenin varyant (ALTSTOK) satırlarını UUID üzerinden FATURADT'ye bağlar, giren/çıkan miktarı düzeltir ve varyant sipariş satırlarının (ALTSTOKSIPARIS) karşılanan miktarını günceller. SP$FisStokToplamlari
+    çağırır.
+  tanim_hash: 6a6dfc0b80
+SP$IrsaliyeStokToplamlari:
+  durum: taslak
+  ozet: İrsaliyedeki stokların GIREN/CIKAN, alış miktarı, döviz maliyeti, konsinye, kalite, son satış/alış tarihi ve fiyatını FATURADT + STOKFISIDT hareketlerinden yeniden hesaplar. Yalnız V8'de var (yeni
+    Verim sürümü).
+  tanim_hash: f77d93dace
+TGR_Irsaliye_After_Delete:
+  durum: taslak
+  ozet: Silinen irsaliyeyi IRSALIYE_DEL'e arşivler.
+  tanim_hash: 832a4e3781
+TGR_Irsaliye_InsteadOf_Delete:
+  durum: taslak
+  ozet: Faturalanmış satırı yoksa irsaliye satırlarını (FATURADT) siler; irsaliyeyi her durumda siler ve SPSEVKIYAT bağını kaldırır. Faturalı satırlar kalırsa Irsaliye_FID boşa düşer.
+  tanim_hash: fb991e62ee
+View_IRSALIYE:
+  durum: taslak
+  ozet: İrsaliye listesi ekranı — IRSALIYE + özel kod, plasiyer, işlem açıklaması, kalite kontrol.
+  tanim_hash: b5499fd7ee
+__IrsaliyeInsert:
+  durum: taslak
+  ozet: IRSALIYE başlığını tüm kolonlarıyla ekler; numara verilmemişse __SonSeriNoGetir ile üretir, yeni ID'yi döndürür. İki sürüm (restoran/mezbaha farklı).
+  tanim_hash: fd53e5a23e
+__IrsaliyeUpdate:
+  durum: taslak
+  ozet: IRSALIYE başlığını tüm kolonlarıyla günceller.
+  tanim_hash: 8a5d998b23
+__J_IRSALIYE_DELETE:
+  durum: taslak
+  ozet: Silinen irsaliyeye bağlı stok fişlerini satır satır siler (READPAST'li WHILE döngüsü — kilitte sonsuz döngü riski).
+  tanim_hash: c4f1e50adc
+__irsaliyeCikisStokFisiDTKaydet:
+  durum: taslak
+  ozet: Sevkiyatı olan irsaliyede okutulan koli barkodlarından takım bileşenlerinin çıkış satırlarını (koli sayısı / STOKKOLI adedi) maliyetle yazar.
+  tanim_hash: 053e89660b
+__irsaliyeCikisStokFisiKaydet:
+  durum: taslak
+  ozet: İrsaliyeye bağlı üretim çıkış stok fişi başlığı açar.
+  tanim_hash: e6d2afe7ae
+__irsaliyeGirisCikislariniYap:
+  durum: taslak
+  ozet: İrsaliye kesildikten sonra sipariş tarafını kapatır — takım ürün varsa üretim giriş (ST_UretimGiris) ve çıkış (ST_UretimCikis) stok fişleri oluşturur, takım değilse __REZERVSTOK stoktan sevk miktarını
+    düşüp sevk edilen miktarı artırır.
+  tanim_hash: 75ca5fb301
+__irsaliyeGirisStokFisiKaydet:
+  durum: taslak
+  ozet: İrsaliyeye bağlı üretim giriş stok fişi başlığı açar ('Sipariş ID … - Sipariş DT ID …'); depo olarak DEPOLAR'ın ilk kaydını alır.
+  tanim_hash: bc61f0d54a

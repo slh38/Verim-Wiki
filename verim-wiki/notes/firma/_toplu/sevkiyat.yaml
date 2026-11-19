@@ -1,0 +1,234 @@
+ARACLAR:
+  durum: taslak
+  ozet: Araç tanımları (sevkiyat/rota).
+FN$CarininSevkToplamlari:
+  durum: taslak
+  ozet: Bir carinin sevk edilen miktar toplamları.
+  tanim_hash: 3cf79337b1
+FN$SevkToplamlari:
+  durum: taslak
+  ozet: Stok bazında sevk toplamları.
+  tanim_hash: 06a3b5717d
+KARGO:
+  durum: taslak
+  ozet: Kargo firması tanımları. Veri yok.
+KARGOBILGISI:
+  durum: taslak
+  ozet: Belgenin kargo gönderi bilgisi. Veri yok.
+KARGOPAKET:
+  durum: taslak
+  ozet: Kargo paket tanımları. Veri yok.
+KARGOUCRETI:
+  durum: taslak
+  ozet: Kargo ücret tarifesi. Veri yok.
+ROTA:
+  durum: taslak
+  ozet: Dağıtım rotası başlığı. Veri yok.
+ROTADT:
+  durum: taslak
+  ozet: Rota durakları (cariler). Veri yok.
+ROTADTKA:
+  durum: taslak
+  ozet: Rota durağı ziyaret kayıtları. Veri yok.
+ROTAKART:
+  durum: taslak
+  ozet: Rota kartı tanımı. Veri yok.
+SEVKADRES:
+  durum: taslak
+  ozet: Eski sevk adresi tablosu — kullanılmıyor; SevkAdres_FID kolonları ADRES'e bakar. Veri yok.
+SEVKIYATBARKOD:
+  durum: taslak
+  govde: 'Üretim: `__SevkiyatBarkodInsert`, `__NormalSiparisIcinTopluSevkiyatBarkod`, `__TakimIcinTopluSevkiyatBarkod`. Faturaya bağlanma: `__TABLOSEVKBARKOD` (TabloAdi=''FATURA''). Sevkiyat: SPSEVKIYAT/DT.
+
+    '
+  kolonlar:
+    Aciklama:
+      genel: Koli/parça açıklaması (koli no, SOL/SAĞ parça).
+    MiktarTipi:
+      genel: Miktar tipi (1 = adet).
+    PaketSiraNo:
+      genel: Koli sıra no.
+    PaketlemeAdedi:
+      genel: Bu barkoddaki paket sayısı.
+    SevkBarkod:
+      genel: Etiket barkodu ('<16 hane>.<6 hane>'). __SiparisHazirMiktarGuncelleSevkiyatBarkodare 13–19. karakterleri miktar olarak okur.
+    SevkEdildi:
+      genel: Sevk edildi.
+    SiparisDT_FID:
+      genel: Bağlı sipariş satırı. Sipariş karşılanınca NULL yapılır (barkod havuza döner).
+  ozet: Sevkiyat (koli/paket) barkodları — sipariş satırının her kolisine üretilen etiket; okutularak ürün toplama ve sevkiyat yapılır. Barkod içinde miktar kodlanmış olabilir (13–19. karakter).
+SEVKIYATPLANI:
+  durum: taslak
+  ozet: Eski sevkiyat planı tablosu. Veri yok.
+SEVKKONTROL:
+  durum: taslak
+  ozet: Fatura satırlarının sevk kontrolü (sevk edilen miktar); değişince FATURA.SevkDurumu (tamamı sevk edildi mi) güncellenir. Veri yok.
+SPSEVKIYAT:
+  durum: taslak
+  ozet: Sevkiyat başlığı — bir cariye yapılan toplu sevk (tarih, açıklama 'Mobil' / 'Urun Toplamadan Oluşturuldu'), oluşturulan fatura/irsaliye/stok fişi.
+SPSEVKIYATDT:
+  durum: taslak
+  ozet: Sevkiyat satırları — okutulan sevkiyat barkodu, sipariş satırı, stok, kullanıcı, paket adedi.
+SPSEVKIYATPLANI:
+  durum: taslak
+  ozet: Sevkiyat planı başlığı (planlanan sevk). Veri yok.
+SPSEVKIYATPLANIDT:
+  durum: taslak
+  ozet: Sevkiyat planı satırları. Veri yok.
+TASIYICI:
+  durum: taslak
+  ozet: Taşıyıcı firmalar/şoförler (tür FIRMA/SAHIS, ünvan, VKN, ad-soyad, plaka, adres) — e-İrsaliye taşıyıcı bilgisi.
+TGR_SPSEVKIYATPLANIDT_After_Delete:
+  durum: taslak
+  ozet: Sevkiyat planı satırı silinince ilgili toplamları günceller.
+  tanim_hash: 46eb0da3c7
+TGR_SPSEVKIYATPLANIDT_After_Update:
+  durum: taslak
+  ozet: Sevkiyat planı satırı değişince ilgili toplamları günceller.
+  tanim_hash: 0a6b62bfb4
+TGR_SPSEVKIYATPLANI_After_Delete:
+  durum: taslak
+  ozet: Sevkiyat planı silinince satırlarını temizler.
+  tanim_hash: 6b6ed9c934
+TGR_SevkKontrol_After_Delete:
+  durum: taslak
+  ozet: Sevk kontrol kaydı silinince FATURA.SevkDurumu'nu yeniden hesaplar.
+  tanim_hash: 850353b5dd
+TGR_SevkKontrol_After_Insert:
+  durum: taslak
+  ozet: Sevk kontrol kaydı eklenince fatura miktarının tamamı sevk edildiyse FATURA.SevkDurumu=1 yapar.
+  tanim_hash: bb4752e8dc
+TGR_SevkKontrol_After_Update:
+  durum: taslak
+  ozet: Sevk kontrol kaydı değişince FATURA.SevkDurumu'nu yeniden hesaplar.
+  tanim_hash: df64368149
+TGR_SevkiyatBarkod_After_Delete:
+  durum: taslak
+  ozet: Silinen sevkiyat barkodu için bağlı sipariş satırının hazır miktarını günceller.
+  tanim_hash: a2cd10b23b
+TGR_SevkiyatBarkod_After_Insert:
+  durum: taslak
+  ozet: Eklenen sevkiyat barkodu için bağlı sipariş satırının hazır miktarını/durumunu günceller.
+  tanim_hash: 9f23bce543
+TGR_SevkiyatPlaniDT_After_Delete:
+  durum: taslak
+  ozet: Sevkiyat satırı silinince ilgili sipariş satırının sevk durumunu günceller.
+  tanim_hash: 723f5524fa
+TGR_SevkiyatPlaniDT_After_Insert:
+  durum: taslak
+  ozet: Sevkiyat satırı eklenince ilgili sipariş satırının sevk durumunu günceller.
+  tanim_hash: c9365753ce
+TOPLUBARKODYAZ:
+  durum: taslak
+  ozet: Toplu barkod etiketi yazdırma kuyruğu. Veri yok.
+View_ROTA:
+  durum: taslak
+  ozet: Rota listesi.
+  tanim_hash: f9e30944d7
+View_ROTADT:
+  durum: taslak
+  ozet: Rota durakları.
+  tanim_hash: 41bd687c1d
+View_ROTADTKA:
+  durum: taslak
+  ozet: Rota ziyaretleri.
+  tanim_hash: 5d2545b18b
+View_ROTAKART:
+  durum: taslak
+  ozet: Rota kartları.
+  tanim_hash: 4b89b20593
+View_SEVKIYAT:
+  durum: taslak
+  ozet: Sevkiyat listesi.
+  tanim_hash: d54c2f7c48
+View_SEVKIYATDT:
+  durum: taslak
+  ozet: Sevkiyat satırları.
+  tanim_hash: e9302fcd15
+View_SPSEVKIYATPLANI:
+  durum: taslak
+  ozet: Sevkiyat planları.
+  tanim_hash: b6ff6d1822
+View_SPSEVKIYATPLANIDT:
+  durum: taslak
+  ozet: Sevkiyat planı satırları.
+  tanim_hash: 8365093b39
+__KARGODETAY:
+  durum: taslak
+  ozet: Kargo gönderi detayı. Veri yok.
+__KARGOFIRMALARI:
+  durum: taslak
+  ozet: Kargo firmaları listesi. Veri yok.
+__LOKASYONSEVKIYATBARKOD:
+  durum: taslak
+  ozet: Sevkiyat barkodunun depo lokasyonu. Veri yok.
+__SEVKIYATBARKOD_UPDATE:
+  durum: taslak
+  ozet: Sevkiyat barkodu güncellenince bağlı kayıtları eşitler.
+  tanim_hash: 27b4b5fa41
+__SEVKIYATONAY:
+  durum: taslak
+  ozet: Sevkiyat onayı başlığı (tarih, araç plakası, konteyner no, cari).
+__SEVKIYATONAYDT:
+  durum: taslak
+  ozet: Sevkiyat onayına giren sipariş satırları.
+__SEVKIYATONAYDTDELETE:
+  durum: taslak
+  ozet: Sevkiyat onay satırı silinince sipariş satırının onay durumunu geri alır.
+  tanim_hash: 1992fcb7a7
+__SEVKIYATURUNTOPLAMADETAY:
+  durum: taslak
+  ozet: Toplanan her koli barkodu — cari, sevk barkodu, parça açıklaması, araç plakası, konteyner, toplama oturumu (UUID).
+__SPSevkiyatDtInsert:
+  durum: taslak
+  ozet: Sevkiyat satırı ekler.
+  tanim_hash: cc9a44a56f
+__SevkiyatBarkodGuncelle:
+  durum: taslak
+  ozet: Sevkiyat barkodunu günceller.
+  tanim_hash: 2ad3d292d7
+__SevkiyatBarkodInsert:
+  durum: taslak
+  ozet: Sipariş satırı için bir sevkiyat (koli) barkodu kaydı oluşturur (sipariş, satır, takım satırı, stok, açıklama, barkod, miktar tipi, paket sıra no).
+  tanim_hash: 15812399f8
+__SevkiyatBarkodSilGuncelle:
+  durum: taslak
+  ozet: Sevkiyat barkodlarını siler/siparişten ayırır.
+  tanim_hash: 58370fd82c
+__SevkiyatOnayiVer:
+  durum: taslak
+  ozet: Sipariş satırına sevkiyat onayı verir — rezerv kontrolü yapar, gerekli koli barkod sayısını hesaplayıp eksikse üretir, satırı 'SP_Hazirlaniyor' yapar (URETICIKODU='1').
+  tanim_hash: 1c415ee33d
+__SevkiyatPlanlamaGuncelleme:
+  durum: taslak
+  ozet: Sevkiyat planlama ekranı güncellemesi (__KULLANILIYOR kilidiyle birlikte çalışır).
+  tanim_hash: c0b86a43bb
+__TABLOSEVKBARKOD:
+  durum: taslak
+  ozet: Sevkiyat barkodunun hangi belge satırına (TabloAdi='FATURA', TabloDT_FID) hangi operatörce okutulduğu; eklenince barkod için seri/seri hareketi kaydı açılır.
+__TABLOSEVKIYATBARKOD_INSERT:
+  durum: taslak
+  ozet: Okutulan sevkiyat barkodu için SERILER ve SERIHRKT kayıtları oluşturur (barkod = seri no).
+  tanim_hash: 70e1c34357
+__TakimIcinTopluSevkiyatBarkod:
+  durum: taslak
+  ozet: Takım ürün sipariş satırı için bileşen bazında sevkiyat barkodlarını toplu üretir.
+  tanim_hash: a7c53d6144
+__URUNTOPLAMAONAY:
+  durum: taslak
+  ozet: Ürün toplama (picking) onayı başlığı — tarih, araç plakası, konteyner no, cari. V1'de 2.583.
+__URUNTOPLAMAONAYDT:
+  durum: taslak
+  ozet: Ürün toplama onayına giren sipariş satırları (V1'de 27.811).
+__URUNTOPLAMAONAYDTDELETE:
+  durum: taslak
+  ozet: Ürün toplama onay satırı silinince sipariş satırının UrunToplamaOnay işaretini geri alır.
+  tanim_hash: 621f1da69b
+__UrunToplamaOnayiVer:
+  durum: taslak
+  ozet: Sipariş satırına ürün toplama onayı verir — rezerv tamamsa satırı UrunToplamaOnay=1 yapar, sevk edilmemiş barkodları siparişten ayırır.
+  tanim_hash: b9f7df2ebb
+__UrunToplamaSevk:
+  durum: taslak
+  ozet: Toplanan barkod listesinden (TVP __IDList) cariye SPSEVKIYAT + SPSEVKIYATDT kaydı oluşturur ('Urun Toplamadan Oluşturuldu').
+  tanim_hash: 68067c9ca5

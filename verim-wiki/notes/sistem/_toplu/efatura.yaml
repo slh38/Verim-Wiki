@@ -1,0 +1,55 @@
+EFATURABIRIM:
+  durum: taslak
+  ozet: Birim adı → e-Fatura (UN/ECE Rec 20) birim kodu sözlüğü (102 kayıt; C62 adet, KGM kg, MTR metre…).
+EFATURAOTVTIPI:
+  durum: taslak
+  ozet: ÖTV tipleri ve GİB ÖTV kodları (7 kayıt).
+EFaturaMukList:
+  durum: taslak
+  ozet: e-Fatura mükellef listesi önbelleği (ünvan, VKN, posta kutusu alias'ı, alias türü ve tarihleri) — GİB kullanıcı listesinden çekilir. Boş.
+Ih_EsyaGonderimSekli:
+  durum: taslak
+  ozet: İhracat e-faturası — eşya gönderim şekli (taşıma modu) kodları.
+Ih_KapKodu:
+  durum: taslak
+  ozet: İhracat e-faturası — kap/paket cinsi kodları (378 kayıt).
+Ih_OdemeKanali:
+  durum: taslak
+  ozet: İhracat e-faturası — ödeme kanalı kodları.
+Ih_OdemeSekli:
+  durum: taslak
+  ozet: İhracat e-faturası — ödeme şekli kodları.
+Ih_TeslimSarti:
+  durum: taslak
+  ozet: İhracat e-faturası — teslim şartı (Incoterms — EXW, FOB, CIF…) kodları.
+Ih_UlkeKodu:
+  durum: taslak
+  ozet: İhracat e-faturası — ülke kodları (257 kayıt; ad, no, ISO kod, İngilizce ad).
+KDVTANIM:
+  durum: taslak
+  ozet: KDV oran tanımları.
+KISMIISTISNAKODU:
+  durum: taslak
+  ozet: GİB kısmi KDV istisna kodları (kod, ad; 40 kayıt).
+OTVISTISNAKODU:
+  durum: taslak
+  ozet: GİB ÖTV istisna kodları (9 kayıt).
+OZELMATRAHKODU:
+  durum: taslak
+  ozet: GİB özel matrah kodları. Boş.
+TAMISTISNAKODU:
+  durum: taslak
+  ozet: GİB tam KDV istisna kodları (kod, ad; 44 kayıt) — ISTISNA tipi e-faturada kullanılır.
+TESVIKHARCAMATIPI:
+  durum: taslak
+  ozet: Yatırım teşvik harcama tipi kodları (4 kayıt).
+TEVKIFATKODU:
+  durum: taslak
+  ozet: GİB KDV tevkifat kodları, oranları ve pay/payda (32 kayıt) — FATURA.TevkifatKodu, Tevk_Payi/Paydasi bunlardan gelir.
+VERGIKODU:
+  durum: taslak
+  ozet: GİB vergi türü kodları (ör. 0003 gelir vergisi stopajı, 0061 KKDF, 0071/0073/0074 ÖTV listeleri; kısaltma, KDV'ye etkisi, toplamdan düşülür mü) — 26 kayıt.
+View_ISTISNAKODLARI:
+  durum: taslak
+  ozet: Tam istisna, kısmi istisna ve ÖTV istisna kodlarını tek listede birleştirir (kod, ad, 'kod - ad', tip).
+  tanim_hash: a51f4b424f

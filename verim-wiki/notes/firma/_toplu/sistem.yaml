@@ -1,0 +1,229 @@
+AKTARIMKONTROL:
+  durum: taslak
+  ozet: Aktarım (senkron) için tablo başına son değişiklik damgası (Tablo, SonDegisen). Boş.
+AKTARIMSECENEK:
+  durum: taslak
+  ozet: 'Mobil/retail aktarım ayarları: aralık, kayıt sayısı, geriye dönük kontrol, hangi belgelerin (alış/satış faturası, kasa, banka, stok fişi) gönderileceği, fiyat grubu. Boş.'
+ANIMSAT:
+  durum: taslak
+  ozet: Hatırlatma/görev (tarih-saat, hatırlatıcı, görev sahibi, tamamlandı, cari, tutar, durum). Altın 1, V1 10, V3 2 satır.
+CEVIRIALAN:
+  durum: taslak
+  ozet: Kayıt düzeyinde alan çevirisi (tablo, alan, kayıt ID, Türkçe/İngilizce/Almanca/…/Kürtçe). V2'de 1 satır.
+CEVIRITABLO:
+  durum: taslak
+  ozet: Tablo alanı başlık çevirileri. Boş.
+DEGISIMFISI:
+  durum: taslak
+  ozet: 'Değişim fişi: iade faturası ile yerine kullanılan fatura arasındaki tutar/hak sahibi bağlantısı (perakende ürün değişimi). Boş.'
+FILTREYETKI:
+  durum: taslak
+  ozet: VerimSQL'deki FILTREYETKI'nin firma kopyası (kullanıcı başına liste filtresi). Boş.
+KSLBICIM:
+  durum: taslak
+  ozet: Listelerde koşullu biçimlendirme (en çok 5 koşul ve renk). Boş; VerimSQL.KOSULLUBICIM kullanılıyor.
+KULLANICIVARSAYILAN:
+  durum: taslak
+  ozet: VerimSQL.KULLANICIVARSAYILAN'ın firma kopyası (kasa, depo, yazıcı, plasiyer, şube, perakende cari). Yalnız Altın'da 2 satır; prosedürler VerimSQL'dekini okuyor.
+MODULADI:
+  durum: taslak
+  ozet: Modül adı ve lisanslama kodu. Boş.
+SHOWROOM:
+  durum: taslak
+  ozet: Showroom (teşhir yeri) tanımı. Boş.
+SHOWROOMDURUM:
+  durum: taslak
+  ozet: Showroomda teşhirdeki stok miktarı. Boş.
+SMSAYARLAR:
+  durum: taslak
+  ozet: SMS sağlayıcı ayarları (kullanıcı, parola, bayi kodu, API anahtarı; kimlik bilgisi, açık metin). Boş.
+SP$BakimAltStokSiparisToplamlari:
+  durum: taslak
+  ozet: ALTSTOKSIPARIS toplamlarını sipariş satırlarından yeniden hesaplar.
+  tanim_hash: 6eebc93cdb
+SP$BakimBankaKartToplamlari:
+  durum: taslak
+  ozet: Tüm BANKAKART borç/alacak toplamlarını BANKAISLEM'den yeniden hesaplar.
+  tanim_hash: 52b5f6891a
+SP$BakimCariKartHesapKoduDegisimleriTek:
+  durum: taslak
+  ozet: 'Bir carinin kodu/adı değişince kopya kolonları (HESAPKODU, HESAPADI) bütün belge tablolarında günceller: BANKAISLEM, CEKBORDRODT, CEKKART, DEKONTISL, FATURA, IRSALIYE, KASAISLEM, PERFATURA, SIPARIS,
+    TAKSITPLANI/DT.'
+  tanim_hash: 086e36c936
+SP$BakimCariKartHesapKoduDegisimleriToplu:
+  durum: taslak
+  ozet: SP$BakimCariKartHesapKoduDegisimleriTek'in tüm cariler için hâli.
+  tanim_hash: 37c81865e4
+SP$BakimCariKartToplamlari:
+  durum: taslak
+  ozet: Her cari için (imleçle) BORC/ALACAK/TLBORC/TLALACAK'ı FN$CariHesapExtreOzeti'nden, KREDIBORC/KREDIALACAK'ı taksit planlarından yeniden hesaplar. Artımlı trigger toplamları bozulduğunda kullanılan
+    bakım aracı.
+  tanim_hash: 1fbed3f80d
+SP$BakimCariKartToplamlariTEK:
+  durum: taslak
+  ozet: SP$BakimCariKartToplamlari'nın tek cari hâli (@cariKart_ID); TGR_SECENEK_After_Update ve bazı yerel prosedürler çağırır.
+  tanim_hash: 2c1d240c33
+SP$BakimDigerKartKoduUpdateTek:
+  durum: taslak
+  ozet: Bir masraf/hizmet kartının kodu değişince FATURADT, SIPARISDT, STOKFISIDT, URETIMDT, URETIMRCTDT'deki kopya kodu günceller.
+  tanim_hash: af42fd3d96
+SP$BakimGiderKartToplamlari:
+  durum: taslak
+  ozet: INDMASHIZ (gider kartı) borç/alacak toplamlarını yeniden hesaplar.
+  tanim_hash: f379b54803
+SP$BakimHesapPlaniToplamlari:
+  durum: taslak
+  ozet: HESAPPLANI BORC/ALACAK'ı sıfırlayıp MUHFISIDT satırlarından (imleçle, hesap kodunun her kırılımına) yeniden kurar. Muhasebe fişi olmadığından etkisiz.
+  tanim_hash: d42c9b0bd8
+SP$BakimIndMasHizKartToplamlari:
+  durum: taslak
+  ozet: INDMASHIZ toplamlarını yeniden hesaplar (Gider sürümünün genel hâli).
+  tanim_hash: 7f2efa7b7c
+SP$BakimKasaKartToplamlari:
+  durum: taslak
+  ozet: Tüm KASAKART giren/çıkan toplamlarını KASAISLEM'den yeniden hesaplar.
+  tanim_hash: c64af65c6f
+SP$BakimSiparisBeklenenTopla:
+  durum: taslak
+  ozet: STOKKART'taki beklenen (verilen sipariş) miktarını açık sipariş satırlarından yeniden toplar.
+  tanim_hash: 90aa2d1111
+SP$BakimSiparisKalanlariniAyarla:
+  durum: taslak
+  ozet: Sipariş satırlarının kalan miktarlarını faturalanan/sevk edilenlere göre yeniden ayarlar.
+  tanim_hash: 00589ddfe9
+SP$BakimSiparisKalanveDurumYaz:
+  durum: taslak
+  ozet: Sipariş satırı kalanlarını ve sipariş başlığı durumunu (bekliyor/kısmi/tamamlandı) yeniden yazar.
+  tanim_hash: 24bf5d6d08
+SP$BakimSiparisRezerveTopla:
+  durum: taslak
+  ozet: STOKKART rezerve (alınan sipariş) miktarını yeniden toplar.
+  tanim_hash: 3189c6ce8e
+SP$BakimStokKartRezervToplamlari:
+  durum: taslak
+  ozet: STOKKART rezerv toplamlarını yeniden hesaplar.
+  tanim_hash: 6327cedf5e
+SP$BakimStokKartToplamlari:
+  durum: taslak
+  ozet: Tüm stoklar için GIREN/CIKAN (View_StokToplamlari), konsinye, alış miktarı, son alış/satış fiyatı, döviz toplam maliyet ve son hareket tarihini hareketlerden yeniden yazar (tek UPDATE, alt sorgular).
+  tanim_hash: '9488577175'
+SP$BakimStokKartToplamlariTek:
+  durum: taslak
+  ozet: SP$BakimStokKartToplamlari'nın tek stok hâli; fatura silme (__TabloSil) ve yerel prosedürler çağırır.
+  tanim_hash: 515fc5b694
+SP$BakimStokKoduUpdateTek:
+  durum: taslak
+  ozet: Stok kodu değişince kopya kodu FASONDT, FATURADT, SIPARISDT, STOKFISIDT, TAKIMURUN ve üretim tablolarında günceller.
+  tanim_hash: 513e9dba8a
+SP$BakimStokResimToplamlari:
+  durum: taslak
+  ozet: STOKKART'taki resim sayısı/işaretini STOKRESIM'den yeniden yazar.
+  tanim_hash: d022f08494
+SP$BakimTaksitToplamlari:
+  durum: taslak
+  ozet: Tüm cariler için SP$BakimTaksitToplamlariWithID'yi çağırır.
+  tanim_hash: 02d20a4f9e
+SP$BakimTaksitToplamlariWithID:
+  durum: taslak
+  ozet: Bir carinin taksit planı toplamlarını yeniden hesaplar; ödeme ve tahsilatları taksitlere yeniden dağıtır (SP$TaksitOdemeleriniDagit, SP$TaksitTahsilatlariniDagit).
+  tanim_hash: e752b8d752
+SP$DegisenStokFisiStokToplamlari:
+  durum: taslak
+  ozet: DEGISENSATIR kuyruğundaki stoklar için stok fişi kaynaklı toplamları yeniden yazar ve kuyruğu siler.
+  tanim_hash: 36b09d444c
+SP$DegisenStokToplamlari:
+  durum: taslak
+  ozet: 'DEGISENSATIR kuyruğundaki stokların toplamlarını FATURADT + STOKFISIDT''den (depo transferi hariç) toplu hesaplar, STOKKART''a yazar, kuyruğu siler. Hatalı: VerilenKonsinye için CIKANMIKTAR yerine
+    GIRENMIKTAR topluyor.'
+  tanim_hash: 6dd7ab7dbc
+SP$DisableAllTriggers:
+  durum: taslak
+  ozet: Trigger'ı olan her tabloda 'ALTER TABLE … DISABLE TRIGGER ALL' çalıştırır (toplu veri aktarımı için). Çalıştırılırsa bütün bakiye/arşiv mekanizması durur.
+  tanim_hash: cb42d601c5
+SP$EnableAllTriggers:
+  durum: taslak
+  ozet: SP$DisableAllTriggers'ın tersi.
+  tanim_hash: b16b618049
+SP$FindnonNumericPartOfSeriNo:
+  durum: taslak
+  ozet: Seri numarasının sayısal olmayan önekini döner ('FTS000123' → 'FTS').
+  tanim_hash: cdfc23aafe
+SP$FisStokToplamlari:
+  durum: taslak
+  ozet: Bir belgenin (fatura/stok fişi) stoklarının toplamlarını belge tipine göre günceller; depo transferinde SP$DepoTransferiSatirlari'nı çağırır.
+  tanim_hash: d89b277653
+SP$GetLastSeriNo:
+  durum: taslak
+  ozet: Verilen tablo/alan/ön ek/işlem kodu için son seri numarasını dinamik SQL ile bulur (belge no üretimi).
+  tanim_hash: fbc5cfea52
+SP$SeriNoArttir:
+  durum: taslak
+  ozet: Seri numarasının sondaki sayısal kısmını 1 artırır ('FTS000123' → 'FTS000124'); nokta, virgül, tire ve artı ayraç sayılır.
+  tanim_hash: 111c5592e3
+SP$VarmiTablodaArananID:
+  durum: taslak
+  ozet: Tablonun kümelenmiş anahtarını sistem kataloğundan bulup verilen ID'nin var olup olmadığını dinamik SQL ile döner.
+  tanim_hash: e9ddbf0b41
+STRING_SPLIT_2014:
+  durum: taslak
+  ozet: SQL 2014 için STRING_SPLIT yerine geçen tablo fonksiyonu (virgülle böler).
+  tanim_hash: 33e7783143
+TGR_SECENEK_After_Update:
+  durum: taslak
+  ozet: SECENEK.MASRAFCARILERI değişirse tüm CRK_Masraf carilerin toplamını SP$BakimCariKartToplamlariTEK ile yeniden hesaplar.
+  tanim_hash: d44b4ceaef
+UpperFirstCharacter:
+  durum: taslak
+  ozet: Kelimelerin ilk harfini büyütür.
+  tanim_hash: abcc2b705d
+View_ANIMSAT:
+  durum: taslak
+  ozet: ANIMSAT listesi; görev sahibi/ekleyen adlarını VerimSQL.KULLANICI'dan okur.
+  tanim_hash: 2f0bdd11b5
+View_TABLODEGKISI:
+  durum: taslak
+  ozet: 'TABLODEGKISI + kaydın ilgili adı, tutarı ve işlem tipi (DOSYAADI''na göre CASE ile FATURA, CARIKART, KASAISLEM… alt sorguları). Kayıt başına çok sayıda alt sorgu: büyük tabloda yavaş.'
+  tanim_hash: 4ae5a8bcea
+__BelgeSerisiOlustur:
+  durum: taslak
+  ozet: 🟧 Bir kullanıcı × firma için tüm belge türlerinin VerimSQL.BELGESERISI kayıtlarını açar (uzun, tür tür INSERT; VerimSQL'deki __GeraBelgeSerisiOlustur ile aynı işi şablon tablosu olmadan yapar).
+  tanim_hash: ac36a634c0
+__FIRMASECENEKLER:
+  durum: taslak
+  ozet: '🟧 Yerel firma ayarları: son işlenen stok fişi/fatura satırı ID''leri, TürkVet kullanıcı/parola (kimlik bilgisi), belediye entegrasyonu, küçükbaş/büyükbaş kulak numarası önekleri, platform güncelleme,
+    otomatik kargo paketleme. V21 ve V3''te 1 satır.'
+__KULLANICIMAILADRESLERI:
+  durum: taslak
+  ozet: 🟧 Kullanıcının ek e-posta adresleri (__MailAdresleriniGetir). Boş.
+__KULLANICIRAPOR:
+  durum: taslak
+  ozet: 🟧 Kullanıcıya açık rapor adları (V1, V2'de 1 satır).
+__MailAdresleriniGetir:
+  durum: taslak
+  ozet: 🟧 Kullanıcının varsayılan (__SECENEKLER.VarsayilanMailAdresi) ve ek e-posta adreslerini döner.
+  tanim_hash: b7a8976e71
+__SPLITSTRING:
+  durum: taslak
+  ozet: 🟧 Metni ayraçla bölen tablo fonksiyonu.
+  tanim_hash: 5dabfdd458
+__StripHTML:
+  durum: taslak
+  ozet: 🟧 Metinden HTML etiketlerini temizler (pazar yeri ürün açıklamaları için).
+  tanim_hash: 9707a76bff
+__TabloSil:
+  durum: taslak
+  ozet: '🟧 Fatura/irsaliye silme: satırları WHILE(COUNT > 0) + READPAST döngüsüyle siler (kilitli satırda sonsuz döngü riski), sonra başlığı siler ve FATURADT_DEL''den stokları bulup SP$BakimStokKartToplamlariTek
+    çalıştırır.'
+  tanim_hash: c494f0aecb
+__TablolardaVeriAra:
+  durum: taslak
+  ozet: 🟧 Adı verilen ön ekle başlayan kolonu olan bütün tablolarda bir değeri arar (dinamik SQL; ör. bir kartın kullanılıp kullanılmadığını, silinebilirliğini kontrol için).
+  tanim_hash: 1351ebca24
+__TurkceKarakterVeBoslukKaldir:
+  durum: taslak
+  ozet: 🟧 Türkçe karakterleri Latin karşılığına çevirip boşlukları kaldırır (URL/kod üretimi).
+  tanim_hash: d92f8960dc
+fn_GenerateIndexScript:
+  durum: taslak
+  ozet: İndekslerin CREATE INDEX betiğini üretir (yönetim aracı).
+  tanim_hash: 70354f2cd4

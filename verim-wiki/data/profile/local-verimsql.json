@@ -1,0 +1,13429 @@
+{
+"source": {
+"key": "local-verimsql",
+"kisa": "SQL·tipis",
+"server": "local",
+"db": "VerimSQL",
+"rol": "sistem",
+"sektor": "sistem",
+"musteri": "tipistipis (Nisan 2026 yedeği)"
+},
+"profiled_at": "2026-11-16T14:28:23",
+"settings": {
+"full_scan_limit": 300000,
+"sample_rows": 5000
+},
+"tables": {
+"AKTARIM": {
+"rows": 147,
+"fill_basis": 147,
+"pk": "Aktarim_ID",
+"columns": {
+"Aktarim_ID": {
+"filled": 147,
+"notnull": 147,
+"min": 1,
+"max": 147,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 147,
+"sample_distinct": 147
+},
+"DOSYAADI": {
+"filled": 147,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 147,
+"sample_distinct": 12,
+"top": [
+[
+"STOKKART",
+18
+],
+[
+"CARIKART",
+16
+],
+[
+"IRSALIYE",
+16
+],
+[
+"FATURA",
+16
+],
+[
+"DEKNTISL",
+14
+],
+[
+"KASAISL",
+14
+],
+[
+"FATURADT",
+14
+],
+[
+"TAHSILAT",
+13
+]
+]
+},
+"ALANADI": {
+"filled": 147,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 147,
+"sample_distinct": 71,
+"top": [
+[
+"2",
+20
+],
+[
+"HESAPKODU",
+8
+],
+[
+"SAAT",
+6
+],
+[
+"TARIH",
+6
+],
+[
+"OZELKOD",
+5
+],
+[
+"ISLEMTIPI",
+5
+],
+[
+"KDV",
+5
+],
+[
+"ACIKLAMA",
+4
+]
+]
+},
+"UZUNLUK": {
+"filled": 147,
+"notnull": 147,
+"min": 1,
+"max": 100,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 147,
+"sample_distinct": 19,
+"top": [
+[
+10,
+25
+],
+[
+20,
+18
+],
+[
+12,
+15
+],
+[
+8,
+13
+],
+[
+30,
+12
+],
+[
+4,
+12
+],
+[
+3,
+11
+],
+[
+6,
+7
+]
+]
+},
+"ONDALIK": {
+"filled": 17,
+"notnull": 17,
+"min": 2,
+"max": 4,
+"type": "smallint",
+"filled_pct": 11.6,
+"sample_n": 147,
+"sample_distinct": 2,
+"top": [
+[
+4,
+9
+],
+[
+2,
+8
+]
+]
+},
+"ACIKLAMA": {
+"filled": 8,
+"type": "varchar",
+"filled_pct": 5.4,
+"sample_n": 147,
+"sample_distinct": 7,
+"top": [
+[
+"DEPONO YUKARI ALINDI",
+2
+],
+[
+"NK,CK,SN,KR",
+1
+],
+[
+"İRSALİYE NO YERİNE ...",
+1
+],
+[
+"HESAP ADI GEREKSIZ",
+1
+],
+[
+"HESAP KODU YERİNE TURU",
+1
+],
+[
+"faturano yerine belge no",
+1
+],
+[
+"HESAP ADI GEREKSİZ",
+1
+]
+]
+}
+}
+},
+"AKTARIM2": {
+"rows": 151,
+"fill_basis": 151,
+"pk": "Aktarim_ID",
+"columns": {
+"Aktarim_ID": {
+"filled": 151,
+"notnull": 151,
+"min": 1,
+"max": 151,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 151,
+"sample_distinct": 151
+},
+"DOSYAADI": {
+"filled": 151,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 151,
+"sample_distinct": 12,
+"top": [
+[
+"STOKKART",
+22
+],
+[
+"CARIKART",
+16
+],
+[
+"IRSALIYE",
+16
+],
+[
+"FATURA",
+16
+],
+[
+"DEKNTISL",
+14
+],
+[
+"KASAISL",
+14
+],
+[
+"FATURADT",
+14
+],
+[
+"TAHSILAT",
+13
+]
+]
+},
+"ALANADI": {
+"filled": 151,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 151,
+"sample_distinct": 74,
+"top": [
+[
+"2",
+20
+],
+[
+"HESAPKODU",
+8
+],
+[
+"OZELKOD",
+6
+],
+[
+"SAAT",
+6
+],
+[
+"TARIH",
+6
+],
+[
+"ISLEMTIPI",
+5
+],
+[
+"KDV",
+5
+],
+[
+"ACIKLAMA",
+4
+]
+]
+},
+"UZUNLUK": {
+"filled": 151,
+"notnull": 151,
+"min": 1,
+"max": 100,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 151,
+"sample_distinct": 19,
+"top": [
+[
+10,
+25
+],
+[
+20,
+22
+],
+[
+12,
+15
+],
+[
+8,
+13
+],
+[
+30,
+12
+],
+[
+4,
+12
+],
+[
+3,
+11
+],
+[
+6,
+7
+]
+]
+},
+"ONDALIK": {
+"filled": 17,
+"notnull": 17,
+"min": 2,
+"max": 4,
+"type": "smallint",
+"filled_pct": 11.3,
+"sample_n": 151,
+"sample_distinct": 2,
+"top": [
+[
+4,
+9
+],
+[
+2,
+8
+]
+]
+},
+"ACIKLAMA": {
+"filled": 8,
+"type": "varchar",
+"filled_pct": 5.3,
+"sample_n": 151,
+"sample_distinct": 7,
+"top": [
+[
+"DEPONO YUKARI ALINDI",
+2
+],
+[
+"NK,CK,SN,KR",
+1
+],
+[
+"İRSALİYE NO YERİNE ...",
+1
+],
+[
+"HESAP ADI GEREKSIZ",
+1
+],
+[
+"HESAP KODU YERİNE TURU",
+1
+],
+[
+"faturano yerine belge no",
+1
+],
+[
+"HESAP ADI GEREKSİZ",
+1
+]
+]
+}
+}
+},
+"ALANADI": {
+"rows": 1591,
+"fill_basis": 1591,
+"pk": "ReferansAdi",
+"columns": {
+"ReferansAdi": {
+"filled": 1591,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1591,
+"sample_distinct": 1591
+},
+"Turkce": {
+"filled": 1591,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1591,
+"sample_distinct": 1591,
+"top": [
+[
+"ZamYuzde",
+1
+],
+[
+"Zaman",
+1
+],
+[
+"YUVARLAMA",
+1
+],
+[
+"YUKSEKLIK",
+1
+],
+[
+"YnciAdetIndirimYuzde",
+1
+],
+[
+"YnciAdet",
+1
+],
+[
+"YEVMIYENO",
+1
+],
+[
+"YetkiVarYok",
+1
+]
+]
+},
+"Ingilizce": {
+"filled": 595,
+"type": "varchar",
+"filled_pct": 37.4,
+"sample_n": 1591,
+"sample_distinct": 560,
+"top": [
+[
+"Term",
+3
+],
+[
+"Price",
+3
+],
+[
+"Type",
+3
+],
+[
+"Term Date",
+2
+],
+[
+"Length",
+2
+],
+[
+"Extension",
+2
+],
+[
+"Phone",
+2
+],
+[
+"Date",
+2
+]
+]
+},
+"Kurtce": {
+"filled": 479,
+"type": "varchar",
+"filled_pct": 30.1,
+"sample_n": 1591,
+"sample_distinct": 454,
+"top": [
+[
+"Yekûn",
+3
+],
+[
+"Cure",
+3
+],
+[
+"Wade",
+2
+],
+[
+"Dirêjayî",
+2
+],
+[
+"Têlefon",
+2
+],
+[
+"Dîrok",
+2
+],
+[
+"Rêz",
+2
+],
+[
+"Referans Lêkdank",
+2
+]
+]
+},
+"Hollandaca": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 1591,
+"sample_distinct": 0
+},
+"Almanca": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 1591,
+"sample_distinct": 0
+}
+}
+},
+"ALTTOPLA": {
+"rows": 31,
+"fill_basis": 31,
+"pk": "AltTopla_ID",
+"columns": {
+"AltTopla_ID": {
+"filled": 31,
+"notnull": 31,
+"min": 3,
+"max": 2695,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 31,
+"sample_distinct": 31
+},
+"DOSYAADI": {
+"filled": 31,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 31,
+"sample_distinct": 13,
+"top": [
+[
+"CARIKART",
+10
+],
+[
+"CEKKART",
+6
+],
+[
+"STOKFISI",
+3
+],
+[
+"DEPOSAY",
+2
+],
+[
+"KASAKART",
+2
+],
+[
+"FATURA",
+1
+],
+[
+"SIPARISDETAY",
+1
+],
+[
+"IRSALIYE",
+1
+]
+]
+},
+"ALANADI": {
+"filled": 31,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 31,
+"sample_distinct": 28,
+"top": [
+[
+"NETBORC",
+2
+],
+[
+"ALACAK",
+2
+],
+[
+"BAKIYEALACAK",
+2
+],
+[
+"ACIKLAMA",
+1
+],
+[
+"TOPLAM",
+1
+],
+[
+"MARKASI",
+1
+],
+[
+"TOPLAMTUTAR",
+1
+],
+[
+"IRSALIYENO",
+1
+]
+]
+},
+"ISLEMTURU": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 12.9,
+"sample_n": 31,
+"sample_distinct": 2,
+"top": [
+[
+"COUNT",
+3
+],
+[
+"SUM",
+1
+]
+]
+},
+"VeriTuru": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 12.9,
+"sample_n": 31,
+"sample_distinct": 1,
+"top": [
+[
+"date",
+4
+]
+]
+}
+}
+},
+"ALTTOPLA2": {
+"rows": 22,
+"fill_basis": 22,
+"pk": "AltTopla2_ID",
+"columns": {
+"AltTopla2_ID": {
+"filled": 22,
+"notnull": 22,
+"min": 1,
+"max": 2052,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 22
+},
+"DOSYAADI": {
+"filled": 22,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 10,
+"top": [
+[
+"FATURADT",
+6
+],
+[
+"CARIEXTR",
+3
+],
+[
+"KASAISLEM",
+3
+],
+[
+"STOKHAREKET",
+2
+],
+[
+"SIPARISDT",
+2
+],
+[
+"Taksit",
+2
+],
+[
+"STOKFISIDT",
+1
+],
+[
+"STOKSIPARISLER",
+1
+]
+]
+},
+"ALANADI": {
+"filled": 22,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 16,
+"top": [
+[
+"MIKTARI",
+3
+],
+[
+"BORC",
+3
+],
+[
+"GIRENMIKTAR",
+2
+],
+[
+"ALACAK",
+2
+],
+[
+"BakiyeAlacak",
+1
+],
+[
+"SiparisDT_ID",
+1
+],
+[
+"INDTL",
+1
+],
+[
+"TURU",
+1
+]
+]
+},
+"ISLEMTURU": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 13.6,
+"sample_n": 22,
+"sample_distinct": 2,
+"top": [
+[
+"COUNT",
+2
+],
+[
+"SUM",
+1
+]
+]
+},
+"VeriTuru": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 22,
+"sample_distinct": 0
+}
+}
+},
+"A_ODEME": {
+"rows": 4,
+"fill_basis": 4,
+"pk": "ID",
+"columns": {
+"ID": {
+"filled": 4,
+"notnull": 4,
+"min": 1,
+"max": 4,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 4
+},
+"ISLEMTURU": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 2,
+"top": [
+[
+"Pos Tahsilat",
+2
+],
+[
+"Tahsilat",
+2
+]
+]
+},
+"ISLEMTARIHI": {
+"filled": 4,
+"min": "2009-12-24T00:00:00",
+"max": "2009-12-24T00:00:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 1
+},
+"KASIYER": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 4,
+"sample_distinct": 0
+},
+"TUTARI": {
+"filled": 4,
+"notnull": 4,
+"min": 265.0,
+"max": 385.5,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 3,
+"top": [
+[
+265.0,
+2
+],
+[
+300.0,
+1
+],
+[
+385.5,
+1
+]
+]
+},
+"ONAY": {
+"filled": 0,
+"notnull": 4,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 4,
+"sample_distinct": 0
+},
+"SAAT": {
+"filled": 4,
+"min": "1900-01-01T15:06:00",
+"max": "1900-01-01T16:06:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 2
+}
+}
+},
+"BASLIK": {
+"rows": 3898,
+"fill_basis": 3898,
+"pk": "Baslik_ID",
+"columns": {
+"Baslik_ID": {
+"filled": 3898,
+"notnull": 3898,
+"min": 1,
+"max": 3901,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 3898,
+"sample_distinct": 3898
+},
+"FormAdi": {
+"filled": 3896,
+"type": "varchar",
+"filled_pct": 99.9,
+"sample_n": 3898,
+"sample_distinct": 181,
+"top": [
+[
+"Data",
+886
+],
+[
+"Stokkrt",
+157
+],
+[
+"Frmfatura",
+111
+],
+[
+"Cari",
+91
+],
+[
+"Frmsec",
+89
+],
+[
+"Frmsiparis",
+87
+],
+[
+"Uretimfrm",
+72
+],
+[
+"FrmIrsaliye",
+62
+]
+]
+},
+"ComponentAdi": {
+"filled": 3898,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3898,
+"sample_distinct": 1567,
+"top": [
+[
+"Label1",
+137
+],
+[
+"Label2",
+118
+],
+[
+"Label3",
+104
+],
+[
+"Label4",
+86
+],
+[
+"Label5",
+79
+],
+[
+"dxBarManager1Bar1",
+75
+],
+[
+"Label6",
+68
+],
+[
+"Label7",
+60
+]
+]
+},
+"ComponentTipi": {
+"filled": 3896,
+"type": "varchar",
+"filled_pct": 99.9,
+"sample_n": 3898,
+"sample_distinct": 17,
+"top": [
+[
+"TLabel",
+1389
+],
+[
+"TdxBarButton",
+690
+],
+[
+"TMenuItem",
+675
+],
+[
+"TAction",
+235
+],
+[
+"TForm",
+178
+],
+[
+"TdxBar",
+140
+],
+[
+"TcxButton",
+115
+],
+[
+"TToolButton",
+107
+]
+]
+},
+"ReferansAdi": {
+"filled": 3888,
+"type": "varchar",
+"filled_pct": 99.7,
+"sample_n": 3898,
+"sample_distinct": 1939,
+"top": [
+[
+"Vazgeç",
+98
+],
+[
+"Custom 1",
+74
+],
+[
+"Kaydet",
+74
+],
+[
+"...",
+57
+],
+[
+"Sil",
+54
+],
+[
+"Yeni Ekle",
+43
+],
+[
+"Tamam",
+35
+],
+[
+"Yeni",
+34
+]
+]
+},
+"Turkce": {
+"filled": 3888,
+"type": "varchar",
+"filled_pct": 99.7,
+"sample_n": 3898,
+"sample_distinct": 1937,
+"top": [
+[
+"Vazgeç",
+98
+],
+[
+"Custom 1",
+74
+],
+[
+"Kaydet",
+74
+],
+[
+"...",
+57
+],
+[
+"Sil",
+54
+],
+[
+"Yeni Ekle",
+43
+],
+[
+"Tamam",
+36
+],
+[
+"Yeni",
+34
+]
+]
+},
+"Ingilizce": {
+"filled": 2862,
+"type": "varchar",
+"filled_pct": 73.4,
+"sample_n": 3898,
+"sample_distinct": 1424,
+"top": [
+[
+"Cancel",
+115
+],
+[
+"Save",
+71
+],
+[
+"...",
+53
+],
+[
+"Delete",
+52
+],
+[
+"Add New",
+40
+],
+[
+"New",
+36
+],
+[
+"Ok",
+30
+],
+[
+"Print",
+29
+]
+]
+},
+"Almanca": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 3898,
+"sample_distinct": 0
+},
+"Hollandaca": {
+"filled": 3017,
+"type": "varchar",
+"filled_pct": 77.4,
+"sample_n": 3898,
+"sample_distinct": 1417,
+"top": [
+[
+"Annuleren",
+97
+],
+[
+"Opslaan",
+68
+],
+[
+"Wissen",
+52
+],
+[
+"Voeg nieuwe",
+40
+],
+[
+"Beschrijving",
+35
+],
+[
+"Nieuw",
+34
+],
+[
+"Okay",
+29
+],
+[
+"Aangepaste Code",
+27
+]
+]
+},
+"Kurtce": {
+"filled": 2092,
+"type": "varchar",
+"filled_pct": 53.7,
+"sample_n": 3898,
+"sample_distinct": 818,
+"top": [
+[
+"Tê Bore",
+78
+],
+[
+"Qeyd Bike",
+56
+],
+[
+"...",
+53
+],
+[
+"Xêz Bike",
+45
+],
+[
+"Ravek",
+39
+],
+[
+"Nû Lê Zêde Bike",
+37
+],
+[
+"Nû",
+28
+],
+[
+"Temam",
+26
+]
+]
+}
+}
+},
+"BELGESERISI": {
+"rows": 11355,
+"fill_basis": 11355,
+"pk": "BelgeSerisi_ID",
+"columns": {
+"BelgeSerisi_ID": {
+"filled": 11355,
+"notnull": 11355,
+"min": 1,
+"max": 12993,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 5000
+},
+"Firma_FID": {
+"filled": 11355,
+"notnull": 11355,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 6
+},
+"Kullanici_FID": {
+"filled": 11117,
+"notnull": 11355,
+"min": 0,
+"max": 13,
+"type": "int",
+"filled_pct": 97.9,
+"sample_n": 5000,
+"sample_distinct": 11
+},
+"Grubu": {
+"filled": 11355,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 14,
+"top": [
+[
+"CekSenet",
+946
+],
+[
+"KasaIslemi",
+902
+],
+[
+"BankaIslemi",
+672
+],
+[
+"Fatura",
+365
+],
+[
+"CariFisleri",
+328
+],
+[
+"Irsaliye",
+287
+],
+[
+"StokFisleri",
+287
+],
+[
+"Cari",
+250
+]
+]
+},
+"IslemKodu": {
+"filled": 11355,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 124,
+"top": [
+[
+"GR_TahsilGorevi",
+42
+],
+[
+"GR_Gorev",
+42
+],
+[
+"MH_MahsupFisi",
+42
+],
+[
+"MH_TediyeFisi",
+42
+],
+[
+"MH_TahsilFisi",
+42
+],
+[
+"MH_AcilisFisi",
+42
+],
+[
+"TK_TaksitliSatis",
+42
+],
+[
+"TK_TaksitliAlis",
+42
+]
+]
+},
+"SeriTipi": {
+"filled": 2293,
+"type": "varchar",
+"filled_pct": 20.2,
+"sample_n": 5000,
+"sample_distinct": 130,
+"top": [
+[
+"FTS000002/",
+273
+],
+[
+"FIS[7 hane]/",
+36
+],
+[
+"ZPS[7 hane]/",
+36
+],
+[
+"YPS[7 hane]/",
+27
+],
+[
+"MHTF00000/",
+26
+],
+[
+"STD000000/",
+26
+],
+[
+"STTM00000/",
+26
+],
+[
+"BNGH00000/",
+20
+]
+]
+},
+"Uzunluk": {
+"filled": 162,
+"notnull": 162,
+"min": 16,
+"max": 16,
+"type": "int",
+"filled_pct": 1.4,
+"sample_n": 5000,
+"sample_distinct": 1,
+"top": [
+[
+16,
+135
+]
+]
+}
+}
+},
+"BILANCOSABLON": {
+"rows": 119,
+"fill_basis": 119,
+"pk": "BilancoSablon_ID",
+"columns": {
+"BilancoSablon_ID": {
+"filled": 119,
+"notnull": 119,
+"min": 1,
+"max": 119,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 119,
+"sample_distinct": 119
+},
+"Kod_Aktif": {
+"filled": 119,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 119,
+"sample_distinct": 119,
+"top": [
+[
+"299",
+1
+],
+[
+"298",
+1
+],
+[
+"297",
+1
+],
+[
+"295",
+1
+],
+[
+"294",
+1
+],
+[
+"293",
+1
+],
+[
+"292",
+1
+],
+[
+"291",
+1
+]
+]
+},
+"TipAktif": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"Aciklama_Aktif": {
+"filled": 119,
+"type": "nvarchar",
+"filled_pct": 100.0,
+"sample_n": 119,
+"sample_distinct": 99,
+"top": [
+[
+"Birikmiş Amortismanlar (-)",
+3
+],
+[
+"Verilen Avanslar",
+3
+],
+[
+"Stok Değer Düşüklüğü Karşılığı (-)",
+2
+],
+[
+"Diğer KDV",
+2
+],
+[
+"Gelir Tahakkukları",
+2
+],
+[
+"Şüpheli Alacaklar Karşılığı (-)",
+2
+],
+[
+"Diğer Çeşitli Alacaklar",
+2
+],
+[
+"Personelden Alacaklar",
+2
+]
+]
+},
+"Tutar_Aktif": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"HesapAA": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"HesapAE": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"Kod_Pasif": {
+"filled": 111,
+"type": "varchar",
+"filled_pct": 93.3,
+"sample_n": 119,
+"sample_distinct": 111,
+"top": [
+[
+"591",
+1
+],
+[
+"590",
+1
+],
+[
+"59",
+1
+],
+[
+"580",
+1
+],
+[
+"58",
+1
+],
+[
+"570",
+1
+],
+[
+"57",
+1
+],
+[
+"549",
+1
+]
+]
+},
+"TipPasif": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"Aciklama_Pasif": {
+"filled": 111,
+"type": "nvarchar",
+"filled_pct": 93.3,
+"sample_n": 119,
+"sample_distinct": 86,
+"top": [
+[
+"Geçmiş Yıllar Zararları (-)",
+2
+],
+[
+"Geçmiş Yıllar Karları",
+2
+],
+[
+"Gider Tahakkukları",
+2
+],
+[
+"Diğer Borç ve Gider Karşılıkları",
+2
+],
+[
+"Borç ve Gider Karşılıkları",
+2
+],
+[
+"Alınan Diğer Avanslar",
+2
+],
+[
+"Alınan Sipariş Avansları",
+2
+],
+[
+"Alınan Avanslar",
+2
+]
+]
+},
+"Tutar_Pasif": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"HesapPA": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+},
+"HesapPE": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 119,
+"sample_distinct": 0
+}
+}
+},
+"BIRIMLER": {
+"rows": 2,
+"fill_basis": 2,
+"pk": "Birimler_ID",
+"columns": {
+"Birimler_ID": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 2,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2
+},
+"SIMGESI": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2,
+"top": [
+[
+"Metre",
+1
+],
+[
+"Adet",
+1
+]
+]
+},
+"ACIKLAMA": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 2,
+"sample_distinct": 0
+}
+}
+},
+"BUGUN": {
+"rows": 13,
+"fill_basis": 13,
+"pk": "Bugun_ID",
+"columns": {
+"Bugun_ID": {
+"filled": 13,
+"notnull": 13,
+"min": 1,
+"max": 19,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13
+},
+"GRUBU": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 9,
+"top": [
+[
+"Stok",
+4
+],
+[
+"Kasa",
+2
+],
+[
+"Web",
+1
+],
+[
+"Alış Faturaları",
+1
+],
+[
+"Verilen Siparişler",
+1
+],
+[
+"Alınan Siparişler",
+1
+],
+[
+"Portföydeki Çek-Senetler",
+1
+],
+[
+"Ciro Edilen Çekler",
+1
+]
+]
+},
+"KULLANICIGRUBU": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"OZELKOD": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"ACIKLAMA": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13,
+"top": [
+[
+"Stokta olupta resmi olmayanlar",
+1
+],
+[
+"Web de yayınlanıp da resmi olmayan stoklar",
+1
+],
+[
+"Satış Yapılan Sıfır ve Eksiye Düşen Stoklar",
+1
+],
+[
+"Eksi Olan Stoklar",
+1
+],
+[
+"En Çok Satılan Stoklar",
+1
+],
+[
+"Yapılan Ödemeler",
+1
+],
+[
+"Yapılan Tahsilatlar",
+1
+],
+[
+"Bugun Alış Faturaları",
+1
+]
+]
+},
+"ADEDI": {
+"filled": 8,
+"notnull": 8,
+"min": 1,
+"max": 1959,
+"type": "decimal",
+"filled_pct": 61.5,
+"sample_n": 13,
+"sample_distinct": 7,
+"top": [
+[
+1,
+2
+],
+[
+1959,
+1
+],
+[
+532,
+1
+],
+[
+546,
+1
+],
+[
+170,
+1
+],
+[
+2,
+1
+],
+[
+47,
+1
+]
+]
+},
+"RAPORSQL1": {
+"filled": 13,
+"type": "text",
+"filled_pct": 100.0
+},
+"DETAYSQL": {
+"filled": 13,
+"type": "text",
+"filled_pct": 100.0
+},
+"TUTARI": {
+"filled": 4,
+"notnull": 4,
+"min": 1225,
+"max": 371027.94,
+"type": "decimal",
+"filled_pct": 30.8,
+"sample_n": 13,
+"sample_distinct": 4,
+"top": [
+[
+205610.36,
+1
+],
+[
+1225,
+1
+],
+[
+371027.94,
+1
+],
+[
+38318.81,
+1
+]
+]
+}
+}
+},
+"CEVIRI": {
+"rows": 169,
+"fill_basis": 169,
+"pk": "ReferansAdi",
+"columns": {
+"ReferansAdi": {
+"filled": 169,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 169,
+"sample_distinct": 169
+},
+"Turkce": {
+"filled": 169,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 169,
+"sample_distinct": 155,
+"top": [
+[
+"Üretim",
+2
+],
+[
+"Stok İşlemleri",
+2
+],
+[
+"Stok Hareketleri",
+2
+],
+[
+"Siparişler",
+2
+],
+[
+"Muhasebe",
+2
+],
+[
+"Kasalar",
+2
+],
+[
+"Görevler",
+2
+],
+[
+"Faturalar",
+2
+]
+]
+},
+"Ingilizce": {
+"filled": 165,
+"type": "varchar",
+"filled_pct": 97.6,
+"sample_n": 169,
+"sample_distinct": 144,
+"top": [
+[
+"Stock Transactions",
+3
+],
+[
+"Production",
+2
+],
+[
+"Installment Transactions",
+2
+],
+[
+"Installment Payment",
+2
+],
+[
+"Installment Plans",
+2
+],
+[
+"Orders",
+2
+],
+[
+"Order Details",
+2
+],
+[
+"Accountant",
+2
+]
+]
+},
+"Kurtce": {
+"filled": 48,
+"type": "varchar",
+"filled_pct": 28.4,
+"sample_n": 169,
+"sample_distinct": 39,
+"top": [
+[
+"Kirariyên Stokê",
+2
+],
+[
+"Tevgerên Stokan",
+2
+],
+[
+"Jimaryarî",
+2
+],
+[
+"Kase",
+2
+],
+[
+"Barname",
+2
+],
+[
+"Çek Sened",
+2
+],
+[
+"Kartên Rewacê",
+2
+],
+[
+"Benqe",
+2
+]
+]
+},
+"Hollandaca": {
+"filled": 162,
+"type": "varchar",
+"filled_pct": 95.9,
+"sample_n": 169,
+"sample_distinct": 149,
+"top": [
+[
+"Productie",
+2
+],
+[
+"Voorraad serienummers afschriften",
+2
+],
+[
+"Voorraad",
+2
+],
+[
+"Bestellingen",
+2
+],
+[
+"boekhouding",
+2
+],
+[
+"kassabeheer",
+2
+],
+[
+"Zendingen",
+2
+],
+[
+"opdrachtbeheer",
+2
+]
+]
+},
+"Almanca": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 169,
+"sample_distinct": 0
+},
+"Grubu": {
+"filled": 15,
+"type": "varchar",
+"filled_pct": 8.9,
+"sample_n": 169,
+"sample_distinct": 2,
+"top": [
+[
+"Filtreleme",
+9
+],
+[
+"Satir Turu",
+6
+]
+]
+},
+"Sira": {
+"filled": 9,
+"notnull": 9,
+"min": 1,
+"max": 9,
+"type": "smallint",
+"filled_pct": 5.3,
+"sample_n": 169,
+"sample_distinct": 9,
+"top": [
+[
+6,
+1
+],
+[
+5,
+1
+],
+[
+9,
+1
+],
+[
+8,
+1
+],
+[
+7,
+1
+],
+[
+2,
+1
+],
+[
+1,
+1
+],
+[
+4,
+1
+]
+]
+}
+}
+},
+"DEPARTMAN": {
+"rows": 12,
+"fill_basis": 12,
+"pk": "Departman_ID",
+"columns": {
+"Departman_ID": {
+"filled": 12,
+"notnull": 12,
+"min": 1,
+"max": 12,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12
+},
+"NO_": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12,
+"top": [
+[
+"12",
+1
+],
+[
+"11",
+1
+],
+[
+"10",
+1
+],
+[
+"09",
+1
+],
+[
+"08",
+1
+],
+[
+"07",
+1
+],
+[
+"06",
+1
+],
+[
+"05",
+1
+]
+]
+},
+"ISIM": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 33.3,
+"sample_n": 12,
+"sample_distinct": 4,
+"top": [
+[
+"SÜT",
+1
+],
+[
+"ET",
+1
+],
+[
+"TEMİZLİK",
+1
+],
+[
+"TEMEL GIDA",
+1
+]
+]
+},
+"FIYAT": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 12,
+"sample_distinct": 0
+},
+"TARTI": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 2,
+"top": [
+[
+"Tartısız",
+10
+],
+[
+"Tartılı",
+2
+]
+]
+},
+"KDV": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 16.7,
+"sample_n": 12,
+"sample_distinct": 2,
+"top": [
+[
+"08",
+1
+],
+[
+"01",
+1
+]
+]
+},
+"KDVID": {
+"filled": 3,
+"notnull": 3,
+"min": 2,
+"max": 4,
+"type": "int",
+"filled_pct": 25.0,
+"sample_n": 12,
+"sample_distinct": 3,
+"top": [
+[
+3,
+1
+],
+[
+4,
+1
+],
+[
+2,
+1
+]
+]
+},
+"DURUMU": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 25.0,
+"sample_n": 12,
+"sample_distinct": 3,
+"top": [
+[
+"019",
+1
+],
+[
+"003",
+1
+],
+[
+"011",
+1
+]
+]
+},
+"DURUMU2": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 2,
+"top": [
+[
+"000",
+10
+],
+[
+"016",
+2
+]
+]
+},
+"D3": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 1,
+"top": [
+[
+"124",
+12
+]
+]
+},
+"D4": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 1,
+"top": [
+[
+"0",
+12
+]
+]
+},
+"D5": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 1,
+"top": [
+[
+"0",
+12
+]
+]
+},
+"D6": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 1,
+"top": [
+[
+"0",
+12
+]
+]
+}
+}
+},
+"DEPOYETKISI": {
+"rows": 319,
+"fill_basis": 319,
+"pk": "DepoYetkisi_ID",
+"columns": {
+"DepoYetkisi_ID": {
+"filled": 319,
+"notnull": 319,
+"min": 1,
+"max": 1316,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 319,
+"sample_distinct": 319
+},
+"Firma_FID": {
+"filled": 319,
+"notnull": 319,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 319,
+"sample_distinct": 14
+},
+"Kullanici_FID": {
+"filled": 319,
+"notnull": 319,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 319,
+"sample_distinct": 13
+},
+"Depolar_FID": {
+"filled": 319,
+"notnull": 319,
+"min": 1,
+"max": 3,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 319,
+"sample_distinct": 3
+},
+"Yetkisi": {
+"filled": 306,
+"notnull": 306,
+"type": "bit",
+"filled_pct": 95.9,
+"sample_n": 319,
+"sample_distinct": 1,
+"top": [
+[
+1,
+306
+]
+]
+}
+}
+},
+"DIL": {
+"rows": 5,
+"fill_basis": 5,
+"pk": "Dil_ID",
+"columns": {
+"Dil_ID": {
+"filled": 5,
+"notnull": 5,
+"min": 1,
+"max": 5,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5
+},
+"DilAdi": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Kurtce",
+1
+],
+[
+"Flemenkce",
+1
+],
+[
+"Almanca",
+1
+],
+[
+"Ingilizce",
+1
+],
+[
+"Turkce",
+1
+]
+]
+},
+"Turkce": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Kürtçe",
+1
+],
+[
+"Flemenkçe",
+1
+],
+[
+"Almanca",
+1
+],
+[
+"İngilizce",
+1
+],
+[
+"Türkçe",
+1
+]
+]
+},
+"Ingilizce": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Kurdish",
+1
+],
+[
+"Flemenkce",
+1
+],
+[
+"German",
+1
+],
+[
+"English",
+1
+],
+[
+"Turkish",
+1
+]
+]
+},
+"Almanca": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Kurdisch",
+1
+],
+[
+"Holländisch",
+1
+],
+[
+"Deutsch",
+1
+],
+[
+"Englisch",
+1
+],
+[
+"Türkisch",
+1
+]
+]
+},
+"Flemenkce": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Koerdisch",
+1
+],
+[
+"Nederlands",
+1
+],
+[
+"Duits",
+1
+],
+[
+"Engels",
+1
+],
+[
+"Turks",
+1
+]
+]
+},
+"Kurtce": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5,
+"sample_distinct": 5,
+"top": [
+[
+"Kurdish",
+1
+],
+[
+"Dutch",
+1
+],
+[
+"German",
+1
+],
+[
+"English",
+1
+],
+[
+"Turkish",
+1
+]
+]
+}
+}
+},
+"DISPLAYFORMAT": {
+"rows": 10,
+"fill_basis": 10,
+"pk": "DisplayFormat_ID",
+"columns": {
+"DisplayFormat_ID": {
+"filled": 10,
+"notnull": 10,
+"min": 1,
+"max": 10,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 10,
+"sample_distinct": 10
+},
+"TabloAdi": {
+"filled": 10,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 10,
+"sample_distinct": 4,
+"top": [
+[
+"CARIKART",
+4
+],
+[
+"KASAKART",
+3
+],
+[
+"FATURA",
+2
+],
+[
+"SIPARIS",
+1
+]
+]
+},
+"AlanAdi": {
+"filled": 10,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 10,
+"sample_distinct": 9,
+"top": [
+[
+"NETBORC",
+2
+],
+[
+"BAKIYE",
+1
+],
+[
+"CIKAN",
+1
+],
+[
+"GIREN",
+1
+],
+[
+"BAKIYEALACAK",
+1
+],
+[
+"BAKIYEBORC",
+1
+],
+[
+"TLBAKIYEALACAK",
+1
+],
+[
+"TLBAKIYEBORC",
+1
+]
+]
+},
+"DisplayTip": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 90.0,
+"sample_n": 10,
+"sample_distinct": 2,
+"top": [
+[
+"#,##.00",
+8
+],
+[
+"###",
+1
+]
+]
+},
+"EditTip": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 10,
+"sample_distinct": 0
+}
+}
+},
+"DOKUMTSR": {
+"rows": 168,
+"fill_basis": 168,
+"pk": "DokumTsr_ID",
+"columns": {
+"DokumTsr_ID": {
+"filled": 168,
+"notnull": 168,
+"min": 232,
+"max": 437,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 168,
+"sample_distinct": 168
+},
+"NOSU": {
+"filled": 72,
+"notnull": 73,
+"min": 0,
+"max": 8,
+"type": "smallint",
+"filled_pct": 42.9,
+"sample_n": 168,
+"sample_distinct": 7,
+"top": [
+[
+1,
+53
+],
+[
+2,
+11
+],
+[
+3,
+3
+],
+[
+4,
+2
+],
+[
+8,
+1
+],
+[
+7,
+1
+],
+[
+6,
+1
+]
+]
+},
+"DOSYAADI": {
+"filled": 168,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 168,
+"sample_distinct": 95,
+"top": [
+[
+"Fatura.frx",
+15
+],
+[
+"30x40-fiyatsız.frx",
+10
+],
+[
+"HizliSatis\\VardiyaRaporu.frx",
+10
+],
+[
+"30x40-FİYATLI.frx",
+6
+],
+[
+"30x40.frx",
+6
+],
+[
+"HizliSatis\\Barkod_30x40.frx",
+6
+],
+[
+"HizliSatis\\Hizli_Satis_Adis_Detay.frx",
+5
+],
+[
+"HizliSatis\\Hizli_Satis_1.frx",
+5
+]
+]
+},
+"ACIKLAMA": {
+"filled": 90,
+"type": "varchar",
+"filled_pct": 53.6,
+"sample_n": 168,
+"sample_distinct": 75,
+"top": [
+[
+"FATURA",
+5
+],
+[
+"FİŞ",
+5
+],
+[
+"VARDIYA RAPORU ŞUBE SEÇİMLİ",
+5
+],
+[
+"FİYATSIZ ETİKET",
+2
+],
+[
+"ETİKET",
+2
+],
+[
+"Çek Çıkış Bordrosu",
+2
+],
+[
+"FİYATSIZ BARKOD",
+1
+],
+[
+"E-FATURA PAZARYERİ",
+1
+]
+]
+},
+"TABLOADI": {
+"filled": 168,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 168,
+"sample_distinct": 78,
+"top": [
+[
+"S_BARKOD",
+28
+],
+[
+"J_FT_Satis",
+15
+],
+[
+"J_GeraPOS_Ozel",
+10
+],
+[
+"J_Satis",
+10
+],
+[
+"J_G_FATURA",
+10
+],
+[
+"STOKKART",
+5
+],
+[
+"CARIKART",
+3
+],
+[
+"FATURA",
+3
+]
+]
+},
+"Kullanici_FID": {
+"filled": 73,
+"notnull": 73,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 43.5,
+"sample_n": 168,
+"sample_distinct": 6
+},
+"Kullanicilar": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 168,
+"sample_distinct": 0
+},
+"Firmalar": {
+"filled": 73,
+"type": "varchar",
+"filled_pct": 43.5,
+"sample_n": 168,
+"sample_distinct": 10,
+"top": [
+[
+"21",
+19
+],
+[
+"20",
+19
+],
+[
+"19",
+12
+],
+[
+"18",
+8
+],
+[
+"17",
+7
+],
+[
+"15",
+4
+],
+[
+"13",
+1
+],
+[
+"11",
+1
+]
+]
+},
+"YaziciAdi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 168,
+"sample_distinct": 0
+},
+"YazdirmaAdedi": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "int",
+"filled_pct": 0.0,
+"sample_n": 168,
+"sample_distinct": 0
+},
+"Varsayilan": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 168,
+"sample_distinct": 0
+},
+"DirektYaz": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 168,
+"sample_distinct": 0
+}
+}
+},
+"DOVIZLER": {
+"rows": 162,
+"fill_basis": 162,
+"pk": "Dovizler_ID",
+"columns": {
+"Dovizler_ID": {
+"filled": 162,
+"notnull": 162,
+"min": 1,
+"max": 162,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 162,
+"sample_distinct": 162
+},
+"KISAADI": {
+"filled": 162,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 162,
+"sample_distinct": 162,
+"top": [
+[
+"aa***",
+1
+],
+[
+"RO***",
+1
+],
+[
+"YT***",
+1
+],
+[
+"UZ***",
+1
+],
+[
+"TM***",
+1
+],
+[
+"UA***",
+1
+],
+[
+"KZ***",
+1
+],
+[
+"ZW***",
+1
+]
+],
+"masked": true
+},
+"SIMGESI": {
+"filled": 162,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 162,
+"sample_distinct": 162,
+"top": [
+[
+"aa",
+1
+],
+[
+"RON",
+1
+],
+[
+"YTL",
+1
+],
+[
+"UZS",
+1
+],
+[
+"TMM",
+1
+],
+[
+"UAH",
+1
+],
+[
+"KZT",
+1
+],
+[
+"ZWD",
+1
+]
+]
+},
+"KURUSADI": {
+"filled": 19,
+"type": "varchar",
+"filled_pct": 11.7,
+"sample_n": 162,
+"sample_distinct": 12,
+"top": [
+[
+"centime",
+4
+],
+[
+"cent",
+4
+],
+[
+"penny",
+2
+],
+[
+"ban",
+1
+],
+[
+"yeni kuruş",
+1
+],
+[
+"tiin",
+1
+],
+[
+"kurus",
+1
+],
+[
+"centaro",
+1
+]
+]
+},
+"DURUMU": {
+"filled": 4,
+"notnull": 15,
+"type": "bit",
+"filled_pct": 2.5,
+"sample_n": 162,
+"sample_distinct": 1,
+"top": [
+[
+1,
+4
+]
+]
+},
+"ACIKLAMA": {
+"filled": 162,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 162,
+"sample_distinct": 162,
+"top": [
+[
+"aaa",
+1
+],
+[
+"Romen Yeni Leyi",
+1
+],
+[
+"Yeni Türk Lirası",
+1
+],
+[
+"Özbekistan Somu",
+1
+],
+[
+"Türkmenistan Manatı",
+1
+],
+[
+"Ukrayna Grevniyası",
+1
+],
+[
+"Kazak Tengesi",
+1
+],
+[
+"Zimbabwe Doları",
+1
+]
+]
+},
+"ACIKLAMASI": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"KULLAN": {
+"filled": 1,
+"notnull": 1,
+"type": "bit",
+"filled_pct": 0.6,
+"sample_n": 162,
+"sample_distinct": 1,
+"top": [
+[
+1,
+1
+]
+]
+},
+"ENTITY": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"Currency": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"AlphabeticCode": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"NumericCode": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"MinorUnit": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+},
+"SabitKur": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 162,
+"sample_distinct": 0
+}
+}
+},
+"EFATURABIRIM": {
+"rows": 102,
+"fill_basis": 102,
+"pk": "EFaturaBirim_ID",
+"columns": {
+"EFaturaBirim_ID": {
+"filled": 102,
+"notnull": 102,
+"min": 1,
+"max": 103,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 102,
+"sample_distinct": 102
+},
+"BirimAdi": {
+"filled": 102,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 102,
+"sample_distinct": 101,
+"top": [
+[
+"RULO",
+2
+],
+[
+"SANTİMETRE KARE",
+1
+],
+[
+"STER",
+1
+],
+[
+"GALON",
+1
+],
+[
+"MİLİLİTRE",
+1
+],
+[
+"PLAKA",
+1
+],
+[
+"TENEKE",
+1
+],
+[
+"DÖNÜM",
+1
+]
+]
+},
+"EFaturaBirimi": {
+"filled": 102,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 102,
+"sample_distinct": 102,
+"top": [
+[
+"CMK",
+1
+],
+[
+"G26",
+1
+],
+[
+"GLL",
+1
+],
+[
+"MLT",
+1
+],
+[
+"PG",
+1
+],
+[
+"TN",
+1
+],
+[
+"ACR",
+1
+],
+[
+"CH",
+1
+]
+]
+}
+}
+},
+"EFATURAOTVTIPI": {
+"rows": 7,
+"fill_basis": 7,
+"pk": "EFaturaOtvTipi_ID",
+"columns": {
+"EFaturaOtvTipi_ID": {
+"filled": 7,
+"notnull": 7,
+"min": 1,
+"max": 7,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7
+},
+"OTVTipi": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7,
+"top": [
+[
+"ÖTV 4. Liste",
+1
+],
+[
+"ÖTV 3C Liste",
+1
+],
+[
+"ÖTV 3B Liste",
+1
+],
+[
+"ÖTV 3A Liste",
+1
+],
+[
+"ÖTV 3. Liste",
+1
+],
+[
+"ÖTV 2. Liste",
+1
+],
+[
+"ÖTV 1. Liste",
+1
+]
+]
+},
+"OTVKodu": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7,
+"top": [
+[
+"0074",
+1
+],
+[
+"0077",
+1
+],
+[
+"0076",
+1
+],
+[
+"0075",
+1
+],
+[
+"0073",
+1
+],
+[
+"9077",
+1
+],
+[
+"0071",
+1
+]
+]
+}
+}
+},
+"ETIKET": {
+"rows": 72,
+"fill_basis": 72,
+"pk": null,
+"columns": {
+"MDL": {
+"filled": 72,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 55,
+"top": [
+[
+"DEMO",
+18
+],
+[
+"BASICFULLL",
+1
+],
+[
+"BASICPROTK",
+1
+],
+[
+"BASICPROUR",
+1
+],
+[
+"BASICVAAAA",
+1
+],
+[
+"BASICVBBBB",
+1
+],
+[
+"BASICVCCCC",
+1
+],
+[
+"BASICVCTAK",
+1
+]
+]
+},
+"ETIKET": {
+"filled": 72,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 31,
+"top": [
+[
+"D E M O",
+18
+],
+[
+"Verim Full",
+3
+],
+[
+"Pro + Taksit",
+3
+],
+[
+"Pro + Üretim",
+3
+],
+[
+"V1 Paketi",
+3
+],
+[
+"V2 Paketi",
+3
+],
+[
+"V3 Paketi",
+3
+],
+[
+"V4 Paketi",
+3
+]
+]
+},
+"A0": {
+"filled": 72,
+"notnull": 72,
+"min": 27960007.0,
+"max": 27964669.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+27960613.0,
+2
+],
+[
+27960943.0,
+2
+],
+[
+27961067.0,
+2
+],
+[
+27961387.0,
+2
+],
+[
+27960871.0,
+1
+],
+[
+27960809.0,
+1
+],
+[
+27960719.0,
+1
+],
+[
+27960649.0,
+1
+]
+]
+},
+"A1": {
+"filled": 72,
+"notnull": 72,
+"min": 27960011.0,
+"max": 27964679.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+27960619.0,
+2
+],
+[
+27960953.0,
+2
+],
+[
+27961069.0,
+2
+],
+[
+27961393.0,
+2
+],
+[
+27960899.0,
+1
+],
+[
+27960827.0,
+1
+],
+[
+27960731.0,
+1
+],
+[
+27960659.0,
+1
+]
+]
+},
+"A2": {
+"filled": 72,
+"notnull": 72,
+"min": 27960059.0,
+"max": 27964687.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 67,
+"top": [
+[
+27960623.0,
+2
+],
+[
+27962444.0,
+2
+],
+[
+27960973.0,
+2
+],
+[
+27961079.0,
+2
+],
+[
+27961429.0,
+2
+],
+[
+27960917.0,
+1
+],
+[
+27960841.0,
+1
+],
+[
+27960773.0,
+1
+]
+]
+},
+"A3": {
+"filled": 72,
+"notnull": 72,
+"min": 27960137.0,
+"max": 27964691.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+27960637.0,
+2
+],
+[
+27960983.0,
+2
+],
+[
+27961081.0,
+2
+],
+[
+27961441.0,
+2
+],
+[
+27960923.0,
+1
+],
+[
+27960859.0,
+1
+],
+[
+27960781.0,
+1
+],
+[
+27960677.0,
+1
+]
+]
+},
+"A4": {
+"filled": 72,
+"notnull": 72,
+"min": 32850007.0,
+"max": 32854463.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32850679.0,
+2
+],
+[
+32850948.0,
+2
+],
+[
+32851099.0,
+2
+],
+[
+32851411.0,
+2
+],
+[
+32850899.0,
+1
+],
+[
+32850869.0,
+1
+],
+[
+32850827.0,
+1
+],
+[
+32850751.0,
+1
+]
+]
+},
+"A5": {
+"filled": 72,
+"notnull": 72,
+"min": 32850023.0,
+"max": 32854499.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32850683.0,
+2
+],
+[
+32850978.0,
+2
+],
+[
+32851111.0,
+2
+],
+[
+32851417.0,
+2
+],
+[
+32850901.0,
+1
+],
+[
+32850871.0,
+1
+],
+[
+32850833.0,
+1
+],
+[
+32850761.0,
+1
+]
+]
+},
+"A6": {
+"filled": 72,
+"notnull": 72,
+"min": 32850029.0,
+"max": 32854543.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32850733.0,
+2
+],
+[
+32850990.0,
+2
+],
+[
+32851162.0,
+2
+],
+[
+32851422.0,
+2
+],
+[
+32850907.0,
+1
+],
+[
+32850887.0,
+1
+],
+[
+32850841.0,
+1
+],
+[
+32850773.0,
+1
+]
+]
+},
+"A7": {
+"filled": 72,
+"notnull": 72,
+"min": 32850091.0,
+"max": 32854559.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32850743.0,
+2
+],
+[
+32850991.0,
+2
+],
+[
+32851187.0,
+2
+],
+[
+32851451.0,
+2
+],
+[
+32850913.0,
+1
+],
+[
+32850889.0,
+1
+],
+[
+32850859.0,
+1
+],
+[
+32850821.0,
+1
+]
+]
+},
+"A8": {
+"filled": 72,
+"notnull": 72,
+"min": 32875013.0,
+"max": 32879687.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32875639.0,
+2
+],
+[
+32875884.0,
+2
+],
+[
+32876048.0,
+2
+],
+[
+32876411.0,
+2
+],
+[
+32875859.0,
+1
+],
+[
+32875819.0,
+1
+],
+[
+32875723.0,
+1
+],
+[
+32875669.0,
+1
+]
+]
+},
+"A9": {
+"filled": 72,
+"notnull": 72,
+"min": 32875019.0,
+"max": 32879699.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 69,
+"top": [
+[
+32875649.0,
+2
+],
+[
+32875898.0,
+2
+],
+[
+32876413.0,
+2
+],
+[
+32875861.0,
+1
+],
+[
+32875831.0,
+1
+],
+[
+32875747.0,
+1
+],
+[
+32875673.0,
+1
+],
+[
+32875070.0,
+1
+]
+]
+},
+"A10": {
+"filled": 72,
+"notnull": 72,
+"min": 32875021.0,
+"max": 32879701.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32875657.0,
+2
+],
+[
+32875907.0,
+2
+],
+[
+32876093.0,
+2
+],
+[
+32876423.0,
+2
+],
+[
+32875873.0,
+1
+],
+[
+32875837.0,
+1
+],
+[
+32875781.0,
+1
+],
+[
+32875679.0,
+1
+]
+]
+},
+"A11": {
+"filled": 72,
+"notnull": 72,
+"min": 32875049.0,
+"max": 32879713.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32875663.0,
+2
+],
+[
+32875933.0,
+2
+],
+[
+32876101.0,
+2
+],
+[
+32876429.0,
+2
+],
+[
+32875877.0,
+1
+],
+[
+32875853.0,
+1
+],
+[
+32875793.0,
+1
+],
+[
+32875691.0,
+1
+]
+]
+},
+"A12": {
+"filled": 72,
+"notnull": 72,
+"min": 32930039.0,
+"max": 32934683.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32930617.0,
+2
+],
+[
+32931671.0,
+2
+],
+[
+32931002.0,
+2
+],
+[
+32931140.0,
+2
+],
+[
+32930927.0,
+1
+],
+[
+32930873.0,
+1
+],
+[
+32930813.0,
+1
+],
+[
+32930693.0,
+1
+]
+]
+},
+"A13": {
+"filled": 72,
+"notnull": 72,
+"min": 32930041.0,
+"max": 32934697.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32930621.0,
+2
+],
+[
+32931014.0,
+2
+],
+[
+32931170.0,
+2
+],
+[
+32931524.0,
+2
+],
+[
+32930939.0,
+1
+],
+[
+32930881.0,
+1
+],
+[
+32930837.0,
+1
+],
+[
+32930713.0,
+1
+]
+]
+},
+"A14": {
+"filled": 72,
+"notnull": 72,
+"min": 32930047.0,
+"max": 32934719.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32930657.0,
+2
+],
+[
+32931708.0,
+2
+],
+[
+32931188.0,
+2
+],
+[
+32931540.0,
+2
+],
+[
+32930951.0,
+1
+],
+[
+32930893.0,
+1
+],
+[
+32930839.0,
+1
+],
+[
+32930741.0,
+1
+]
+]
+},
+"A15": {
+"filled": 72,
+"notnull": 72,
+"min": 32930063.0,
+"max": 32934731.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32930659.0,
+2
+],
+[
+32931050.0,
+2
+],
+[
+32931191.0,
+2
+],
+[
+32931552.0,
+2
+],
+[
+32930977.0,
+1
+],
+[
+32930903.0,
+1
+],
+[
+32930867.0,
+1
+],
+[
+32930783.0,
+1
+]
+]
+},
+"A16": {
+"filled": 72,
+"notnull": 72,
+"min": 32935027.0,
+"max": 32939653.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32935703.0,
+2
+],
+[
+32936040.0,
+2
+],
+[
+32936159.0,
+2
+],
+[
+32936543.0,
+2
+],
+[
+32935933.0,
+1
+],
+[
+32935841.0,
+1
+],
+[
+32935781.0,
+1
+],
+[
+32935723.0,
+1
+]
+]
+},
+"A17": {
+"filled": 72,
+"notnull": 72,
+"min": 32935031.0,
+"max": 32939689.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32935709.0,
+2
+],
+[
+32936048.0,
+2
+],
+[
+32936171.0,
+2
+],
+[
+32936551.0,
+2
+],
+[
+32935951.0,
+1
+],
+[
+32935853.0,
+1
+],
+[
+32935787.0,
+1
+],
+[
+32935739.0,
+1
+]
+]
+},
+"A18": {
+"filled": 72,
+"notnull": 72,
+"min": 32935079.0,
+"max": 32939707.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32935711.0,
+2
+],
+[
+32936082.0,
+2
+],
+[
+32936173.0,
+2
+],
+[
+32936567.0,
+2
+],
+[
+32936009.0,
+1
+],
+[
+32935867.0,
+1
+],
+[
+32935829.0,
+1
+],
+[
+32935741.0,
+1
+]
+]
+},
+"A19": {
+"filled": 72,
+"notnull": 72,
+"min": 32935081.0,
+"max": 32939713.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+32935717.0,
+2
+],
+[
+32936108.0,
+2
+],
+[
+32936209.0,
+2
+],
+[
+32936569.0,
+2
+],
+[
+32936017.0,
+1
+],
+[
+32935901.0,
+1
+],
+[
+32935831.0,
+1
+],
+[
+32935757.0,
+1
+]
+]
+},
+"A20": {
+"filled": 72,
+"notnull": 72,
+"min": 33000001.0,
+"max": 33004597.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33000563.0,
+2
+],
+[
+33000890.0,
+2
+],
+[
+33001009.0,
+2
+],
+[
+33001321.0,
+2
+],
+[
+33000829.0,
+1
+],
+[
+33000763.0,
+1
+],
+[
+33000679.0,
+1
+],
+[
+33000623.0,
+1
+]
+]
+},
+"A21": {
+"filled": 72,
+"notnull": 72,
+"min": 33000007.0,
+"max": 33004613.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33000571.0,
+2
+],
+[
+33000924.0,
+2
+],
+[
+33001027.0,
+2
+],
+[
+33001337.0,
+2
+],
+[
+33000839.0,
+1
+],
+[
+33000787.0,
+1
+],
+[
+33000691.0,
+1
+],
+[
+33000629.0,
+1
+]
+]
+},
+"A22": {
+"filled": 72,
+"notnull": 72,
+"min": 33000029.0,
+"max": 33004627.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33000589.0,
+2
+],
+[
+33000932.0,
+2
+],
+[
+33001039.0,
+2
+],
+[
+33001349.0,
+2
+],
+[
+33000857.0,
+1
+],
+[
+33000797.0,
+1
+],
+[
+33000733.0,
+1
+],
+[
+33000659.0,
+1
+]
+]
+},
+"A23": {
+"filled": 72,
+"notnull": 72,
+"min": 33000031.0,
+"max": 33004651.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33000593.0,
+2
+],
+[
+33000938.0,
+2
+],
+[
+33001069.0,
+2
+],
+[
+33001357.0,
+2
+],
+[
+33000887.0,
+1
+],
+[
+33000827.0,
+1
+],
+[
+33000761.0,
+1
+],
+[
+33000677.0,
+1
+]
+]
+},
+"A24": {
+"filled": 72,
+"notnull": 72,
+"min": 33030007.0,
+"max": 33034891.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33030689.0,
+2
+],
+[
+33031134.0,
+2
+],
+[
+33031279.0,
+2
+],
+[
+33031571.0,
+2
+],
+[
+33030979.0,
+1
+],
+[
+33030919.0,
+1
+],
+[
+33030863.0,
+1
+],
+[
+33030787.0,
+1
+]
+]
+},
+"A25": {
+"filled": 72,
+"notnull": 72,
+"min": 33030073.0,
+"max": 33034907.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33030727.0,
+2
+],
+[
+33031170.0,
+2
+],
+[
+33031283.0,
+2
+],
+[
+33031577.0,
+2
+],
+[
+33031093.0,
+1
+],
+[
+33030931.0,
+1
+],
+[
+33030869.0,
+1
+],
+[
+33030791.0,
+1
+]
+]
+},
+"A26": {
+"filled": 72,
+"notnull": 72,
+"min": 33030079.0,
+"max": 33034919.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33030749.0,
+2
+],
+[
+33031184.0,
+2
+],
+[
+33031301.0,
+2
+],
+[
+33031589.0,
+2
+],
+[
+33031109.0,
+1
+],
+[
+33030947.0,
+1
+],
+[
+33030887.0,
+1
+],
+[
+33030839.0,
+1
+]
+]
+},
+"A27": {
+"filled": 72,
+"notnull": 72,
+"min": 33030083.0,
+"max": 33034921.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33030773.0,
+2
+],
+[
+33031212.0,
+2
+],
+[
+33031307.0,
+2
+],
+[
+33031597.0,
+2
+],
+[
+33031129.0,
+1
+],
+[
+33030961.0,
+1
+],
+[
+33030901.0,
+1
+],
+[
+33030853.0,
+1
+]
+]
+},
+"A28": {
+"filled": 72,
+"notnull": 72,
+"min": 33035003.0,
+"max": 33039869.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33035671.0,
+2
+],
+[
+33036140.0,
+2
+],
+[
+33036313.0,
+2
+],
+[
+33036613.0,
+2
+],
+[
+33036071.0,
+1
+],
+[
+33035957.0,
+1
+],
+[
+33035881.0,
+1
+],
+[
+33035741.0,
+1
+]
+]
+},
+"A29": {
+"filled": 72,
+"notnull": 72,
+"min": 33035021.0,
+"max": 33039871.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33035683.0,
+2
+],
+[
+33036150.0,
+2
+],
+[
+33036337.0,
+2
+],
+[
+33036617.0,
+2
+],
+[
+33036109.0,
+1
+],
+[
+33035993.0,
+1
+],
+[
+33035897.0,
+1
+],
+[
+33035767.0,
+1
+]
+]
+},
+"A30": {
+"filled": 72,
+"notnull": 72,
+"min": 33035027.0,
+"max": 33039889.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33035707.0,
+2
+],
+[
+33036168.0,
+2
+],
+[
+33036343.0,
+2
+],
+[
+33036631.0,
+2
+],
+[
+33036121.0,
+1
+],
+[
+33036007.0,
+1
+],
+[
+33035903.0,
+1
+],
+[
+33035789.0,
+1
+]
+]
+},
+"A31": {
+"filled": 72,
+"notnull": 72,
+"min": 33035033.0,
+"max": 33039899.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33035729.0,
+2
+],
+[
+33036188.0,
+2
+],
+[
+33036361.0,
+2
+],
+[
+33036659.0,
+2
+],
+[
+33036127.0,
+1
+],
+[
+33036011.0,
+1
+],
+[
+33035921.0,
+1
+],
+[
+33035869.0,
+1
+]
+]
+},
+"A32": {
+"filled": 72,
+"notnull": 72,
+"min": 33040009.0,
+"max": 33044633.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33040739.0,
+2
+],
+[
+33041024.0,
+2
+],
+[
+33041231.0,
+2
+],
+[
+33041609.0,
+2
+],
+[
+33040933.0,
+1
+],
+[
+33040913.0,
+1
+],
+[
+33040873.0,
+1
+],
+[
+33040789.0,
+1
+]
+]
+},
+"A33": {
+"filled": 72,
+"notnull": 72,
+"min": 33040057.0,
+"max": 33044639.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33040757.0,
+2
+],
+[
+33041052.0,
+2
+],
+[
+33041233.0,
+2
+],
+[
+33041621.0,
+2
+],
+[
+33040939.0,
+1
+],
+[
+33040919.0,
+1
+],
+[
+33040883.0,
+1
+],
+[
+33040801.0,
+1
+]
+]
+},
+"A34": {
+"filled": 72,
+"notnull": 72,
+"min": 33040067.0,
+"max": 33044657.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33040759.0,
+2
+],
+[
+33041094.0,
+2
+],
+[
+33041263.0,
+2
+],
+[
+33041641.0,
+2
+],
+[
+33040991.0,
+1
+],
+[
+33040921.0,
+1
+],
+[
+33040897.0,
+1
+],
+[
+33040853.0,
+1
+]
+]
+},
+"A35": {
+"filled": 72,
+"notnull": 72,
+"min": 33040081.0,
+"max": 33044681.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33040771.0,
+2
+],
+[
+33041160.0,
+2
+],
+[
+33041269.0,
+2
+],
+[
+33041647.0,
+2
+],
+[
+33041017.0,
+1
+],
+[
+33040927.0,
+1
+],
+[
+33040901.0,
+1
+],
+[
+33040871.0,
+1
+]
+]
+},
+"A36": {
+"filled": 72,
+"notnull": 72,
+"min": 33055019.0,
+"max": 33059737.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33055637.0,
+2
+],
+[
+33056000.0,
+2
+],
+[
+33056117.0,
+2
+],
+[
+33056453.0,
+2
+],
+[
+33055907.0,
+1
+],
+[
+33055859.0,
+1
+],
+[
+33055783.0,
+1
+],
+[
+33055709.0,
+1
+]
+]
+},
+"A37": {
+"filled": 72,
+"notnull": 72,
+"min": 33055027.0,
+"max": 33059749.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33055639.0,
+2
+],
+[
+33056022.0,
+2
+],
+[
+33056119.0,
+2
+],
+[
+33056477.0,
+2
+],
+[
+33055927.0,
+1
+],
+[
+33055861.0,
+1
+],
+[
+33055811.0,
+1
+],
+[
+33055721.0,
+1
+]
+]
+},
+"A38": {
+"filled": 72,
+"notnull": 72,
+"min": 33055051.0,
+"max": 33059783.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33055697.0,
+2
+],
+[
+33056040.0,
+2
+],
+[
+33056123.0,
+2
+],
+[
+33056479.0,
+2
+],
+[
+33055931.0,
+1
+],
+[
+33055873.0,
+1
+],
+[
+33055823.0,
+1
+],
+[
+33055727.0,
+1
+]
+]
+},
+"A39": {
+"filled": 72,
+"notnull": 72,
+"min": 33055063.0,
+"max": 33059843.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33055699.0,
+2
+],
+[
+33056064.0,
+2
+],
+[
+33056131.0,
+2
+],
+[
+33056531.0,
+2
+],
+[
+33055937.0,
+1
+],
+[
+33055903.0,
+1
+],
+[
+33055843.0,
+1
+],
+[
+33055747.0,
+1
+]
+]
+},
+"A40": {
+"filled": 72,
+"notnull": 72,
+"min": 33055063.0,
+"max": 33059843.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 72,
+"sample_distinct": 68,
+"top": [
+[
+33055699.0,
+2
+],
+[
+33056064.0,
+2
+],
+[
+33056131.0,
+2
+],
+[
+33056531.0,
+2
+],
+[
+33055937.0,
+1
+],
+[
+33055903.0,
+1
+],
+[
+33055843.0,
+1
+],
+[
+33055747.0,
+1
+]
+]
+},
+"PAS": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 72,
+"sample_distinct": 0
+}
+}
+},
+"FILTREYETKI": {
+"rows": 32,
+"fill_basis": 32,
+"pk": "FiltreYetki_ID",
+"columns": {
+"FiltreYetki_ID": {
+"filled": 32,
+"notnull": 32,
+"min": 1,
+"max": 38,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 32
+},
+"Kullanici_FID": {
+"filled": 30,
+"notnull": 30,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 93.8,
+"sample_n": 32,
+"sample_distinct": 10
+},
+"TABLOADI": {
+"filled": 29,
+"type": "varchar",
+"filled_pct": 90.6,
+"sample_n": 32,
+"sample_distinct": 11,
+"top": [
+[
+"View_FATURA",
+7
+],
+[
+"View_BANKAKART",
+5
+],
+[
+"View_SIPARIS",
+4
+],
+[
+"KASAKART",
+3
+],
+[
+"View_CARIKART",
+2
+],
+[
+"View_SIPARISDT",
+2
+],
+[
+"View_KASAISLEM",
+2
+],
+[
+"View_STOKFISI",
+1
+]
+]
+},
+"FILTRE": {
+"filled": 15,
+"type": "varchar",
+"filled_pct": 46.9,
+"sample_n": 32,
+"sample_distinct": 11,
+"top": [
+[
+"(OzelKod_FID='42347')",
+3
+],
+[
+"(OzelKod_FID='42131')",
+2
+],
+[
+"(SUBESI='SANAL POS')",
+2
+],
+[
+"(DURUMU<>'Iptal Edildi' And DURUMU<>'Karşılandı' And DURUMU<…",
+1
+],
+[
+"(OzelKod_FID='42130')",
+1
+],
+[
+"(DURUMU='Bekliyor' Or DURUMU='Hazir')",
+1
+],
+[
+"(Sube_FID='3')",
+1
+],
+[
+"((SUBESI='' or SUBESI= NULL))",
+1
+]
+]
+},
+"TURU": {
+"filled": 30,
+"type": "varchar",
+"filled_pct": 93.8,
+"sample_n": 32,
+"sample_distinct": 2,
+"top": [
+[
+"Varsayilan",
+21
+],
+[
+"Yetki",
+9
+]
+]
+},
+"KAYITLIMITI": {
+"filled": 6,
+"notnull": 6,
+"min": 10,
+"max": 1000,
+"type": "int",
+"filled_pct": 18.8,
+"sample_n": 32,
+"sample_distinct": 3,
+"top": [
+[
+10,
+2
+],
+[
+1000,
+2
+],
+[
+200,
+2
+]
+]
+}
+}
+},
+"FIRMA": {
+"rows": 17,
+"fill_basis": 17,
+"pk": "Firma_ID",
+"columns": {
+"Firma_ID": {
+"filled": 17,
+"notnull": 17,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 17,
+"sample_distinct": 17
+},
+"LISTNO": {
+"filled": 17,
+"notnull": 17,
+"min": 1,
+"max": 100,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 17,
+"sample_distinct": 16,
+"top": [
+[
+99,
+2
+],
+[
+1,
+1
+],
+[
+87,
+1
+],
+[
+88,
+1
+],
+[
+89,
+1
+],
+[
+90,
+1
+],
+[
+16,
+1
+],
+[
+92,
+1
+]
+]
+},
+"VERGIDAIRESI": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"ERCİYES",
+9
+]
+]
+},
+"VERGINO": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"[10 haneli numara]",
+9
+]
+],
+"masked": true
+},
+"ADRESI": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"KÖ*** MA*** MU*** Şİ***",
+9
+]
+],
+"masked": true
+},
+"TELEFON1": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"[10 haneli numara]",
+9
+]
+],
+"masked": true
+},
+"TELEFON2": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"ARSIVDE": {
+"filled": 1,
+"notnull": 15,
+"type": "bit",
+"filled_pct": 5.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+1,
+1
+]
+]
+},
+"FIRMINDEXI": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"BASLAMATARIHI": {
+"filled": 9,
+"min": "2020-01-01T00:00:00",
+"max": "2026-01-01T00:00:00",
+"type": "datetime",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 7
+},
+"BITISTARIHI": {
+"filled": 9,
+"min": "2020-12-31T00:00:00",
+"max": "2026-12-31T00:00:00",
+"type": "datetime",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 7
+},
+"YEDEKZMN": {
+"filled": 16,
+"min": "2012-07-21T00:00:00",
+"max": "2026-04-21T00:00:00",
+"type": "datetime",
+"filled_pct": 94.1,
+"sample_n": 17,
+"sample_distinct": 16
+},
+"FIRMAUNVANI": {
+"filled": 16,
+"type": "varchar",
+"filled_pct": 94.1,
+"sample_n": 17,
+"sample_distinct": 16,
+"top": [
+[
+"Tİ*** Tİ*** 20***",
+8
+],
+[
+"TI*** TI*** 20***",
+3
+],
+[
+"Tİ*** Tİ*** --*** 20***",
+1
+],
+[
+"te***",
+1
+],
+[
+"BO*** Fİ***",
+1
+],
+[
+"Fİ*** 2***",
+1
+],
+[
+"TI*** TI*** BE*** MA***",
+1
+]
+],
+"masked": true
+},
+"ISFTPUPLOAD": {
+"filled": 17,
+"notnull": 17,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 17,
+"sample_distinct": 1,
+"masked": true
+},
+"TICARETUNVANI": {
+"filled": 15,
+"type": "varchar",
+"filled_pct": 88.2,
+"sample_n": 17,
+"sample_distinct": 3,
+"top": [
+[
+"RA*** MO*** ÇO*** GE***",
+9
+],
+[
+"TI*** TI*** BE*** MA***",
+5
+],
+[
+"Fİ*** 2***",
+1
+]
+],
+"masked": true
+},
+"IL": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"KAYSERİ",
+9
+]
+]
+},
+"ILCE": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 23.5,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"MELİKGAZİ",
+4
+]
+]
+},
+"MAIL": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"WEB": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"POSTAKODU": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"FAXNO": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"ISEKSTREUPLOAD": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"ISSIPARISUPLOAD": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"eTicaretSitesi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"HostName": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 5.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"masked": true
+},
+"UserName": {
+"filled": 17,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 17,
+"sample_distinct": 1,
+"masked": true
+},
+"DatabaseName": {
+"filled": 17,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 17,
+"sample_distinct": 1,
+"masked": true
+},
+"BelgeKlasoru": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"MERSISNO": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"TICARETSICILNO": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"EFaturaUsername": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 2,
+"masked": true
+},
+"EFaturaKullan": {
+"filled": 9,
+"notnull": 17,
+"type": "bit",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+1,
+9
+]
+]
+},
+"GonderimTuru": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"EFaturaCanli",
+9
+]
+]
+},
+"EArsivGonderimEmailAdresi": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 2,
+"top": [
+[
+"ur***",
+5
+],
+[
+"[10 haneli numara]",
+4
+]
+],
+"masked": true
+},
+"EArsivSMTP": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 35.3,
+"sample_n": 17,
+"sample_distinct": 2,
+"masked": true
+},
+"SahisFirmaAd": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"SahisFirmaSoyad": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"eFaturaCariBakiyesiGonder": {
+"filled": 0,
+"notnull": 17,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"eDefterMukellefi": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"EFaturaSerisi": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 2,
+"top": [
+[
+"TTF",
+5
+],
+[
+"ISF",
+4
+]
+]
+},
+"EArsivSerisi": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 2,
+"top": [
+[
+"TTE",
+5
+],
+[
+"ISE",
+4
+]
+]
+},
+"SunucuYedek": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"SunucuYedekZamani": {
+"filled": 0,
+"min": null,
+"max": null,
+"type": "datetime",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"EFaturaMailGP": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 35.3,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"ur***",
+6
+]
+],
+"masked": true
+},
+"EIrsaliyeMailGP": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 35.3,
+"sample_n": 17,
+"sample_distinct": 1,
+"top": [
+[
+"ur***",
+6
+]
+],
+"masked": true
+},
+"EIrsaliyeSerisi": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 52.9,
+"sample_n": 17,
+"sample_distinct": 2,
+"top": [
+[
+"TTI",
+5
+],
+[
+"ISI",
+4
+]
+]
+},
+"EntegratorAdi": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 29.4,
+"sample_n": 17,
+"sample_distinct": 2,
+"top": [
+[
+"uyumsoft",
+4
+],
+[
+"hizlibilisim",
+1
+]
+]
+},
+"BelgeAktarmaYetkisi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"SonIslemTarihi": {
+"filled": 0,
+"min": null,
+"max": null,
+"type": "datetime",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"AktifFirma": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+},
+"Secim": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 17,
+"sample_distinct": 0
+}
+}
+},
+"FIRMAYETKISI": {
+"rows": 167,
+"fill_basis": 167,
+"pk": "FirmaYetkisi_ID",
+"columns": {
+"FirmaYetkisi_ID": {
+"filled": 167,
+"notnull": 167,
+"min": 1,
+"max": 167,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 167,
+"sample_distinct": 167
+},
+"Kullanici_FID": {
+"filled": 167,
+"notnull": 167,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 167,
+"sample_distinct": 13
+},
+"Firma_FID": {
+"filled": 167,
+"notnull": 167,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 167,
+"sample_distinct": 17
+},
+"Yetkisi": {
+"filled": 73,
+"notnull": 167,
+"type": "bit",
+"filled_pct": 43.7,
+"sample_n": 167,
+"sample_distinct": 1,
+"top": [
+[
+1,
+73
+]
+]
+}
+}
+},
+"FORMBOYUTU": {
+"rows": 37,
+"fill_basis": 37,
+"pk": "FormBoyutu_ID",
+"columns": {
+"FormBoyutu_ID": {
+"filled": 37,
+"notnull": 37,
+"min": 1,
+"max": 37,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 37,
+"sample_distinct": 37
+},
+"Kullanici_FID": {
+"filled": 37,
+"notnull": 37,
+"min": 1,
+"max": 11,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 37,
+"sample_distinct": 7
+},
+"FormAdi": {
+"filled": 37,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 37,
+"sample_distinct": 6,
+"top": [
+[
+"Listeler",
+16
+],
+[
+"Frmfatura",
+6
+],
+[
+"FrmStokFisi",
+5
+],
+[
+"Deposayimfrm",
+5
+],
+[
+"Frmsiparis",
+4
+],
+[
+"FrmIrsaliye",
+1
+]
+]
+},
+"Tipi": {
+"filled": 10,
+"type": "varchar",
+"filled_pct": 27.0,
+"sample_n": 37,
+"sample_distinct": 3,
+"top": [
+[
+"Stok_Kartlari",
+6
+],
+[
+"Cari_Kartlar",
+2
+],
+[
+"Cek_ve_Senetler",
+2
+]
+]
+},
+"Genislik": {
+"filled": 37,
+"notnull": 37,
+"min": 665,
+"max": 1936,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 37,
+"sample_distinct": 21,
+"top": [
+[
+1296,
+7
+],
+[
+1376,
+4
+],
+[
+672,
+4
+],
+[
+874,
+2
+],
+[
+1563,
+2
+],
+[
+980,
+2
+],
+[
+1394,
+2
+],
+[
+1017,
+1
+]
+]
+},
+"Yukseklik": {
+"filled": 27,
+"notnull": 27,
+"min": 514,
+"max": 1056,
+"type": "int",
+"filled_pct": 73.0,
+"sample_n": 37,
+"sample_distinct": 22,
+"top": [
+[
+784,
+4
+],
+[
+744,
+2
+],
+[
+1000,
+2
+],
+[
+652,
+1
+],
+[
+671,
+1
+],
+[
+832,
+1
+],
+[
+858,
+1
+],
+[
+572,
+1
+]
+]
+}
+}
+},
+"GELIRTABLOSU": {
+"rows": 53,
+"fill_basis": 53,
+"pk": "GelirTablosu_ID",
+"columns": {
+"GelirTablosu_ID": {
+"filled": 53,
+"notnull": 53,
+"min": 1,
+"max": 53,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 53,
+"sample_distinct": 53
+},
+"HesapKodu": {
+"filled": 40,
+"type": "varchar",
+"filled_pct": 75.5,
+"sample_n": 53,
+"sample_distinct": 40,
+"top": [
+[
+"692",
+1
+],
+[
+"691",
+1
+],
+[
+"690",
+1
+],
+[
+"689",
+1
+],
+[
+"681",
+1
+],
+[
+"680",
+1
+],
+[
+"679",
+1
+],
+[
+"671",
+1
+]
+]
+},
+"HesapAdi": {
+"filled": 53,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 53,
+"sample_distinct": 53,
+"top": [
+[
+"3-*** Ge***",
+2
+],
+[
+"DÖ*** NE*** KÂ*** VE***",
+1
+],
+[
+"K-*** KÂ*** VE*** VE***",
+1
+],
+[
+"DÖ*** KÂ*** VE*** ZA***",
+1
+],
+[
+"3-*** Ol*** Dı*** Gi***",
+1
+],
+[
+"2-*** Dö*** Gi*** ve***",
+1
+],
+[
+"1-*** Kı*** Gi*** ve***",
+1
+],
+[
+"J-*** DI*** Gİ*** VE***",
+1
+]
+],
+"masked": true
+},
+"BagliHesaplar": {
+"filled": 53,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 53,
+"sample_distinct": 48,
+"top": [
+[
+"'600','601','602'",
+4
+],
+[
+"'600','601','602','640','641','642','643','644','645','646',…",
+3
+],
+[
+"'691'",
+1
+],
+[
+"'689'",
+1
+],
+[
+"'681'",
+1
+],
+[
+"'680'",
+1
+],
+[
+"'680','681','689'",
+1
+],
+[
+"'679'",
+1
+]
+]
+},
+"FarkHesaplar": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 11.3,
+"sample_n": 53,
+"sample_distinct": 4,
+"top": [
+[
+"'610','611','612','620','621','622','623','630','631','632',…",
+3
+],
+[
+"'610','611','612','620','621','622','623','630','631','632'",
+1
+],
+[
+"'610','611','612','620','621','622','623'",
+1
+],
+[
+"'610','611','612'",
+1
+]
+]
+},
+"OncekiDonem": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 53,
+"sample_distinct": 0
+},
+"CariDonem": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 53,
+"sample_distinct": 0
+}
+}
+},
+"GRIDBOY": {
+"rows": 69,
+"fill_basis": 69,
+"pk": "GridBoy_ID",
+"columns": {
+"GridBoy_ID": {
+"filled": 69,
+"notnull": 69,
+"min": 1,
+"max": 69,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 69,
+"sample_distinct": 69
+},
+"Kullanici_FID": {
+"filled": 69,
+"notnull": 69,
+"min": 1,
+"max": 11,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 69,
+"sample_distinct": 10
+},
+"SplitterHeight": {
+"filled": 69,
+"notnull": 69,
+"min": 122,
+"max": 534,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 69,
+"sample_distinct": 43,
+"top": [
+[
+385,
+6
+],
+[
+350,
+5
+],
+[
+489,
+4
+],
+[
+285,
+3
+],
+[
+433,
+3
+],
+[
+524,
+3
+],
+[
+490,
+3
+],
+[
+349,
+2
+]
+]
+},
+"ModulAdi": {
+"filled": 69,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 69,
+"sample_distinct": 12,
+"top": [
+[
+"Menu_CariKartlar",
+10
+],
+[
+"Menu_Faturalar",
+10
+],
+[
+"Menu_StokIslemleri",
+9
+],
+[
+"Menu_Kasalar",
+8
+],
+[
+"Menu_Bankalar",
+7
+],
+[
+"Menu_Siparisler",
+7
+],
+[
+"Menu_Bugun",
+6
+],
+[
+"Menu_CekSenetler",
+6
+]
+]
+}
+}
+},
+"GRIDSEC": {
+"rows": 2,
+"fill_basis": 2,
+"pk": "GridSec_ID",
+"columns": {
+"GridSec_ID": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 2,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2
+},
+"IZGARA": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"COL": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"ROW": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"IND": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"Renk1": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 2,
+"sample_distinct": 0
+},
+"Renk2": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 2,
+"sample_distinct": 0
+},
+"SatirYuksekligi": {
+"filled": 1,
+"notnull": 1,
+"min": 20,
+"max": 20,
+"type": "int",
+"filled_pct": 50.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+20,
+1
+]
+]
+},
+"YaziTipi": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 50.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+"Arial",
+1
+]
+]
+},
+"YaziBoyutu": {
+"filled": 1,
+"notnull": 1,
+"min": 10,
+"max": 10,
+"type": "int",
+"filled_pct": 50.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+10,
+1
+]
+]
+}
+}
+},
+"G_ODEME": {
+"rows": 2,
+"fill_basis": 2,
+"pk": "ID",
+"columns": {
+"ID": {
+"filled": 2,
+"notnull": 2,
+"min": 7,
+"max": 8,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2
+},
+"ISLEMTURU": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2,
+"top": [
+[
+"Pos Tahsilat",
+1
+],
+[
+"Tahsilat",
+1
+]
+]
+},
+"ISLEMTARIHI": {
+"filled": 2,
+"min": "2009-12-24T00:00:00",
+"max": "2009-12-24T00:00:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1
+},
+"KASIYER": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 2,
+"sample_distinct": 0
+},
+"TUTARI": {
+"filled": 2,
+"notnull": 2,
+"min": 265.0,
+"max": 385.5,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2,
+"top": [
+[
+385.5,
+1
+],
+[
+265.0,
+1
+]
+]
+},
+"ONAY": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 2,
+"sample_distinct": 0
+},
+"SAAT": {
+"filled": 2,
+"min": "1900-01-01T13:13:00",
+"max": "1900-01-01T13:13:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1
+}
+}
+},
+"G_SATIS": {
+"rows": 3,
+"fill_basis": 3,
+"pk": "ID",
+"columns": {
+"ID": {
+"filled": 3,
+"notnull": 3,
+"min": 13,
+"max": 15,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3
+},
+"ISLEMTARIHI": {
+"filled": 3,
+"min": "2009-12-24T00:00:00",
+"max": "2009-12-24T00:00:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 1
+},
+"BARKOD": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+"[13 hane]",
+2
+],
+[
+"[7 hane]",
+1
+]
+]
+},
+"STOKADI": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+"Delphi",
+1
+],
+[
+"C Sharp",
+1
+],
+[
+"Elma",
+1
+]
+]
+},
+"MIKTAR": {
+"filled": 3,
+"notnull": 3,
+"min": 4.51,
+"max": 25.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+25.0,
+1
+],
+[
+13.0,
+1
+],
+[
+4.51,
+1
+]
+]
+},
+"FIYAT": {
+"filled": 3,
+"notnull": 3,
+"min": 5.99334811529933,
+"max": 22.1,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+22.1,
+1
+],
+[
+16.1538461538462,
+1
+],
+[
+5.99334811529933,
+1
+]
+]
+},
+"TUTARI": {
+"filled": 3,
+"notnull": 3,
+"min": 27.03,
+"max": 552.5,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+552.5,
+1
+],
+[
+210.0,
+1
+],
+[
+27.03,
+1
+]
+]
+},
+"BIRIMI": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 2,
+"top": [
+[
+"Adet",
+2
+],
+[
+"Kg",
+1
+]
+]
+},
+"SAAT": {
+"filled": 3,
+"min": "1900-01-01T13:12:00",
+"max": "1900-01-01T13:12:00",
+"type": "datetime",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 1
+},
+"ONAY": {
+"filled": 0,
+"notnull": 3,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 3,
+"sample_distinct": 0
+},
+"PLASIYER": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 3,
+"sample_distinct": 0
+},
+"FISNO": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 3,
+"sample_distinct": 0
+},
+"I_MIKTAR": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 3,
+"sample_distinct": 0
+}
+}
+},
+"HESAPPLANISABLON": {
+"rows": 308,
+"fill_basis": 308,
+"pk": "HesapPlani_ID",
+"columns": {
+"HesapPlani_ID": {
+"filled": 308,
+"notnull": 308,
+"min": 1,
+"max": 308,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 308,
+"sample_distinct": 308
+},
+"HESAPKODU": {
+"filled": 308,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 308,
+"sample_distinct": 308,
+"top": [
+[
+"931",
+1
+],
+[
+"930",
+1
+],
+[
+"921",
+1
+],
+[
+"920",
+1
+],
+[
+"913",
+1
+],
+[
+"912",
+1
+],
+[
+"911",
+1
+],
+[
+"910",
+1
+]
+]
+},
+"HESAPADI": {
+"filled": 308,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 308,
+"sample_distinct": 262,
+"top": [
+[
+"YI*** YA*** İN*** VE***",
+9
+],
+[
+"(Y*** YA*** İN*** VE***",
+9
+],
+[
+"AR*** VE*** GE*** Gİ***",
+5
+],
+[
+"PA*** SA*** VE*** DA***",
+4
+],
+[
+"Dİ*** İL*** MA*** VE***",
+4
+],
+[
+"Bİ*** AM*** (-***",
+3
+],
+[
+"VE*** AV***",
+3
+],
+[
+"Dİ*** MA*** DU*** VA***",
+3
+]
+],
+"masked": true
+},
+"ACIKLAMA": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"OZELKOD": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"BORC": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"ALACAK": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"BAKIYE": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"BORCBAKIYE": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"ALACAKBAKIYE": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"SEVIYE": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+},
+"TABLODURUMU": {
+"filled": 308,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 308,
+"sample_distinct": 2,
+"top": [
+[
+"A",
+251
+],
+[
+"B",
+57
+]
+]
+},
+"TABLOTUTARI": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 308,
+"sample_distinct": 0
+}
+}
+},
+"ISLEMKODU": {
+"rows": 200,
+"fill_basis": 200,
+"pk": "IslemKodu",
+"columns": {
+"IslemKodu": {
+"filled": 200,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 200,
+"sample_distinct": 200
+},
+"ReferansAdi": {
+"filled": 200,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 200,
+"sample_distinct": 198,
+"top": [
+[
+"IptalEdildi",
+2
+],
+[
+"Tamamlandi",
+2
+],
+[
+"Kdv_Dahil",
+1
+],
+[
+"Kdv_Haric",
+1
+],
+[
+"Suruyor",
+1
+],
+[
+"Duraklatildi",
+1
+],
+[
+"OnayBekliyor",
+1
+],
+[
+"Planlaniyor",
+1
+]
+]
+},
+"Aciklama": {
+"filled": 200,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 200,
+"sample_distinct": 181,
+"top": [
+[
+"Tamamlandı",
+3
+],
+[
+"Senet Ödeme",
+3
+],
+[
+"Çek Ödeme",
+3
+],
+[
+"Açılış Kartı",
+3
+],
+[
+"Onay Bekliyor",
+2
+],
+[
+"Iptal Edildi",
+2
+],
+[
+"Bekliyor",
+2
+],
+[
+"Tahsil Fişi",
+2
+]
+]
+},
+"GorunenAciklama_1": {
+"filled": 200,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 200,
+"sample_distinct": 183,
+"top": [
+[
+"Tamamlandı",
+3
+],
+[
+"Senet Ödeme",
+3
+],
+[
+"Çek Ödeme",
+3
+],
+[
+"Açılış Kartı",
+3
+],
+[
+"Onay Bekliyor",
+2
+],
+[
+"Iptal Edildi",
+2
+],
+[
+"Bekliyor",
+2
+],
+[
+"Tahsil Fişi",
+2
+]
+]
+},
+"GorunenAciklama_2": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 200,
+"sample_distinct": 0
+},
+"Grubu": {
+"filled": 188,
+"type": "varchar",
+"filled_pct": 94.0,
+"sample_n": 200,
+"sample_distinct": 20,
+"top": [
+[
+"CekSenet",
+45
+],
+[
+"KasaIslemi",
+26
+],
+[
+"BankaIslemi",
+18
+],
+[
+"SiparisDurumu",
+13
+],
+[
+"Fatura",
+10
+],
+[
+"Banka",
+9
+],
+[
+"CariFisleri",
+8
+],
+[
+"Irsaliye",
+7
+]
+]
+},
+"BelgeSerisi": {
+"filled": 123,
+"notnull": 154,
+"type": "bit",
+"filled_pct": 61.5,
+"sample_n": 200,
+"sample_distinct": 1,
+"top": [
+[
+1,
+123
+]
+]
+},
+"Secim": {
+"filled": 163,
+"notnull": 163,
+"type": "bit",
+"filled_pct": 81.5,
+"sample_n": 200,
+"sample_distinct": 1,
+"top": [
+[
+1,
+163
+]
+]
+},
+"Muhasebe": {
+"filled": 75,
+"notnull": 78,
+"type": "bit",
+"filled_pct": 37.5,
+"sample_n": 200,
+"sample_distinct": 1,
+"top": [
+[
+1,
+75
+]
+]
+},
+"Ingilizce": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 200,
+"sample_distinct": 0
+},
+"Kurtce": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 200,
+"sample_distinct": 0
+},
+"Hollandaca": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 200,
+"sample_distinct": 0
+}
+}
+},
+"Ih_EsyaGonderimSekli": {
+"rows": 10,
+"fill_basis": 10,
+"pk": "Ih_EsyaGonderimSekli_ID",
+"columns": {
+"Ih_EsyaGonderimSekli_ID": {
+"filled": 10,
+"notnull": 10,
+"min": 1,
+"max": 10,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 10,
+"sample_distinct": 10
+},
+"Code": {
+"filled": 9,
+"notnull": 10,
+"min": 0,
+"max": 9,
+"type": "int",
+"filled_pct": 90.0,
+"sample_n": 10,
+"sample_distinct": 9,
+"top": [
+[
+9,
+1
+],
+[
+8,
+1
+],
+[
+7,
+1
+],
+[
+6,
+1
+],
+[
+5,
+1
+],
+[
+4,
+1
+],
+[
+3,
+1
+],
+[
+2,
+1
+]
+]
+},
+"Acikalama": {
+"filled": 10,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 10,
+"sample_distinct": 10,
+"top": [
+[
+"Taşıma Modu Uygun Değil",
+1
+],
+[
+"İç Su Taşımacılığı",
+1
+],
+[
+"Sabit Nakliye",
+1
+],
+[
+"Birden Çok Taşımacılık",
+1
+],
+[
+"E-Posta",
+1
+],
+[
+"Hava Taşımacılığı",
+1
+],
+[
+"Karayolu Taşımacılığı",
+1
+],
+[
+"Demiryolu Taşımacılığı",
+1
+]
+]
+}
+}
+},
+"Ih_KapKodu": {
+"rows": 378,
+"fill_basis": 378,
+"pk": "Ih_KapKodu_ID",
+"columns": {
+"Ih_KapKodu_ID": {
+"filled": 378,
+"notnull": 378,
+"min": 1,
+"max": 378,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 378,
+"sample_distinct": 378
+},
+"KapKodu": {
+"filled": 378,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 378,
+"sample_distinct": 377,
+"top": [
+[
+"PB",
+2
+],
+[
+"AD",
+1
+],
+[
+"MW",
+1
+],
+[
+"PR",
+1
+],
+[
+"MR",
+1
+],
+[
+"AC",
+1
+],
+[
+"AB",
+1
+],
+[
+"SV",
+1
+]
+]
+},
+"KapAdi": {
+"filled": 378,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 378,
+"sample_distinct": 361,
+"top": [
+[
+"Orta boy büyüklükte konteyner, sıkıştırılmış liflerden yapıl…",
+3
+],
+[
+"Büyük fıçı",
+3
+],
+[
+"Teneke kutu",
+2
+],
+[
+"Sandık",
+2
+],
+[
+"Parça",
+2
+],
+[
+"Paket",
+2
+],
+[
+"Orta boy büyüklükte konteyner, örme plastik, kaplamalı ve as…",
+2
+],
+[
+"Kasa, tahta",
+2
+]
+]
+}
+}
+},
+"Ih_OdemeKanali": {
+"rows": 16,
+"fill_basis": 16,
+"pk": "Ih_OdemeKanali_ID",
+"columns": {
+"Ih_OdemeKanali_ID": {
+"filled": 16,
+"notnull": 16,
+"min": 1,
+"max": 16,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 16,
+"sample_distinct": 16
+},
+"OdemeKanaliKodu": {
+"filled": 16,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 16,
+"sample_distinct": 16,
+"top": [
+[
+"ZZZ",
+1
+],
+[
+"15",
+1
+],
+[
+"14",
+1
+],
+[
+"13",
+1
+],
+[
+"12",
+1
+],
+[
+"11",
+1
+],
+[
+"10",
+1
+],
+[
+"9",
+1
+]
+]
+},
+"Aciklama": {
+"filled": 16,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 16,
+"sample_distinct": 16,
+"top": [
+[
+"Karşılıklı Olarak Beli",
+1
+],
+[
+"Ulusal Para Transferi",
+1
+],
+[
+"Uluslararası Para Transferi",
+1
+],
+[
+"Özel Kurye",
+1
+],
+[
+"Kurye",
+1
+],
+[
+"Taahhütlü Posta",
+1
+],
+[
+"Taahhütlü Hava Yolu ile Posta",
+1
+],
+[
+"Bankada Elle",
+1
+]
+]
+}
+}
+},
+"Ih_OdemeSekli": {
+"rows": 7,
+"fill_basis": 7,
+"pk": "OdemeKodu",
+"columns": {
+"OdemeKodu": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7
+},
+"Aciklama": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7,
+"top": [
+[
+"Diğer",
+1
+],
+[
+"Kredi Kartı/Banka Kartı",
+1
+],
+[
+"Eft/Havale",
+1
+],
+[
+"Banka Çeki",
+1
+],
+[
+"Çek",
+1
+],
+[
+"Nakit",
+1
+],
+[
+"Ödeme Tipi Muhtelif",
+1
+]
+]
+}
+}
+},
+"Ih_TeslimSarti": {
+"rows": 13,
+"fill_basis": 13,
+"pk": "Code",
+"columns": {
+"Code": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13
+},
+"Aciklama": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13,
+"top": [
+[
+"Gemide Masrafsız",
+1
+],
+[
+"Taşıyıcıya Masrafsız",
+1
+],
+[
+"Gemi Doğrultusunda Masrafsız",
+1
+],
+[
+"İş Yerinde Teslim",
+1
+],
+[
+"Gemide Teslim",
+1
+],
+[
+"Rıhtımda Teslim",
+1
+],
+[
+"Gümrük Resmi Ödenmiş Olarak Teslim",
+1
+],
+[
+"Belirlenen noktada teslim",
+1
+]
+]
+}
+}
+},
+"Ih_UlkeKodu": {
+"rows": 257,
+"fill_basis": 257,
+"pk": null,
+"columns": {
+"Ih_UlkeKodu_ID": {
+"filled": 257,
+"notnull": 257,
+"min": 1.0,
+"max": 257.0,
+"type": "float",
+"filled_pct": 100.0,
+"sample_n": 257,
+"sample_distinct": 257
+},
+"Ulke": {
+"filled": 257,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 257,
+"sample_distinct": 257,
+"top": [
+[
+"A.B.D.",
+1
+],
+[
+"AFGANİSTAN",
+1
+],
+[
+"ALMANYA",
+1
+],
+[
+"AMERİKA KÜÇÜK OUT. ADALARI",
+1
+],
+[
+"AMERİKAN SAMOA",
+1
+],
+[
+"AMERİKAN VİRGİN ADALARI",
+1
+],
+[
+"ANDORRA",
+1
+],
+[
+"ANGOLA",
+1
+]
+]
+},
+"No": {
+"filled": 237,
+"notnull": 237,
+"min": 1.0,
+"max": 894.0,
+"type": "float",
+"filled_pct": 92.2,
+"sample_n": 257,
+"sample_distinct": 237,
+"top": [
+[
+400.0,
+1
+],
+[
+660.0,
+1
+],
+[
+4.0,
+1
+],
+[
+832.0,
+1
+],
+[
+830.0,
+1
+],
+[
+457.0,
+1
+],
+[
+43.0,
+1
+],
+[
+330.0,
+1
+]
+]
+},
+"Kod": {
+"filled": 252,
+"type": "varchar",
+"filled_pct": 98.1,
+"sample_n": 257,
+"sample_distinct": 252,
+"top": [
+[
+"US",
+1
+],
+[
+"AF",
+1
+],
+[
+"DE",
+1
+],
+[
+"UM",
+1
+],
+[
+"AS",
+1
+],
+[
+"AD",
+1
+],
+[
+"AO",
+1
+],
+[
+"AI",
+1
+]
+]
+},
+"Country": {
+"filled": 257,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 257,
+"sample_distinct": 257,
+"top": [
+[
+"UNITED STATES",
+1
+],
+[
+"AFGHANISTAN",
+1
+],
+[
+"GERMANY",
+1
+],
+[
+"US MINOR OUTLYING ISLANDS",
+1
+],
+[
+"AMERICAN SAMOA",
+1
+],
+[
+"AMERICAN VIGIN ISLANDS",
+1
+],
+[
+"ANDORRA",
+1
+],
+[
+"ANGOLA",
+1
+]
+]
+}
+}
+},
+"KDVTANIM": {
+"rows": 8,
+"fill_basis": 8,
+"pk": "SIRA",
+"columns": {
+"SIRA": {
+"filled": 8,
+"notnull": 8,
+"min": 1,
+"max": 8,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 8,
+"sample_distinct": 8
+},
+"KDV": {
+"filled": 8,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 8,
+"sample_distinct": 8,
+"top": [
+[
+"40",
+1
+],
+[
+"35",
+1
+],
+[
+"30",
+1
+],
+[
+"25",
+1
+],
+[
+"18",
+1
+],
+[
+"08",
+1
+],
+[
+"01",
+1
+],
+[
+"00",
+1
+]
+]
+},
+"ACIKLAMA": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 12.5,
+"sample_n": 8,
+"sample_distinct": 1,
+"top": [
+[
+"Kdv siz",
+1
+]
+]
+}
+}
+},
+"KISMIISTISNAKODU": {
+"rows": 40,
+"fill_basis": 40,
+"pk": "KismiIstisnaKodu_ID",
+"columns": {
+"KismiIstisnaKodu_ID": {
+"filled": 40,
+"notnull": 40,
+"min": 1,
+"max": 43,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 40,
+"sample_distinct": 40
+},
+"Kodu": {
+"filled": 40,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 40,
+"sample_distinct": 40,
+"top": [
+[
+"242",
+1
+],
+[
+"241",
+1
+],
+[
+"250",
+1
+],
+[
+"240",
+1
+],
+[
+"239",
+1
+],
+[
+"238",
+1
+],
+[
+"237",
+1
+],
+[
+"236",
+1
+]
+]
+},
+"Adi": {
+"filled": 40,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 40,
+"sample_distinct": 40,
+"top": [
+[
+"KD*** 17*** md*** Gü***",
+1
+],
+[
+"Tü*** Ga*** Bo*** Ha***",
+1
+],
+[
+"Di***",
+1
+],
+[
+"17*** Pa*** Ve*** Fa***",
+1
+],
+[
+"17*** Ta*** Fi*** Ki***",
+1
+],
+[
+"17*** Va*** Va*** Ki***",
+1
+],
+[
+"17*** 53*** Sa*** Ka***",
+1
+],
+[
+"19*** Us*** Gö*** Yü***",
+1
+]
+],
+"masked": true
+}
+}
+},
+"KOSULLUBICIM": {
+"rows": 24,
+"fill_basis": 24,
+"pk": "KosulluBicim_ID",
+"columns": {
+"KosulluBicim_ID": {
+"filled": 24,
+"notnull": 24,
+"min": 1,
+"max": 29,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 24,
+"sample_distinct": 24
+},
+"LISTEADI": {
+"filled": 24,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 24,
+"sample_distinct": 23,
+"top": [
+[
+"CEKKART",
+2
+],
+[
+"STOKKART",
+1
+],
+[
+"BANKAKART",
+1
+],
+[
+"MUHFISI",
+1
+],
+[
+"IRSALIYE",
+1
+],
+[
+"KASAKART",
+1
+],
+[
+"CARIKART",
+1
+],
+[
+"PRFATURA",
+1
+]
+]
+},
+"AKTIF": {
+"filled": 10,
+"notnull": 18,
+"type": "bit",
+"filled_pct": 41.7,
+"sample_n": 24,
+"sample_distinct": 1,
+"top": [
+[
+1,
+10
+]
+]
+},
+"ALAN1": {
+"filled": 17,
+"type": "varchar",
+"filled_pct": 70.8,
+"sample_n": 24,
+"sample_distinct": 14,
+"top": [
+[
+"ISLEMTIPI",
+3
+],
+[
+"DURUMKODU",
+2
+],
+[
+"MEVCUT",
+1
+],
+[
+"BankaKart_ID",
+1
+],
+[
+"FISTURU",
+1
+],
+[
+"ISLEMKODU",
+1
+],
+[
+"PARABIRIMI",
+1
+],
+[
+"TLBAKIYEBORC",
+1
+]
+]
+},
+"ALAN2": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 8.3,
+"sample_n": 24,
+"sample_distinct": 2,
+"top": [
+[
+"KDV",
+1
+],
+[
+"SEVIYE",
+1
+]
+]
+},
+"ALAN3": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"ESIT1": {
+"filled": 17,
+"type": "varchar",
+"filled_pct": 70.8,
+"sample_n": 24,
+"sample_distinct": 7,
+"top": [
+[
+"esit",
+6
+],
+[
+"eşit",
+4
+],
+[
+"buyuk",
+3
+],
+[
+"esit_degil",
+1
+],
+[
+"ile_baslar",
+1
+],
+[
+"küçük",
+1
+],
+[
+"büyük",
+1
+]
+]
+},
+"ESIT2": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 8.3,
+"sample_n": 24,
+"sample_distinct": 1,
+"top": [
+[
+"eşit",
+2
+]
+]
+},
+"ESIT3": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"EDER1": {
+"filled": 16,
+"type": "varchar",
+"filled_pct": 66.7,
+"sample_n": 24,
+"sample_distinct": 14,
+"top": [
+[
+"Portfoyde",
+2
+],
+[
+"0",
+2
+],
+[
+"50",
+1
+],
+[
+"4",
+1
+],
+[
+"MH_AcilisFisi",
+1
+],
+[
+"IR_Alis",
+1
+],
+[
+"TL",
+1
+],
+[
+"1500",
+1
+]
+]
+},
+"EDER2": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 8.3,
+"sample_n": 24,
+"sample_distinct": 1,
+"top": [
+[
+"1",
+2
+]
+]
+},
+"EDER3": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"RENK1": {
+"filled": 15,
+"notnull": 15,
+"min": 255.0,
+"max": 16776960.0,
+"type": "float",
+"filled_pct": 62.5,
+"sample_n": 24,
+"sample_distinct": 11,
+"top": [
+[
+255.0,
+3
+],
+[
+8421504.0,
+2
+],
+[
+33023.0,
+2
+],
+[
+65280.0,
+1
+],
+[
+12615935.0,
+1
+],
+[
+32896.0,
+1
+],
+[
+32768.0,
+1
+],
+[
+16776960.0,
+1
+]
+]
+},
+"RENK2": {
+"filled": 2,
+"notnull": 5,
+"min": 0.0,
+"max": 16711680.0,
+"type": "float",
+"filled_pct": 8.3,
+"sample_n": 24,
+"sample_distinct": 2,
+"top": [
+[
+10485760.0,
+1
+],
+[
+16711680.0,
+1
+]
+]
+},
+"RENK3": {
+"filled": 0,
+"notnull": 3,
+"min": 0.0,
+"max": 0.0,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"ALAN4": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"ALAN5": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"ESIT4": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"ESIT5": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"EDER4": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"EDER5": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"RENK4": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"RENK5": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "float",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+},
+"GRIDADI": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 24,
+"sample_distinct": 0
+}
+}
+},
+"KULLANICI": {
+"rows": 13,
+"fill_basis": 13,
+"pk": "Kullanici_ID",
+"columns": {
+"Kullanici_ID": {
+"filled": 13,
+"notnull": 13,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13
+},
+"KULLANICI": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13,
+"top": [
+[
+"Sa***",
+2
+],
+[
+"YA***",
+1
+],
+[
+"fi***",
+1
+],
+[
+"ya***",
+1
+],
+[
+"3***",
+1
+],
+[
+"KA***",
+1
+],
+[
+"ti***",
+1
+]
+],
+"masked": true
+},
+"Depolar_FID": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"KASANO": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"OZELLESTIR": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 15.4,
+"sample_n": 13,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"MALIYETGIZLE": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"FIYATDEGISTIRME": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"SMSGONDER": {
+"filled": 0,
+"notnull": 1,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"DEMO": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"OZELKARTLAR": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"ESKIKAYIT": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"ADISOYADI": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 69.2,
+"sample_n": 13,
+"sample_distinct": 9,
+"top": [
+[
+"Me***",
+2
+],
+[
+"YA***",
+1
+],
+[
+"fi***",
+1
+],
+[
+"Ya***",
+1
+],
+[
+"3***",
+1
+],
+[
+"2***",
+1
+],
+[
+"ve***",
+1
+],
+[
+"VE***",
+1
+]
+],
+"masked": true
+},
+"RAPORLAR": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"RAPORDEGISTIR": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"CARIKODU": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"ONAYLAMA": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 15.4,
+"sample_n": 13,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"OZELKODEKLER": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"OZELKOD": {
+"filled": 0,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"TEMAADI": {
+"filled": 8,
+"type": "varchar",
+"filled_pct": 61.5,
+"sample_n": 13,
+"sample_distinct": 4,
+"top": [
+[
+"Caramel",
+4
+],
+[
+"Office2010Blue",
+2
+],
+[
+"MoneyTwins",
+1
+],
+[
+"Office2007Green",
+1
+]
+]
+},
+"DilNo": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "int",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+},
+"Dil_FID": {
+"filled": 6,
+"notnull": 6,
+"min": 1,
+"max": 1,
+"type": "int",
+"filled_pct": 46.2,
+"sample_n": 13,
+"sample_distinct": 1
+}
+}
+},
+"KULLANICIVARSAYILAN": {
+"rows": 99,
+"fill_basis": 99,
+"pk": null,
+"columns": {
+"Kullanici_FID": {
+"filled": 93,
+"notnull": 99,
+"min": 0,
+"max": 13,
+"type": "int",
+"filled_pct": 93.9,
+"sample_n": 99,
+"sample_distinct": 13
+},
+"Kasa_FID": {
+"filled": 65,
+"notnull": 65,
+"min": -1,
+"max": 4,
+"type": "int",
+"filled_pct": 65.7,
+"sample_n": 99,
+"sample_distinct": 5
+},
+"Depolar_FID": {
+"filled": 65,
+"notnull": 65,
+"min": -1,
+"max": 2,
+"type": "int",
+"filled_pct": 65.7,
+"sample_n": 99,
+"sample_distinct": 3
+},
+"KullaniciYazicisi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"Plasiyer_FID": {
+"filled": 36,
+"notnull": 36,
+"min": -1,
+"max": 15,
+"type": "int",
+"filled_pct": 36.4,
+"sample_n": 99,
+"sample_distinct": 3
+},
+"Firma_FID": {
+"filled": 99,
+"notnull": 99,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 99,
+"sample_distinct": 14
+},
+"Sube_FID": {
+"filled": 35,
+"notnull": 35,
+"min": 1,
+"max": 12,
+"type": "int",
+"filled_pct": 35.4,
+"sample_n": 99,
+"sample_distinct": 4
+},
+"PerakendeCariKart_FID": {
+"filled": 55,
+"notnull": 55,
+"min": -1,
+"max": 749926,
+"type": "int",
+"filled_pct": 55.6,
+"sample_n": 99,
+"sample_distinct": 3
+},
+"FaturaYazdirma": {
+"filled": 10,
+"notnull": 45,
+"type": "bit",
+"filled_pct": 10.1,
+"sample_n": 99,
+"sample_distinct": 1,
+"top": [
+[
+1,
+10
+]
+]
+},
+"YazarKasaAdi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"KasaFisiYazdirma": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"YazarKasaBagli": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"TeraziPortNo": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "smallint",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"MaxIndirimOrani": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"MaxIndirimTutari": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "decimal",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"FirmayaTema": {
+"filled": 0,
+"notnull": 0,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"FirmaTemaRengi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"eFaturaSerisi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"eArsivSerisi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+},
+"eIrsaliyeSerisi": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 99,
+"sample_distinct": 0
+}
+}
+},
+"KULLANICIYETKI": {
+"rows": 78767,
+"fill_basis": 78767,
+"pk": "KullaniciYetki_ID",
+"columns": {
+"KullaniciYetki_ID": {
+"filled": 78767,
+"notnull": 78767,
+"min": 1,
+"max": 85706,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 5000
+},
+"YetkiSirasi": {
+"filled": 78767,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 730,
+"top": [
+[
+"99.02.02.08",
+10
+],
+[
+"96.13.07",
+10
+],
+[
+"96.13.06",
+10
+],
+[
+"96.13.05",
+10
+],
+[
+"96.13.04",
+10
+],
+[
+"96.13.03",
+10
+],
+[
+"96.13.02",
+10
+],
+[
+"96.13.01",
+10
+]
+]
+},
+"YetkiKodu": {
+"filled": 78731,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 726,
+"top": [
+[
+"Siparis Iptal",
+16
+],
+[
+"StokFiyatIsleme",
+12
+],
+[
+"KurGirebilir",
+11
+],
+[
+"KurCekebilir",
+11
+],
+[
+"Satır Taşı",
+10
+],
+[
+"Parça Bağımsız Üretim Satır Silme",
+10
+],
+[
+"Parça Bağımsız Üretim Onay Kaldırma",
+10
+],
+[
+"Parça Bağımsız Üretim Onay",
+10
+]
+]
+},
+"YetkiGrubu": {
+"filled": 74856,
+"type": "varchar",
+"filled_pct": 95.0,
+"sample_n": 5000,
+"sample_distinct": 136,
+"top": [
+[
+"08.02.10.01",
+154
+],
+[
+"99.02.01",
+121
+],
+[
+"07",
+108
+],
+[
+"06",
+97
+],
+[
+"96",
+94
+],
+[
+"07.01",
+72
+],
+[
+"96.13",
+70
+],
+[
+"99.02.02",
+67
+]
+]
+},
+"Kullanici_FID": {
+"filled": 78767,
+"notnull": 78767,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 10
+},
+"KullaniciGrubu_FID": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "int",
+"filled_pct": 0.0,
+"sample_n": 5000,
+"sample_distinct": 0
+},
+"Firma_FID": {
+"filled": 78767,
+"notnull": 78767,
+"min": 1,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 5000,
+"sample_distinct": 1
+},
+"Yetki": {
+"filled": 70003,
+"notnull": 78767,
+"type": "bit",
+"filled_pct": 88.9,
+"sample_n": 5000,
+"sample_distinct": 1,
+"top": [
+[
+1,
+4383
+]
+]
+}
+}
+},
+"KULLANICIZAMANI": {
+"rows": 3,
+"fill_basis": 3,
+"pk": null,
+"columns": {
+"ClientName": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"masked": true
+},
+"BaslamaZamani": {
+"filled": 2,
+"min": "2019-05-23T10:24:27",
+"max": "2019-05-23T10:24:30",
+"type": "datetime",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 2
+},
+"BitisZamani": {
+"filled": 2,
+"min": "2019-05-23T10:25:27",
+"max": "2019-05-23T10:25:30",
+"type": "datetime",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 2
+},
+"CalismaSuresi": {
+"filled": 2,
+"notnull": 2,
+"min": 0.0007,
+"max": 0.0007,
+"type": "decimal",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 1,
+"top": [
+[
+0.0007,
+2
+]
+]
+},
+"UserName": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 2,
+"masked": true
+}
+}
+},
+"KULLANICIZAMANI2": {
+"rows": 13,
+"fill_basis": 13,
+"pk": null,
+"columns": {
+"ClientName": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 13,
+"sample_distinct": 13,
+"masked": true
+},
+"BaslamaZamani": {
+"filled": 12,
+"min": "2014-12-30T21:49:43",
+"max": "2018-01-01T11:48:08",
+"type": "datetime",
+"filled_pct": 92.3,
+"sample_n": 13,
+"sample_distinct": 12
+},
+"BitisZamani": {
+"filled": 12,
+"min": "2015-07-16T11:36:02",
+"max": "2019-12-01T10:51:57",
+"type": "datetime",
+"filled_pct": 92.3,
+"sample_n": 13,
+"sample_distinct": 12
+},
+"CalismaSuresi": {
+"filled": 12,
+"notnull": 12,
+"min": 0.0001,
+"max": 1393.8021,
+"type": "decimal",
+"filled_pct": 92.3,
+"sample_n": 13,
+"sample_distinct": 12,
+"top": [
+[
+732.0718,
+1
+],
+[
+695.392,
+1
+],
+[
+1172.8811,
+1
+],
+[
+119.9021,
+1
+],
+[
+1393.8021,
+1
+],
+[
+525.3805,
+1
+],
+[
+0.0161,
+1
+],
+[
+0.0077,
+1
+]
+]
+},
+"UserName": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 13,
+"sample_distinct": 0
+}
+}
+},
+"MESAJBOX": {
+"rows": 822,
+"fill_basis": 822,
+"pk": "ReferansAdi",
+"columns": {
+"ReferansAdi": {
+"filled": 822,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 822,
+"sample_distinct": 822
+},
+"Turkce": {
+"filled": 638,
+"type": "varchar",
+"filled_pct": 77.6,
+"sample_n": 822,
+"sample_distinct": 637,
+"top": [
+[
+"Cikis ve Giris Deposu Farklı Olmamalıdır.",
+2
+],
+[
+"Yeni tarih oluşturulamadı.",
+1
+],
+[
+"Yeni fiyatlar yazıldı.",
+1
+],
+[
+"Yeni firma için veritabanı güncelleme başlatılacak.",
+1
+],
+[
+"Yeni Durum Seçilmeli..",
+1
+],
+[
+"Yeni aşama için üretim emirleri listelenmelidir.",
+1
+],
+[
+"Yedekleme işlemi tamamlandı.",
+1
+],
+[
+"Yazdırma yetkiniz yok",
+1
+]
+]
+},
+"Ingilizce": {
+"filled": 20,
+"type": "varchar",
+"filled_pct": 2.4,
+"sample_n": 822,
+"sample_distinct": 20,
+"top": [
+[
+"Eft card not found",
+1
+],
+[
+"Selected lot size is not equal to the amount used in product…",
+1
+],
+[
+"Date not entered",
+1
+],
+[
+"Card can not be saved without entering team product prices t…",
+1
+],
+[
+"Serial number not entered",
+1
+],
+[
+"Not corresponding lines available number and shares no numbe…",
+1
+],
+[
+"You do not have the authority to approve",
+1
+],
+[
+"Product code not entered",
+1
+]
+]
+},
+"Kurtce": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 1.6,
+"sample_n": 822,
+"sample_distinct": 13,
+"top": [
+[
+"Karta Virman'ê nehat dîtin",
+1
+],
+[
+"Dîrok neketiye",
+1
+],
+[
+"Rêze no neketiye",
+1
+],
+[
+"Rayeya we ya pesendkirinê nîne",
+1
+],
+[
+"Koda çêkiriyê neketiye",
+1
+],
+[
+"Rayeya we ya kart lêzêdekirinê nîne",
+1
+],
+[
+"Kura kirariyê divê têkevê",
+1
+],
+[
+"Hinarname no neketiye",
+1
+]
+]
+},
+"Hollandaca": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 0.7,
+"sample_n": 822,
+"sample_distinct": 6,
+"top": [
+[
+"In de productie gebruikte bedrag en geselecteerde bedrag is …",
+1
+],
+[
+"Zonder de product groep type in te voeren kan niet opgeslage…",
+1
+],
+[
+"Gebruikersnaam of wachtwoord is onjuist",
+1
+],
+[
+"Voorrad input-output moet verschillende zijn",
+1
+],
+[
+"Bij de eenheidsprijs definities E-facturatie-definitie eenhe…",
+1
+],
+[
+"Document zal worden opgeslagen vóór de overdracht",
+1
+]
+]
+}
+}
+},
+"MRKZKURU": {
+"rows": 12,
+"fill_basis": 12,
+"pk": "MrkzKuru_ID",
+"columns": {
+"MrkzKuru_ID": {
+"filled": 12,
+"notnull": 12,
+"min": 1,
+"max": 12,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12
+},
+"SIMGE": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 16.7,
+"sample_n": 12,
+"sample_distinct": 2,
+"top": [
+[
+"€",
+1
+],
+[
+"$",
+1
+]
+]
+},
+"AD": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12,
+"top": [
+[
+"JAPON YENİ",
+1
+],
+[
+"SUUDİ ARABİSTAN RİYALİ",
+1
+],
+[
+"NORVEÇ KRONU",
+1
+],
+[
+"KUVEYT DİNARI",
+1
+],
+[
+"KANADA DOLARI",
+1
+],
+[
+"İSVEÇ KRONU",
+1
+],
+[
+"İSVİÇRE FRANGI",
+1
+],
+[
+"İNGİLİZ STERLİNİ",
+1
+]
+]
+},
+"DOVIZALIS": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12,
+"top": [
+[
+"2.0656",
+1
+],
+[
+"0.47672",
+1
+],
+[
+"0.31839",
+1
+],
+[
+"6.2781",
+1
+],
+[
+"1.7919",
+1
+],
+[
+"0.27219",
+1
+],
+[
+"1.9430",
+1
+],
+[
+"2.8708",
+1
+]
+]
+},
+"DOVIZSATIS": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 12,
+"sample_distinct": 12,
+"top": [
+[
+"2.0793",
+1
+],
+[
+"0.47758",
+1
+],
+[
+"0.32054",
+1
+],
+[
+"6.3608",
+1
+],
+[
+"1.8000",
+1
+],
+[
+"0.27502",
+1
+],
+[
+"1.9555",
+1
+],
+[
+"2.8858",
+1
+]
+]
+}
+}
+},
+"MUHBAGGRUBU": {
+"rows": 96,
+"fill_basis": 96,
+"pk": "BaglantiSirasi",
+"columns": {
+"BaglantiSirasi": {
+"filled": 96,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 96,
+"sample_distinct": 96
+},
+"BaglantiKodu": {
+"filled": 96,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 96,
+"sample_distinct": 95,
+"top": [
+[
+"KesilenCekler",
+2
+],
+[
+"BagKur",
+1
+],
+[
+"Borsa",
+1
+],
+[
+"SSDF",
+1
+],
+[
+"Stopaj",
+1
+],
+[
+"Mustahsil",
+1
+],
+[
+"IhracKayitliKDV",
+1
+],
+[
+"KdvTevkifatiOdeme",
+1
+]
+]
+},
+"BaglantiGrubu": {
+"filled": 87,
+"type": "varchar",
+"filled_pct": 90.6,
+"sample_n": 96,
+"sample_distinct": 9,
+"top": [
+[
+"03",
+18
+],
+[
+"02",
+17
+],
+[
+"07",
+13
+],
+[
+"01",
+10
+],
+[
+"06",
+8
+],
+[
+"05",
+8
+],
+[
+"04",
+5
+],
+[
+"08",
+4
+]
+]
+},
+"DisplayKodu": {
+"filled": 0,
+"type": "varbinary",
+"filled_pct": 0.0
+}
+}
+},
+"MUHSABLON": {
+"rows": 33,
+"fill_basis": 33,
+"pk": "MuhSablon_ID",
+"columns": {
+"MuhSablon_ID": {
+"filled": 33,
+"notnull": 33,
+"min": 1,
+"max": 33,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 33,
+"sample_distinct": 33
+},
+"KARTADI": {
+"filled": 33,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 33,
+"sample_distinct": 2,
+"top": [
+[
+"Stok",
+17
+],
+[
+"Banka",
+16
+]
+]
+},
+"HESAPADI": {
+"filled": 33,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 33,
+"sample_distinct": 33,
+"top": [
+[
+"Sa***",
+8
+],
+[
+"Al***",
+5
+],
+[
+"Ge***",
+3
+],
+[
+"Fi***",
+2
+],
+[
+"Kr***",
+2
+],
+[
+"Te***",
+2
+],
+[
+"Ta***",
+2
+],
+[
+"Do***",
+1
+]
+],
+"masked": true
+},
+"INDEKSI": {
+"filled": 33,
+"notnull": 33,
+"min": 1,
+"max": 18,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 33,
+"sample_distinct": 18,
+"top": [
+[
+8,
+3
+],
+[
+16,
+2
+],
+[
+15,
+2
+],
+[
+14,
+2
+],
+[
+13,
+2
+],
+[
+11,
+2
+],
+[
+10,
+2
+],
+[
+9,
+2
+]
+]
+}
+}
+},
+"OTVISTISNAKODU": {
+"rows": 9,
+"fill_basis": 9,
+"pk": "OTVIstisnaKodu_ID",
+"columns": {
+"OTVIstisnaKodu_ID": {
+"filled": 9,
+"notnull": 9,
+"min": 1,
+"max": 9,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 9,
+"sample_distinct": 9
+},
+"Kodu": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 9,
+"sample_distinct": 9,
+"top": [
+[
+"151",
+1
+],
+[
+"108",
+1
+],
+[
+"107",
+1
+],
+[
+"106",
+1
+],
+[
+"105",
+1
+],
+[
+"104",
+1
+],
+[
+"103",
+1
+],
+[
+"102",
+1
+]
+]
+},
+"Adi": {
+"filled": 9,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 9,
+"sample_distinct": 9,
+"top": [
+[
+"Di*** İs***",
+2
+],
+[
+"ÖT*** İs*** Ol*** Di***",
+1
+],
+[
+"Ge*** 5.*** Ma*** Ka***",
+1
+],
+[
+"7/*** Ma*** Ka*** Ya***",
+1
+],
+[
+"Ul*** An*** Do*** İs***",
+1
+],
+[
+"Pe*** Ar*** Fa*** Bu***",
+1
+],
+[
+"As*** Am*** İs***",
+1
+],
+[
+"İh*** İs***",
+1
+]
+],
+"masked": true
+}
+}
+},
+"OZELMATRAHKODU": {
+"rows": 11,
+"fill_basis": 11,
+"pk": "OzelMatrahKodu_ID",
+"columns": {
+"OzelMatrahKodu_ID": {
+"filled": 11,
+"notnull": 11,
+"min": 1,
+"max": 11,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 11,
+"sample_distinct": 11
+},
+"Kodu": {
+"filled": 11,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 11,
+"sample_distinct": 11,
+"top": [
+[
+"811",
+1
+],
+[
+"810",
+1
+],
+[
+"809",
+1
+],
+[
+"808",
+1
+],
+[
+"807",
+1
+],
+[
+"806",
+1
+],
+[
+"805",
+1
+],
+[
+"804",
+1
+]
+]
+},
+"Adi": {
+"filled": 11,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 11,
+"sample_distinct": 11,
+"top": [
+[
+"Tü*** Şo*** ve*** Ot***",
+1
+],
+[
+"Te*** ka*** ve*** je***",
+1
+],
+[
+"Be*** ta*** ya*** şe***",
+1
+],
+[
+"Kü*** gü*** ve*** gü***",
+1
+],
+[
+"Ga*** de*** ve*** be***",
+1
+],
+[
+"Tü*** ma*** ve*** ba***",
+1
+],
+[
+"Al*** ma*** ve*** al***",
+1
+],
+[
+"Gü*** de*** ve*** mü***",
+1
+]
+],
+"masked": true
+}
+}
+},
+"RAPORLAR": {
+"rows": 7,
+"fill_basis": 7,
+"pk": "Raporlar_ID",
+"columns": {
+"Raporlar_ID": {
+"filled": 7,
+"notnull": 7,
+"min": 41,
+"max": 1046,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7
+},
+"SIRA": {
+"filled": 7,
+"notnull": 7,
+"min": 1,
+"max": 6,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 5,
+"top": [
+[
+2,
+2
+],
+[
+1,
+2
+],
+[
+6,
+1
+],
+[
+4,
+1
+],
+[
+3,
+1
+]
+]
+},
+"RAPORADI": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 7,
+"top": [
+[
+"STOGA BAĞLI OLMAYAN BARKODLARI SİL",
+1
+],
+[
+"ÇİFTLEMİŞ BARKODLAR",
+1
+],
+[
+"BU YIL HARAKET GÖRMEYEN MEVCUDU 0 VE KÜÇÜK OLANLAR",
+1
+],
+[
+"BU YIL HARAKET GÖRMEYENLER",
+1
+],
+[
+"İŞİ BİTEN CARİ GÜNCELLE",
+1
+],
+[
+"HB FİYAT LİSTESİ",
+1
+],
+[
+"AYLIK FATURA DÖKÜMÜ",
+1
+]
+]
+},
+"RAPORA": {
+"filled": 7,
+"type": "text",
+"filled_pct": 100.0
+},
+"RAPORB": {
+"filled": 0,
+"type": "text",
+"filled_pct": 0.0
+},
+"ACIKLAMA": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 14.3,
+"sample_n": 7,
+"sample_distinct": 1,
+"top": [
+[
+"STOGA BAĞLI OLMAYAN BARKODLARI SİL",
+1
+]
+]
+},
+"GRUBU": {
+"filled": 7,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 7,
+"sample_distinct": 3,
+"top": [
+[
+"STOKKART",
+5
+],
+[
+"CARİ GÜNCELLE",
+1
+],
+[
+"FATURA",
+1
+]
+]
+}
+}
+},
+"RAPORMENU": {
+"rows": 150,
+"fill_basis": 150,
+"pk": "Rapormenu_ID",
+"columns": {
+"Rapormenu_ID": {
+"filled": 150,
+"notnull": 150,
+"min": 1,
+"max": 160,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 150,
+"sample_distinct": 150
+},
+"Grubu": {
+"filled": 150,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 150,
+"sample_distinct": 14,
+"top": [
+[
+"Stok",
+41
+],
+[
+"Cari",
+40
+],
+[
+"Muhasebe",
+18
+],
+[
+"Diger",
+14
+],
+[
+"Fatura",
+11
+],
+[
+"DigerKartlar",
+5
+],
+[
+"Taksit",
+4
+],
+[
+"Irsaliye",
+4
+]
+]
+},
+"RaporAdi": {
+"filled": 144,
+"type": "varchar",
+"filled_pct": 96.0,
+"sample_n": 150,
+"sample_distinct": 139,
+"top": [
+[
+"Özet İşlemler",
+2
+],
+[
+"Aylara Göre Özet Döküm Farkı",
+2
+],
+[
+"Zarar Edilen Satışlar",
+2
+],
+[
+"Plasiyer İşlemleri Cari Plasiyerine Göre",
+2
+],
+[
+"Plasiyer İşlemleri Hesap Haraketlerine Göre",
+2
+],
+[
+"Tarih Kar - Zarar",
+1
+],
+[
+"Silinen Belgeler Detaylı",
+1
+],
+[
+"Özet Kar Zarar",
+1
+]
+]
+},
+"DosyaAdi": {
+"filled": 150,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 150,
+"sample_distinct": 149,
+"top": [
+[
+"ZararEdilenSatislar.fr3",
+2
+],
+[
+"ÖzetIslemler.fr3",
+1
+],
+[
+"TarihKarVeZarar.fr3",
+1
+],
+[
+"Silinen_Belgeler_Detaylı.fr3",
+1
+],
+[
+"Ozet_Kar.fr3",
+1
+],
+[
+"OzetISlemler_Ozel.fr3",
+1
+],
+[
+"OzetISlemler_Ozel (1).fr3",
+1
+],
+[
+"KullaniciTakip.fr3",
+1
+]
+]
+},
+"AnaGrup": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 150,
+"sample_distinct": 0
+},
+"DosyaYolu": {
+"filled": 0,
+"type": "varchar",
+"filled_pct": 0.0,
+"sample_n": 150,
+"sample_distinct": 0
+}
+}
+},
+"RPRDEGISKENI": {
+"rows": 22,
+"fill_basis": 22,
+"pk": "RprDegiskeni_ID",
+"columns": {
+"RprDegiskeni_ID": {
+"filled": 22,
+"notnull": 22,
+"min": 5,
+"max": 36,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 22
+},
+"Raporlar_FID": {
+"filled": 22,
+"notnull": 22,
+"min": 4,
+"max": 28,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 11
+},
+"DEGISKENNO": {
+"filled": 22,
+"notnull": 22,
+"min": 1,
+"max": 3,
+"type": "smallint",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 3,
+"top": [
+[
+1,
+11
+],
+[
+2,
+10
+],
+[
+3,
+1
+]
+]
+},
+"DEGISKENTANIMI": {
+"filled": 22,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 12,
+"top": [
+[
+"İlk Tarih",
+5
+],
+[
+"Son Tarih",
+3
+],
+[
+"İkinci Tarih",
+3
+],
+[
+"Son Tarihi Giriniz",
+2
+],
+[
+"İlk Tarihi Giriniz",
+2
+],
+[
+"İlk Tarihi",
+1
+],
+[
+"Cari Özel Kodunu giriniz ...",
+1
+],
+[
+"İkinci Tarihi Giriniz...",
+1
+]
+]
+},
+"TIPI": {
+"filled": 22,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 22,
+"sample_distinct": 2,
+"top": [
+[
+"Tarih",
+20
+],
+[
+"Metin",
+2
+]
+]
+},
+"HAZIRDEGER": {
+"filled": 12,
+"type": "varchar",
+"filled_pct": 54.5,
+"sample_n": 22,
+"sample_distinct": 3,
+"top": [
+[
+"=Bugün",
+9
+],
+[
+"01.01.2006",
+2
+],
+[
+"01.01.2005",
+1
+]
+]
+},
+"LISTNO": {
+"filled": 0,
+"notnull": 0,
+"min": null,
+"max": null,
+"type": "int",
+"filled_pct": 0.0,
+"sample_n": 22,
+"sample_distinct": 0
+}
+}
+},
+"RTBASLIK": {
+"rows": 1736,
+"fill_basis": 1736,
+"pk": "RTBaslik_ID",
+"columns": {
+"RTBaslik_ID": {
+"filled": 1736,
+"notnull": 1736,
+"min": 1,
+"max": 1736,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 1736
+},
+"FormAdi": {
+"filled": 1736,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 71,
+"top": [
+[
+"Data",
+516
+],
+[
+"Stokkrt",
+117
+],
+[
+"Frmfatura",
+82
+],
+[
+"Frmsec",
+66
+],
+[
+"Cari",
+55
+],
+[
+"FrmIrsaliye",
+52
+],
+[
+"Sutunbicim",
+40
+],
+[
+"Animsatfrm",
+35
+]
+]
+},
+"ComponentAdi": {
+"filled": 1736,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 811,
+"top": [
+[
+"Label1",
+57
+],
+[
+"Label2",
+54
+],
+[
+"Label3",
+48
+],
+[
+"Label4",
+36
+],
+[
+"Label6",
+32
+],
+[
+"Label5",
+30
+],
+[
+"Label7",
+27
+],
+[
+"Label8",
+27
+]
+]
+},
+"ComponentTipi": {
+"filled": 1736,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 12,
+"top": [
+[
+"TLabel",
+610
+],
+[
+"TMenuItem",
+419
+],
+[
+"TdxBarButton",
+337
+],
+[
+"TAction",
+104
+],
+[
+"TcxButton",
+93
+],
+[
+"TToolButton",
+49
+],
+[
+"TDBCheckBox",
+42
+],
+[
+"TGroupBox",
+35
+]
+]
+},
+"ReferansAdi": {
+"filled": 1736,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 936,
+"top": [
+[
+"-",
+65
+],
+[
+"Vazgeç",
+41
+],
+[
+"Sil",
+26
+],
+[
+"Yeni",
+25
+],
+[
+"Kaydet",
+25
+],
+[
+"Yeni Ekle",
+21
+],
+[
+"New Button",
+21
+],
+[
+"Tamam",
+17
+]
+]
+},
+"Turkce": {
+"filled": 1736,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1736,
+"sample_distinct": 936,
+"top": [
+[
+"-",
+65
+],
+[
+"Vazgeç",
+41
+],
+[
+"Sil",
+26
+],
+[
+"Yeni",
+25
+],
+[
+"Kaydet",
+25
+],
+[
+"Yeni Ekle",
+21
+],
+[
+"New Button",
+21
+],
+[
+"Tamam",
+17
+]
+]
+},
+"Ingilizce": {
+"filled": 1542,
+"type": "varchar",
+"filled_pct": 88.8,
+"sample_n": 1736,
+"sample_distinct": 774,
+"top": [
+[
+"-",
+65
+],
+[
+"Cancel",
+45
+],
+[
+"Delete",
+26
+],
+[
+"Save",
+26
+],
+[
+"New",
+25
+],
+[
+"New Button",
+21
+],
+[
+"Add New",
+19
+],
+[
+"Explanation",
+15
+]
+]
+},
+"Almanca": {
+"filled": 14,
+"type": "varchar",
+"filled_pct": 0.8,
+"sample_n": 1736,
+"sample_distinct": 14,
+"top": [
+[
+"1",
+1
+],
+[
+"2",
+1
+],
+[
+"3",
+1
+],
+[
+"0",
+1
+],
+[
+"6",
+1
+],
+[
+"5",
+1
+],
+[
+"4",
+1
+],
+[
+"7",
+1
+]
+]
+},
+"Hollandaca": {
+"filled": 1701,
+"type": "varchar",
+"filled_pct": 98.0,
+"sample_n": 1736,
+"sample_distinct": 859,
+"top": [
+[
+"-",
+65
+],
+[
+"Annuleren",
+47
+],
+[
+"Opslaan",
+27
+],
+[
+"Wissen",
+26
+],
+[
+"Nieuw",
+25
+],
+[
+"Voeg nieuwe",
+21
+],
+[
+"New Button",
+21
+],
+[
+"Okay",
+17
+]
+]
+},
+"Kurtce": {
+"filled": 1066,
+"type": "varchar",
+"filled_pct": 61.4,
+"sample_n": 1736,
+"sample_distinct": 535,
+"top": [
+[
+"Tê Bore",
+31
+],
+[
+"Xêz Bike",
+20
+],
+[
+"Nû",
+19
+],
+[
+"Nû Lê Zêde Bike",
+18
+],
+[
+"Ravek",
+17
+],
+[
+"Qeyd Bike",
+17
+],
+[
+"Koda Taybet",
+12
+],
+[
+"-",
+12
+]
+]
+}
+}
+},
+"RTLGRUP": {
+"rows": 1,
+"fill_basis": 1,
+"pk": "RtlGrup_ID",
+"columns": {
+"RtlGrup_ID": {
+"filled": 1,
+"notnull": 1,
+"min": 1,
+"max": 1,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1
+},
+"GrupAdi": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1,
+"top": [
+[
+"GENEL",
+1
+]
+]
+},
+"SatirSayisi": {
+"filled": 1,
+"notnull": 1,
+"min": 8,
+"max": 8,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1,
+"top": [
+[
+8,
+1
+]
+]
+},
+"SutunSayisi": {
+"filled": 1,
+"notnull": 1,
+"min": 2,
+"max": 2,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1,
+"top": [
+[
+2,
+1
+]
+]
+},
+"Kullan": {
+"filled": 1,
+"notnull": 1,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1,
+"top": [
+[
+1,
+1
+]
+]
+}
+}
+},
+"SUBEYETKI": {
+"rows": 849,
+"fill_basis": 849,
+"pk": "SubeYetki_ID",
+"columns": {
+"SubeYetki_ID": {
+"filled": 849,
+"notnull": 849,
+"min": 1,
+"max": 849,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 849,
+"sample_distinct": 849
+},
+"Firma_FID": {
+"filled": 849,
+"notnull": 849,
+"min": 5,
+"max": 21,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 849,
+"sample_distinct": 13
+},
+"Kullanici_FID": {
+"filled": 849,
+"notnull": 849,
+"min": 1,
+"max": 13,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 849,
+"sample_distinct": 13
+},
+"Sube_FID": {
+"filled": 849,
+"notnull": 849,
+"min": 1,
+"max": 17,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 849,
+"sample_distinct": 17
+},
+"Yetkisi": {
+"filled": 720,
+"notnull": 720,
+"type": "bit",
+"filled_pct": 84.8,
+"sample_n": 849,
+"sample_distinct": 1,
+"top": [
+[
+1,
+720
+]
+]
+}
+}
+},
+"SUZPLAN": {
+"rows": 44,
+"fill_basis": 44,
+"pk": "SuzPlan_ID",
+"columns": {
+"SuzPlan_ID": {
+"filled": 44,
+"notnull": 44,
+"min": 1,
+"max": 66,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 44
+},
+"GRUBU": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 6.8,
+"sample_n": 44,
+"sample_distinct": 2,
+"top": [
+[
+"Müşteri Çekleri",
+2
+],
+[
+"&Faturalar",
+1
+]
+]
+},
+"ACIKLAMA": {
+"filled": 44,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 44,
+"top": [
+[
+"EFATURA YOLLANAMAMIŞ FATURALAR",
+1
+],
+[
+"SATIŞ İPTAL OLMAYAN MAĞAZA",
+1
+],
+[
+"SATIŞLAR İPTAL OLMAYAN - İNTERNET",
+1
+],
+[
+"ALIŞ İADE İPTAL OLMAYANLAR",
+1
+],
+[
+"SATIŞ İADE İPTAL OLMAYANLAR",
+1
+],
+[
+"ALIŞ FATURASI İPTAL OLMAYANLAR",
+1
+],
+[
+"SATIŞ FATURALARI İPTAL OLMAYANLAR",
+1
+],
+[
+"TRD SİPARİŞLER",
+1
+]
+]
+},
+"S1": {
+"filled": 44,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 20,
+"top": [
+[
+"ISLEMTIPI",
+7
+],
+[
+"OZELKOD",
+6
+],
+[
+"CARITURU",
+5
+],
+[
+"BAKIYEALACAK",
+2
+],
+[
+"DURUMU",
+2
+],
+[
+"DRM",
+2
+],
+[
+"HESAPKODU",
+2
+],
+[
+"MEVCUT",
+2
+]
+]
+},
+"S2": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 29.5,
+"sample_n": 44,
+"sample_distinct": 7,
+"top": [
+[
+"Iptal",
+6
+],
+[
+"DURUMU",
+2
+],
+[
+"MEVCUT",
+1
+],
+[
+"WebteYayinla",
+1
+],
+[
+"BAKIYEBORC",
+1
+],
+[
+"NETBORC",
+1
+],
+[
+"TARIH",
+1
+]
+]
+},
+"S3": {
+"filled": 6,
+"type": "varchar",
+"filled_pct": 13.6,
+"sample_n": 44,
+"sample_distinct": 3,
+"top": [
+[
+"TARIH",
+3
+],
+[
+"SATICI",
+2
+],
+[
+"WebteYayinla",
+1
+]
+]
+},
+"S4": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 4.5,
+"sample_n": 44,
+"sample_distinct": 1,
+"top": [
+[
+"TARIH",
+2
+]
+]
+},
+"ESIT1": {
+"filled": 44,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 6,
+"top": [
+[
+"eşit",
+34
+],
+[
+"büyük",
+3
+],
+[
+"eşit değil",
+2
+],
+[
+"ile başlar",
+2
+],
+[
+"küçük",
+2
+],
+[
+"içerir",
+1
+]
+]
+},
+"ESIT2": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 29.5,
+"sample_n": 44,
+"sample_distinct": 4,
+"top": [
+[
+"eşit değil",
+7
+],
+[
+"eşit",
+3
+],
+[
+"büyük",
+2
+],
+[
+"büyük eşit",
+1
+]
+]
+},
+"ESIT3": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 11.4,
+"sample_n": 44,
+"sample_distinct": 4,
+"top": [
+[
+"büyük eşit",
+2
+],
+[
+"eşit değil",
+1
+],
+[
+"eşit",
+1
+],
+[
+"küçük eşit",
+1
+]
+]
+},
+"ESIT4": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 4.5,
+"sample_n": 44,
+"sample_distinct": 1,
+"top": [
+[
+"küçük eşit",
+2
+]
+]
+},
+"EDIT1": {
+"filled": 42,
+"type": "varchar",
+"filled_pct": 95.5,
+"sample_n": 44,
+"sample_distinct": 35,
+"top": [
+[
+"Satış Faturası",
+4
+],
+[
+"0",
+3
+],
+[
+"1",
+2
+],
+[
+"Masraf",
+2
+],
+[
+"OTF",
+1
+],
+[
+"Alış İade Faturası",
+1
+],
+[
+"Satış İade Faturası",
+1
+],
+[
+"Alış Faturası",
+1
+]
+]
+},
+"EDIT2": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 29.5,
+"sample_n": 44,
+"sample_distinct": 7,
+"top": [
+[
+"+",
+6
+],
+[
+"0",
+2
+],
+[
+"True",
+1
+],
+[
+"100",
+1
+],
+[
+"01.01.2006",
+1
+],
+[
+"Portföyde",
+1
+],
+[
+"eşit",
+1
+]
+]
+},
+"EDIT3": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 11.4,
+"sample_n": 44,
+"sample_distinct": 4,
+"top": [
+[
+"JOKER",
+2
+],
+[
+"31.01.2006",
+1
+],
+[
+"01.02.2006",
+1
+],
+[
+"büyük eşit",
+1
+]
+]
+},
+"EDIT4": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 4.5,
+"sample_n": 44,
+"sample_distinct": 2,
+"top": [
+[
+"28.02.2006",
+1
+],
+[
+"küçük eşit",
+1
+]
+]
+},
+"VE1": {
+"filled": 13,
+"type": "varchar",
+"filled_pct": 29.5,
+"sample_n": 44,
+"sample_distinct": 2,
+"top": [
+[
+"ve",
+11
+],
+[
+"veya",
+2
+]
+]
+},
+"VE2": {
+"filled": 5,
+"type": "varchar",
+"filled_pct": 11.4,
+"sample_n": 44,
+"sample_distinct": 1,
+"top": [
+[
+"ve",
+5
+]
+]
+},
+"VE3": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 4.5,
+"sample_n": 44,
+"sample_distinct": 1,
+"top": [
+[
+"ve",
+2
+]
+]
+},
+"GRUP": {
+"filled": 41,
+"type": "varchar",
+"filled_pct": 93.2,
+"sample_n": 44,
+"sample_distinct": 11,
+"top": [
+[
+"Siparişler",
+9
+],
+[
+"Cari Kartlar",
+9
+],
+[
+"Faturalar",
+7
+],
+[
+"Stok İşlemleri",
+5
+],
+[
+"&Faturalar",
+3
+],
+[
+"Irsaliyeler",
+2
+],
+[
+"Kasalar",
+2
+],
+[
+"Bankalar",
+1
+]
+]
+},
+"PLANNO": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 3,
+"type": "smallint",
+"filled_pct": 4.5,
+"sample_n": 44,
+"sample_distinct": 2,
+"top": [
+[
+3,
+1
+],
+[
+1,
+1
+]
+]
+}
+}
+},
+"TAMISTISNAKODU": {
+"rows": 44,
+"fill_basis": 44,
+"pk": "TamIstisnaKodu_ID",
+"columns": {
+"TamIstisnaKodu_ID": {
+"filled": 44,
+"notnull": 44,
+"min": 1,
+"max": 44,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 44
+},
+"Kodu": {
+"filled": 44,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 44,
+"sample_distinct": 44,
+"top": [
+[
+"339",
+1
+],
+[
+"338",
+1
+],
+[
+"337",
+1
+],
+[
+"336",
+1
+],
+[
+"335",
+1
+],
+[
+"334",
+1
+],
+[
+"333",
+1
+],
+[
+"332",
+1
+]
+]
+},
+"Adi": {
+"filled": 43,
+"type": "varchar",
+"filled_pct": 97.7,
+"sample_n": 44,
+"sample_distinct": 42,
+"top": [
+[
+"KD*** 13*** md*** Ka***",
+2
+],
+[
+"13*** Gı*** Ta*** ve***",
+2
+],
+[
+"İm*** Sa*** il*** Tu***",
+1
+],
+[
+"İm*** Ma*** İh***",
+1
+],
+[
+"Tü*** Ak*** Ga*** Bo***",
+1
+],
+[
+"Ge*** 40*** UE*** Mü***",
+1
+],
+[
+"KD*** 13*** Ba*** Ki***",
+1
+],
+[
+"KD*** Ge*** 39*** Md***",
+1
+]
+],
+"masked": true
+}
+}
+},
+"TEMARENGI": {
+"rows": 3,
+"fill_basis": 3,
+"pk": "TemaRengi_ID",
+"columns": {
+"TemaRengi_ID": {
+"filled": 3,
+"notnull": 3,
+"min": 1,
+"max": 3,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3
+},
+"TEMAKODU": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 3,
+"top": [
+[
+"Edit",
+1
+],
+[
+"DBGrid",
+1
+],
+[
+"ToolBar",
+1
+]
+]
+},
+"RENK_A": {
+"filled": 3,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 3,
+"sample_distinct": 2,
+"top": [
+[
+"$00F0E0D2",
+2
+],
+[
+"$00A9DFFA",
+1
+]
+]
+},
+"RENK_B": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 1,
+"top": [
+[
+"$00FAF2ED",
+2
+]
+]
+},
+"RENK_C": {
+"filled": 2,
+"type": "varchar",
+"filled_pct": 66.7,
+"sample_n": 3,
+"sample_distinct": 1,
+"top": [
+[
+"$00A9DFFA",
+2
+]
+]
+}
+}
+},
+"TERCIHLER": {
+"rows": 1,
+"fill_basis": 1,
+"pk": null,
+"columns": {
+"TercihKodu": {
+"filled": 1,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1,
+"top": [
+[
+"FaturaStokSeviye",
+1
+]
+]
+},
+"Kullanici_FID": {
+"filled": 1,
+"notnull": 1,
+"min": 3,
+"max": 3,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 1,
+"sample_distinct": 1
+},
+"Durumu": {
+"filled": 0,
+"notnull": 1,
+"type": "bit",
+"filled_pct": 0.0,
+"sample_n": 1,
+"sample_distinct": 0
+}
+}
+},
+"TESVIKHARCAMATIPI": {
+"rows": 4,
+"fill_basis": 4,
+"pk": "TesvikHarcamaTipi_ID",
+"columns": {
+"TesvikHarcamaTipi_ID": {
+"filled": 4,
+"notnull": 4,
+"min": 1,
+"max": 4,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 4
+},
+"HarcamaKodu": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 4,
+"top": [
+[
+"04",
+1
+],
+[
+"03",
+1
+],
+[
+"02",
+1
+],
+[
+"01",
+1
+]
+]
+},
+"HarcamaTipi": {
+"filled": 4,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 4,
+"sample_distinct": 4,
+"top": [
+[
+"Diğer harcamalar",
+1
+],
+[
+"Arsa /Arazi Satışları",
+1
+],
+[
+"İnşaat işlerine ilişkin mal teslimleri ve hizmet ifaları",
+1
+],
+[
+"Makine ve teçhizat teslimleri ile yazılım ve gayrimaddi hak …",
+1
+]
+]
+}
+}
+},
+"TEVKIFATKODU": {
+"rows": 32,
+"fill_basis": 32,
+"pk": "TevkifatKodu_ID",
+"columns": {
+"TevkifatKodu_ID": {
+"filled": 32,
+"notnull": 32,
+"min": 1,
+"max": 32,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 32
+},
+"Kodu": {
+"filled": 32,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 28,
+"top": [
+[
+"650",
+5
+],
+[
+"627",
+1
+],
+[
+"626",
+1
+],
+[
+"625",
+1
+],
+[
+"624",
+1
+],
+[
+"623",
+1
+],
+[
+"622",
+1
+],
+[
+"621",
+1
+]
+]
+},
+"Adi": {
+"filled": 32,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 32,
+"top": [
+[
+"HU*** ME*** EL*** ED***",
+2
+],
+[
+"DE*** ÜR*** TE*** [K***",
+1
+],
+[
+"Dİ*** 9/***",
+1
+],
+[
+"Dİ*** 7/***",
+1
+],
+[
+"Dİ*** 5/***",
+1
+],
+[
+"Dİ*** 3/***",
+1
+],
+[
+"Dİ*** 2/***",
+1
+],
+[
+"Dİ*** TE*** [K***",
+1
+]
+],
+"masked": true
+},
+"Orani": {
+"filled": 32,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 6,
+"top": [
+[
+"9/10",
+11
+],
+[
+"7/10",
+8
+],
+[
+"5/10",
+7
+],
+[
+"2/10",
+3
+],
+[
+"3/10",
+2
+],
+[
+"4/10",
+1
+]
+]
+},
+"Pay": {
+"filled": 32,
+"notnull": 32,
+"min": 2,
+"max": 9,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 32,
+"sample_distinct": 6,
+"top": [
+[
+9,
+11
+],
+[
+7,
+8
+],
+[
+5,
+7
+],
+[
+2,
+3
+],
+[
+3,
+2
+],
+[
+4,
+1
+]
+]
+}
+}
+},
+"VERGIKODU": {
+"rows": 26,
+"fill_basis": 26,
+"pk": "VergiKodu_ID",
+"columns": {
+"VergiKodu_ID": {
+"filled": 26,
+"notnull": 26,
+"min": 1,
+"max": 26,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 26,
+"sample_distinct": 26
+},
+"Kodu": {
+"filled": 26,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 26,
+"sample_distinct": 26,
+"top": [
+[
+"9077",
+1
+],
+[
+"9040",
+1
+],
+[
+"9021",
+1
+],
+[
+"9015",
+1
+],
+[
+"8008",
+1
+],
+[
+"8007",
+1
+],
+[
+"8006",
+1
+],
+[
+"8005",
+1
+]
+]
+},
+"Adi": {
+"filled": 26,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 26,
+"sample_distinct": 26,
+"top": [
+[
+"50*** SA*** KA*** GÖ***",
+2
+],
+[
+"MO*** TA*** AR*** İL***",
+1
+],
+[
+"ME*** FO***",
+1
+],
+[
+"49*** BA*** Sİ*** MU***",
+1
+],
+[
+"KA*** DE*** VE*** TE***",
+1
+],
+[
+"ÇE*** TE*** VE***",
+1
+],
+[
+"TE*** RU*** ÜC***",
+1
+],
+[
+"TE*** KU*** ÜC***",
+1
+]
+],
+"masked": true
+},
+"Kisaltma": {
+"filled": 26,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 26,
+"sample_distinct": 26,
+"top": [
+[
+"ÖTV 2.LİSTE",
+1
+],
+[
+"MERA FONU",
+1
+],
+[
+"4961BANKASMV",
+1
+],
+[
+"KDV TEVKİFAT",
+1
+],
+[
+"ÇEV. TEM .VER.",
+1
+],
+[
+"TK RUHSAT",
+1
+],
+[
+"TK KULLANIM",
+1
+],
+[
+"ELK.TÜK.VER.",
+1
+]
+]
+},
+"KdvEtkisi": {
+"filled": 12,
+"notnull": 26,
+"type": "bit",
+"filled_pct": 46.2,
+"sample_n": 26,
+"sample_distinct": 1,
+"top": [
+[
+1,
+12
+]
+]
+},
+"ToplamdanDus": {
+"filled": 3,
+"notnull": 26,
+"type": "bit",
+"filled_pct": 11.5,
+"sample_n": 26,
+"sample_distinct": 1,
+"top": [
+[
+1,
+3
+]
+]
+},
+"Listelenecek": {
+"filled": 24,
+"notnull": 26,
+"type": "bit",
+"filled_pct": 92.3,
+"sample_n": 26,
+"sample_distinct": 1,
+"top": [
+[
+1,
+24
+]
+]
+}
+}
+},
+"YETKI": {
+"rows": 2,
+"fill_basis": 2,
+"pk": "Yetki_ID",
+"columns": {
+"Yetki_ID": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 2,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2
+},
+"Kullanici_FID": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 2,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 2
+},
+"Firma_FID": {
+"filled": 2,
+"notnull": 2,
+"min": 1,
+"max": 1,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1
+},
+"KULLAN": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAKART": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAKART1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAKART2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CARIKART": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CARIKART1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CARIKART2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAKART": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAKART1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAKART2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKKART": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKKART1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKKART2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BUGUNRAPOR": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BUGUNRAPOR1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BUGUNRAPOR2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAISLEM": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAISLEM1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"KASAISLEM2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"FATURA": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"FATURA1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"FATURA2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKHAREKET": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKHAREKET1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"STOKHAREKET2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"SIPARIS": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"SIPARIS1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"SIPARIS2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"DEKONT": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"DEKONT1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"DEKONT2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CEKSENET": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CEKSENET1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CEKSENET2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAISLEM": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAISLEM1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"BANKAISLEM2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"ADRES": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+],
+"masked": true
+},
+"ADRES1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+],
+"masked": true
+},
+"ADRES2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+],
+"masked": true
+},
+"GOREV": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"GOREV1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"GOREV2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"CARIHAREKET": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"OZELLESTIR": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"TAKSIT": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"TAKSIT1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"TAKSIT2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"MUHASEBE": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"MUHASEBE1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"MUHASEBE2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"URETIM": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"URETIM1": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"URETIM2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"RAPORLAR": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"IRSALIYELER": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"IRSALIYELER2": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"IRSALIYELER3": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+},
+"GOREVNOTU": {
+"filled": 2,
+"notnull": 2,
+"type": "bit",
+"filled_pct": 100.0,
+"sample_n": 2,
+"sample_distinct": 1,
+"top": [
+[
+1,
+2
+]
+]
+}
+}
+},
+"YETKISABLONU": {
+"rows": 730,
+"fill_basis": 730,
+"pk": "YetkiSirasi",
+"columns": {
+"YetkiSirasi": {
+"filled": 730,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 730,
+"sample_distinct": 730
+},
+"YetkiKodu": {
+"filled": 730,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 730,
+"sample_distinct": 727,
+"top": [
+[
+"Siparis Iptal",
+2
+],
+[
+"KurGirebilir",
+2
+],
+[
+"KurCekebilir",
+2
+],
+[
+"Admin Paneli Görebilir",
+1
+],
+[
+"Vardiya Yapabilir",
+1
+],
+[
+"Vardiya",
+1
+],
+[
+"Siparis Silme",
+1
+],
+[
+"Servis Elemani Degistirme",
+1
+]
+]
+},
+"YetkiGrubu": {
+"filled": 706,
+"type": "varchar",
+"filled_pct": 96.7,
+"sample_n": 730,
+"sample_distinct": 136,
+"top": [
+[
+"08.02.10.01",
+22
+],
+[
+"99.02.01",
+14
+],
+[
+"96",
+14
+],
+[
+"00",
+13
+],
+[
+"07",
+12
+],
+[
+"09.02",
+11
+],
+[
+"09.01",
+11
+],
+[
+"06",
+11
+]
+]
+},
+"DisplayKodu": {
+"filled": 397,
+"type": "varchar",
+"filled_pct": 54.4,
+"sample_n": 730,
+"sample_distinct": 170,
+"top": [
+[
+"Silme",
+38
+],
+[
+"Degistirme",
+38
+],
+[
+"Ekleme",
+38
+],
+[
+"Izleme",
+38
+],
+[
+"OnayKaldir",
+30
+],
+[
+"Onay",
+30
+],
+[
+"BirimFiyatDegistirme",
+18
+],
+[
+"SiparisDurumuYazma",
+2
+]
+]
+},
+"Yetki": {
+"filled": 26,
+"notnull": 30,
+"type": "bit",
+"filled_pct": 3.6,
+"sample_n": 730,
+"sample_distinct": 1,
+"top": [
+[
+1,
+26
+]
+]
+}
+}
+},
+"__BELGESERISISABLON": {
+"rows": 121,
+"fill_basis": 121,
+"pk": "BelgeSeriID",
+"columns": {
+"BelgeSeriID": {
+"filled": 121,
+"notnull": 121,
+"min": 1,
+"max": 121,
+"type": "int",
+"filled_pct": 100.0,
+"sample_n": 121,
+"sample_distinct": 121
+},
+"Grubu": {
+"filled": 121,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 121,
+"sample_distinct": 14,
+"top": [
+[
+"CekSenet",
+23
+],
+[
+"KasaIslemi",
+22
+],
+[
+"BankaIslemi",
+16
+],
+[
+"Fatura",
+9
+],
+[
+"CariFisleri",
+8
+],
+[
+"Irsaliye",
+7
+],
+[
+"StokFisleri",
+7
+],
+[
+"Stok",
+6
+]
+]
+},
+"IslemKodu": {
+"filled": 121,
+"type": "varchar",
+"filled_pct": 100.0,
+"sample_n": 121,
+"sample_distinct": 121,
+"top": [
+[
+"GR_TahsilGorevi",
+1
+],
+[
+"GR_Gorev",
+1
+],
+[
+"MH_MahsupFisi",
+1
+],
+[
+"MH_TediyeFisi",
+1
+],
+[
+"MH_TahsilFisi",
+1
+],
+[
+"MH_AcilisFisi",
+1
+],
+[
+"TK_TaksitliSatis",
+1
+],
+[
+"TK_TaksitliAlis",
+1
+]
+]
+}
+}
+}
+}
+}

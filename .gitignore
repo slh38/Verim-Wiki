@@ -1,0 +1,19 @@
+# Hassas bilgi içeren referans kodlar (GeraPOSWeb: canlı parolalar içerir)
+_ref/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# MkDocs derleme çıktısı
+verim-wiki/site/
+
+# Yedek / arşiv
+*.bak
+*.zip
+*.7z
+
+# Yerel gizli bilgiler
+*.secret
+.env

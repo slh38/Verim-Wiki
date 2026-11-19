@@ -1,0 +1,231 @@
+DEPOLOKASYON:
+  durum: taslak
+  ozet: Stok başına varsayılan depo lokasyonu (Depolar_FID, StokKart_FID, Lokasyon). Hiçbir veritabanında kullanılmıyor; okuyan nesne yok.
+DEPOTOPLAMI:
+  durum: taslak
+  ozet: Stok × depo giren/çıkan/mevcut ve maliyet. Yalnız FATURADT'yi okur (stok fişleri — sayım, transfer, üretim — dahil değil) ve miktarı numeric'e (ondalıksız) çevirir; Kg gibi kesirli stoklarda yuvarlar.
+    Kullanmayın.
+  tanim_hash: d45a2cbbea
+FN$DepoStokEderleri:
+  durum: taslak
+  ozet: Bir deponun stok mevcutları × STOKKART.ALISFIYATI (FN$DepoStokMevcutlari üzerine maliyet).
+  tanim_hash: 02b1ac8709
+FN$DepoStokMevcutlari:
+  durum: taslak
+  ozet: Bir deponun (@depoid) stok başına giren/çıkan/mevcudu; FATURADT + STOKFISIDT (UNION, satır ID'li). Depo bazında doğru kaynak.
+  tanim_hash: a68c4c689c
+FN$DepolarBarkodLokasyon:
+  durum: taslak
+  ozet: Bir stoğun depo × barkod × lokasyon kırılımında giren/çıkan ve açık sipariş (rezerve) miktarı. 🟧 __FaturaWebIslemleri okur.
+  tanim_hash: 1de87c02be
+FN$DepolarinStokMevcudu:
+  durum: taslak
+  ozet: Bir stoğun (@stokid) depo depo giren/çıkan/mevcudu (FATURADT + STOKFISIDT, UNION ALL). Doğru ve sade; API için önerilen.
+  tanim_hash: f39e8ea079
+FN$DepoyaGoreStoklar:
+  durum: taslak
+  ozet: Bir carinin bekleyen siparişlerindeki stokların verilen depodaki mevcudu (View_STOKOZET).
+  tanim_hash: 5b91e9a2cc
+FN$LokasyonStokMevcudu:
+  durum: taslak
+  ozet: Bir stoğun bir depodaki lokasyon bazında mevcudu (boş lokasyon hariç).
+  tanim_hash: db4c80d96e
+FN$LotHareketListele:
+  durum: taslak
+  ozet: Bir lotun hareketlerini karşı hareketleriyle listeler. Lot kullanılmadığı için veride sonuç yok.
+  tanim_hash: 74ac44aec7
+FN$LotHareketListeleParcalanan:
+  durum: taslak
+  ozet: Parçalanan (ölçüsü bölünen) lot hareketlerini listeler.
+  tanim_hash: 285828e4d0
+FN$LotHareketListele_TumStoklar:
+  durum: taslak
+  ozet: Tüm stoklar için FN$LotHareketListele.
+  tanim_hash: c8bc5067a3
+FN$LotMevcudu:
+  durum: taslak
+  ozet: Lot + stok + ölçü + kalite için kalan miktar (imleçle karşı hareketleri düşer).
+  tanim_hash: d3f7375b30
+FN$StokDepoMevcudu:
+  durum: taslak
+  ozet: Stok + depo + lokasyon için giren/çıkan. FATURADT ve STOKFISIDT toplamlarını iki satır olarak UNION ile döndürür; iki toplam aynıysa biri düşer (çağıran toplarsa eksik). Çağıran nesne yok.
+  tanim_hash: 7f1cf5ac80
+FN$StokLotHareketi:
+  durum: taslak
+  ozet: Bir stoğun lot hareketleri.
+  tanim_hash: fc3fc325bb
+FN$TarihliStokDepoMevcudu:
+  durum: taslak
+  ozet: FN$StokDepoMevcudu'nun tarih sınırlı hâli (IRSALIYETARIHI <= @tarih); aynı UNION sorunu.
+  tanim_hash: 0afb9479d5
+LOKASYONDETAY:
+  durum: taslak
+  ozet: Lokasyon özellik satırları (Konu, Aciklama). 🟧 __URETIMGIRISCIKISYAP reçete lokasyonu açınca reçetenin ilk 10 hammaddesini yazar. Tüm veritabanlarında boş.
+LOT:
+  durum: taslak
+  ozet: Lot (parti) kartı — lot no, stok, son kullanma/üretim tarihi, toplam giren/çıkan (LOTHAREKET trigger'ları artımlı yazar). Tüm veritabanlarında boş.
+LOTHAREKET:
+  durum: taslak
+  ozet: Lot hareketi — fatura/irsaliye/stok fişi satırına bağlı lot miktarı (Adedi, Olcusu, Kalite, SonKullanmaTarihi, UTS alanları). Trigger geçici negatif satır ID'lerini çözer ve LOT toplamlarını günceller.
+    Depo transferinde SP$DepoTransferiLotGirisi ayna hareket yazar. Tüm veritabanlarında boş.
+SERIHRKT:
+  durum: taslak
+  ozet: Seri numarası hareketi (fatura/stok fişi satırına bağlı). Insert trigger'ı geçici ID'leri çözer, eski hareketleri MUDAHALE='H' ile kilitler ve SERILER.DURUM/depo/lokasyonu günceller. Tüm veritabanlarında
+    boş.
+SERILER:
+  durum: taslak
+  ozet: Seri numarası kartı — stok, depo, lokasyon, son durum (DURUM), giriş belgesi. SERIHRKT trigger'ı son hareketi yansıtır. 🟧 __TABLOSEVKIYATBARKOD_INSERT sevkiyat koli barkodunu seri no olarak yazar.
+    Tüm veritabanlarında boş.
+SP$CheckSeriNo:
+  durum: taslak
+  ozet: Verilen tablo/alanda belge numarasının (ör. FATURANO) başka kayıtta kullanılıp kullanılmadığını döndürür; lot/seri ile ilgisi yok. Dinamik SQL'i metin birleştirerek kurar — parametreler dışarıdan
+    gelirse SQL enjeksiyonuna açık. SP$GetLastSeriNo çağırır.
+  tanim_hash: f35a73d6a5
+SP$DepoTransferiLotGirisi:
+  durum: taslak
+  ozet: Depo transferi fişinde kaynak lot hareketlerinin hedef depo karşılığını (ayna LOTHAREKET, LotHareket_FID) yazar/günceller.
+  tanim_hash: e5cc9956c3
+SP$DepoTransferiSatirlari:
+  durum: taslak
+  ozet: Depo transferi fişinin ayna satırlarını (StokFisiDT_FID dolu, Depolar_FID = hedef, giren/çıkan yer değiştirmiş, LOKASYON↔KARSILOKASYON) asıl satırlardan günceller; eksik aynaları ekler. SP$StokFisiStokToplamlari
+    (yeni sürüm) ve SP$FisStokToplamlari çağırır.
+  tanim_hash: c881054ced
+SPRLOTHAREKET:
+  durum: taslak
+  ozet: Sipariş satırına ayrılan lot (rezerv). KarsilananMiktar, LOTHAREKET trigger'ı tarafından faturanın tüm lot hareketlerinin toplamıyla yazılır (sipariş satırı ayrımı yok — muhtemelen hatalı). Tüm
+    veritabanlarında boş.
+SPSERILER:
+  durum: taslak
+  ozet: Sipariş satırına ayrılan seri numaraları. Tüm veritabanlarında boş.
+TGR_DEPOSAY_After_Delete:
+  durum: taslak
+  ozet: Sayım silinince satırlarını (DEPOSAYDT) siler. Tek satır varsayar; açıklama yorumu FATURA trigger'ından kopya.
+  tanim_hash: a88ec22340
+TGR_DEPOTALEPDT_After_Insert:
+  durum: taslak
+  ozet: Talep satırının talep/onay/gerçekleşen miktarını DEPOTALEP toplamına ekler. Tek satır varsayar.
+  tanim_hash: 87686e3b67
+TGR_DEPOTALEPDT_After_Update:
+  durum: taslak
+  ozet: Talep satırındaki değişikliğin farkını DEPOTALEP toplamına yansıtır. DELETE karşılığı yok.
+  tanim_hash: 24b4d89409
+TGR_LOTHAREKET_After_Delete:
+  durum: taslak
+  ozet: Lot hareketi silinince LOT toplamlarını ve sipariş lot karşılanan miktarını düşer.
+  tanim_hash: 77dc720f99
+TGR_LOTHAREKET_After_Insert:
+  durum: taslak
+  ozet: Lot hareketinin geçici (negatif) ya da gerçek FaturaDT/StokFisiDT ID'sinden fatura, irsaliye, depo, lokasyon, işlem kodunu doldurur; LOT.ToplamGirenAdet/ToplamCikanAdet artırır; SPRLOTHAREKET.KarsilananMiktar
+    yazar. @insertedrefcarp hiç atanmadığı için birim çarpanı her zaman 1 kabul edilir.
+  tanim_hash: 8eceb84932
+TGR_LOTHAREKET_After_Update:
+  durum: taslak
+  ozet: Lot hareketi değişince LOT toplamlarını ve sipariş lot karşılanan miktarını düzeltir.
+  tanim_hash: 8e977c28a2
+TGR_SERIHRKT_After_Delete:
+  durum: taslak
+  ozet: Seri hareketi silinince SERILER'i önceki hareketin durumuna döndürür.
+  tanim_hash: ad51391a6c
+TGR_SERIHRKT_After_Insert:
+  durum: taslak
+  ozet: Seri hareketinin geçici ID'lerini çözer; aynı seri no'nun önceki hareketlerini MUDAHALE='H' ile silinemez yapar; SERILER'e son durumu, depoyu, lokasyonu ve ilk giriş belgesini yazar.
+  tanim_hash: 531084c33a
+TGR_SERIHRKT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Silinecek seri hareketlerini imleçle tek tek siler (After_Delete'in tek satır varsayımı için). Sipariş güncelleme yorumu var ama kodu yok.
+  tanim_hash: c654aff4e1
+TGR_SERILER_Instead_Of_Delete:
+  durum: taslak
+  ozet: Seri numarasının hareketi varsa silmeyi sessizce yok sayar; yoksa siler. Tek satır varsayar.
+  tanim_hash: 1aca90066f
+TGR_SPRLOTHAREKET_After_Delete:
+  durum: taslak
+  ozet: Sipariş lot satırı silinince ilgili toplamları düzeltir.
+  tanim_hash: c7f599f6b0
+TGR_SPRLOTHAREKET_After_Insert:
+  durum: taslak
+  ozet: Sipariş lot satırının geçici SiparisDT ID'sini çözer, sipariş/stok/işlem kodunu ve GirenAdet/CikanAdet'i doldurur. LOT toplamı güncellemesi yorum satırında (kapalı).
+  tanim_hash: f3d71701f0
+TGR_SPRLOTHAREKET_After_Update:
+  durum: taslak
+  ozet: Sipariş lot satırı değişince bağlı alanları günceller.
+  tanim_hash: 0ccd6e94d7
+View_AktifDepoToplamlari:
+  durum: taslak
+  ozet: 'Stok başına ''satılabilir'' mevcut: MevcudaEkleme=0 depolardaki FATURADT + STOKFISIDT hareketleri. UNION''da satır ID''si var ama FaturaDT_ID ile StokFisiDT_ID aynı sayı olabilir; aynı stok/depo/miktarla
+    çakışırsa tek sayılır (seyrek).'
+  tanim_hash: ad2818ed64
+View_DEPOTALEP:
+  durum: taslak
+  ozet: 'Depo talebi listesi: DEPOTALEP + giren/çıkan depo adları; DepoONAY (''+'' = Onaylama=1) ve SUBEONAY (''+'' = StokFisi_FID dolu, transfer fişi açılmış) göstergeleri.'
+  tanim_hash: 943e13329b
+View_DepoMevcutlari:
+  durum: taslak
+  ozet: Stok × depo giren/çıkan/mevcut (View_STOKHAREKETLERI_KISA üzerinden FATURADT + STOKFISIDT). Transfer ayna satırları dahil olduğundan depo bazında doğru. 🟧 __GeraPOSStokGetir okur (POS depo stoğu).
+  tanim_hash: a5e4482617
+View_KONSINYETOPLA:
+  durum: taslak
+  ozet: Konsinye giriş/çıkış toplamı (stok bazında).
+  tanim_hash: a48126daac
+View_KonsinyeToplamlari:
+  durum: taslak
+  ozet: Stok başına konsinye/emanet giren-çıkan toplamı (FATURADT, ISLEMKODU IR_KonsinyeGiris/Cikis ve sözlükte olmayan IR_EmanetGiris/Cikis). SP$BakimStokKartToplamlari ve View_STOKBAKIM okur.
+  tanim_hash: bb251b8f4c
+View_LOT:
+  durum: taslak
+  ozet: Lot kartı listesi (stok bilgisiyle).
+  tanim_hash: f6ea841e8b
+View_LOTHAREKET:
+  durum: taslak
+  ozet: Lot hareketi listesi (belge bilgisiyle).
+  tanim_hash: a3e5c98b7f
+View_LOTTOPLAM:
+  durum: taslak
+  ozet: Lot bazında giren/çıkan/mevcut toplamı.
+  tanim_hash: 0e97ea6f78
+View_LotSonKullanma:
+  durum: taslak
+  ozet: Stok başına mevcudu olan lotların en yakın son kullanma tarihi (MIN(SonKullanmaTarihi), MevcutAdet > 0).
+  tanim_hash: 0f9c5c4d9f
+__DEPOSICAKLIK:
+  durum: taslak
+  ozet: 🟧 Depo sıcaklık ölçümü (Depolar_FID, Tarih, Saat, SicaklikDegeri) — soğuk hava deposu takibi için. Okuyan/yazan nesne yok; tüm veritabanlarında boş.
+__DEPOTRANSFER:
+  durum: taslak
+  ozet: 🟧 Mobil/sevkiyat depo transferi başlığı (çıkan/giren depo, cari). Çıkış ve giriş ayrı stok fişleridir (ST_SairCikis → CikisFisi_FID, ST_SairGiris → GirisFisi_FID); fiş silinince __STOKFISI_DELETE
+    bağı NULL yapar. Tüm veritabanlarında boş (V8'de 'Mobil Sair Çıkış' fişleri var ama başlık kalmamış).
+__DEPOTRANSFERBARKODDT:
+  durum: taslak
+  ozet: 🟧 Transferde okutulan sevkiyat koli barkodları (araç plaka, konteyner no). Boş.
+__DEPOTRANSFERDT:
+  durum: taslak
+  ozet: 🟧 Mobil depo transferi satırı — sipariş/takım satırı ve sevkiyat koli barkoduna bağlı, Tamamlandi bayrağı. Boş.
+__DEPOTRANSFERKABUL:
+  durum: taslak
+  ozet: 🟧 Giren depoda kabul edilen koli barkodları. Boş.
+__DEPOTRANSFERONAY:
+  durum: taslak
+  ozet: 🟧 Depo transferi onay başlığı (çıkış/giriş depo, araç plaka, konteyner). Boş.
+__DEPOTRANSFERONAYDT:
+  durum: taslak
+  ozet: 🟧 Depo transferi onay satırı (sipariş/takım satırı, onay miktarı). Boş.
+__DEPOTRANSFERONAYDT_DELETE:
+  durum: taslak
+  ozet: '🟧 Ölü trigger: son onay satırı silinince başlığı silmesi gerekirken @depoTransferId hiç atanmadığı (NULL) için hiçbir şey silmez; başlıklar yetim kalır.'
+  tanim_hash: fc8e8258dd
+__DepoSayimTekrarlanan:
+  durum: taslak
+  ozet: 🟧 Sayımın kopyasını açar; aynı stoğun tekrar okutulmuş satırlarını SUM(SAYILAN) ile birleştirir ve yeni DepoSay_ID döndürür. Eski sayım kalır.
+  tanim_hash: c8ff04ad3b
+__DepolarinStokMevcuduRezervli:
+  durum: taslak
+  ozet: 🟧 Stok × depo mevcudu − açık sipariş miktarı. GeraPOSWeb (DepolarinStokMevcuduRepository) kullanıyor. Depo transferlerini (ST_DepoTransferi) tamamen dışlar → transfer yapılan firmada depo mevcutları
+    yanlış; siparişin kalanını değil tamamını (CIKANMIKTAR) düşer → kısmi sevk edilmiş sipariş fazla düşülür.
+  tanim_hash: 5e4da09bfa
+__LOKASYONINSERT:
+  durum: taslak
+  ozet: 🟧 LOKASYON eklenince boş LOKASYON'a 'E'+ID, boş ACIKLAMA'ya LOKASYON değerini yazar. Tek satır varsayar.
+  tanim_hash: 24d21c0f2d
+__LOKDATA:
+  durum: taslak
+  ozet: 🟧 Sıralı metin listesi (LokData, LokDataSira) — lokasyon seçenekleri için, muhtemelen. Okuyan/yazan nesne yok; boş.

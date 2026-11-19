@@ -1,0 +1,134 @@
+POMPALAR:
+  durum: taslak
+  ozet: Akaryakıt pompa tanımları (akaryakıt istasyonu POS'u için, eski). Veri yok.
+POMPARPR:
+  durum: taslak
+  ozet: Pompa raporu çalışma tablosu. Veri yok.
+RTLGRUP:
+  durum: taslak
+  ozet: Perakende (retail) POS ekranı buton grupları — grup adı ve ızgara boyutu (satır × sütun). Sadece V21'de.
+View_RTLSTOKLIST:
+  durum: taslak
+  ozet: Perakende POS ekranı için buton grubuna göre stok listesi.
+  tanim_hash: cc1b6da0d4
+__ARAYANLAR:
+  durum: taslak
+  ozet: Paket servis çağrı kaydı (arayan numara / caller ID). Veri yok.
+__DEPARTMANLAR:
+  durum: taslak
+  ozet: Restoran bölümleri (salon, kat, bahçe, paket) — masalar bir departmana bağlıdır.
+__DEPARTMANSIL:
+  durum: taslak
+  ozet: Departman silinince kullanıcıların o departman yetkilerini siler.
+  tanim_hash: 49566bc06b
+__FATURASTOKDETAYSABLONDT:
+  durum: taslak
+  ozet: Opsiyon şablonunun seçenekleri ('Soğansız', 'Acılı', 'Kaşarlı'…) ve varsayılan ek fiyatları.
+__FATURASTOKDETAYSABLONU:
+  durum: taslak
+  ozet: Ürün opsiyon şablonları (ör. 'Yemek Arkası', 'Kaşarlı', 'Kilo', içecek seçimi).
+__GeraPOSBagliUretimSil:
+  durum: taslak
+  ozet: Bir fatura satırına bağlı hızlı üretim kaydının giriş/çıkış stok fişlerini ve satır ID'siyle (BELGENO) açılmış diğer stok fişlerini siler.
+  tanim_hash: b3c156bd2f
+__GeraPOSHuginBankaEsitle:
+  durum: taslak
+  ozet: Hugin POS banka listesindeki bankalar için BANKAKART (POS'lu) kayıtları açar ve __HUGINBANKALISTESI.BankaKart_FID ile eşler.
+  tanim_hash: ae6db0f0d6
+__GeraPOSKategoriyeGoreStoklariGetir:
+  durum: taslak
+  ozet: POS'ta kategori butonuna basınca o kategorinin ürünlerini varsayılan satış fiyatıyla listeler (SECENEK.FiyatGrubu_FID).
+  tanim_hash: f31c1a9942
+__GeraPOSStokGetirAlisFiyati:
+  durum: taslak
+  ozet: __GeraPOSStokGetir'in alış fiyatı döndüren kopyası (alış/iade ekranları).
+  tanim_hash: 8283c69739
+__GeraPOSUretimEmrindenGirisCikisYap:
+  durum: taslak
+  ozet: Satırın OZELKOD'unda tutulan üretim emri ID'sinden üretim giriş/çıkış stok fişlerini oluşturur (__UretimGirisCikisYap + STOKFISI/STOKFISIDT).
+  tanim_hash: 1cf09346d7
+__GeraPOSUretimKaydet:
+  durum: taslak
+  ozet: POS'ta satış anında reçeteli ürün için __URETIM / __URETIMDT kaydı ve giriş/çıkış stok fişlerini TVP (__GeraPOSUretim, __GeraPOSUretimDT) ile oluşturur; üretim kaydı satıra OZELKOD = FaturaDT_ID
+    ile bağlanır.
+  tanim_hash: de7b3f259d
+__HUGINBANKALISTESI:
+  durum: taslak
+  ozet: Hugin yazarkasa POS'unun banka kodu listesi (48 banka) ve Verim BANKAKART eşleşmesi (__GeraPOSHuginBankaEsitle doldurur).
+__KULLANICIDEPARTMANYETKISI:
+  durum: taslak
+  ozet: Kullanıcının (garson/kasiyer) hangi restoran bölümlerinin masalarını görebileceği.
+__KULLANICIKATEGORI:
+  durum: taslak
+  ozet: Kullanıcının POS'ta hangi stok kategorilerini görebileceği/satabileceği (Yetki bit).
+__OPERATOR:
+  durum: taslak
+  ozet: POS operatörleri (ad, admin) — sadece V1'de.
+__PAVOSECENEKLER:
+  durum: taslak
+  ozet: Pavo (Android ÖKC / yazarkasa POS) entegrasyon ayarları.
+__PAVOSEYYAR:
+  durum: taslak
+  ozet: Eşleştirilmiş Pavo cihazları — seri no, pairing ID/kodu, cihaz parmak izi.
+__PaketServisKrediKapat:
+  durum: taslak
+  ozet: Adisyonu kredi kartı ile kapatır — BANKAISLEM 'Pos Kart Tahsil' kaydı açar, FATURA.KAPATMA='Pos Kart', ACIKLAMA4='' yapar.
+  tanim_hash: cb342cc3f6
+__PaketServisParcaliKapat:
+  durum: taslak
+  ozet: Adisyonu nakit + kart parçalı kapatır — iki kapatma SP'sini sırayla çağırır, sonra KAPATMA='#Muhtelif' yapar.
+  tanim_hash: 36e868b272
+__REZERVASYON:
+  durum: taslak
+  ozet: Masa rezervasyonları. Veri yok.
+__SECIMYAZDIR:
+  durum: taslak
+  ozet: Seçilen sipariş satırlarının toplu yazdırma işi (başlık, tarih).
+__SECIMYAZDIRDT:
+  durum: taslak
+  ozet: Toplu yazdırma işinin sipariş satırları (SiparisDT_FID).
+__SEPET:
+  durum: taslak
+  ozet: Aktif sepet — kullanıcının (ve masa varsa masanın) faturaya dönüşmemiş ürünleri. Fatura/sipariş kesilince satırlar silinir ve __SEPET_DEL'e taşınır (trigger). Restoran canlı DB'lerinde boş.
+__SEPETDETAY:
+  durum: taslak
+  ozet: Sepet satırının seçilen opsiyonları (StokDetay_FID → __STOKFATURASABLONU / __FATURASTOKDETAYSABLONDT, opsiyon fiyatı). Silinince __SEPETDETAY_DEL'e taşınır.
+__SEPETDETAY_DEL:
+  durum: taslak
+  modul: restoran
+  ozet: Kapanmış sepet satırlarının opsiyon arşivi — fatura satırı açıklaması ve __FATURASTOKDETAYI buradan üretilir.
+__SEPETDETAY_DELETE:
+  durum: taslak
+  ozet: Silinen sepet opsiyonlarını __SEPETDETAY_DEL'e kopyalar.
+  tanim_hash: 806cdbd3b1
+__SEPET_DEL:
+  durum: taslak
+  modul: restoran
+  ozet: Kapanmış (faturaya dönüşmüş ya da silinmiş) sepet satırlarının arşivi — __FaturaWebIslemleri opsiyonları buradan (Sepet_FID ile) okuyup faturaya taşır. V2'de 65 bin satır.
+__SEPET_DELETE:
+  durum: taslak
+  ozet: Silinen sepet satırlarını __SEPET_DEL'e kopyalar (sepet arşivi).
+  tanim_hash: df56a5020c
+__STOKFATURASABLONU:
+  durum: taslak
+  ozet: Ürün × opsiyon bağlantısı — bir üründe hangi opsiyonların seçilebileceği ve ürüne özel opsiyon fiyatı (Altıntabak'ta 1.685).
+__VARDIYALISTE:
+  durum: taslak
+  ozet: Vardiya listesi/rapor çalışma tablosu. Veri yok.
+__VardiyaAl:
+  durum: taslak
+  ozet: Açık (bitişi olmayan) en son vardiyanın ID'sini döndürür.
+  tanim_hash: dc7392ed63
+__ViewMASALAR:
+  durum: taslak
+  ozet: Masalar + açık adisyon faturası (KAPATMA='-', ACIKLAMA4='AdisyonFisi') + e-belge durumları + son satır zamanı — masa ekranı view'ı.
+  tanim_hash: b3bbdd667c
+__YAZARKASABANKAISLEMLERI:
+  durum: taslak
+  ozet: Yazarkasa (ÖKC) banka/POS işlemleri aktarım tablosu. Veri yok.
+__YAZARKASADEPARTMAN:
+  durum: taslak
+  ozet: Ürünlerin yazarkasa departman ve PLU eşleşmesi (__GeraPOSStokGetir döndürür). Veri yok.
+__YAZARKASAKDV:
+  durum: taslak
+  ozet: Yazarkasa KDV grubu eşleşmesi. Veri yok.

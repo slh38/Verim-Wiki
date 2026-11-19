@@ -1,0 +1,706 @@
+ALTERNATIFSTOK:
+  durum: taslak
+  ozet: Stokların alternatifleri (muadil ürünler); ekleme/silmede rpr_STOKALTERNATIFLERI ve STOKKART.miAlternatifiVar trigger'la güncellenir.
+ALTSTOKBEDENTANIMI:
+  durum: taslak
+  ozet: Varyant beden tanımları (beden grubuna bağlı). Veri yok.
+ALTSTOKBOYUT1:
+  durum: taslak
+  ozet: Varyant şablonunun 1. boyut değerleri (ör. beden ya da renk listesi); ALTSTOK/BARKOD.BOYUT1_FID buraya bakar.
+ALTSTOKBOYUT2:
+  durum: taslak
+  ozet: Varyant şablonunun 2. boyut değerleri; ALTSTOK/BARKOD.BOYUT2_FID buraya bakar.
+ALTSTOKDEPOTALEP:
+  durum: taslak
+  ozet: Depo talep satırlarının varyant kırılımı (talep, onay, karşılanan, bekleyen miktarlar). Veri yok.
+ALTSTOKDIKEY:
+  durum: taslak
+  ozet: Eski varyant dikey boyut tanımı. Veri yok.
+ALTSTOKRENKTANIMI:
+  durum: taslak
+  ozet: Varyant renk tanımları (renk grubuna bağlı). Veri yok.
+ALTSTOKSABLONU:
+  durum: taslak
+  ozet: Varyant şablonu (ör. 'Renk-Beden', marka-sezon beden seti); STOKKART.AltStokSablonu_FID buraya bakar, boyut değerleri ALTSTOKBOYUT1/2'de.
+ALTSTOKYATAY:
+  durum: taslak
+  ozet: Eski varyant yatay boyut tanımı. Veri yok.
+ASORTI:
+  durum: taslak
+  ozet: Asorti (beden seti/seri) başlığı — bir varyant şablonunda birlikte satılan beden dağılımı. Veri yok.
+ASORTIDT:
+  durum: taslak
+  ozet: Asorti satırları (boyut × miktar). Veri yok.
+AVANTAJLIURUN:
+  durum: taslak
+  ozet: Avantajlı ürün kampanya senaryoları (X alana Y indirim). Veri yok.
+BEDENGRUBU:
+  durum: taslak
+  ozet: Beden grupları. Veri yok.
+BEDENTANIMI:
+  durum: taslak
+  ozet: Beden tanımları. Veri yok.
+BIRIMCARPAN:
+  durum: taslak
+  ozet: Stoğa özel birim çarpanı istisnaları; değişince FIYAT.AnaBirimCarpani güncellenir. Veri yok.
+ETIKETBASLIK:
+  durum: taslak
+  ozet: Ekran etiketlerinin (form/nesne başlıkları) kullanıcı tarafından yeniden adlandırılması. Veri yok.
+FIFODEGERI:
+  durum: taslak
+  ozet: FIFO maliyet hesaplama sonuçları (hareket bazında kalan miktar, FIFO değeri, hareketli ortalama). Veri yok.
+FIYATBAGLA:
+  durum: taslak
+  ozet: Fiyat bağlantısı (anlaşma/kontrat) başlığı — cariyle belirli dönem/miktar/tutar için sabit fiyat anlaşması. Veri yok.
+FIYATBAGLADT:
+  durum: taslak
+  ozet: Fiyat bağlantısı satırları (stok / stok grubu ve anlaşma fiyatı). Veri yok.
+FIYATBAGLANTISI:
+  durum: taslak
+  ozet: Fatura satırlarının hangi fiyat bağlantısından karşılandığı. Veri yok.
+FIYATLST:
+  durum: taslak
+  ozet: Geçici fiyat listesi çalışma tablosu. Veri yok.
+FN$AltStokHareketleri:
+  durum: taslak
+  ozet: Bir stoğun varyant hareketleri (boyut adları ve belge bilgileriyle).
+  tanim_hash: bead3939a5
+FN$AltStokToplamlariniGetir:
+  durum: taslak
+  ozet: Bir stoğun varyant mevcutlarını (isteğe göre depo ve bekleyen sipariş düşülerek) matris olarak döndürür.
+  tanim_hash: 22a457b318
+FN$AylikAlis:
+  durum: taslak
+  ozet: Seçilen yıl için aylık alış miktar/tutar ve ödeme dağılımı (nakit, çek/senet, havale, POS) özeti.
+  tanim_hash: 4e54641e10
+FN$AylikKarlilik:
+  durum: taslak
+  ozet: Seçilen yıl için aylık satış miktarı, tutar, maliyet, kâr ve tahsilat dağılımı.
+  tanim_hash: cad2cf0b8d
+FN$BirimSeti:
+  durum: taslak
+  ozet: Bir birim setinin birimlerini eski üç birim (A/B/C) biçiminde döndürür.
+  tanim_hash: 0b1aa01b07
+FN$BirimSetiOzeti:
+  durum: taslak
+  ozet: Tüm birim setlerinin 'Birim=çarpan;' biçiminde metin özeti.
+  tanim_hash: 15e57e68dc
+FN$FiyatListele:
+  durum: taslak
+  ozet: Bir stok/cari/birim için bütün geçerli fiyatları (her fiyat grubundan) listeler.
+  tanim_hash: c780a4803b
+FN$GunlukKarlilik:
+  durum: taslak
+  ozet: İki tarih arası (isteğe göre plasiyer) günlük satış, indirim, KDV, maliyet ve kâr özeti.
+  tanim_hash: 91ba577571
+FN$GurubunaGoreHareketGoren:
+  durum: taslak
+  ozet: Tarih aralığında belirli stok grubunda ve depoda satışı olan stoklar ve satış miktarları.
+  tanim_hash: d3e27b5aa7
+FN$KategoriAgaci:
+  durum: taslak
+  ozet: Bir kategorinin kök'e kadar yolunu ('Ana.Alt…') döndürür.
+  tanim_hash: 6f6371925d
+FN$OrtMaliyetAl:
+  durum: taslak
+  ozet: Bir stoğun hareketlerden hesaplanan ortalama maliyeti (toplam maliyet / giren miktar).
+  tanim_hash: 45bf981d64
+FN$SonAlisMaliyeti:
+  durum: taslak
+  ozet: Bir stoğun son alış birim maliyeti (FATURADT alış + STOKFISIDT giriş; son tarihteki ağırlıklı ortalama).
+  tanim_hash: 35117cfeea
+FN$SonAlisMaliyetiTarihli:
+  durum: taslak
+  ozet: Belirli bir tarihe kadarki son alış maliyeti.
+  tanim_hash: 9022e65c3e
+FN$SonAlisSatisKdvsi:
+  durum: taslak
+  ozet: Bir stoğun son alış ya da son satış fiyatı ve KDV durumu/oranı (@Tip = 'Satis'/'Alis').
+  tanim_hash: 091011feea
+FN$SonSatisFiyati:
+  durum: taslak
+  ozet: Bir stoğun son satış fiyatı ve tarihi (FT_Satis, FT_Ihracat, FT_SatisIK).
+  tanim_hash: 8913d2e0c2
+FN$StokBirimGetir:
+  durum: taslak
+  ozet: Bir stoğun kullanabileceği birimler, çarpanlar ve e-Fatura birim kodları (BIRIMCARPAN istisnaları dahil).
+  tanim_hash: 5adcd4a70c
+FN$StokGrubunaHareketOzeti:
+  durum: taslak
+  ozet: Bir stok grubunun seçilen yıl için aylık alış/satış/iade miktar ve tutar özeti.
+  tanim_hash: b4f4b99936
+FN$StokHH:
+  durum: taslak
+  ozet: Bir depodaki tüm stokların mevcudu (View_STOKOZET'ten).
+  tanim_hash: 4f2cbd6567
+FN$StokHareketOzeti:
+  durum: taslak
+  ozet: Bir stoğun seçilen yıl için aylık alış/satış/iade özeti.
+  tanim_hash: 6a481f4532
+FN$StokHareketleri:
+  durum: taslak
+  ozet: Bir stoğun tüm hareketleri (fatura/irsaliye ve stok fişi satırları birleşik, cari ve plasiyerle).
+  tanim_hash: de26be924b
+FN$StokIDleriGetir:
+  durum: taslak
+  ozet: Tüm stok ID'lerini parçalı virgüllü metin olarak döndürür (eski toplu işlem yardımcısı).
+  tanim_hash: 2242a71092
+FN$StokKategorisi:
+  durum: taslak
+  ozet: Bir stoğun kategori yolu.
+  tanim_hash: 61acea3d10
+FN$StokMevcut:
+  durum: taslak
+  ozet: Bir stoğun belirli depodaki mevcudu (FATURADT + STOKFISIDT giren − çıkan).
+  tanim_hash: b1d18c22da
+FN$StokSonHareket:
+  durum: taslak
+  ozet: Bir stoğun alış/giriş hareketleri ve birim maliyetleri (son hareket bulmak için).
+  tanim_hash: 923d467baa
+FN$StoklarKategoriListesi:
+  durum: taslak
+  ozet: Tüm stokların kategori yolları.
+  tanim_hash: 00079e1f7b
+FN$TakimUrunFiyatHesapla:
+  durum: taslak
+  ozet: Takım ürünün bileşen fiyatları × miktarlarından toplam fiyatını hesaplar.
+  tanim_hash: a59d389027
+FN$VaryantToplamlari:
+  durum: taslak
+  ozet: Belirli bir rowversion'dan sonra değişen stokların varyant mevcutları ve barkodları (pazar yerine artımlı stok gönderimi için).
+  tanim_hash: 542affdf4f
+FN$YeniFiyatGetir:
+  durum: taslak
+  ozet: FN$FiyatGetir'in CTE tabanlı, daha hızlı yeni sürümü (stok/cari/birim/fiyat grubu için fiyat).
+  tanim_hash: aee28da90e
+GRPFIYAT:
+  durum: taslak
+  ozet: Eski grup fiyat hesaplama tablosu (cari grubu, çarpan, iskonto, yuvarlama). Veri yok.
+GUNLUKFIYAT:
+  durum: taslak
+  ozet: Günlük piyasa fiyatı ve uygulanacak fiyat (ör. et/sebze gibi günlük değişen ürünler). Veri yok.
+GUNLUKFIYATAYARLA:
+  durum: taslak
+  ozet: Bir stoğun fiyatını başka stoğun günlük fiyatından formülle türetme tanımı. Veri yok.
+HEDIYEURUN:
+  durum: taslak
+  ozet: Hediye ürün kampanya senaryoları. Veri yok.
+INACTIVALTSTOK:
+  durum: taslak
+  ozet: Pasif (satışa kapalı) varyant kombinasyonları. Veri yok.
+KTGRSTK:
+  durum: taslak
+  ozet: Eski kategori ağacı tablosu. Veri yok.
+MALIYET:
+  durum: taslak
+  ozet: Maliyet raporu çalışma tablosu (alış-satış eşleştirme). Veri yok.
+MEMSTOKMIKTAR:
+  durum: taslak
+  ozet: Bellek içi stok miktarı çalışma tablosu. Veri yok.
+PROMOSYON:
+  durum: taslak
+  ozet: Promosyon tanımları (şart miktarı/tutarı, hediye ürün, N al M öde, n. ürün indirimi). Veri yok.
+Perkon_FiyatGor:
+  durum: taslak
+  ozet: Perkon fiyat gör cihazı/terminali için barkod → ürün adı ve satış fiyatı listesi (sadece V21).
+  tanim_hash: 1285fc0815
+Perkon_FiyatGor2:
+  durum: taslak
+  ozet: Perkon fiyat gör listesinin ikinci sürümü (sadece V21).
+  tanim_hash: ed5fd3eddf
+RENKGRUBU:
+  durum: taslak
+  ozet: Renk grupları. Veri yok.
+RENKTANIMI:
+  durum: taslak
+  ozet: Renk tanımları. Veri yok.
+Rpr_STOKALTERNATIFLERI:
+  durum: taslak
+  ozet: Alternatif stok ilişkilerinin seviyeli düzleştirilmiş rapor tablosu (ALTERNATIFSTOK trigger'ları doldurur). V1'deki adı rpr_STOKALTERNATIFLERI.
+SABLONETIKETDEGER:
+  durum: taslak
+  ozet: Stok etiket şablonu alanlarının seçenek değerleri. Veri yok.
+SP$AltStokToplamlariniHesapla:
+  durum: taslak
+  ozet: Bir stoğun varyant mevcut matrisini rpr_ALTSTOKTOPLAMLARI'na yazar (V1, V8 ve sonrası).
+  tanim_hash: 4b920d3389
+SP$AltStokToplamlariniHesapla2:
+  durum: taslak
+  ozet: Bir stoğun varyant mevcutlarını satır bazlı rpr_ALTSTOKTOPLAMLARI2'ye yazar.
+  tanim_hash: 53c00e686f
+SP$AltStokToplamlariniHesaplaWithSiparis:
+  durum: taslak
+  ozet: Varyant mevcut matrisini bekleyen siparişler düşülerek hesaplar.
+  tanim_hash: 573f07c63c
+SP$AltStokToplamlariniHesaplaWithSiparis2:
+  durum: taslak
+  ozet: Varyant mevcutlarını bekleyen siparişler düşülerek satır bazlı hesaplar.
+  tanim_hash: 592f4edc45
+SP$StokAlternatifleriniYenidenYaz:
+  durum: taslak
+  ozet: rpr_STOKALTERNATIFLERI'ni ve miAlternatifiVar bitlerini ALTERNATIFSTOK'tan sıfırdan yeniden oluşturur.
+  tanim_hash: fddf6fa6ce
+SP$StokKoduVeyaAdiDegistir:
+  durum: taslak
+  ozet: Stok kodu/adı değişince belge satırlarındaki kopyaları (fatura, sipariş, üretim, reçete, periyodik fatura) günceller.
+  tanim_hash: 5053861a50
+SP$StokUretimdekiMiktarToplami:
+  durum: taslak
+  ozet: Stoğun üretimi süren miktarını (STOKKART.UretimiSuren) hesaplar.
+  tanim_hash: 3e2acdef8d
+STALTDTY:
+  durum: taslak
+  ozet: Eski stok-varyant eşleşme tablosu. Veri yok.
+STOKBOYUT:
+  durum: taslak
+  ozet: Stoğun fiziksel ölçüleri (en, boy, yükseklik, ağırlık, alan, hacim, birim) — toptanda ebatlı ürünler, kargo/desi hesabı.
+STOKDETAYSABLON:
+  durum: taslak
+  ozet: Stoğa özel teknik detay konu/açıklama çiftleri (ör. AYAKLIK=METAL).
+STOKETIKETSABLON:
+  durum: taslak
+  ozet: Stok özellik (etiket) şablonu başlığı — ürün özellik setleri. Veri yok.
+STOKETIKETSABLONDT:
+  durum: taslak
+  ozet: Etiket şablonu alanları. Veri yok.
+STOKKARTETIKETDEGER:
+  durum: taslak
+  ozet: Stokların etiket şablonu alan değerleri. Veri yok.
+STOKKOLI:
+  durum: taslak
+  ozet: Stoğun koli/paket parçaları (ör. mobilyada SOL/SAĞ parça) ve ölçüleri — sevkiyatta koli barkodu için.
+STOKMALFAZLASI:
+  durum: taslak
+  ozet: Mal fazlası kuralları (X alana Y bedava). Veri yok.
+STOKMFMIKTAR:
+  durum: taslak
+  ozet: Stok bazında mal fazlası miktarları. Veri yok.
+STOKMUHKOD:
+  durum: taslak
+  ozet: Stoğa özel muhasebe hesap kodları. Veri yok.
+STOKNOT:
+  durum: taslak
+  ozet: Stoğa ait uzun notlar.
+STOKRES:
+  durum: taslak
+  ozet: Eski stok resmi tablosu (binary). Veri yok.
+STOKURETICIKODU:
+  durum: taslak
+  ozet: Tedarikçiye göre üretici/tedarikçi ürün kodları. Veri yok.
+STOKUYARI:
+  durum: taslak
+  ozet: Stok seçildiğinde gösterilecek uyarı mesajları.
+StokGrupDurum:
+  durum: taslak
+  ozet: Stok grubu satış durumu rapor tablosu (son satış günü, satış miktarı). Veri yok.
+StokHareketleri:
+  durum: taslak
+  ozet: FN$StokHareketleri'nin eski/adı farklı kopyası (sadece Altıntabak).
+  tanim_hash: 113f342bbd
+Stok_Fifo:
+  durum: taslak
+  ozet: Belirli tarih itibarıyla FIFO yöntemine göre stok kalanı ve maliyeti.
+  tanim_hash: 785c9e7249
+TGR_ALTERNATIFSTOK_After_Delete:
+  durum: taslak
+  ozet: Alternatif ilişkisi silinince rpr_STOKALTERNATIFLERI'nden siler, başka alternatifi kalmayan stokların miAlternatifiVar bitini 0 yapar.
+  tanim_hash: 6e36cfd0d0
+TGR_ALTERNATIFSTOK_After_Insert:
+  durum: taslak
+  ozet: Alternatif ilişkisi eklenince iki yönlü ve dolaylı (seviyeli) alternatifleri rpr_STOKALTERNATIFLERI'ne yazar, miAlternatifiVar=1 yapar.
+  tanim_hash: 44f00522d8
+TGR_ALTSTOK_After_Delete:
+  durum: taslak
+  ozet: Varyant hareketi silinince bağlı sipariş/depo talep varyant satırlarının karşılanan miktarını geri alır.
+  tanim_hash: 3b40bbb9eb
+TGR_ALTSTOK_After_Insert:
+  durum: taslak
+  ozet: Varyant hareketinde negatif (geçici) satır ID'lerini gerçek FATURADT/STOKFISIDT ID'lerine çevirir, belge bağlarını doldurur; depo transferinde karşı varyant kaydını oluşturur.
+  tanim_hash: 48d3ac0cac
+TGR_ALTSTOK_After_Update:
+  durum: taslak
+  ozet: Varyant miktarı değişince sipariş/depo talep karşılamalarını ve kendi GIREN/CIKAN miktarlarını yeniden hesaplar.
+  tanim_hash: a4be65a2c7
+TGR_ALTSTOK_InsteadOf_Update:
+  durum: taslak
+  ozet: ALTSTOK UPDATE'lerini satır satır sabit kolon listesiyle uygular (V21, V1, V2, V3, V8).
+  tanim_hash: cfa84bdc67
+TGR_ASORTIDT_After_Insert:
+  durum: taslak
+  ozet: Asorti satırındaki negatif geçici Asorti_FID'yi gerçek ID'ye çevirir, şablon bağını doldurur.
+  tanim_hash: 732c8004d7
+TGR_ASORTI_After_Delete:
+  durum: taslak
+  ozet: Asorti silinince satırlarını (ASORTIDT) siler.
+  tanim_hash: 7bdd7ec639
+TGR_ASORTI_After_Insert:
+  durum: taslak
+  ozet: Asortinin geçici varyant şablonu bağını gerçek ID'ye çevirir.
+  tanim_hash: 0dc6f060a3
+TGR_AltStok_InsteadOf_Delete:
+  durum: taslak
+  ozet: Varyant hareketi silinirken karşı (transfer) kaydını da siler.
+  tanim_hash: 189a16dacd
+TGR_BIRIMCARPAN_After_Insert:
+  durum: taslak
+  ozet: Stoğa özel birim çarpanı eklenince o stok/birimin FIYAT.AnaBirimCarpani'nı günceller.
+  tanim_hash: 60a000a06a
+TGR_BIRIMCARPAN_After_Update:
+  durum: taslak
+  ozet: Stoğa özel birim çarpanı değişince FIYAT.AnaBirimCarpani'nı günceller.
+  tanim_hash: 8608fdd3c1
+TGR_FIYAT_After_Update:
+  durum: taslak
+  ozet: Fiyat değişince takım ürün bileşen fiyatlarını (TAKIMURUN) günceller ve eski fiyatı FIYAT_UPT'e (fiyat geçmişi) yazar.
+  tanim_hash: 8e5592662c
+TGR_FIYAT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Fiyatları satır satır siler ve rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 9d860a98dd
+TGR_FiyatGrubu_After_Update:
+  durum: taslak
+  ozet: Fiyat grubunun SiraNo'su değişince FIYAT.FiyatGrubuSiraNo kopyasını günceller.
+  tanim_hash: b8846c8c16
+TGR_Fiyat_After_Delete:
+  durum: taslak
+  ozet: Silinen fiyatı FIYAT_DEL'e arşivler.
+  tanim_hash: c54d8113ef
+TGR_Ozellist_InsteadOf_Update:
+  durum: taslak
+  ozet: OZELLIST UPDATE'ini satır satır uygular ve Upt_Flg geçişini özel kuralla yönetir (sadece V2).
+  tanim_hash: 5330edc582
+TGR_SABLONETIKETDEGER_After_Delete:
+  durum: taslak
+  ozet: Silinen etiket değerini rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 79f52f09be
+TGR_STOKETIKETSABLONDT_After_Delete:
+  durum: taslak
+  ozet: Silinen etiket şablonu alanını rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: f9a8219170
+TGR_STOKETIKETSABLON_After_Delete:
+  durum: taslak
+  ozet: Silinen etiket şablonunu rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 0226dd6cba
+TGR_STOKKARTETIKETDEGER_After_Delete:
+  durum: taslak
+  ozet: Silinen stok etiket değerini rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 2fc1b42506
+TGR_STOKKART_After_Delete:
+  durum: taslak
+  ozet: Stok silinince rpr_DELETEDRECORDS'a yazar ve ALTERNATIFSTOK ilişkilerini siler.
+  tanim_hash: 7cc185f058
+TGR_STOKKART_InsteadOf_Delete:
+  durum: taslak
+  ozet: Stok silinmeden önce FIYAT, BARKOD, STOKBOYUT ve TAKIMURUN kayıtlarını siler (cursor, çok satırı destekler).
+  tanim_hash: ff54f65e85
+TGR_STOKRESIM_After_Delete:
+  durum: taslak
+  ozet: Resim silinince STOKKART.ResimSayisi'nı yeniden sayar, rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 23b9abf230
+TGR_STOKRESIM_After_Update:
+  durum: taslak
+  ozet: Bir resim vitrin resmi yapılınca aynı stoğun diğer resimlerinin VitrinResim bitini 0 yapar.
+  tanim_hash: dc65b8b69b
+TGR_STOKRESIM_InsteadOf_Insert:
+  durum: taslak
+  ozet: Resim eklerken kaydı yazar ve STOKKART.ResimSayisi'nı yeniden sayar.
+  tanim_hash: 0d11c6f13d
+TGR_TAKIMURUN_After_Delete:
+  durum: taslak
+  ozet: Takım bileşeni silinince otomatik oluşturulmuş (AutoCreated) takım fiyatını siler, rpr_DELETEDRECORDS'a yazar.
+  tanim_hash: 6c4de942fc
+TGR_TAKIMURUN_After_Insert&Update:
+  durum: taslak
+  ozet: TGR_TAKIMURUN_After_InsertUpdate'in aynısı (Altıntabak ve V2'de ikisi birlikte var) — takım fiyatını üretir, TakimUrun=1 yapar.
+  tanim_hash: c36fb137ed
+TGR_TAKIMURUN_After_InsertUpdate:
+  durum: taslak
+  ozet: Takım bileşeni eklenince/değişince takım stoğu için AutoCreated FIYAT satırını oluşturur/günceller ve STOKKART.TakimUrun=1 yapar.
+  tanim_hash: 36046631ae
+TGR_TAKIMURUN_InsteadOf_Update:
+  durum: taslak
+  ozet: TAKIMURUN UPDATE'lerini satır satır sabit kolon listesiyle uygular.
+  tanim_hash: 024697872e
+TRG_BARKOD_After_Insert_Update:
+  durum: taslak
+  ozet: Barkod değerindeki TAB/CR/LF karakterlerini kırpar (okuyucudan gelen kirli veri temizliği).
+  tanim_hash: 0851d62195
+View_BARKOD:
+  durum: taslak
+  ozet: Barkod listesi — barkod + stok kodu/adı + barkod grubu adı.
+  tanim_hash: 74fe4d8228
+View_BIRIMCARPANLISTESI:
+  durum: taslak
+  ozet: Her stoğun kullanabileceği birimler ve çarpanları (STOKKART × BIRIMTANIMDT).
+  tanim_hash: 61bc036e7d
+View_BasitFiyatliAltStokluStokListesi:
+  durum: taslak
+  ozet: Varyant mevcutları ve fiyatlarıyla sade stok listesi (web/mobil için; V1, V2 ve sonrası).
+  tanim_hash: 481d8a40ec
+View_BasitFiyatliStokListesi:
+  durum: taslak
+  ozet: Fiyatlarıyla sade stok listesi (web/mobil için; V1, V2 ve sonrası).
+  tanim_hash: 65d56639df
+View_FIYAT:
+  durum: taslak
+  ozet: Fiyat listesi ekranı — FIYAT + stok, cari, fiyat grubu ve özel kod adları.
+  tanim_hash: d6563f05c6
+View_FIYATBAG:
+  durum: taslak
+  ozet: Fiyat bağlantıları (anlaşmalar) listesi ve gerçekleşen toplamları.
+  tanim_hash: e34be7843b
+View_FiyatBagTopOzet:
+  durum: taslak
+  ozet: Fiyat bağlantısı bazında gerçekleşen alış/satış miktar ve tutar özeti (FATURADT'den).
+  tanim_hash: 1c887d8c77
+View_FiyatBagToplam:
+  durum: taslak
+  ozet: Fiyat bağlantısı satırı bazında gerçekleşen giren/çıkan miktar ve tutarlar.
+  tanim_hash: ac45ee82e3
+View_FiyatBagla:
+  durum: taslak
+  ozet: Fiyat bağlantısı satırları — stok, grup ve gerçekleşen toplamlarla.
+  tanim_hash: 4000e03921
+View_FiyatBaglantisi:
+  durum: taslak
+  ozet: Fiyat bağlantısı satırları + başlık bilgileri.
+  tanim_hash: 608dbc1706
+View_STOKBIRIMLERI:
+  durum: taslak
+  ozet: Stok birimleri (çarpan istisnaları BIRIMCARPAN dahil) — satış/fatura ekranında birim seçimi için.
+  tanim_hash: eab78c7948
+View_STOKHAREKETLERI_KISA:
+  durum: taslak
+  ozet: Stok hareketlerinin hafif sürümü (FATURADT ∪ STOKFISIDT; stok, depo, işlem kodu, giren/çıkan).
+  tanim_hash: 37c2126132
+View_STOKKART:
+  durum: taslak
+  ozet: Stok kartı listesi ekranı — STOKKART + kategori, grup, özel kod, marka adları, ana barkod ve fiyat.
+  tanim_hash: 7e5f1f479e
+View_STOKLIST:
+  durum: taslak
+  ozet: Sade stok listesi (kod, ad, barkod, mevcut, ortalama maliyet, rezerv, net miktar, grup adları).
+  tanim_hash: 71971f8c3d
+View_STOKOZELLIST:
+  durum: taslak
+  ozet: Stoğun tüm OZELLIST bağlantılarının (özel kod 1–5, marka, grup) adları.
+  tanim_hash: 88bd26c3ca
+View_STOKOZET:
+  durum: taslak
+  ozet: Depo bazında stok hareket özeti (FATURADT ∪ STOKFISIDT; stok, depo, giren, çıkan).
+  tanim_hash: 6678fae22c
+View_SonAlisFiyatlari:
+  durum: taslak
+  ozet: Her stoğun son alış fiyatı ve tarihi (FATURADT FT_Alis).
+  tanim_hash: 9cd093bd24
+View_StokBakim:
+  durum: taslak
+  ozet: Stok bakım ekranı — kart toplamları ile hareketlerden hesaplanan toplamları yan yana gösterir (tutarsızlık tespiti).
+  tanim_hash: b222cfca4d
+View_StokDevir:
+  durum: taslak
+  ozet: Depo × lokasyon × stok bazında giren/çıkan toplamları (dönem devri için).
+  tanim_hash: 3278ed955e
+View_StokKategorisi:
+  durum: taslak
+  ozet: Her stoğun 5 seviyeye kadar kategori yolu ('Ana.Alt.AltAlt').
+  tanim_hash: 7773e00e9b
+View_StokToplamlari:
+  durum: taslak
+  ozet: Stok bazında toplam giren/çıkan (depo transferleri hariç).
+  tanim_hash: 91733b69d1
+View_TedarikciStoklar:
+  durum: taslak
+  ozet: Tedarikçiden (XML/dış kaynak) gelen ürünler ve resim sayıları (GELENSTOK, GELENRESIM).
+  tanim_hash: ff5dc3951d
+View_TumHareketler:
+  durum: taslak
+  ozet: Tüm cari hareketleri (CARIEXTR benzeri, fatura/kasa/banka/dekont/çek birleşik) — genel hareket raporu.
+  tanim_hash: 6fba1190d4
+YENIFIYAT:
+  durum: taslak
+  ozet: Toplu fiyat güncelleme ekranının çalışma tablosu (önceki/yeni alış, son satış, ortalama maliyet, yeni fiyat). Veri yok.
+__ALTSTOKSABLONTANIM:
+  durum: taslak
+  ozet: Varyant şablon türleri sözlüğü (5 sabit kayıt, tüm DB'lerde aynı).
+__AltStokIslemleri:
+  durum: taslak
+  ozet: Bir belge satırının varyant kırılımını TVP (__GeraAltStok) ile ALTSTOK'a yazar (GeraPOS).
+  tanim_hash: 356a64353a
+__AltStokMevcutlariniGetir:
+  durum: taslak
+  ozet: Bir stoğun her depo için varyant (boyut1 × boyut2) mevcutlarını barkodlarıyla döndürür.
+  tanim_hash: b1fe46e4d1
+__AltStokMiktarHesapla:
+  durum: taslak
+  ozet: Bir stoğun varyant bazında mevcut, sipariş ve barkod bilgisini döndürür (GeraPOS).
+  tanim_hash: ac899ed360
+__BARKODFIYAT:
+  durum: taslak
+  ozet: Barkoda özel fiyatlar (barkod × fiyat grubu).
+__BARKODYAZDIR:
+  durum: taslak
+  ozet: Barkod etiketi yazdırma kuyruğu (stok, barkod, tür, adet).
+__BarkodAltStokEslesmesiKontrol:
+  durum: taslak
+  ozet: Okutulan barkodun bağlı olduğu varyant boyutlarının stoğun şablonuyla tutarlı olup olmadığını kontrol eder.
+  tanim_hash: 5bf0f2915b
+__BarkodFiyatOlustur:
+  durum: taslak
+  ozet: Bir stok/fiyat grubu/birim için barkod bazında fiyat listesi üretir (etiket yazdırma).
+  tanim_hash: 87360c73cc
+__BarkodFiyatlariOlustur:
+  durum: taslak
+  ozet: Bir barkod için __FIYATGRUPLARI'ndaki her fiyat grubunda __BARKODFIYAT kaydı oluşturur.
+  tanim_hash: de2a7409c4
+__BarkodlaAltStokKaydi:
+  durum: taslak
+  ozet: Barkod okutularak eklenen fatura satırı için ilgili varyantın ALTSTOK kaydını oluşturur.
+  tanim_hash: 5a1d9497fa
+__DigerTablolardaStokKoduVeAdiDegistir:
+  durum: taslak
+  ozet: Stok kodu/adı değişince sipariş, takım ve reçete tablolarındaki kopyaları günceller (GeraPOS).
+  tanim_hash: c05d668fd6
+__FIYATGRUPLARI:
+  durum: taslak
+  ozet: Verim fiyat grubu ↔ web sitesi/pazar yeri fiyat alanı eşlemesi (VerimFiyat → ProFiyat, ör. 'AmazonFiyati').
+__FIYAT_Delete_fiyatModuluicin:
+  durum: taslak
+  ozet: Web/B2B carisine özel fiyat silinince __AKTARIM'a 'proticaret' işi açar (Altıntabak, V2).
+  tanim_hash: 48360df4c8
+__FIYAT_Insert_fiyatModuluicin:
+  durum: taslak
+  ozet: Web/B2B carisine özel fiyat eklenince __AKTARIM'a 'proticaret' işi açar (Altıntabak, V2).
+  tanim_hash: 229e688417
+__FIYAT_Update:
+  durum: taslak
+  ozet: Fiyat değişince stoğun yayında olduğu her kanal (Ticimax, N11, Trendyol, HB, EPTT, …) için __AKTARIM'a fiyat güncelleme işi açar.
+  tanim_hash: 052088805b
+__FIYAT_Update_fiyatModuluicin:
+  durum: taslak
+  ozet: Web/B2B carisine özel fiyat değişince __AKTARIM'a 'proticaret' işi açar (Altıntabak, V2).
+  tanim_hash: d6e02e3542
+__J_STOK_UPDATE:
+  durum: taslak
+  ozet: Stok durumu (Aktif/Pasif) değişince üretim reçetesinin durumunu eşitler; Trendyol/HB kuruluysa takım bileşenlerinin Aktarim bitini çevirerek pazar yeri güncellemesini tetikler.
+  tanim_hash: 7ec3e911de
+__KATEGORI_Insert:
+  durum: taslak
+  ozet: Yeni kategori için __AKTARIM'a (Oncelik 2) 'ticimax' ve 'woo' insert işi açar.
+  tanim_hash: e825a91c94
+__KATEGORI_Update:
+  durum: taslak
+  ozet: Kategori değişince __AKTARIM'a 'ticimax' ve 'woo' update işi açar/yeniler.
+  tanim_hash: 5b6dcbee7e
+__MARKA_Delete:
+  durum: taslak
+  ozet: Marka (OZELLIST TURU='Stokkart_Markasi_FID') silinince bekleyen woo marka işlerini __AKTARIM'dan siler.
+  tanim_hash: 95d0a92c3b
+__MARKA_Insert:
+  durum: taslak
+  ozet: Yeni marka için __AKTARIM'a (Oncelik 1) 'ticimax' ve 'woo' insert işi açar.
+  tanim_hash: 86422edb7b
+__MARKA_Update:
+  durum: taslak
+  ozet: Marka değişince __AKTARIM'a 'ticimax' ve 'woo' update işi açar/yeniler.
+  tanim_hash: bc29e8e44e
+__MaliyetHesapla:
+  durum: taslak
+  ozet: SECENEK'teki maliyet tipine (son alış, ortalama, fiyat listesi…) göre bir stoğun birim maliyetini hesaplar (döviz kuru dahil).
+  tanim_hash: 9731282f66
+__SABLONETIKETDEGER_WIZARDLOOKUPS:
+  durum: taslak
+  ozet: Etiket değerlerinin pazar yeri ürün sihirbazı seçenekleriyle eşlemesi. Veri yok.
+__STOKETIKETDT_WIZARDITEMS:
+  durum: taslak
+  ozet: Etiket alanlarının pazar yeri sihirbaz alanlarıyla eşlemesi. Veri yok.
+__STOKETIKETSABLON_WIZARDGROUPS:
+  durum: taslak
+  ozet: Etiket şablonlarının pazar yeri sihirbaz gruplarıyla eşlemesi. Veri yok.
+__STOKKARTETIKETDEGER_WIZARDVALUES:
+  durum: taslak
+  ozet: Stok etiket değerlerinin pazar yeri sihirbaz değerleriyle eşlemesi. Veri yok.
+__STOKKARTTAKIMALTERNATIF:
+  durum: taslak
+  ozet: Takım ürün bileşenleri için alternatif stoklar.
+__STOKKART_Delete:
+  durum: taslak
+  ozet: Stok silinince __AKTARIM işlerini ve tüm pazar yeri eşleştirme kayıtlarını (__TY_STOK, __HB_STOK, __N11_STOK, __AMAZONSTOK, …) siler.
+  tanim_hash: 5af6304d64
+__STOKKART_Insert:
+  durum: taslak
+  ozet: Yeni stok WebteYayinla=1 ise __AKTARIM'a (Oncelik 9) 'ticimax' insert işi açar.
+  tanim_hash: 0c56920f72
+__STOKKOLIDETAY:
+  durum: taslak
+  ozet: Koli içeriği (koli × stok × miktar). Veri yok.
+__STOKKOLI_ICERIK:
+  durum: taslak
+  ozet: Koli içerik listesi (stok kodu/adı, miktar, barkod). Veri yok.
+__STOKKOLI_PAKETLEME:
+  durum: taslak
+  ozet: Üretimde koli paketleme takibi (paketlenen/paketlenecek/kalan). Veri yok.
+__STOKTETIKLEME:
+  durum: taslak
+  modul: restoran
+  ozet: Süreye bağlı ek ücret kuralları — stok, süre (dakika), ek birim fiyat, tek seferlik mi; __GeraPOSTetikleme açık adisyonlara uygular.
+__SonHareketEderiAl:
+  durum: taslak
+  ozet: Bir stoğun son hareket birim değeri (birim çarpanına ve KDV durumuna göre).
+  tanim_hash: 5c5f333bf7
+__StokAktarimKontrol:
+  durum: taslak
+  ozet: Bir stoğun hangi kanallarda aktif olduğuna bakıp __AKTARIM'a gerekli insert/update işlerini açar (elle senkron tetikleme).
+  tanim_hash: b837fe1f6c
+__StokListesi:
+  durum: taslak
+  ozet: GeraPOS stok listesi (dinamik SQL; mevcut, fiyat, KDV, kategori) — DurumKodu filtresiyle.
+  tanim_hash: 5f1992f0c6
+__StokListesiFiltreli:
+  durum: taslak
+  ozet: GeraPOS stok listesi — stok adına göre filtreli (GeraPOSWeb StokListesiGetir kullanıyor).
+  tanim_hash: 2f3e0877f8
+__StokListesiFiltreliId:
+  durum: taslak
+  ozet: GeraPOS stok listesi — tek stok ID'si için.
+  tanim_hash: 504ef20ccb
+__TakimStoklariniGetir:
+  durum: taslak
+  ozet: Bir takım ürünün bileşenlerini cariye göre fiyatlarıyla döndürür (sipariş/satış ekranı).
+  tanim_hash: 0d68b9a2ff
+__TopluBarkodFiyatiListesi:
+  durum: taslak
+  ozet: Seçilen fiyat grubu ve stok filtrelerine (grup, özel kod 1–4, marka) göre barkod-fiyat listesi.
+  tanim_hash: 470e7902d1
+__TopluFiyatGuncelleme:
+  durum: taslak
+  ozet: TVP (__TopluFiyatBilgileri) ile çok sayıda stoğun fiyatını FIYAT tablosunda ekler/günceller.
+  tanim_hash: 9ab2bb8755
+__TopluFiyatStokListesi:
+  durum: taslak
+  ozet: Toplu fiyat güncelleme ekranı için filtreli stok listesi ve her fiyat grubundaki fiyatlar.
+  tanim_hash: fe856b084a
+__fiyatDonustur:
+  durum: taslak
+  ozet: Bir fiyatı stoğun dövizine ve istenen KDV durumuna (dahil/hariç) çevirir (KURTBL kuru ile).
+  tanim_hash: cb112fd1a9
+__maliyetAl:
+  durum: taslak
+  ozet: Bir stoğun maliyetini KDV durumuna ve kura göre döndürür (fatura/üretim maliyet hesabı).
+  tanim_hash: 1516b102e8
+__sonHareketAl:
+  durum: taslak
+  ozet: Bir stoğun son hareketindeki birim maliyeti KDV dahil/hariç döndürür.
+  tanim_hash: ccf2b5c91a
+rpr_ALTSTOKTOPLAMLARI:
+  durum: taslak
+  ozet: Varyant mevcutlarının matris raporu (satır = boyut1, Y01..Yn = boyut2) — SP$AltStokToplamlariniHesapla doldurur.
+rpr_ALTSTOKTOPLAMLARI2:
+  durum: taslak
+  ozet: Varyant mevcutlarının satır bazlı raporu (boyut1, boyut2, mevcut, birim, web'e gönderildi mi) — SP$AltStokToplamlariniHesapla2 doldurur.
+rpr_ALTSTOKTOPLAMLARIWITHSIPARIS:
+  durum: taslak
+  ozet: rpr_ALTSTOKTOPLAMLARI'nın bekleyen sipariş düşülmüş sürümü.
+rpr_ALTSTOKTOPLAMLARIWITHSIPARIS2:
+  durum: taslak
+  ozet: rpr_ALTSTOKTOPLAMLARI2'nin bekleyen sipariş düşülmüş sürümü.

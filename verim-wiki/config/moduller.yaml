@@ -1,0 +1,71 @@
+# Nesneleri modüllere ayırma kuralları.
+# Sıra önemlidir: ilk eşleşen kural kazanır. Desenler büyük/küçük harf duyarsız regex'tir ve nesne ADININ tamamına uygulanır.
+# Bir nesnenin modülünü elle sabitlemek için notes/ altındaki notunda "modul:" alanını kullanın (bu dosyadan önceliklidir).
+
+moduller:
+  - kod: log
+    ad: Log / Silinen / Gölge Tablolar
+    desen: ['.*_DEL$', '.*_UPT$', '.*_del$', '__SQLLOG', '__SQLHATALARI', 'rpr_DELETEDRECORDS', 'SILINEN', '__SILINENKAYITLAR', 'FATURALOG', '__HB_LOG', '__APILogs', 'TABLODEGKISI', '__KULLANILIYOR', 'DEGISENSATIR', 'DEGISENFIYAT']
+  - kod: gecici
+    ad: Geçici / Teknik Tablolar
+    desen: ['TMP', 'EDITTEMP', 'MEMTABLE.*', 'MemTab', 'GECICI', '__TeST', 'VIEWPROCGUNCEL', 'DataDiff.*', '__EFMigrationsHistory', '__AspNet.*', 'BUGUN', 'TOPLAM']
+  - kod: pazaryeri
+    ad: Pazar Yeri / E-Ticaret Entegrasyonları
+    desen: ['__TY_.*', '__TY$', '__TYSECENEKLER', '__TR(Rakip|Urun).*', 'TRENDYOL.*', '__HB.*', '__N11.*', '__PAZARAMA.*', '__PZRM', '__IDEFIX.*', '__AMAZON.*', '__EPTT.*', '__WOO.*', '__TICIMAX.*', '__CICEKSEPETI.*', '__MODANISA.*', '__KOCTAS.*', '__GETIR.*', '__SEFAMERVE.*', '__AKAKCE.*', '__GG.*', '__ODUYO.*', '__WP.*', '__ETICARET.*', 'WEB.*', '__XML.*', '__Product.*', '__Categories', '__ProductWizard.*', '.*_4Web$', '.*PRODUCT.*', '__STOKKARTSEO', '__STOKRESIM_PRODUCTIMAGES', '__STOKKARTURUNDURUM', '__MARKA.*', '__KATEGORI.*', '__SENKRON', '.*_STOKKART_(INSERT|UPDATE)$', '.*_STOK_(INSERT|UPDATE)$', '__TrendyolBarkodUret', '__HbExcelYapisiOlustur', '__PiyasaDurumAnalizi', 'GELENSIPARIS.*', 'GELENSTOK', 'GELENRESIM', 'GELENTAHSIL', 'ETicaret.*']
+  - kod: yemek
+    ad: Yemek Platformları (Yemeksepeti, Trendyol Yemek, Getir)
+    desen: ['__YEMEKSEPETI.*', '__TYYEMEK.*', '__View_YEMEKSEPETISTOKKART', '__YEMEKSEPETIOZELLIK.*']
+  - kod: restoran
+    ad: Restoran / POS / Yazarkasa
+    desen: ['__MASA.*', '__ViewMASALAR', '__SEPET.*', '__VARDIYA.*', '__VardiyaAl', '__DEPARTMAN.*', '__KULLANICIDEPARTMANYETKISI', '__KULLANICIKATEGORI', '__YAZARKASA.*', '__HUGIN.*', '__PAVO.*', '__GeraPOS.*', '__PaketServis.*', '__REZERVASYON', '__YAZDIRMAAYARLARI', '__SECIMYAZDIR.*', '__FATURASTOKDETAY.*', '__STOKFATURASABLONU', 'POMPA.*', 'RTLGRUP', 'View_RTLSTOKLIST', '__ARAYANLAR', '__OPERATOR']
+  - kod: mezbaha
+    ad: Mezbaha / Hayvan
+    desen: ['__Hayvan.*', 'MUSTAHSIL.*', 'KANTAR', '__DARALAR']
+  - kod: efatura
+    ad: e-Fatura / e-Arşiv / e-İrsaliye
+    desen: ['EFATURA.*', 'EFatura.*', 'EBELGE.*', 'EIRSALIYE.*', 'E_SERI', 'EFAKTARAYAR', 'EFTESVIK.*', '__EFATURA.*', 'BELGETEKNIKDETAY']
+  - kod: fatura
+    ad: Fatura
+    desen: ['FATURA.*', '__Fatura.*', '__fatura.*', 'SP\$Fatura.*', 'PERFATURA.*', 'View_FATURA.*', 'View_Fatura.*', 'View_PERFATURA', 'FN\$FaturaDetayi', '.*FATURA.*', '__J_FATURA.*', 'TGR_FaturaDT.*', 'BAGLIBELGE', 'BELGENOTU', 'BELGEKURU', 'View_Muhasebe_Faturadt_Aktar']
+  - kod: irsaliye
+    ad: İrsaliye
+    desen: ['IRSALIYE.*', '__Irsaliye.*', '__irsaliye.*', 'SP\$Irsaliye.*', 'View_IRSALIYE', 'FN\$Irsaliye.*', 'FN\$.*Irsaliye.*', '__J_IRSALIYE.*']
+  - kod: siparis
+    ad: Sipariş / Teklif / Rezerv
+    desen: ['SIPARIS.*', '__Siparis.*', '__SIPARIS.*', 'SP\$Siparis.*', 'SP\$SGelen.*', 'SP\$GelenSiparis.*', 'View_SIPARIS.*', 'View_.*Siparis.*', 'FN\$CariSiparisleri', 'FN\$SiparisDetayi', '__REZERV.*', '__J_TAKIMLISIPARISDT', '__TESLIMTARIHI', '__VERILENSIPARISKONTROL', '__HazirSiparisleriSiraliGetir', '__KarsilanmisSiparisler.*', '__NormalSiparisIcin.*', 'ALTSTOKSIPARIS', 'SP\$Tedarik.*', '__TEDARIKPLAN', 'ODEMEPLANI.*']
+  - kod: sevkiyat
+    ad: Sevkiyat / Ürün Toplama / Kargo / Rota
+    desen: ['SEVK.*', 'SPSEVK.*', '__SEVK.*', '__Sevk.*', '__SPSevk.*', 'SEVKIYAT.*', '__URUNTOPLAMA.*', '__UrunToplama.*', '__TABLOSEVK.*', '__LOKASYONSEVK.*', 'KARGO.*', '__KARGO.*', 'ROTA.*', 'View_ROTA.*', 'View_SEVKIYAT.*', 'View_SPSEVK.*', 'TASIYICI', 'ARACLAR', 'FN\$.*Sevk.*', '__TakimIcinTopluSevkiyatBarkod', 'TOPLUBARKODYAZ', '__SiparisKoliAdetBul']
+  - kod: uretim
+    ad: Üretim / Reçete / Fason / Kalite
+    desen: ['URETIM.*', '__URETIM.*', '__Uretim.*', 'URT.*', '__URT.*', '__Urt.*', 'ASAMA.*', '__ASAMA.*', '__Asama.*', 'FASON.*', '__FASON.*', 'KALITE.*', '__KALITE.*', 'ALTSTOKRECETE', 'ALTSTOKMAMUL', 'ALTSTOKURETIM', '__RECETEMALIYET', '__TOPLUURETIM', '__HizliUretim', '__CALISMASURESI', '__CalismaSuresiKalan', 'View_URETIM.*', 'FN\$Uretim.*', 'FN\$AltReceteListesi', 'SP\$Uretim.*', '__TGR_URETIM.*', '__TGR_Uretim.*', '__SiparisDTRct', '__SiparisDTTakimRct', '__SIPARISURETIM', '__DEPOTALEPURETIM', 'View_Siparis_UretimRecete']
+  - kod: bakim
+    ad: Bakım / Onarım / Servis
+    desen: ['BAKIM.*', '__BAKIM.*', 'View_BAKIM.*', 'CARIGORUSME', 'View_CARIGORUSME']
+  - kod: depo
+    ad: Depo / Lokasyon / Sayım / Transfer / Lot / Seri
+    desen: ['DEPO.*', '__DEPO.*', '__Depo.*', 'LOKASYON.*', '__LOK.*', 'LOT.*', 'SPRLOT.*', 'SERI.*', 'SPSERI.*', 'SP\$CheckSeriNo', 'View_LOT.*', 'View_Depo.*', 'View_DEPO.*', 'View_Aktif.*', 'FN\$Depo.*', 'FN\$.*Depo.*', 'FN\$Lot.*', 'FN\$LokasyonStokMevcudu', 'FN\$StokLotHareketi', 'SP\$DepoTransfer.*', 'DEPOLAR', 'View_KONSINYE.*', 'View_KonsinyeToplamlari']
+  - kod: stokfisi
+    ad: Stok Fişi (sayım, fire, üretim, transfer, devir fişleri)
+    desen: ['STOKFISI.*', '__STOKFISI.*', 'TGR_STOKFISI.*', 'TGR_StokFisi.*', 'StokFisiDT.*', '__StokFisi.*', '__CikisStokFisi.*', '__GirisStokFisi.*', '__TekliCikisStokFisi.*', 'SP\$StokFisi.*', 'View_STOKFISI.*', 'FN\$StokFisiStokKontrol', '__irsaliyeCikisStokFisi.*', '__irsaliyeGirisStokFisi.*', '__HayvanCikisStokFisi.*', '__HayvanGirisStokFisi.*']
+  - kod: stok
+    ad: Stok Kartı / Varyant / Barkod / Fiyat / Kategori
+    desen: ['STOK.*', '__STOK.*', '__Stok.*', 'SP\$Stok.*', 'FN\$Stok.*', 'View_STOK.*', 'View_Stok.*', 'ALTSTOK.*', '__ALTSTOK.*', '__AltStok.*', 'SP\$AltStok.*', 'FN\$AltStok.*', 'INACTIVALTSTOK', 'STALTDTY', 'ALTERNATIFSTOK', 'Rpr_STOKALTERNATIFLERI', 'rpr_ALTSTOK.*', 'BARKOD', '__BARKOD.*', '__Barkod.*', 'View_BARKOD', 'FIYAT.*', '__FIYAT.*', '__fiyat.*', 'GRPFIYAT', 'GUNLUKFIYAT.*', 'YENIFIYAT', 'FN\$YeniFiyatGetir', 'FN\$Fiyat.*', 'View_FIYAT.*', 'View_Fiyat.*', 'View_SonAlisFiyatlari', 'Perkon_.*', 'PROMOSYON', 'HEDIYEURUN', 'AVANTAJLIURUN', 'TAKIMURUN', 'TGR_TAKIMURUN.*', '__TakimStoklariniGetir', 'BIRIM.*', 'View_BIRIM.*', 'FN\$BirimSeti.*', 'BEDEN.*', 'RENK.*', 'ASORTI.*', 'KTGRSTK', 'SABLONETIKETDEGER', '__SABLONETIKET.*', 'ETIKETBASLIK', 'MEMSTOKMIKTAR', 'OZELLIST', 'TGR_Ozellist.*', 'View_StokKategorisi', 'FN\$KategoriAgaci', 'FN\$TakimUrunFiyatHesapla', 'View_STOKOZELLIST', 'View_BasitFiyatli.*', 'FN\$OrtMaliyetAl', 'FN\$SonAlis.*', 'FN\$SonSatisFiyati', 'MALIYET', 'FIFODEGERI', 'Stok_Fifo', '__maliyetAl', '__MaliyetHesapla', '__sonHareketAl', '__SonHareketEderiAl', 'FN\$Aylik.*', 'FN\$GunlukKarlilik', 'FN\$VaryantToplamlari', 'StokGrupDurum', 'FN\$GurubunaGoreHareketGoren', 'View_TedarikciStoklar', 'View_TumHareketler', 'StokHareketleri', '__TOPLUFiyat.*', '__TopluFiyat.*', '__TopluBarkod.*', '__DigerTablolardaStokKoduVeAdiDegistir', '__BarkodlaAltStokKaydi', '__REZERVSTOK.*']
+  - kod: cari
+    ad: Cari Hesap / Adres / Plasiyer / Risk
+    desen: ['CARI.*', '__CARI.*', '__Cari.*', 'SP\$Cari.*', 'FN\$Cari.*', 'CariHesapExtresi', 'View_CARI.*', 'View_Cari.*', 'ADRES.*', 'SEVKADRES', '__CITYS', '__ILLER', '__DISTRICT', '__ULKELER', 'PLASIYER', 'PLASORANI', 'View_BABS', '__CM', '__G', 'CARIEXTR.*', 'FN\$DigerKartHareketleri', 'INDMASHIZ', 'View_INDMASHIZ', 'MUSTAHSILPM']
+  - kod: finans
+    ad: Kasa / Banka / Çek-Senet / Dekont / Taksit / POS Tahsilat / Kur
+    desen: ['KASA.*', '__Kasa.*', '__KASA.*', 'View_Kasa.*', 'View_KASA.*', 'FN\$Kasa.*', 'BANKA.*', '__Banka.*', '__BANKA.*', 'View_BANKA.*', 'CARIBANKA', 'CEK.*', 'View_CEK.*', 'View_Cek.*', 'SP\$.*Cek.*', 'DEKONT.*', 'View_DEKONT.*', 'TAKSIT.*', 'SP\$Taksit.*', 'POS.*', 'View_POSTAHSIL', 'KUR.*', 'MRKZKURU', 'DOVIZ.*', 'FN\$Kur.*', '__ToDoviz', '__ToTL', '__fiyatDonustur', 'PARASAY.*', 'NAKITAKIM', 'View_NAKITHAREKET', 'BNKMUHKD', '__KasadanBankaya', 'PUANHAREKET', 'TEMINAT', 'FN\$ParayiYaziyaCevir.*', 'FN\$Masraf.*', 'FN\$GiderHareketleri']
+  - kod: muhasebe
+    ad: Muhasebe / e-Defter / Bilanço
+    desen: ['MUH.*', 'View_MUH.*', 'HESAP.*', 'FN\$Hesap.*', 'FN\$.*Mizan', 'FN\$.*Bilanco', 'FN\$Donemsel.*', 'FN\$.*EDefter.*', 'View_Bilanco.*', 'KDV.*', 'OTV.*', 'STOKMUHKOD', 'View_GMSS_Aktar', 'IHRACAT.*', 'SIPARISIHRACAT.*', '__HIZMETESLESTIR']
+  - kod: proje
+    ad: Proje
+    desen: ['PROJE', 'BAGLIPROJE.*', 'View_BAGLIPROJEDT', 'SP\$BakimProjeToplamlari']
+  - kod: sistem
+    ad: Sistem / Ayar / Yetki / Bakım SP'leri / Genel Araçlar
+    desen: ['__SECENEK.*', 'SECENEK', '__FIRMASECENEKLER', 'SUBE', '__KULLANICI.*', 'KULLANICI.*', 'FILTREYETKI', 'MODULADI', 'CEVIRI.*', 'AKTARIM.*', '__AKTARIM', 'SMSAYARLAR', 'ANIMSAT', 'View_ANIMSAT', 'SP\$Bakim.*', 'SP\$Disable.*', 'SP\$Enable.*', 'SP\$.*SeriNo.*', 'SP\$VarmiTablodaArananID', 'SP\$Degisen.*', 'SP\$Fis.*', '__TablolardaVeriAra', '__TabloSil', '__SPLITSTRING', 'STRING_SPLIT_2014', '__StripHTML', '__TurkceKarakterVeBoslukKaldir', 'UpperFirstCharacter', 'fn_GenerateIndexScript', '__BelgeSerisiOlustur', '__MailAdresleriniGetir', '__KULLANILIYOR', '__LOKDATA', 'ODEMEPLANI.*', 'View_StokBakim', 'KSLBICIM', 'SECENEK', 'MUSTERI.*', 'SHOWROOM.*', '__SECIMYAZDIR.*', 'DEGISIMFISI', 'View_TABLODEGKISI', 'rpr_.*', 'Rpr_.*', 'CEVIRI.*']
+
+# VerimSQL (sistem DB) nesneleri ayrı bir bölümde listelenir; onlar için tek modül:
+sistem_db_modul: verimsql

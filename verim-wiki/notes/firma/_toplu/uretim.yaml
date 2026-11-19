@@ -1,0 +1,426 @@
+ALTSTOKMAMUL:
+  durum: taslak
+  ozet: 'Çekirdek: alt stoklu (beden/renk) mamulün üretim satırları. Boş.'
+ALTSTOKRECETE:
+  durum: taslak
+  ozet: 'Çekirdek: reçete satırının alt stok (beden/renk) kırılımı. Boş.'
+ALTSTOKURETIM:
+  durum: taslak
+  ozet: 'Çekirdek: üretim satırının alt stok kırılımı. Boş.'
+ASAMARCT:
+  durum: taslak
+  ozet: 'Çekirdek: reçetenin aşamaları. Boş; yerine 🟧 __ASAMAURTRCT.'
+ASAMAURT:
+  durum: taslak
+  ozet: 'Çekirdek: üretim emrinin aşamaları. Boş; yerine 🟧 __ASAMAURT.'
+FASON:
+  durum: taslak
+  ozet: 'Çekirdek: fason (dışarıya yaptırılan iş) başlığı. Boş; yerine 🟧 __FASON.'
+FASONDT:
+  durum: taslak
+  ozet: 'Çekirdek: fason satırları; silinince TGR_FasonDT_After_Delete bağlı dekont ve stok fişini siler. Boş.'
+FN$AltReceteListesi:
+  durum: taslak
+  ozet: Çekirdek reçetenin alt reçetelerini özyinelemeli listeler (URETIMRCT; boş).
+  tanim_hash: 2fd8bde3d6
+FN$UretimAltReceteler:
+  durum: taslak
+  ozet: Çekirdek reçetenin alt reçeteleri (URETIMRCT; boş).
+  tanim_hash: a7ecee9234
+KALITEHATAKOD:
+  durum: taslak
+  ozet: 'Çekirdek: kalite hata kodları. Boş.'
+KALITEKONTROL:
+  durum: taslak
+  ozet: 'Çekirdek: kalite kontrol kaydı. Boş.'
+KALITEKONTROLHAREKET:
+  durum: taslak
+  ozet: 'Çekirdek: kalite kontrol hareketleri. Boş.'
+KALITEKONTROLRESIM:
+  durum: taslak
+  ozet: 'Çekirdek: kalite kontrol fotoğrafları. Boş.'
+SP$UretimHarcananRezerve:
+  durum: taslak
+  ozet: 'Çekirdek: üretim satırı için harcanan rezerve miktarı ST_UretimRezerve stok fişi satırlarına yazar.'
+  tanim_hash: 4a16ef67cb
+TGR_ALTSTOKRECETE_After_Insert:
+  durum: taslak
+  ozet: Çekirdek ALTSTOKRECETE insert trigger'ı (boş tablo).
+  tanim_hash: b8ed792eec
+TGR_ALTSTOKURETIM_After_Insert:
+  durum: taslak
+  ozet: Çekirdek ALTSTOKURETIM insert trigger'ı (boş tablo).
+  tanim_hash: 7df7a56050
+TGR_FasonDT_After_Delete:
+  durum: taslak
+  ozet: Çekirdek FASONDT silinince bağlı dekont ve stok fişini siler (boş tablo).
+  tanim_hash: 27d6f15e1c
+TGR_URETIMDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Çekirdek URETIMDT silmesi; alt stok ve lot hareketlerini de siler.
+  tanim_hash: 057e788db5
+TGR_URETIMLOTHAREKET_After_Delete:
+  durum: taslak
+  ozet: Çekirdek; lot hareketini geri alır.
+  tanim_hash: 2dada683bc
+TGR_URETIMLOTHAREKET_After_Insert:
+  durum: taslak
+  ozet: Çekirdek; lot hareketi yazar.
+  tanim_hash: 1e10a493ad
+TGR_URETIMRCTDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Çekirdek reçete satırı silme; alt satırları da siler.
+  tanim_hash: 229953114d
+TGR_UretimAsamaAdi_After_Delete:
+  durum: taslak
+  ozet: Çekirdek; aşama silinince bant kaydını temizler.
+  tanim_hash: 945ded24bb
+TGR_UretimDT_After_Delete:
+  durum: taslak
+  ozet: Çekirdek URETIMDT silme trigger'ı.
+  tanim_hash: 3503cbe5dc
+TGR_UretimDT_After_Insert:
+  durum: taslak
+  ozet: Çekirdek URETIMDT ekleme trigger'ı.
+  tanim_hash: 932becd12f
+TGR_UretimDT_After_Update:
+  durum: taslak
+  ozet: Çekirdek URETIMDT güncelleme trigger'ı.
+  tanim_hash: 08c05c495d
+TGR_UretimRct_InsteadOf_Delete:
+  durum: taslak
+  ozet: Çekirdek reçete silme; satırlarını da siler.
+  tanim_hash: fd85562f50
+TGR_Uretim_After_Insert:
+  durum: taslak
+  ozet: Çekirdek URETIM eklenince sipariş satırının üretimdeki miktarını (SP$StokUretimdekiMiktarToplami) ve satırları günceller. Tablo boş.
+  tanim_hash: e57c23064e
+TGR_Uretim_After_Update:
+  durum: taslak
+  ozet: Çekirdek URETIM güncellemesinde sipariş satırını günceller.
+  tanim_hash: 30c6997ce5
+TGR_Uretim_InsteadOf_Delete:
+  durum: taslak
+  ozet: Çekirdek URETIM silmesi; stok fişlerini, aşamaları, satırları ve lot hareketlerini siler, sipariş satırını günceller.
+  tanim_hash: d2024cb2da
+URETIM:
+  durum: taslak
+  ozet: Çekirdek üretim emri. Hiçbir müşteride kullanılmıyor (0 satır); üretim 🟧 __URETIM ile yürüyor. Trigger'ları (TGR_Uretim_*) sipariş satırının üretimdeki miktarını ve stok fişlerini yönetir.
+URETIMASAMA:
+  durum: taslak
+  ozet: 'Çekirdek: üretim aşama hareketi. Boş; yerine 🟧 __URETIMASAMA.'
+URETIMASAMAADI:
+  durum: taslak
+  ozet: 'Çekirdek: aşama adları. Boş; yerine 🟧 __URETIMASAMAADI.'
+URETIMBANDI:
+  durum: taslak
+  ozet: 'Çekirdek: üretim bandı/hattı. Boş.'
+URETIMDT:
+  durum: taslak
+  ozet: 'Çekirdek: üretim emri satırları. Boş; yerine 🟧 __URETIMDT.'
+URETIMGOREVSIRA:
+  durum: taslak
+  ozet: 'Çekirdek: üretim görev sırası. Boş.'
+URETIMLOTHAREKET:
+  durum: taslak
+  ozet: 'Çekirdek: üretimde kullanılan lotlar; trigger''ları LOT/LOTHAREKET''i günceller. Boş (lot takibi hiçbir müşteride yok).'
+URETIMMAMUL:
+  durum: taslak
+  ozet: 'Çekirdek: üretimin çoklu mamul çıktıları. Boş.'
+URETIMPLAN:
+  durum: taslak
+  ozet: 'Çekirdek: üretim planı başlığı. Boş; Elitra 🟧 __URETIMPLANLAMA kullanıyor.'
+URETIMPLANDT:
+  durum: taslak
+  ozet: 'Çekirdek: üretim planı satırları. Boş.'
+URETIMPLANMAMUL:
+  durum: taslak
+  ozet: 'Çekirdek: planın mamulleri. Boş.'
+URETIMRCT:
+  durum: taslak
+  ozet: Çekirdek üretim reçetesi. Yalnız Elitra'da 308 satır (eski kullanım); asıl reçeteler 🟧 __URETIMRCT'de.
+URETIMRCTDT:
+  durum: taslak
+  ozet: Çekirdek reçete satırları. Yalnız Elitra'da 334 satır.
+URETIMRCTDTDT:
+  durum: taslak
+  ozet: 'Çekirdek: reçete satırının alt satırları. Boş.'
+URETIMRCTMAMUL:
+  durum: taslak
+  ozet: 'Çekirdek: reçetenin yan ürünleri. Boş.'
+URETIMRCTSURECLER:
+  durum: taslak
+  ozet: 'Çekirdek: reçete süreçleri. Boş.'
+URETIMSIPARIS:
+  durum: taslak
+  ozet: 'Çekirdek: üretim ↔ sipariş bağlantısı. Boş.'
+URETIMSIRASI:
+  durum: taslak
+  ozet: 'Çekirdek: üretim sırası. Boş.'
+URETIMSTOKDETAY:
+  durum: taslak
+  ozet: 'Çekirdek: üretim stok detayı. Boş.'
+URETIMSURECI:
+  durum: taslak
+  ozet: 'Çekirdek: üretim süreci şablonu. Boş; yerine 🟧 __URETIMSURECI.'
+URETIMSURECIDT:
+  durum: taslak
+  ozet: 'Çekirdek: süreç aşamaları. Boş.'
+URTASAMAHAREKETI:
+  durum: taslak
+  ozet: 'Çekirdek: aşama başlangıç/bitiş hareketi. Boş.'
+View_URETIM:
+  durum: taslak
+  ozet: Çekirdek URETIM listesi (özel kod, sipariş, bant). Çekirdek tablo boş olduğu için boş döner.
+  tanim_hash: 71bd6c8789
+View_URETIMASAMAOZET:
+  durum: taslak
+  ozet: Çekirdek aşama özeti (boş tablolardan).
+  tanim_hash: a2994d25ad
+View_URETIMPLAN:
+  durum: taslak
+  ozet: Çekirdek üretim planı listesi (boş).
+  tanim_hash: 147d421516
+View_URETIMRCT:
+  durum: taslak
+  ozet: Çekirdek reçete listesi.
+  tanim_hash: 3098f76342
+View_URETIMSURECIDT:
+  durum: taslak
+  ozet: Çekirdek süreç aşamaları listesi (boş).
+  tanim_hash: 92229a1bb9
+View_URETIMSURELERI:
+  durum: taslak
+  ozet: Çekirdek aşama süreleri (boş).
+  tanim_hash: 00254f22ad
+__ASAMADT:
+  durum: taslak
+  ozet: 🟧 Aşama detayı (Elitra 7, Brango 5 satır).
+__ASAMAURT:
+  durum: taslak
+  ozet: 🟧 İş emrinin aşamaları (aşama adı, sıra, süre); emir açılınca reçetenin __ASAMAURTRCT satırlarından kopyalanır. Tamamlanınca __URETIM_INSERT/UPDATE her aşamayı __URETIMBITTI'ye yazar. Elitra 17.458,
+    Brango 6.357.
+__ASAMAURTRCT:
+  durum: taslak
+  ozet: 🟧 Reçetenin aşamaları (aşama adı, sıra, birim süre). Elitra 86.911, Brango 46.971. Mezbahada aşama adı operatör adı olarak kullanılmış.
+__AsamaSureTekil:
+  durum: taslak
+  ozet: 🟧 Bir sipariş satırının (ya da takım satırının) reçetelerine göre aşama başına toplam süre (__ASAMAURTRCT.Sure × miktar). Termin hesabı için.
+  tanim_hash: e59be883c0
+__AsamaSureToplu:
+  durum: taslak
+  ozet: 🟧 Sipariş listesi (__ID_Varchar_List tablo parametresi) için aşama başına toplam süre.
+  tanim_hash: 45ce27e9f7
+__AsamaSureTopluIcFiltre:
+  durum: taslak
+  ozet: 🟧 __AsamaSureToplu'nun teslim tarihi filtresiyle (__TESLIMTARIHI) içeriden seçen hâli.
+  tanim_hash: 9dd3da989a
+__CALISMASURESI:
+  durum: taslak
+  ozet: 🟧 Aşama başına çalışma takvimi/süre (__CalismaSuresiKalan okur). Boş.
+__CalismaSuresiKalan:
+  durum: taslak
+  ozet: 🟧 Aşamanın çalışma takviminden kalan süre ve bitiş tarihi (__CALISMASURESI).
+  tanim_hash: e4624988e6
+__DEPOTALEPURETIM:
+  durum: taslak
+  ozet: 🟧 Üretim için depo talebi bağlantısı. Boş.
+__FASON:
+  durum: taslak
+  ozet: '🟧 Fason fişi: verilen (UR_VerilenFason: hammaddeyi fasoncuya gönder) / alınan (UR_AlınanFason); cari, mamul, miktar, fason ücreti, hizmet kartı (INDMASHIZ), reçete, bağlı üretim emri. Yalnız adım
+    reklam (1.252). Silinince __FASONDELETE emrin fason miktarını ve aşama girişini geri alır.'
+__FASONATAMA:
+  durum: taslak
+  ozet: 🟧 Fason fişi ↔ üretim emri ataması. Boş.
+__FASONDELETE:
+  durum: taslak
+  ozet: 🟧 __FASON silinince emrin FASONMIKTARI'nı düşer, aşama hareketinin GIREN'ini geri artırır. Tek satır varsayar.
+  tanim_hash: f6ac4a9f7e
+__FASONDTCEKILEN:
+  durum: taslak
+  ozet: 🟧 Fasoncudan geri çekilen mamul (giriş stok fişi satırı, fatura satırı, fason ücreti). Insert trigger'ı emrin GERCEKLESENURT'unu, sipariş rezervini (__REZERVSTOK), __SIPARISURETIM.Karsilanan ve
+    SIPARISDT.URETIMMIKTARI'nı artırır; delete trigger'ı bunları geri alıp stok fişi/fatura satırı/irsaliyeyi siler. adım 1.251.
+__FASONDTCEKILENDELETE:
+  durum: taslak
+  ozet: 🟧 Çekilen fason satırı silinince gerçekleşen miktarı, sipariş rezervini ve SIPARISDT.URETIMMIKTARI'nı geri alır; bağlı stok fişi satırı/fişi, fatura satırı ve irsaliyeyi siler. Tek satır varsayar.
+  tanim_hash: 13224825c3
+__FASONDTCEKILENINSERT:
+  durum: taslak
+  ozet: 🟧 Fasondan çekilen miktarı emrin GERCEKLESENURT'una, __SIPARISURETIM.Karsilanan'a, __REZERVSTOK.StokSevkMiktari'na ve SIPARISDT.URETIMMIKTARI'na işler (takım siparişinde en az tamamlanan parçaya
+    göre). Tek satır varsayar.
+  tanim_hash: 40c0b567bf
+__FASONDTVERILEN:
+  durum: taslak
+  ozet: 🟧 Fasoncuya verilen hammadde satırları (stok, miktar, birim fiyat). adım 4.660.
+__HizliUretim:
+  durum: taslak
+  ozet: '🟧 Restoran/GeraPOS ''günün ürünü'' hızlı üretimi: satılan reçeteli ürün için üretim stok fişi (giriş + hammadde çıkışı) açar, alt reçetelerde kendini özyinelemeli çağırır, maliyeti __MaliyetHesapla
+    ile bulur, SP$BakimStokKartToplamlariTek çalıştırır. __FaturaIslemleri çağırır (bkz. Restoran).'
+  tanim_hash: 56edfdc52c
+__KALITEKONTROLSABLON:
+  durum: taslak
+  ozet: 🟧 Kalite kontrol şablonu. Boş.
+__KALITEKONTROLSABLONDT:
+  durum: taslak
+  ozet: 🟧 Kalite kontrol şablonu maddeleri. Boş.
+__KALITEKONTROLSABLONDTVERI:
+  durum: taslak
+  ozet: 🟧 Kalite kontrol maddesi seçenekleri. Boş.
+__KALITEKONTROLSONUC:
+  durum: taslak
+  ozet: 🟧 Kalite kontrol sonuçları. Boş.
+__RECETEMALIYET:
+  durum: taslak
+  ozet: 🟧 Reçete maliyet geçmişi (reçete, tarih, maliyet). Elitra 1.670, adım 257, Brango 71.
+__TGR_URETIMDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: 🟧 __URETIMDT silmesi; alt stok ve lot hareketlerini de siler.
+  tanim_hash: f4303a2c4f
+__TGR_URETIMRCTDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: 🟧 Reçete satırı silmesi; alt stok reçetesi ve alt satırları da siler.
+  tanim_hash: c9aef2b90e
+__TGR_UretimRct_InsteadOf_Delete:
+  durum: taslak
+  ozet: 🟧 Reçete silinince satırlarını siler. Tek satır varsayar.
+  tanim_hash: 0e341c6951
+__TGR_Uretim_InsteadOf_Delete:
+  durum: taslak
+  ozet: 🟧 Emir silinince giriş/çıkış stok fişlerini (tüm bildirimleriyle), lot hareketlerini, aşamalarını (__ASAMAURT), satırlarını ve aynı stok + partideki __TOPLUURETIM kayıtlarını siler. Tek satır varsayar;
+    __URETIMASAMA ve __URETIMBITTI'yi silmez (Elitra'da 183, Brango'da 24 yetim aşama hareketi).
+  tanim_hash: 6dc6dcfd5d
+__TOPLUURETIM:
+  durum: taslak
+  ozet: '🟧 Toplu üretim partisi: sipariş (takım) satırı ↔ parti no. Elitra 6.765 (''8-3'' hafta-sıra), Brango 449 (''27-HAFTA''). Emir silinince __TGR_Uretim_InsteadOf_Delete aynı stok + parti satırlarını
+    siler.'
+__URETIMASAMAADI:
+  durum: taslak
+  ozet: '🟧 Aşama (iş istasyonu) sözlüğü: KUMAŞ KESİM, MONTAJ, BOYAHANE, KASA KAPLAMA… Elitra 16, Brango 8; mezbahada PARÇALAMA ve operatör adları.'
+__URETIMBANDI:
+  durum: taslak
+  ozet: 🟧 Üretim bandı (Brango 1).
+__URETIMBITTI:
+  durum: taslak
+  ozet: 🟧 Tamamlanan emir × aşama (Uretim_FID, Asama_FID). __URETIM_INSERT/UPDATE yazar (sevkiyat türü 'Tartılı Sevkiyat' değilse ve gerçekleşen ≥ planlanan). Elitra 16.861.
+__URETIMKONTROL:
+  durum: taslak
+  ozet: 🟧 Üretim kontrol kaydı. Boş.
+__URETIMLOKASYON:
+  durum: taslak
+  ozet: 🟧 Üretim lokasyonları (yalnız mezbaha V3, 4).
+__URETIMOLCUTIPISABLON:
+  durum: taslak
+  ozet: 🟧 Ölçü tipi şablonu (pervaz ölçü tipleri; Elitra 1, Brango 1).
+__URETIMOLCUTIPISABLONDT:
+  durum: taslak
+  ozet: 🟧 Ölçü tipi şablonu satırları ('DIŞ PERVAZDAN…').
+__URETIMPLANLAMA:
+  durum: taslak
+  ozet: '🟧 Üretim planlaması: sipariş satırı, sıra, üretim parti no, satın alma onayı ve tarihi. Elitra 7.364.'
+__URETIMRCTDTDT:
+  durum: taslak
+  ozet: 🟧 Reçete satırının alt satırları. Boş.
+__URETIMRCTHESAPSABLONU:
+  durum: taslak
+  ozet: '🟧 Ana reçete → alt reçete ölçü formülleri (Deger1-15Sablon: ''[Kapı_En]-[…]'', ''[İç Pervaz Sağ]''). Yalnız Brango (7.565): alt parçaların ölçüleri kapı ölçüsünden türetilir.'
+__URETIMRCTSURECLER:
+  durum: taslak
+  ozet: 🟧 Reçete süreçleri. Boş.
+__URETIMSURECI:
+  durum: taslak
+  ozet: '🟧 Üretim süreci (aşama dizisi şablonu): kod, ad (''ÇELİK KAPI'', ''KIRLENT ÜRETİM''). Reçetenin UretimSureci_FID''i.'
+__URETIMSURECIDT:
+  durum: taslak
+  ozet: 🟧 Sürecin sıralı aşamaları (SiraNo, aşama).
+__URETIM_INSERT:
+  durum: taslak
+  ozet: 🟧 Emir eklenince gerçekleşen ≥ planlanan ise (ve sevkiyat türü 'Tartılı Sevkiyat' değilse) emrin tüm aşamalarını __URETIMBITTI'ye yazar. Sevkiyat türünü sırasız TOP 1 __SECENEKLER'den okur.
+  tanim_hash: 40334b18d2
+__URETIM_UPDATE:
+  durum: taslak
+  ozet: 🟧 __URETIM_INSERT'in güncelleme karşılığı; bildirimle tamamlanan emirde aşamaları bitti işaretler.
+  tanim_hash: b0f1df0cfc
+__URTASAMAHAREKETI:
+  durum: taslak
+  ozet: 🟧 Aşama başlama/bitiş olayları (emir, aşama, sıra, zaman, önceki zaman, durum, miktar); __UrtAsamaHareketiKaydet yazar, __UretimDetayli okur. Elitra 2.
+__UretimDTDelete:
+  durum: taslak
+  ozet: 🟧 __URETIMDT satırını siler (uygulama katmanı yardımcısı).
+  tanim_hash: b392700cee
+__UretimDTInsert:
+  durum: taslak
+  ozet: 🟧 __URETIMDT satırı ekler (tüm kolonlar parametre).
+  tanim_hash: 08cac14af4
+__UretimDTUpdate:
+  durum: taslak
+  ozet: 🟧 __URETIMDT satırını günceller.
+  tanim_hash: 07ea45d1b1
+__UretimDelete:
+  durum: taslak
+  ozet: 🟧 __URETIM emrini siler (silme trigger'ı stok fişlerini de siler).
+  tanim_hash: b144304ed3
+__UretimDetayli:
+  durum: taslak
+  ozet: 🟧 Bir emir/aşama için aşama hareketleri ayrıntısı (başlama/bitiş, operatör, süre); __URTASAMAHAREKETI ve __ASAMAURT'tan.
+  tanim_hash: 9ae9f50ddc
+__UretimDetayliOperatorBazli:
+  durum: taslak
+  ozet: 🟧 Operatöre göre aşama hareketleri.
+  tanim_hash: 2c16e01655
+__UretimDetayliTumListe:
+  durum: taslak
+  ozet: 🟧 Tüm emirlerin aşama ayrıntısı (bitmemiş aşamalar).
+  tanim_hash: c1555be6fb
+__UretimGirisCikisYapAltUretimli:
+  durum: taslak
+  ozet: '🟧 GeraPOSWeb ''UretimAsamaIlerlet'' giriş noktası: emri (ve izin varsa alt üretimleri) __UretimGirisCikisYap ile bildirir.'
+  tanim_hash: 78e2fef294
+__UretimIcinCikisDTInsert:
+  durum: taslak
+  ozet: '🟧 Bir __URETIMDT satırı için hammadde çıkışı STOKFISIDT satırı yazar: miktar = MIKTARI ÷ URETIMCARPANI × bildirilen; stok yoksa masraf/hizmet satırı; alt reçete satırında alt reçetenin ana mamulü.
+    Mezbaha modunda çarpanlar 1.'
+  tanim_hash: 5c5b0af61b
+__UretimInsert:
+  durum: taslak
+  ozet: 🟧 __URETIM emri ekler (tüm kolonlar parametre).
+  tanim_hash: 6f497550e9
+__UretimRCTDTDelete:
+  durum: taslak
+  ozet: 🟧 Reçete satırını siler.
+  tanim_hash: aa3886f91e
+__UretimRCTDTInsert:
+  durum: taslak
+  ozet: 🟧 Reçete satırı ekler.
+  tanim_hash: bd47c0829c
+__UretimRCTDTUpdate:
+  durum: taslak
+  ozet: 🟧 Reçete satırını günceller.
+  tanim_hash: 7427a36f11
+__UretimRCTDelete:
+  durum: taslak
+  ozet: 🟧 Reçeteyi siler.
+  tanim_hash: aca1f8aa1b
+__UretimRCTInsert:
+  durum: taslak
+  ozet: 🟧 Reçete ekler.
+  tanim_hash: ab843a13dc
+__UretimRCTUpdate:
+  durum: taslak
+  ozet: 🟧 Reçeteyi günceller.
+  tanim_hash: 6b9f012724
+__UretimUpdate:
+  durum: taslak
+  ozet: 🟧 __URETIM emrini günceller.
+  tanim_hash: 93297f87f3
+__UretimeAitSiparisAdi:
+  durum: taslak
+  ozet: 🟧 OZELKOD'dan ('<SiparisDT_ID>.<SATIR>') sipariş/takım satırının ürün adını döner.
+  tanim_hash: 6e506f1b86
+__UretimlereAitAsamaFiltreleri:
+  durum: taslak
+  ozet: 🟧 Emrin reçete satırlarından aşamada gösterilecek satırlar (GosterilecekAsama).
+  tanim_hash: 9e735b7ab3
+__UrtAsamaHareketiKaydet:
+  durum: taslak
+  ozet: 🟧 Aşama başlat/bitir olayını __URTASAMAHAREKETI'ne yazar (önceki olayın durumuna göre).
+  tanim_hash: 1d6e45a007

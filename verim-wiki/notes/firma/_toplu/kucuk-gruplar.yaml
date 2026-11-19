@@ -1,0 +1,137 @@
+BAGLIPROJE:
+  durum: taslak
+  ozet: 'Çekirdek: bir belgenin (kasa, banka, dekont, fatura, irsaliye, sipariş, stok fişi, çek) bağlı olduğu proje. Boş.'
+BAGLIPROJEDT:
+  durum: taslak
+  ozet: 'Çekirdek: belgenin projelere oran/tutar dağılımı (borç/alacak, TL). Finans ve fatura trigger''ları güncel tutar; boş.'
+BAKIMISLEM:
+  durum: taslak
+  ozet: 'Çekirdek servis/bakım: yapılan iş, tarih, ücret (V1''de 6 deneme kaydı).'
+BAKIMMALZEME:
+  durum: taslak
+  ozet: 'Çekirdek servis/bakım: kullanılan malzeme (stok, miktar, fiyat). V1 19, Elitra 1.'
+BAKIMONARIM:
+  durum: taslak
+  ozet: 'Çekirdek servis/bakım fişi: cari, ürün tanımı, şikayet, giriş tarihi, durum (Beklemede/Tamamlandı), plasiyer. Elitra''da 3 satış sonrası servis kaydı (kanepe/koltuk şikayeti); V1''de deneme kayıtları.
+    🟧 __BAKIMONARIMFATURALANDIR faturaya çevirir.'
+BUGUN:
+  durum: taslak
+  ozet: Açılış panosu ('Bugün') kalemlerinin firma kopyası. Boş; VerimSQL.BUGUN kullanılıyor.
+CARIGORUSME:
+  durum: taslak
+  ozet: 'Çekirdek: cari görüşme/ziyaret kaydı (tarih, görüşen, görüşülen kişi, açıklama, özel kodlar). Yalnız V1''de 19 kayıt (çoğu deneme).'
+EDITTEMP:
+  durum: taslak
+  ozet: 'Belge kilidi: hangi kullanıcı hangi tabloda hangi belgeyi düzenliyor (TabloAdi, Belge_FID, Kullanici_FID). Yazan nesne veritabanında yok; muhtemelen masaüstü belge ekranı açılınca yazıp kapanınca
+    siliyor, kalan satırlar düzgün kapanmamış oturumlardan (V21 6.632, Brango 6.231).'
+FN$AlternatifStoklar:
+  durum: taslak
+  ozet: Bir stokun alternatiflerini ALTERNATIFSTOK'tan, SECENEK.MaksAlternatifStokSeviyesi derinliğine kadar zincirleme döner.
+  tanim_hash: 90e7c70c22
+FN$TarihliStokGenelMevcudu:
+  durum: taslak
+  ozet: 'Bir stokun tarihe kadar giren/çıkan toplamı: FATURADT ve STOKFISIDT toplamlarını iki satır olarak döner. Hatalı: UNION ALL yerine UNION kullanıyor; iki kaynağın toplamları eşitse satırlardan biri
+    düşer ve mevcut eksik hesaplanır. Çağıran iki satırı toplamalı.'
+  tanim_hash: 7a719aa1e6
+GECICI:
+  durum: taslak
+  ozet: Kolonsuz/boş geçici tablo.
+MEMTABLE:
+  durum: taslak
+  ozet: Beden/renk (alt stok) asorti ızgarası için geçici tablo (BOYUT_X, Y01-Y20). Boş.
+MEMTABLE2:
+  durum: taslak
+  ozet: MEMTABLE'ın ikinci kopyası. Boş.
+MemTab:
+  durum: taslak
+  ozet: Geçici ızgara tablosu. Boş.
+PROJE:
+  durum: taslak
+  ozet: Çekirdek proje kartı (ad, durum, toplam borç/alacak/bakiye; BAGLIPROJEDT trigger'ları artımlı tutar). Hiçbir müşteride kullanılmıyor.
+SP$BakimProjeToplamlari:
+  durum: taslak
+  ozet: PROJE toplamlarını BAGLIPROJEDT'den yeniden hesaplar.
+  tanim_hash: 9f44087afa
+TGR_BAGLIPROJEDT_After_Delete:
+  durum: taslak
+  ozet: Silinen proje dağılımını PROJE toplamından düşer.
+  tanim_hash: 1a8e84cd12
+TGR_BAGLIPROJEDT_After_Insert:
+  durum: taslak
+  ozet: Proje dağılımını PROJE toplamına ekler.
+  tanim_hash: c2eaac342e
+TGR_BAGLIPROJEDT_After_Update:
+  durum: taslak
+  ozet: Proje dağılımı değişince PROJE toplamını düzeltir.
+  tanim_hash: e3503c7b40
+TMP:
+  durum: taslak
+  ozet: 'Sayaç tablosu: 🟧 __FaturaIslemleri ve __BAKIMONARIMFATURALANDIR yeni belge için ''INSERT INTO TMP (Belge)'' yapıp SCOPE_IDENTITY() ile benzersiz bir numara alıyor. Satırlar hiç silinmiyor (Altın
+    849.208, V2 518.308).'
+ViewProcGuncel:
+  durum: taslak
+  ozet: Sürüm güncellemesinde çalıştırılacak view/prosedür tanımları (VerimSQL'deki ile aynı yapı). Boş.
+View_AltStokToplamlari:
+  durum: taslak
+  ozet: Alt stok (beden/renk) kombinasyonlarının toplamları (ALTSTOK + boyut adları).
+  tanim_hash: 6724a277e4
+View_BAGLIPROJEDT:
+  durum: taslak
+  ozet: Proje dağılımlarını kaynak belgeyle (fatura, kasa, banka, dekont, çek, cari ekstre) ve işlem kodu açıklamasıyla listeler.
+  tanim_hash: 71c1036e70
+View_BAKIMMALZEME:
+  durum: taslak
+  ozet: BAKIMMALZEME listesi.
+  tanim_hash: a433185a9d
+View_BAKIMONARIM:
+  durum: taslak
+  ozet: BAKIMONARIM listesi.
+  tanim_hash: 17fce90957
+View_CARIGORUSME:
+  durum: taslak
+  ozet: Cari görüşmeleri adres ve özel kod adlarıyla listeler.
+  tanim_hash: 2bcfb70c7c
+__AlisIrsaliyesiGirisCikislariniYap:
+  durum: taslak
+  ozet: 🟧 Alış irsaliyesinde takım ürün satırları için bileşenlerin üretim çıkışı/girişi stok fişlerini (ST_UretimCikis/Giris) oluşturur (takım → parçalar).
+  tanim_hash: 90d940e82d
+__AspNetRoleClaims:
+  durum: taslak
+  ozet: 🟧 GeraPOSWeb API'nin ASP.NET Identity tablosu (rol yetkileri). Boş.
+__AspNetRoles:
+  durum: taslak
+  ozet: 🟧 ASP.NET Identity rolleri. Boş.
+__AspNetUserClaims:
+  durum: taslak
+  ozet: 🟧 ASP.NET Identity kullanıcı yetkileri. Boş.
+__AspNetUserLogins:
+  durum: taslak
+  ozet: 🟧 ASP.NET Identity dış giriş sağlayıcıları. Boş.
+__AspNetUserRoles:
+  durum: taslak
+  ozet: 🟧 ASP.NET Identity kullanıcı ↔ rol. Boş.
+__AspNetUserTokens:
+  durum: taslak
+  ozet: 🟧 ASP.NET Identity tokenları. Boş.
+__AspNetUsers:
+  durum: taslak
+  ozet: '🟧 GeraPOSWeb API kullanıcıları (ASP.NET Identity; parola özeti burada). Altın, V1, V2''de 1''er kullanıcı. Kurulum betiği: sqldata ''api user auth.sql''.'
+__EFMigrationsHistory:
+  durum: taslak
+  ozet: 🟧 GeraPOSWeb Entity Framework migration geçmişi (Altın, V1, V2'de 3).
+__SonSeriNoGetir:
+  durum: taslak
+  ozet: '🟧 SP$GetLastSeriNo''nun yerel sürümü: tablo/alan/ön ek/işlem kodu için son seri numarasını bulur (FATURA, IRSALIYE, SIPARIS, CARIKART); __FaturaIslemleri kullanır.'
+  tanim_hash: e1da1e01f4
+__TeST:
+  durum: taslak
+  ozet: 🟧 Deneme tablosu (yalnız Altın, 221 stok adı). İş verisi değil.
+__View_URETIMSURECIDT:
+  durum: taslak
+  ozet: 🟧 Üretim süreci aşamaları + aşama adları listesi.
+  tanim_hash: b8fffd5968
+__users:
+  durum: taslak
+  ozet: '🟧 Web carisi işaretli carileri (WebCarisi = 1) bir e-ticaret/B2B portalının kullanıcı tablosu biçiminde sunar: e-posta, ad, telefon, adres, il/ilçe ID, TC kimlik no, vergi no, fiyat grubu iskontosu
+    ve parola olarak CARIKART.WebPass (açık metin). Okuyan nesne yok; dış portal doğrudan bu view''ı okuyor olmalı.'
+  tanim_hash: e2889c489e

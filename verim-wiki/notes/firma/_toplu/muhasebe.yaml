@@ -1,0 +1,105 @@
+FN$DonemselBilanco:
+  durum: taslak
+  ozet: 'Ay numarasına kadar (MONTH(TARIH) <= @Ay) MUHFISIDT toplamlarını 3 haneli ana hesaba göre bilanço tablosu olarak döner (TABLODURUMU ''B'' → borç, ''A'' → alacak bakiyesi). Yıl filtresi yok: birden
+    çok yıllık veri karışır. Muhasebe fişi olmadığından her yerde boş sonuç.'
+  tanim_hash: 0c0231d649
+FN$EDefterDokumu:
+  durum: taslak
+  ozet: 'Tarih aralığındaki muhasebe fişi satırlarını e-Defter (XBRL-GL) alan adlarıyla döner: EntryNumber = YEVMIYENO, DocumentType (''invoice'', ''receipt'', ''voucher'', ''check'', ''other'' — BelgeIslemKodu''ndan),
+    AccountMainID = hesap kodunun ilk 3 hanesi, DebitCreditCode D/C. EnteredBy sabit ''admin''.'
+  tanim_hash: f193bc8f2d
+FN$HesapNoKirilimlari:
+  durum: taslak
+  ozet: Hesap kodunu noktalardan bölüp her kırılımı sırasıyla döner ('120.01.005' → 120 / 120.01 / 120.01.005, kirilimNo 1-3). MUHFISIDT trigger'larındaki döngünün fonksiyon hâli.
+  tanim_hash: 5785d75ce3
+FN$HesapOzeti:
+  durum: taslak
+  ozet: 'Bir hesabın (ön ek eşleşmesi) açılış satırı ve 12 ay için aylık borç/alacak ile yürüyen bakiyesi. Hatalı: @Yil yalnız ay adında kullanılır, MONTH(TARIH) filtresi yıl ayırmaz; ay adı dil/tarih biçimi
+    ayarına bağlı (''01-m-yyyy'' metni çevriliyor).'
+  tanim_hash: 67d90adb71
+FN$HizliEDefterDokumu:
+  durum: taslak
+  ozet: FN$EDefterDokumu'nun büyük harf alan adlı, dönem tarihi ve VKN parametresi olmayan sürümü (DocumentReference = BELGENO).
+  tanim_hash: 5dc3971e03
+FN$IkiTarihArasiMizan:
+  durum: taslak
+  ozet: 'İki tarih arası mizan: HESAPPLANI''deki her hesap için MUHFISIDT''de kodu o hesapla başlayan satırların borç/alacak toplamı (imleçle). @kapanisvar = 0 ise MH_KapanisFisi hariç tutulur.'
+  tanim_hash: e0e5be3089
+FN$IkıTarihArasiBilanco:
+  durum: taslak
+  ozet: İki tarih arası bilanço (FN$DonemselBilanco'nun tarih aralıklı hâli). Adında Türkçe 'ı' var ('Ikı'); çağırırken ada dikkat.
+  tanim_hash: 802ca5b023
+HESAPSABLONU:
+  durum: taslak
+  ozet: Muhasebe hesap şablonu başlığı (kod, açıklama, tür) — belge türüne göre otomatik muhasebeleştirme şablonu. Tüm DB'lerde boş.
+HESAPSABLONUDT:
+  durum: taslak
+  ozet: 'Hesap şablonu satırı: hangi hesap (MUHASEBEKODU) borç/alacak (HESAPDURUMU) tarafında, indeks ve uygunluk koşulu. Boş.'
+IHRACATEVRAK:
+  durum: taslak
+  ozet: İhracat faturası başlık ek bilgisi (IBAN/SWIFT, ödeme şekli/kanalı, teslim şartı, gönderim şekli, kap, navlun, sigorta, CIF). GeraPOSWeb UyumSoft e-Fatura oluşturucu ödeme bilgisini buradan alır.
+    Yalnız V8'de 1 satır. Fatura silinince trigger siler.
+IHRACATSTOK:
+  durum: taslak
+  ozet: İhracat faturası satır ek bilgisi (GTİP no, kap cinsi/markası/no, teslim adresi, ülke, brüt/net kg, navlun, sigorta). Yalnız V8'de 1 satır. Fatura/satır silinince trigger siler.
+KDVMATRAH:
+  durum: taslak
+  ozet: Fatura başına KDV oranına göre matrah, KDV tutarı, girilen KDV farkı, tevkifat ve ÖTV dökümü. Tüm DB'lerde boş (oran bazlı toplam her seferinde FATURADT'den hesaplanıyor).
+KDVORAN:
+  durum: taslak
+  ozet: KDV oranı seçim listesi (0, 1, 10, 20; eski 8, 18). V21'de kullanıcı hatası olarak girilmiş 122 ve 1225 değerleri de var; API oran doğrulamasında bu listeye güvenmemeli.
+MUHBAGLANTISI:
+  durum: taslak
+  ozet: 'Muhasebe bağlantı kuralları: belge kodu/grubu, marka, depo, KDV oranı ve cari hesap koduna göre hangi muhasebe hesabının kullanılacağı (MUHHAREKET.MuhasebeKodu bundan doldurulur). Tüm DB''lerde
+    boş.'
+MUHDTOZELKOD:
+  durum: taslak
+  ozet: MUHFISIDT.OZELKOD2-12 kolonlarının ekran başlıkları (alan adı ↔ özel kod). Boş.
+MUHENVDEFTERI:
+  durum: taslak
+  ozet: Envanter defteri dökümü için geçici tablo (aktif/pasif tarafı sıra no, hesap kodu/adı, tutar). Boş.
+MUHFISI:
+  durum: taslak
+  ozet: 'Muhasebe (yevmiye) fişi başlığı: tür (MH_AcilisFisi, MH_MahsupFisi, MH_TahsilFisi, MH_TediyeFisi, MH_KapanisFisi), fiş/yevmiye no, toplam borç/alacak, kaynak belge (BelgeIslemKodu, Belge_FID).
+    Tüm DB''lerde boş: Verim muhasebesi kullanılmıyor.'
+OTVMUAFIYETI:
+  durum: taslak
+  ozet: Fatura (satır) başına ÖTV muafiyet kodu ve sebebi (KDVMUAFIYETI'nin ÖTV karşılığı). Boş.
+TGR_MuhFisiDT_After_Delete:
+  durum: taslak
+  ozet: MUHFISIDT silinince HESAPPLANI'de kodun her kırılımından borç/alacağı düşer ve satırı MUHFISIDT_DEL'e arşivler. Tek satır varsayar (InsteadOf_Delete satırları tek tek sildiği için güvenli).
+  tanim_hash: b5f8a9ed9a
+TGR_MuhFisiDT_After_Insert:
+  durum: taslak
+  ozet: MUHFISIDT eklenince borç/alacağı HESAPPLANI'de hesap kodunun her kırılımına ekler. Tek satır varsayar.
+  tanim_hash: 1cfde96ab5
+TGR_MuhFisiDT_After_Update:
+  durum: taslak
+  ozet: Hesap kodu değişirse eski kodun kırılımlarından düşüp yenisine ekler; kod aynıysa farkı (yeni − eski) ekler. Hesap kodu NULL'dan değere ya da değerden NULL'a değişirse iki karşılaştırma da UNKNOWN
+    döner ve HESAPPLANI güncellenmez. Tek satır varsayar.
+  tanim_hash: c9c84060b9
+TGR_MuhFisiDT_InsteadOf_Delete:
+  durum: taslak
+  ozet: Silinen MUHFISIDT satırlarını imleçle tek tek siler, böylece After_Delete her satır için çalışır.
+  tanim_hash: fbd64090f6
+TGR_MuhFisi_After_Delete:
+  durum: taslak
+  ozet: Silinen muhasebe fişi başlığını MUHFISI_DEL'e arşivler.
+  tanim_hash: 7497037b1e
+TGR_MuhFisi_InsteadOf_Delete:
+  durum: taslak
+  ozet: 'Fiş silinince önce satırlarını, sonra başlığı siler. Tek satır varsayar: toplu silmede yalnız bir fiş silinir (diğerleri sessizce kalır). Açıklama yorumu fatura trigger''ından kopyalanmış.'
+  tanim_hash: 811a8995c2
+View_BilancoListesi:
+  durum: taslak
+  ozet: 'HESAPPLANI''den bilanço listesi: TABLODURUMU ''B'' hesaplarda BORCBAKIYE, ''A'' hesaplarda ALACAKBAKIYE (TABLOTUTARI). TABLODURUMU NULL olan hesaplar (Altın/V8''de 251''i) listeye girmez.'
+  tanim_hash: 202d212e7e
+View_GMSS_Aktar:
+  durum: taslak
+  ozet: 'Muhasebe fişlerini dış muhasebe programına aktarım biçiminde döner (Türkçe büyük harf kolonlar: FIS_TIPI 1 tahsil / 2 tediye / 3 mahsup, cari VKN/unvan, KDV oranı, stok kodu, döviz cinsi TRL/USD/EUR).
+    Kaynak fatura satırı için View_Muhasebe_Faturadt_Aktar''ı kullanır. GMSS muhtemelen hedef muhasebe programının kısaltması.'
+  tanim_hash: 789e5b5620
+View_MUHFISI:
+  durum: taslak
+  ozet: 'MUHFISI listesi: işlem kodu açıklaması (VerimSQL.ISLEMKODU), özel kod, kaynak belge türü adı ve ''YYYY-A'' dönem metni ile.'
+  tanim_hash: bc4d9923d3

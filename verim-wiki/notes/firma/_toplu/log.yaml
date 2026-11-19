@@ -1,0 +1,83 @@
+BANKAISLEM_DEL:
+  durum: taslak
+  ozet: Silinen banka işlemlerinin arşivi (TGR_BANKAISLEM_After_Delete). V2 993, V1 315, V21 245.
+CEKBORDRODT_DEL:
+  durum: taslak
+  ozet: Silinen çek bordrosu satırları arşivi. V1 16.319 (çok yoğun silme), Altın 144, V8 72.
+CEKBORDRO_DEL:
+  durum: taslak
+  ozet: Silinen çek bordrosu başlıkları arşivi. V1 1.373.
+CEKKART_del:
+  durum: taslak
+  ozet: Silinen çek kartları arşivi. V1 8.361.
+CEKKART_upt:
+  durum: taslak
+  ozet: Çek kartının her güncellemesinde eski hâli (TGR_CEKKART_After_Update). Çek durum geçmişi buradan izlenir. V1'de 491.900 satır (silinen 8.361 çekle birlikte çek başına ortalama 60 civarı güncelleme;
+    bordro trigger'ları çeki her harekette yeniden yazıyor).
+DEGISENFIYAT:
+  durum: taslak
+  ozet: 'Fiyat değişikliği geçmişi: stok, fiyat grubu, yeni fiyat, tarih/saat, birim. V21 26.309, V3 25. Yazan nesne veritabanında yok (masaüstü uygulama ya da pazar yeri fiyat güncellemesi).'
+DEKONTFISI_DEL:
+  durum: taslak
+  ozet: Silinen toplu dekont fişi başlıkları arşivi.
+DEKONTISL_DEL:
+  durum: taslak
+  ozet: Silinen dekont satırları arşivi.
+FATURADT_DEL:
+  durum: taslak
+  ozet: Silinen fatura satırlarının tam kopyası (TGR_FaturaDT_After_Delete). V21 21.281, Altın 10.752. 🟧 __TabloSil buradan silinen stokları bulup toplamları yeniden hesaplar.
+FATURALOG:
+  durum: taslak
+  ozet: Fatura tutar günlüğü (fatura, no, iki tutar). Boş.
+FATURA_DEL:
+  durum: taslak
+  ozet: Silinen fatura başlıkları arşivi. V21 801, V8 204, Altın 166.
+FIYAT_DEL:
+  durum: taslak
+  ozet: Silinen fiyat satırları arşivi. V1 17.027, V21 5.792.
+FIYAT_UPT:
+  durum: taslak
+  ozet: Fiyat satırının her güncellemede eski hâli. V21 15.700.
+KASAISLEM_DEL:
+  durum: taslak
+  ozet: Silinen kasa işlemleri arşivi.
+MUHFISIDT_DEL:
+  durum: taslak
+  ozet: Silinen muhasebe fişi satırları arşivi (boş; muhasebe kullanılmıyor).
+MUHFISI_DEL:
+  durum: taslak
+  ozet: Silinen muhasebe fişi başlıkları arşivi (boş).
+POSTAHSILDT_DEL:
+  durum: taslak
+  ozet: Silinen POS taksit satırları arşivi. V1'de yalnız 1.189 (14.412 başlık silinmesine rağmen; trigger tek satır varsayıyor, bkz. Finans).
+POSTAHSIL_DEL:
+  durum: taslak
+  ozet: Silinen POS tahsilat başlıkları arşivi. V1 14.412.
+SILINEN:
+  durum: taslak
+  ozet: 'Kim sildi günlüğü: belge adı, belge ID, silen kullanıcı, tarih/saat, işlem kodu, tutar, açıklama (V21''de pazar yeri sipariş no). V21 1.459, V8 286. Masaüstü uygulama yazıyor; trigger değil.'
+SIPARISDT_DEL:
+  durum: taslak
+  ozet: Silinen sipariş satırları arşivi.
+SIPARIS_DEL:
+  durum: taslak
+  ozet: Silinen sipariş başlıkları arşivi.
+TAKSITPLANIDT_DEL:
+  durum: taslak
+  ozet: Silinen taksit planı satırları arşivi (Altın 60).
+TAKSITPLANI_DEL:
+  durum: taslak
+  ozet: Silinen taksit planları arşivi (Altın 6).
+__HB_LOG:
+  durum: taslak
+  ozet: 🟧 Hepsiburada toplu işlem takibi (oluşturma tarihi, ID listesi, yeniden deneme sayısı). V21'de 1 satır.
+__KULLANILIYOR:
+  durum: taslak
+  ozet: '🟧 Kayıt kilidi: hangi kullanıcı hangi ekranda (SevkiyatPlanlama, HAYVANGIRISON) hangi kaydı açtı, giriş/çıkış zamanı, aktif. İki kullanıcının aynı sevkiyatı/hayvan girişini aynı anda düzenlemesini
+    engeller. V3 2.784, V1 92.'
+__REZERVSTOK_DEL:
+  durum: taslak
+  ozet: 🟧 Silinen stok rezervleri arşivi (__REZERVDELETE). V1 6.725.
+__SILINENKAYITLAR:
+  durum: taslak
+  ozet: '🟧 Kart silme günlüğü: tablo (CARIKART, STOKKART, KASAKART), silinen kayıt, silen kullanıcı, tarih/saat. 🟧 __CARISIL, __STOKSIL, __KASAKARTSIL yazar. Altın 129.'

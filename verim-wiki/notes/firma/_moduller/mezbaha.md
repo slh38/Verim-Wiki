@@ -1,0 +1,3 @@
+!!! info "Modül özeti"
+    Hayvan alımı, müstahsil makbuzu ve kesim/parçalama. Tamamen yerel geliştiricinin 🟧 `__Hayvan_*` prosedürleriyle yürüyor: ön liste (`SIPARIS`) → müstahsil makbuzu (`FATURA`/`FATURADT` `FT_Mustahsil`) → kesim tartımı → kesim fişleri (`STOKFISI` `ST_UretimCikis` canlı hayvan −, `ST_UretimGiris` parçalar +, parçalama reçetesi `__URETIMRCT 'Parcalama'`). Hayvanın kimliği **kulak numarasıdır**; bütün belgelerde `LOKASYON` (fişte `IRSALIYENO`) kolonunda taşınır ve prosedürler satırları bununla bulur. Çekirdek `MUSTAHSIL` kesinti tablosu kullanılmıyor (tutarlar 0). Elimizdeki tek mezbaha kaynağı V3 test verisi (14 fatura); gerçek müşteri yedeği bekleniyor.
+    Ayrıntı: **[Mezbaha](../../../akislar/mezbaha.md)**.

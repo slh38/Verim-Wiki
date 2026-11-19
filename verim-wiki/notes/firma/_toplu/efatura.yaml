@@ -1,0 +1,81 @@
+BELGETEKNIKDETAY:
+  durum: taslak
+  ozet: Sipariş/irsaliye/fatura satırına ait teknik detay metni (e-belgede satır açıklaması olarak); UUID ile satıra bağlanır.
+EBELGEBILGISI:
+  durum: taslak
+  ozet: Belgeye özel e-belge alıcı bilgisi (cari kartından farklı ünvan, VKN, adres, e-posta, e-fatura posta kutusu) — perakende/tek seferlik alıcılar için. Veri yok.
+EFAKTARAYAR:
+  durum: taslak
+  ozet: Gelen e-faturaları Verim'e aktarma ayarları (tedarikçi VKN bazında ürün eşleştirme kıstası, stok açılsın mı, birim). Veri yok.
+EFATURA:
+  durum: taslak
+  ozet: Gelen (alış) e-faturaların başlık aktarım tablosu — entegratörden çekilen faturanın Verim faturasına dönüştürülmeden önceki hali. Veri yok.
+EFATURADT:
+  durum: taslak
+  ozet: Gelen e-fatura satırları ve stok eşleştirmesi (StokVar, Kistas, StokAc). Veri yok.
+EFATURAEKVERGI:
+  durum: taslak
+  ozet: Gelen e-faturanın ek vergileri (ÖTV, ÖİV, damga…). Veri yok.
+EFATURAIADE:
+  durum: taslak
+  ozet: İade faturasının referans aldığı orijinal fatura(lar) — GİB iade faturasında 'BillingReference' için (fatura no, tarih). V21'de 74 kayıt.
+EFATURAKDVOTV:
+  durum: taslak
+  ozet: Satır bazında KDV muafiyet sebebi ve ÖTV türü/kodu. Veri yok.
+EFATURAMAIL:
+  durum: taslak
+  ozet: Carinin birden çok e-fatura posta kutusu (alias) / e-posta adresi. Veri yok.
+EFATURAOTVTIPI:
+  durum: taslak
+  ozet: ÖTV tipleri ve GİB kodları (firma DB kopyası; asıl liste VerimSQL.EFATURAOTVTIPI). Veri yok.
+EFATURAVERGI:
+  durum: taslak
+  ozet: Fatura satırı bazında ek vergi/muafiyet kayıtları (vergi türü, oran, tutar, muafiyet kodu, KDV'ye etkisi). Satır silinince silinir. Veri yok.
+EFTESVIKBILGILARI:
+  durum: taslak
+  ozet: Yatırım teşvik belgeli e-fatura satır bilgileri (harcama tipi kodu, makine adı/ID, teçhizat sıra no). Veri yok.
+EFatura_Ayarlari:
+  durum: taslak
+  ozet: e-Fatura modülü ayar anahtarları (alan adı / açıklama). Veri yok.
+EIRSALIYEBILGILERI:
+  durum: taslak
+  ozet: e-İrsaliye taşıma bilgileri — taşıyıcı türü (FIRMA/SAHIS), taşıyıcı ünvan/VKN, şoför ad-soyad, plaka, dorse plakası, boş/dolu kg, senaryo (TEMELIRSALIYE), tip (SEVK).
+E_SERI:
+  durum: taslak
+  ozet: e-belge seri tanımları — tür (E-Fatura, E-Arsiv, E-Irsaliye), 3 harfli seri, varsayılan.
+SUBE:
+  durum: taslak
+  kolonlar:
+    EArsivSerisi:
+      genel: Şubeye özel e-Arşiv serisi.
+    EFaturaPassword:
+      genel: Şubeye özel entegratör şifresi — açık metin; profilde okunmadı.
+    EFaturaSerisi:
+      genel: Şubeye özel e-Fatura serisi (3 harf).
+    EFaturaUsername:
+      genel: Şubeye özel entegratör kullanıcısı (doluysa firma ayarı yerine kullanılır — GeraPOSWeb UyumSoftClientFactory). Boş.
+    EIrsaliyeSerisi:
+      genel: Şubeye özel e-İrsaliye serisi.
+    EntegratorAdi:
+      genel: Şubeye özel entegratör.
+    SubeAdi:
+      genel: Şube adı.
+      sektor:
+        eticaret: '''IDEFIX'', ''HB-BNPL'', ''AMAZON''… — pazar yeri kanalı.'
+        restoran: '''Paket'', ''Adisyon'' — satışın kaynağı (paket servis / masa).'
+        siparis: '''Satis'', ''Konsinye'', ''Adisyon''.'
+  ozet: Şube kartı — pratikte **satış kanalı / belge grubu** olarak kullanılıyor (restoranda 'Paket'/'Adisyon', e-ticarette pazar yeri adları, siparişte 'Satis'/'Konsinye'). Şubeye özel e-fatura kullanıcısı
+    ve serileri tanımlanabilir ama hiçbir DB'de dolu değil.
+TGR_BELGETEKNIKDETAY_After_Insert:
+  durum: taslak
+  ozet: Teknik detay kaydını SiparisDT_UUID / FaturaDT_UUID üzerinden ilgili satır ID'lerine bağlar.
+  tanim_hash: f3657f3163
+__EFATURAESLESTIR:
+  durum: taslak
+  ozet: Gelen e-faturadaki ürün adı ↔ Verim stok kartı eşleştirme hafızası (bir kez eşleştirilen ad bir sonraki aktarımda otomatik eşlenir). V21'de 438.
+__EFATURAIPTAL:
+  durum: taslak
+  ozet: İptal edilen e-faturaların/e-arşivlerin UUID listesi (V21'de 71).
+__EFATURAKAYIT:
+  durum: taslak
+  ozet: Hangi faturanın hangi uygulamadan e-belgeye gönderildiği/kaydedildiği ('GeraPOS').

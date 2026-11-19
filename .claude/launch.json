@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "verim-wiki",
+      "runtimeExecutable": "C:\\Users\\USER\\Desktop\\SQL-API\\verim-wiki\\.venv\\Scripts\\mkdocs.exe",
+      "runtimeArgs": ["serve", "-f", "C:\\Users\\USER\\Desktop\\SQL-API\\verim-wiki\\mkdocs.yml", "--dev-addr", "127.0.0.1:8000"],
+      "port": 8000
+    }
+  ]
+}

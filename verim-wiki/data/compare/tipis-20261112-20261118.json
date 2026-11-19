@@ -1,0 +1,5145 @@
+{
+ "eski": "tipis_V21_1112",
+ "yeni": "Verim_21",
+ "olusturma": "2026-11-18 16:37",
+ "yeni_tablolar": [],
+ "silinen_tablolar": [],
+ "tablolar": {
+  "ADRES": {
+   "satir_eski": 591947,
+   "satir_yeni": 594823,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2876,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "1215387",
+    "1218262"
+   ]
+  },
+  "ALTSTOK": {
+   "satir_eski": 31000,
+   "satir_yeni": 31468,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 486,
+   "silinen": 18,
+   "degisen": 22,
+   "yeni_anahtar": [
+    "41127",
+    "41625"
+   ],
+   "degisen_kolonlar": {
+    "MIKTARI": {
+     "satir": 13,
+     "ornek": [
+      [
+       "1.000000",
+       "2.000000",
+       9
+      ],
+      [
+       "2.000000",
+       "3.000000",
+       4
+      ]
+     ]
+    },
+    "GIRENMIKTAR": {
+     "satir": 13,
+     "ornek": [
+      [
+       "1.000000",
+       "2.000000",
+       9
+      ],
+      [
+       "2.000000",
+       "3.000000",
+       4
+      ]
+     ]
+    },
+    "Depolar_FID": {
+     "satir": 9,
+     "ornek": [
+      [
+       "2",
+       "1",
+       5
+      ],
+      [
+       "1",
+       "2",
+       4
+      ]
+     ]
+    }
+   }
+  },
+  "ALTSTOKSIPARIS": {
+   "satir_eski": 2782,
+   "satir_yeni": 2877,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 96,
+   "silinen": 1,
+   "degisen": 14,
+   "yeni_anahtar": [
+    "95846",
+    "95942"
+   ],
+   "degisen_kolonlar": {
+    "KARSILANAN": {
+     "satir": 14,
+     "ornek": [
+      [
+       "0.000000",
+       null,
+       14
+      ]
+     ]
+    }
+   }
+  },
+  "BANKAISLEM": {
+   "satir_eski": 14920,
+   "satir_yeni": 15320,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 400,
+   "silinen": 0,
+   "degisen": 4,
+   "yeni_anahtar": [
+    "18144",
+    "18550"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "FaizTarihi": [
+     null,
+     null
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "CARIHESAPADI": {
+     "satir": 3,
+     "ornek": [
+      [
+       "do*** mo*** sa*** a.***",
+       "do*** mo*** sa*** a.***",
+       2
+      ],
+      [
+       "MU*** OL***",
+       "AH*** ME***",
+       1
+      ]
+     ]
+    },
+    "SAAT": {
+     "satir": 1,
+     "ornek": [
+      [
+       "16:28:00",
+       "12:49:27",
+       1
+      ]
+     ]
+    },
+    "BELGENO": {
+     "satir": 1,
+     "ornek": [
+      [
+       "[16 hane]",
+       "213",
+       1
+      ]
+     ]
+    },
+    "ACIKLAMA": {
+     "satir": 1,
+     "ornek": [
+      [
+       "[10 haneli numara] nolu fatura kapatma işlemi",
+       "[16 hane] nolu fatura kapatma işlemi",
+       1
+      ]
+     ]
+    },
+    "MASRAF": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       1
+      ]
+     ]
+    },
+    "IslemMasrafiTL": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "BANKAISLEM_DEL": {
+   "satir_eski": 245,
+   "satir_yeni": 252,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 7,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "18224",
+    "18495"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-13T00:00:00",
+     "2026-11-17T00:00:00"
+    ],
+    "FaizTarihi": [
+     null,
+     null
+    ]
+   }
+  },
+  "BANKAKART": {
+   "satir_eski": 24,
+   "satir_yeni": 24,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 0,
+   "silinen": 0,
+   "degisen": 7,
+   "degisen_kolonlar": {
+    "BORC": {
+     "satir": 7,
+     "ornek": [
+      [
+       "[8 hane].540000",
+       "[8 hane].140000",
+       1
+      ],
+      [
+       "[7 hane].180000",
+       "[7 hane].170000",
+       1
+      ],
+      [
+       "374059.910000",
+       "374759.900000",
+       1
+      ]
+     ]
+    },
+    "BAKIYE": {
+     "satir": 7,
+     "ornek": [
+      [
+       "[8 hane].540000",
+       "[8 hane].140000",
+       1
+      ],
+      [
+       "[7 hane].180000",
+       "[7 hane].170000",
+       1
+      ],
+      [
+       "-[7 hane].720000",
+       "-[7 hane].720000",
+       1
+      ]
+     ]
+    },
+    "KullanilabilirBakiye": {
+     "satir": 7,
+     "ornek": [
+      [
+       "[8 hane].540000",
+       "[8 hane].140000",
+       1
+      ],
+      [
+       "[7 hane].180000",
+       "[7 hane].170000",
+       1
+      ],
+      [
+       "-[7 hane].720000",
+       "-[7 hane].720000",
+       1
+      ]
+     ]
+    },
+    "ALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       "55999.930000",
+       "56619.930000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "BARKOD": {
+   "satir_eski": 94805,
+   "satir_yeni": 94893,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 88,
+   "silinen": 0,
+   "degisen": 1,
+   "yeni_anahtar": [
+    "441213",
+    "441301"
+   ],
+   "yeni_tarih": {
+    "DegismeZamani": [
+     "2026-11-12T14:58:06",
+     "2026-11-18T13:48:43"
+    ]
+   },
+   "degisen_kolonlar": {
+    "TARTILI": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "False",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "CARIKART": {
+   "satir_eski": 165228,
+   "satir_yeni": 165318,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 91,
+   "silinen": 1,
+   "degisen": 265,
+   "yeni_anahtar": [
+    "833452",
+    "833542"
+   ],
+   "yeni_tarih": {
+    "SONISLEMTRH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "GorusmeTarihi": [
+     null,
+     null
+    ],
+    "DogumTarihi": [
+     null,
+     null
+    ],
+    "WebUyelikBitis": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "SONISLEMTRH": {
+     "satir": 259,
+     "ornek": [
+      [
+       "2026-11-11T00:00:00",
+       "2026-11-17T00:00:00",
+       5
+      ],
+      [
+       "2026-11-01T00:00:00",
+       "2026-11-15T00:00:00",
+       4
+      ],
+      [
+       "2026-11-11T00:00:00",
+       "2026-11-18T00:00:00",
+       4
+      ]
+     ]
+    },
+    "BORC": {
+     "satir": 245,
+     "ornek": [
+      [
+       null,
+       "1919.990000",
+       3
+      ],
+      [
+       "2568.440000",
+       "3152.520000",
+       1
+      ],
+      [
+       "5336.910000",
+       "9089.980000",
+       1
+      ]
+     ]
+    },
+    "ALACAK": {
+     "satir": 245,
+     "ornek": [
+      [
+       null,
+       "1919.990000",
+       3
+      ],
+      [
+       "4937.950000",
+       "7554.440000",
+       1
+      ],
+      [
+       "12936.740000",
+       "17556.740000",
+       1
+      ]
+     ]
+    },
+    "TLALACAK": {
+     "satir": 245,
+     "ornek": [
+      [
+       null,
+       "1919.990000",
+       3
+      ],
+      [
+       "4937.950000",
+       "7554.440000",
+       1
+      ],
+      [
+       "4649.150000",
+       "5861.020000",
+       1
+      ]
+     ]
+    },
+    "TLBORC": {
+     "satir": 244,
+     "ornek": [
+      [
+       null,
+       "1919.990000",
+       3
+      ],
+      [
+       "2568.440000",
+       "3152.520000",
+       1
+      ],
+      [
+       "65703.820000",
+       "71825.760000",
+       1
+      ]
+     ]
+    },
+    "BAKIYEBORC": {
+     "satir": 38,
+     "ornek": [
+      [
+       null,
+       "54.800000",
+       1
+      ],
+      [
+       "51191.920000",
+       null,
+       1
+      ],
+      [
+       null,
+       "216.473200",
+       1
+      ]
+     ]
+    },
+    "TLBAKIYEBORC": {
+     "satir": 36,
+     "ornek": [
+      [
+       null,
+       "54.800000",
+       1
+      ],
+      [
+       "[8 hane].870000",
+       "[8 hane].920000",
+       1
+      ],
+      [
+       "10164.235300",
+       "10955.385300",
+       1
+      ]
+     ]
+    },
+    "TLBAKIYEALACAK": {
+     "satir": 30,
+     "ornek": [
+      [
+       "0.022600",
+       null,
+       1
+      ],
+      [
+       "[7 hane].620000",
+       "[7 hane].790000",
+       1
+      ],
+      [
+       "0.840000",
+       null,
+       1
+      ]
+     ]
+    },
+    "BAKIYEALACAK": {
+     "satir": 30,
+     "ornek": [
+      [
+       "0.022600",
+       null,
+       1
+      ],
+      [
+       "0.270000",
+       null,
+       1
+      ],
+      [
+       "0.840000",
+       null,
+       1
+      ]
+     ]
+    },
+    "DurumKodu": {
+     "satir": 22,
+     "ornek": [
+      [
+       "Pasif",
+       "Aktif",
+       22
+      ]
+     ]
+    },
+    "VNO": {
+     "satir": 20,
+     "ornek": [
+      [
+       "",
+       "[11 haneli numara]",
+       16
+      ],
+      [
+       "",
+       "[11 haneli numara]",
+       1
+      ],
+      [
+       "",
+       "[11 haneli numara]",
+       1
+      ]
+     ]
+    },
+    "IL": {
+     "satir": 19,
+     "ornek": [
+      [
+       "",
+       "KAYSERİ ",
+       16
+      ],
+      [
+       "",
+       "kocaeeli",
+       1
+      ],
+      [
+       "Kayseri",
+       "",
+       1
+      ]
+     ]
+    },
+    "VDAIRESI": {
+     "satir": 18,
+     "ornek": [
+      [
+       "",
+       "TC",
+       18
+      ]
+     ]
+    },
+    "ILCE": {
+     "satir": 17,
+     "ornek": [
+      [
+       "",
+       "MELİKGAZİ",
+       9
+      ],
+      [
+       "",
+       "kocasinan",
+       7
+      ],
+      [
+       "",
+       "Talas",
+       1
+      ]
+     ]
+    },
+    "KREDIBORC": {
+     "satir": 17,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       17
+      ]
+     ]
+    },
+    "KREDIALACAK": {
+     "satir": 17,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       17
+      ]
+     ]
+    },
+    "MobilCari": {
+     "satir": 13,
+     "ornek": [
+      [
+       null,
+       "False",
+       13
+      ]
+     ]
+    },
+    "ULKESI": {
+     "satir": 7,
+     "ornek": [
+      [
+       "",
+       "TÜRKİYE",
+       7
+      ]
+     ]
+    },
+    "CEP": {
+     "satir": 6,
+     "ornek": [
+      [
+       "",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "[10 haneli numara]",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "[11 haneli numara]",
+       "[10 haneli numara]",
+       1
+      ]
+     ]
+    },
+    "OZELKOD": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "GERAPOS",
+       5
+      ]
+     ]
+    },
+    "HESAPADI": {
+     "satir": 5,
+     "ornek": [
+      [
+       "BE*** BU***",
+       "se*** ba***",
+       1
+      ],
+      [
+       "MU*** ER***",
+       "MU*** EL***",
+       1
+      ],
+      [
+       "do*** mo*** sa*** a.***",
+       "do*** mo*** sa*** a.***",
+       1
+      ]
+     ]
+    },
+    "CariGrubu_FID": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "42262",
+       5
+      ]
+     ]
+    },
+    "ADRES": {
+     "satir": 4,
+     "ornek": [
+      [
+       "",
+       "Ki*** Ma***",
+       1
+      ],
+      [
+       "",
+       "ME***",
+       1
+      ],
+      [
+       "Me***",
+       "al*** ma*** sk*** cd***",
+       1
+      ]
+     ]
+    },
+    "MAIL": {
+     "satir": 4,
+     "ornek": [
+      [
+       "***@***",
+       "***@***",
+       1
+      ],
+      [
+       "",
+       "***@***",
+       1
+      ],
+      [
+       "",
+       "***@***",
+       1
+      ]
+     ]
+    },
+    "EFaturaPK": {
+     "satir": 4,
+     "ornek": [
+      [
+       "",
+       "***@***",
+       1
+      ],
+      [
+       "***@***",
+       "***@***",
+       1
+      ],
+      [
+       "***@***",
+       "***@***",
+       1
+      ]
+     ]
+    },
+    "TELEFON_1": {
+     "satir": 3,
+     "ornek": [
+      [
+       "",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "",
+       "[10 haneli numara]",
+       1
+      ]
+     ]
+    },
+    "ILGILIA": {
+     "satir": 2,
+     "ornek": [
+      [
+       "em*** ce***",
+       "me*** ce***",
+       1
+      ],
+      [
+       "BE*** BU***",
+       "se*** ba***",
+       1
+      ]
+     ]
+    },
+    "HESAPKODU": {
+     "satir": 1,
+     "ornek": [
+      [
+       "PR[14 hane]",
+       "PR[13 hane]",
+       1
+      ]
+     ]
+    },
+    "ILGILIB": {
+     "satir": 1,
+     "ornek": [
+      [
+       "",
+       "CÜ*** BO***",
+       1
+      ]
+     ]
+    },
+    "CEP2": {
+     "satir": 1,
+     "ornek": [
+      [
+       "",
+       "[10 haneli numara]",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "CEKBORDRO": {
+   "satir_eski": 78,
+   "satir_yeni": 79,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "79",
+    "79"
+   ],
+   "yeni_tarih": {
+    "TARIHI": [
+     "2026-11-17T00:00:00",
+     "2026-11-17T00:00:00"
+    ],
+    "ORTALAMAVADE": [
+     "2026-12-10T00:00:00",
+     "2026-12-10T00:00:00"
+    ],
+    "FaizTarihi": [
+     null,
+     null
+    ]
+   }
+  },
+  "CEKBORDRODT": {
+   "satir_eski": 468,
+   "satir_yeni": 469,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "469",
+    "469"
+   ],
+   "yeni_tarih": {
+    "ISLEMTARIHI": [
+     "2026-11-17T00:00:00",
+     "2026-11-17T00:00:00"
+    ],
+    "TARIH": [
+     "2026-12-10T00:00:00",
+     "2026-12-10T00:00:00"
+    ]
+   }
+  },
+  "CEKKART": {
+   "satir_eski": 468,
+   "satir_yeni": 469,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "38506",
+    "38506"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-12-10T00:00:00",
+     "2026-12-10T00:00:00"
+    ],
+    "TANZIMTARIHI": [
+     "2026-11-17T00:00:00",
+     "2026-11-17T00:00:00"
+    ],
+    "DEVIRTARIHI": [
+     "2026-11-17T00:00:00",
+     "2026-11-17T00:00:00"
+    ],
+    "AnimsaTarih": [
+     "2026-12-10T00:00:00",
+     "2026-12-10T00:00:00"
+    ]
+   }
+  },
+  "CEKKART_upt": {
+   "satir_eski": 334,
+   "satir_yeni": 336,
+   "not": "birincil anahtar yok/farklı: yalnız satır sayısı"
+  },
+  "DEGISENFIYAT": {
+   "satir_eski": 26309,
+   "satir_yeni": 26438,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 129,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "26310",
+    "26438"
+   ],
+   "yeni_tarih": {
+    "Tarih": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ]
+   }
+  },
+  "DEKONTISL": {
+   "satir_eski": 21196,
+   "satir_yeni": 21198,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2,
+   "silinen": 0,
+   "degisen": 1,
+   "yeni_anahtar": [
+    "22247",
+    "22248"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-10-27T00:00:00",
+     "2026-11-12T00:00:00"
+    ],
+    "VADESI": [
+     null,
+     null
+    ],
+    "FaizTarihi": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "HESAPADI": {
+     "satir": 1,
+     "ornek": [
+      [
+       "MU*** OL***",
+       "AH*** ME***",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "EDITTEMP": {
+   "satir_eski": 6632,
+   "satir_yeni": 6791,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 159,
+   "silinen": 0,
+   "degisen": 11,
+   "yeni_anahtar": [
+    "9605",
+    "9763"
+   ],
+   "degisen_kolonlar": {
+    "Kullanici_FID": {
+     "satir": 11,
+     "ornek": [
+      [
+       "3",
+       "6",
+       6
+      ],
+      [
+       "6",
+       "3",
+       4
+      ],
+      [
+       "1",
+       "3",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "EFATURAIADE": {
+   "satir_eski": 74,
+   "satir_yeni": 76,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "75",
+    "76"
+   ],
+   "yeni_tarih": {
+    "FaturaTarihi": [
+     "2025-05-25T00:00:00",
+     "2025-09-25T00:00:00"
+    ]
+   }
+  },
+  "EIRSALIYEBILGILERI": {
+   "satir_eski": 85,
+   "satir_yeni": 87,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "1085",
+    "1086"
+   ]
+  },
+  "FATURA": {
+   "satir_eski": 74432,
+   "satir_yeni": 76634,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2202,
+   "silinen": 0,
+   "degisen": 19,
+   "yeni_anahtar": [
+    "77879",
+    "80110"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-09-25T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "VADESI": [
+     null,
+     null
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "KAPANMATRH": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "FATURAMALIYETI": {
+     "satir": 12,
+     "ornek": [
+      [
+       null,
+       "66.660000",
+       1
+      ],
+      [
+       "40887.720000",
+       "40887.730000",
+       1
+      ],
+      [
+       "135221.240000",
+       "135221.230000",
+       1
+      ]
+     ]
+    },
+    "FaturaDT_Sayisi": {
+     "satir": 9,
+     "ornek": [
+      [
+       null,
+       "1",
+       3
+      ],
+      [
+       null,
+       "2",
+       1
+      ],
+      [
+       "46",
+       "47",
+       1
+      ]
+     ]
+    },
+    "EkVergiler": {
+     "satir": 7,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       7
+      ]
+     ]
+    },
+    "MFIndirim": {
+     "satir": 7,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       7
+      ]
+     ]
+    },
+    "KDV": {
+     "satir": 6,
+     "ornek": [
+      [
+       "26.990000",
+       "24.300000",
+       1
+      ],
+      [
+       "207.570000",
+       "199.480000",
+       1
+      ],
+      [
+       "13.330000",
+       "12.000000",
+       1
+      ]
+     ]
+    },
+    "KDVeksiTEVKIFAT": {
+     "satir": 6,
+     "ornek": [
+      [
+       "26.990000",
+       "24.300000",
+       1
+      ],
+      [
+       "207.570000",
+       "199.480000",
+       1
+      ],
+      [
+       "13.330000",
+       "12.000000",
+       1
+      ]
+     ]
+    },
+    "Borc": {
+     "satir": 6,
+     "ornek": [
+      [
+       "79.990000",
+       "71.994000",
+       1
+      ],
+      [
+       "485.982000",
+       "458.983000",
+       1
+      ],
+      [
+       "2283.230000",
+       "2194.144000",
+       1
+      ]
+     ]
+    },
+    "INDIRIM": {
+     "satir": 5,
+     "ornek": [
+      [
+       "0.000000",
+       "13.498000",
+       1
+      ],
+      [
+       "627.110000",
+       "627.112000",
+       1
+      ],
+      [
+       "0.000000",
+       "6.666000",
+       1
+      ]
+     ]
+    },
+    "NETBORC": {
+     "satir": 5,
+     "ornek": [
+      [
+       "2283.230000",
+       "2194.140000",
+       1
+      ],
+      [
+       "2828.640000",
+       "2828.650000",
+       1
+      ],
+      [
+       "79.990000",
+       "71.990000",
+       1
+      ]
+     ]
+    },
+    "TLBORC": {
+     "satir": 5,
+     "ornek": [
+      [
+       "2283.230000",
+       "2194.140000",
+       1
+      ],
+      [
+       "2828.640000",
+       "2828.650000",
+       1
+      ],
+      [
+       "79.990000",
+       "71.990000",
+       1
+      ]
+     ]
+    },
+    "DOVIZBORC": {
+     "satir": 5,
+     "ornek": [
+      [
+       "2283.230000",
+       "2194.140000",
+       1
+      ],
+      [
+       "2828.640000",
+       "2828.650000",
+       1
+      ],
+      [
+       "79.990000",
+       "71.990000",
+       1
+      ]
+     ]
+    },
+    "ARATOPLAM": {
+     "satir": 5,
+     "ornek": [
+      [
+       "66.660000",
+       "59.990000",
+       1
+      ],
+      [
+       "404.980000",
+       "382.480000",
+       1
+      ],
+      [
+       "134.980000",
+       "121.480000",
+       1
+      ]
+     ]
+    },
+    "HESAPADI": {
+     "satir": 4,
+     "ornek": [
+      [
+       "do*** mo*** sa*** a.***",
+       "do*** mo*** sa*** a.***",
+       2
+      ],
+      [
+       "MU*** OL***",
+       "AH*** ME***",
+       1
+      ],
+      [
+       "Em*** Gı*** ma*** sa***",
+       "el*** çı***",
+       1
+      ]
+     ]
+    },
+    "FATURANO": {
+     "satir": 3,
+     "ornek": [
+      [
+       "YF[14 hane]",
+       "ISE[13 hane]",
+       1
+      ],
+      [
+       "ISF[13 hane]",
+       "ISF[13 hane]",
+       1
+      ],
+      [
+       "FIS[7 hane]/00258",
+       "GNR[13 hane]",
+       1
+      ]
+     ]
+    },
+    "ToplamMiktar": {
+     "satir": 2,
+     "ornek": [
+      [
+       "475.000000",
+       "473.000000",
+       1
+      ],
+      [
+       "145.000000",
+       "150.000000",
+       1
+      ]
+     ]
+    },
+    "ToplamReferansMiktar": {
+     "satir": 2,
+     "ornek": [
+      [
+       "475.000000",
+       "473.000000",
+       1
+      ],
+      [
+       "145.000000",
+       "150.000000",
+       1
+      ]
+     ]
+    },
+    "UUID": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "67245c11-f2d3-4d74-a769-4db2d4c2acb1",
+       1
+      ],
+      [
+       null,
+       "8d9a0ac2-d63c-48e7-926c-9e47bd64ca74",
+       1
+      ]
+     ]
+    },
+    "EFaturaDurumu": {
+     "satir": 2,
+     "ornek": [
+      [
+       "",
+       "Kuyrukta",
+       1
+      ],
+      [
+       null,
+       "Kuyrukta",
+       1
+      ]
+     ]
+    },
+    "EFaturaTipi": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "SATIS",
+       1
+      ],
+      [
+       null,
+       "IADE",
+       1
+      ]
+     ]
+    },
+    "EFaturaTuru": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "TICARIFATURA",
+       1
+      ],
+      [
+       null,
+       "TEMELFATURA",
+       1
+      ]
+     ]
+    },
+    "EFaturaSenaryo": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "EFatura",
+       1
+      ],
+      [
+       null,
+       "EArşiv",
+       1
+      ]
+     ]
+    },
+    "EFaturaDurumKodu": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "100",
+       2
+      ]
+     ]
+    },
+    "Plasiyer_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       "4049",
+       null,
+       1
+      ]
+     ]
+    },
+    "CariKart_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       "785314",
+       "833491",
+       1
+      ]
+     ]
+    },
+    "TARIH": {
+     "satir": 1,
+     "ornek": [
+      [
+       "2026-10-22T00:00:00",
+       "2026-11-13T00:00:00",
+       1
+      ]
+     ]
+    },
+    "DONEM": {
+     "satir": 1,
+     "ornek": [
+      [
+       "Ekim",
+       "Kasım",
+       1
+      ]
+     ]
+    },
+    "HESAPKODU": {
+     "satir": 1,
+     "ornek": [
+      [
+       "PR[14 hane]",
+       "PR[14 hane]",
+       1
+      ]
+     ]
+    },
+    "ACIKLAMA": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "NAKİT TAHSİL",
+       1
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 1,
+     "ornek": [
+      [
+       "0.000000",
+       "115454.550000",
+       1
+      ]
+     ]
+    },
+    "NETALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "127000.010000",
+       1
+      ]
+     ]
+    },
+    "TLALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "127000.010000",
+       1
+      ]
+     ]
+    },
+    "DOVIZALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "127000.010000",
+       1
+      ]
+     ]
+    },
+    "DONEMNO": {
+     "satir": 1,
+     "ornek": [
+      [
+       "2026_10",
+       "2026_11",
+       1
+      ]
+     ]
+    },
+    "ONAY": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "",
+       1
+      ]
+     ]
+    },
+    "Alacak": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "127000.010000",
+       1
+      ]
+     ]
+    },
+    "IrsaliyeNoGonder": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "False",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "FATURADT": {
+   "satir_eski": 107984,
+   "satir_yeni": 110886,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2903,
+   "silinen": 1,
+   "degisen": 49,
+   "yeni_anahtar": [
+    "8475954",
+    "8478905"
+   ],
+   "yeni_tarih": {
+    "ISLEMTARIHI": [
+     "2026-09-23T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     "2026-11-12T09:58:53",
+     "2026-11-18T14:34:21"
+    ],
+    "IRSALIYETARIHI": [
+     "2026-09-23T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "DeleteDateTime": [
+     "2026-11-12T09:15:31",
+     "2026-11-18T14:24:21"
+    ]
+   },
+   "degisen_kolonlar": {
+    "TOPLAMMALIYET": {
+     "satir": 43,
+     "ornek": [
+      [
+       "4410.370000",
+       "3307.780000",
+       2
+      ],
+      [
+       null,
+       "290.000000",
+       2
+      ],
+      [
+       "6615.550000",
+       "7718.140000",
+       2
+      ]
+     ]
+    },
+    "KDVTL": {
+     "satir": 36,
+     "ornek": [
+      [
+       "661.560000",
+       "771.810000",
+       2
+      ],
+      [
+       "441.040000",
+       "330.780000",
+       2
+      ],
+      [
+       "29.540000",
+       "29.550000",
+       1
+      ]
+     ]
+    },
+    "KdvEderiTL": {
+     "satir": 36,
+     "ornek": [
+      [
+       "661.560000",
+       "771.810000",
+       2
+      ],
+      [
+       "441.040000",
+       "330.780000",
+       2
+      ],
+      [
+       "29.540000",
+       "29.550000",
+       1
+      ]
+     ]
+    },
+    "SATIRTUTARI": {
+     "satir": 32,
+     "ornek": [
+      [
+       "4410.370000",
+       "3307.780000",
+       2
+      ],
+      [
+       "6615.550000",
+       "7718.140000",
+       2
+      ],
+      [
+       "8820.730000",
+       "9923.330000",
+       1
+      ]
+     ]
+    },
+    "SatirEderiTL": {
+     "satir": 32,
+     "ornek": [
+      [
+       "4410.370000",
+       "3307.780000",
+       2
+      ],
+      [
+       "6615.550000",
+       "7718.140000",
+       2
+      ],
+      [
+       "8820.730000",
+       "9923.330000",
+       1
+      ]
+     ]
+    },
+    "INDTL": {
+     "satir": 30,
+     "ornek": [
+      [
+       "422.269200",
+       "492.647400",
+       2
+      ],
+      [
+       "281.512800",
+       "211.134600",
+       2
+      ],
+      [
+       "513.177000",
+       "586.488000",
+       1
+      ]
+     ]
+    },
+    "DVZTOPLAMMALIYET": {
+     "satir": 28,
+     "ornek": [
+      [
+       "4410.370000",
+       "3307.780000",
+       2
+      ],
+      [
+       "6615.550000",
+       "7718.140000",
+       2
+      ],
+      [
+       "8820.730000",
+       "9923.330000",
+       1
+      ]
+     ]
+    },
+    "KDVSIZTOPLAM": {
+     "satir": 27,
+     "ornek": [
+      [
+       "7037.820000",
+       "8210.790000",
+       2
+      ],
+      [
+       "4691.880000",
+       "3518.910000",
+       2
+      ],
+      [
+       "26125.440000",
+       "25828.560000",
+       1
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 26,
+     "ornek": [
+      [
+       "7037.820000",
+       "8210.790000",
+       2
+      ],
+      [
+       "4691.880000",
+       "3518.910000",
+       2
+      ],
+      [
+       "26125.440000",
+       "25828.560000",
+       1
+      ]
+     ]
+    },
+    "STOKDOVIZEDERI": {
+     "satir": 26,
+     "ornek": [
+      [
+       "7037.820000",
+       "8210.790000",
+       2
+      ],
+      [
+       "4691.880000",
+       "3518.910000",
+       2
+      ],
+      [
+       "26125.440000",
+       "25828.560000",
+       1
+      ]
+     ]
+    },
+    "SatirBirimEderiTL": {
+     "satir": 26,
+     "ornek": [
+      [
+       "1102.[20 hane]",
+       "1102.[20 hane]",
+       2
+      ],
+      [
+       "1102.[20 hane]",
+       "1102.[20 hane]",
+       2
+      ],
+      [
+       "713.[20 hane]",
+       "713.[20 hane]",
+       1
+      ]
+     ]
+    },
+    "GIRENMIKTAR": {
+     "satir": 24,
+     "ornek": [
+      [
+       "5.000000",
+       "4.000000",
+       3
+      ],
+      [
+       "4.000000",
+       "3.000000",
+       3
+      ],
+      [
+       "6.000000",
+       "7.000000",
+       2
+      ]
+     ]
+    },
+    "MIKTARI": {
+     "satir": 24,
+     "ornek": [
+      [
+       "5.000000",
+       "4.000000",
+       3
+      ],
+      [
+       "4.000000",
+       "3.000000",
+       3
+      ],
+      [
+       "6.000000",
+       "7.000000",
+       2
+      ]
+     ]
+    },
+    "BekleyenMiktar": {
+     "satir": 24,
+     "ornek": [
+      [
+       "5.000000",
+       "4.000000",
+       3
+      ],
+      [
+       "4.000000",
+       "3.000000",
+       3
+      ],
+      [
+       "6.000000",
+       "7.000000",
+       2
+      ]
+     ]
+    },
+    "BIRIMMALIYET": {
+     "satir": 21,
+     "ornek": [
+      [
+       "1102.592500",
+       "1102.593333",
+       2
+      ],
+      [
+       "1102.591666",
+       "1102.591428",
+       2
+      ],
+      [
+       "1069.933666",
+       "1069.934000",
+       1
+      ]
+     ]
+    },
+    "DVZBIRIMMALIYETI": {
+     "satir": 21,
+     "ornek": [
+      [
+       "1102.592500",
+       "1102.593333",
+       2
+      ],
+      [
+       "1102.591666",
+       "1102.591428",
+       2
+      ],
+      [
+       "1069.933666",
+       "1069.934000",
+       1
+      ]
+     ]
+    },
+    "ALTIND": {
+     "satir": 18,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       18
+      ]
+     ]
+    },
+    "SATIRKARI": {
+     "satir": 18,
+     "ornek": [
+      [
+       "290.000000",
+       "0.000000",
+       2
+      ],
+      [
+       "416.660000",
+       "0.000000",
+       1
+      ],
+      [
+       "566.660000",
+       "0.009999",
+       1
+      ]
+     ]
+    },
+    "SATIRKARORANI": {
+     "satir": 18,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       11
+      ],
+      [
+       "40.885969",
+       "37.408491",
+       1
+      ],
+      [
+       null,
+       "-11.118519",
+       1
+      ]
+     ]
+    },
+    "CARIKODU": {
+     "satir": 17,
+     "ornek": [
+      [
+       "AS[14 hane]",
+       "AS[8 hane]",
+       7
+      ],
+      [
+       "PR[14 hane]",
+       "PR[8 hane]",
+       6
+      ],
+      [
+       "PR[14 hane]",
+       "PR[8 hane]",
+       3
+      ]
+     ]
+    },
+    "SATICIPRIMI": {
+     "satir": 17,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       17
+      ]
+     ]
+    },
+    "KarDurum": {
+     "satir": 17,
+     "ornek": [
+      [
+       null,
+       "-2",
+       15
+      ],
+      [
+       "-1",
+       null,
+       2
+      ]
+     ]
+    },
+    "FATURANO": {
+     "satir": 10,
+     "ornek": [
+      [
+       "YF[14 hane]",
+       "ISE[13 hane]",
+       6
+      ],
+      [
+       "FIS[7 hane]/00258",
+       "GNR[13 hane]",
+       2
+      ],
+      [
+       "OTF000000/00010",
+       "ISE[13 hane]",
+       1
+      ]
+     ]
+    },
+    "IND": {
+     "satir": 5,
+     "ornek": [
+      [
+       "0.000000",
+       "10.000000",
+       3
+      ],
+      [
+       "25.000000",
+       "40.000000",
+       1
+      ],
+      [
+       "10.000000",
+       "15.000000",
+       1
+      ]
+     ]
+    },
+    "TevkifatEderiTL": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       5
+      ]
+     ]
+    },
+    "BIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       "0.000000",
+       "2636.364000",
+       1
+      ],
+      [
+       "0.000000",
+       "2272.727333",
+       1
+      ]
+     ]
+    },
+    "DVZBIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       "0.000000",
+       "2636.364000",
+       1
+      ],
+      [
+       "0.000000",
+       "2272.727333",
+       1
+      ]
+     ]
+    },
+    "IRSALIYETARIHI": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "2026-11-11T00:00:00",
+       1
+      ],
+      [
+       "2026-10-22T00:00:00",
+       "2026-11-13T00:00:00",
+       1
+      ]
+     ]
+    },
+    "CARIADI": {
+     "satir": 2,
+     "ornek": [
+      [
+       "Em*** Gı*** ma*** sa***",
+       "el*** çı***",
+       1
+      ],
+      [
+       "Oz*** Te***",
+       "HE***",
+       1
+      ]
+     ]
+    },
+    "ANABIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "2636.364000",
+       1
+      ],
+      [
+       null,
+       "2272.727300",
+       1
+      ]
+     ]
+    },
+    "CariKart_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       "785314",
+       "833491",
+       1
+      ]
+     ]
+    },
+    "Depolar_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       "1",
+       "2",
+       1
+      ]
+     ]
+    },
+    "ISLEMTARIHI": {
+     "satir": 1,
+     "ornek": [
+      [
+       "2026-10-22T00:00:00",
+       "2026-11-13T00:00:00",
+       1
+      ]
+     ]
+    },
+    "DONEM": {
+     "satir": 1,
+     "ornek": [
+      [
+       "Ekim",
+       "Kasım",
+       1
+      ]
+     ]
+    },
+    "OTVTUTARI": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "FATURADT_DEL": {
+   "satir_eski": 21281,
+   "satir_yeni": 21789,
+   "not": "birincil anahtar yok/farklı: yalnız satır sayısı"
+  },
+  "FATURA_DEL": {
+   "satir_eski": 801,
+   "satir_yeni": 831,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 30,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "78263",
+    "80065"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "VADESI": [
+     null,
+     null
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "KAPANMATRH": [
+     null,
+     null
+    ]
+   }
+  },
+  "FIYAT": {
+   "satir_eski": 235684,
+   "satir_yeni": 232950,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 107,
+   "silinen": 2841,
+   "degisen": 182,
+   "yeni_anahtar": [
+    "2379542",
+    "2379648"
+   ],
+   "yeni_tarih": {
+    "BaslangicTarihi": [
+     null,
+     null
+    ],
+    "BitisTarihi": [
+     null,
+     null
+    ],
+    "DegismeZamani": [
+     "2026-11-12T16:45:19",
+     "2026-11-18T12:26:14"
+    ]
+   },
+   "degisen_kolonlar": {
+    "DegismeZamani": {
+     "satir": 182,
+     "ornek": [
+      [
+       "2025-08-11T20:18:20",
+       "2026-11-12T17:43:12",
+       3
+      ],
+      [
+       "2025-08-11T20:18:21",
+       "2026-11-12T17:43:13",
+       2
+      ],
+      [
+       null,
+       "2026-11-17T19:57:40",
+       2
+      ]
+     ]
+    },
+    "BirimFiyati": {
+     "satir": 180,
+     "ornek": [
+      [
+       "99.990000",
+       "109.990000",
+       9
+      ],
+      [
+       "1109.990000",
+       "1349.990000",
+       8
+      ],
+      [
+       "1229.990000",
+       "1559.990000",
+       7
+      ]
+     ]
+    },
+    "Upt_Flg": {
+     "satir": 64,
+     "ornek": [
+      [
+       "-1",
+       "2",
+       54
+      ],
+      [
+       "1",
+       "-1",
+       8
+      ],
+      [
+       "2",
+       "-1",
+       2
+      ]
+     ]
+    }
+   }
+  },
+  "FIYAT_DEL": {
+   "satir_eski": 5792,
+   "satir_yeni": 8633,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2841,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "20471",
+    "2340985"
+   ],
+   "yeni_tarih": {
+    "BaslangicTarihi": [
+     null,
+     null
+    ],
+    "BitisTarihi": [
+     null,
+     null
+    ],
+    "SilinmeZamani": [
+     "2026-11-13T17:38:02",
+     "2026-11-18T14:36:33"
+    ]
+   }
+  },
+  "FIYAT_UPT": {
+   "satir_eski": 15700,
+   "satir_yeni": 15905,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 205,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "17698",
+    "17902"
+   ],
+   "yeni_tarih": {
+    "BaslangicTarihi": [
+     null,
+     null
+    ],
+    "BitisTarihi": [
+     null,
+     null
+    ],
+    "UpdateZamani": [
+     "2026-11-12T16:53:37",
+     "2026-11-18T14:12:01"
+    ]
+   }
+  },
+  "INDMASHIZ": {
+   "satir_eski": 56,
+   "satir_yeni": 56,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 0,
+   "silinen": 0,
+   "degisen": 5,
+   "degisen_kolonlar": {
+    "BORC": {
+     "satir": 4,
+     "ornek": [
+      [
+       "[7 hane].920000",
+       "[7 hane].060000",
+       1
+      ],
+      [
+       "852590.300000",
+       "853375.390000",
+       1
+      ],
+      [
+       "134536.380000",
+       "137916.370000",
+       1
+      ]
+     ]
+    },
+    "BAKIYEBORC": {
+     "satir": 4,
+     "ornek": [
+      [
+       "[7 hane].870000",
+       "[7 hane].010000",
+       1
+      ],
+      [
+       "852590.300000",
+       "853375.390000",
+       1
+      ],
+      [
+       "134536.380000",
+       "137916.370000",
+       1
+      ]
+     ]
+    },
+    "ALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       "853287.310000",
+       "863187.310000",
+       1
+      ]
+     ]
+    },
+    "BAKIYEALACAK": {
+     "satir": 1,
+     "ornek": [
+      [
+       "841116.807000",
+       "851016.807000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "IRSALIYE": {
+   "satir_eski": 74751,
+   "satir_yeni": 76950,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 2202,
+   "silinen": 3,
+   "degisen": 3,
+   "yeni_anahtar": [
+    "78196",
+    "80424"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-09-25T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "HESAPADI": {
+     "satir": 3,
+     "ornek": [
+      [
+       "do*** mo*** sa*** a.***",
+       "do*** mo*** sa*** a.***",
+       2
+      ],
+      [
+       "MU*** OL***",
+       "AH*** ME***",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "IRSALIYE_DEL": {
+   "satir_eski": 799,
+   "satir_yeni": 829,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 30,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "69083",
+    "80379"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-10-11T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   }
+  },
+  "KASAISLEM": {
+   "satir_eski": 4266,
+   "satir_yeni": 4357,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 91,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "6604",
+    "6699"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "FaizTarihi": [
+     null,
+     null
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   }
+  },
+  "KASAISLEM_DEL": {
+   "satir_eski": 344,
+   "satir_yeni": 349,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 5,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "6630",
+    "6663"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-13T00:00:00",
+     "2026-11-15T00:00:00"
+    ]
+   }
+  },
+  "KASAKART": {
+   "satir_eski": 5,
+   "satir_yeni": 5,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 0,
+   "silinen": 0,
+   "degisen": 2,
+   "degisen_kolonlar": {
+    "GIREN": {
+     "satir": 2,
+     "ornek": [
+      [
+       "[7 hane].996997",
+       "[7 hane].476997",
+       1
+      ],
+      [
+       "[7 hane].630000",
+       "[7 hane].830000",
+       1
+      ]
+     ]
+    },
+    "CIKAN": {
+     "satir": 2,
+     "ornek": [
+      [
+       "[7 hane].000000",
+       "[7 hane].490000",
+       1
+      ],
+      [
+       "[7 hane].630000",
+       "[7 hane].940000",
+       1
+      ]
+     ]
+    },
+    "BAKIYE": {
+     "satir": 2,
+     "ornek": [
+      [
+       "329.996997",
+       "2784.986997",
+       1
+      ],
+      [
+       "700.000000",
+       "952.890000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "KDVMUAFIYETI": {
+   "satir_eski": 5064,
+   "satir_yeni": 5315,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 251,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "8039",
+    "8289"
+   ]
+  },
+  "KURTBL": {
+   "satir_eski": 924,
+   "satir_yeni": 945,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 21,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "950",
+    "970"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ]
+   }
+  },
+  "SECENEK": {
+   "satir_eski": 1,
+   "satir_yeni": 1,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 0,
+   "silinen": 0,
+   "degisen": 1,
+   "degisen_kolonlar": {
+    "BARKODSAYACI": {
+     "satir": 1,
+     "ornek": [
+      [
+       "771",
+       "812",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "SILINEN": {
+   "satir_eski": 1459,
+   "satir_yeni": 1498,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 39,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "3457",
+    "3495"
+   ],
+   "yeni_tarih": {
+    "Tarih": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ]
+   }
+  },
+  "SIPARIS": {
+   "satir_eski": 56049,
+   "satir_yeni": 57486,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1437,
+   "silinen": 0,
+   "degisen": 263,
+   "yeni_anahtar": [
+    "894743",
+    "896180"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "TESLIMTARIHI": [
+     "2026-11-12T20:59:00",
+     "2026-11-19T20:59:00"
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "DURUMKODU": {
+     "satir": 263,
+     "ornek": [
+      [
+       "SP_Bekliyor",
+       "SP_Karsilandi",
+       261
+      ],
+      [
+       "SP_IptalEdildi",
+       "SP_Karsilandi",
+       1
+      ],
+      [
+       "SP_Bekliyor",
+       "SP_IptalEdildi",
+       1
+      ]
+     ]
+    },
+    "DURUMU": {
+     "satir": 261,
+     "ornek": [
+      [
+       "Bekliyor",
+       "Hazır",
+       260
+      ],
+      [
+       "Bekliyor",
+       "İptal Edildi",
+       1
+      ]
+     ]
+    },
+    "ACIKLAMA3": {
+     "satir": 44,
+     "ornek": [
+      [
+       null,
+       "[14 haneli numara]",
+       1
+      ],
+      [
+       null,
+       "[14 haneli numara]",
+       1
+      ],
+      [
+       null,
+       "[14 haneli numara]",
+       1
+      ]
+     ]
+    },
+    "ACIKLAMA2": {
+     "satir": 43,
+     "ornek": [
+      [
+       "Ay*** Kı***",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "Ra*** Uş***",
+       "[10 haneli numara]",
+       1
+      ],
+      [
+       "al*** öz***",
+       "[10 haneli numara]",
+       1
+      ]
+     ]
+    },
+    "EkVergiler": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       5
+      ]
+     ]
+    },
+    "SiparisDT_Sayisi": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "1",
+       3
+      ],
+      [
+       null,
+       "2",
+       2
+      ]
+     ]
+    },
+    "MFIndirim": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       5
+      ]
+     ]
+    },
+    "KDV": {
+     "satir": 2,
+     "ornek": [
+      [
+       "0.000000",
+       "181.820000",
+       1
+      ],
+      [
+       "41.660000",
+       "41.670000",
+       1
+      ]
+     ]
+    },
+    "ToplamMiktar": {
+     "satir": 2,
+     "ornek": [
+      [
+       "1.000000",
+       "2.000000",
+       2
+      ]
+     ]
+    },
+    "ToplamReferansMiktar": {
+     "satir": 2,
+     "ornek": [
+      [
+       "1.000000",
+       "2.000000",
+       2
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 1,
+     "ornek": [
+      [
+       "1999.990000",
+       "1818.170000",
+       1
+      ]
+     ]
+    },
+    "NETBORC": {
+     "satir": 1,
+     "ornek": [
+      [
+       "249.990000",
+       "250.000000",
+       1
+      ]
+     ]
+    },
+    "TLBORC": {
+     "satir": 1,
+     "ornek": [
+      [
+       "249.990000",
+       "250.000000",
+       1
+      ]
+     ]
+    },
+    "DOVIZBORC": {
+     "satir": 1,
+     "ornek": [
+      [
+       "249.990000",
+       "250.000000",
+       1
+      ]
+     ]
+    },
+    "URTGRUBU": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "YK",
+       1
+      ]
+     ]
+    },
+    "ARATOPLAM": {
+     "satir": 1,
+     "ornek": [
+      [
+       "1999.990000",
+       "1818.170000",
+       1
+      ]
+     ]
+    },
+    "Borc": {
+     "satir": 1,
+     "ornek": [
+      [
+       "249.990000",
+       "250.000000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "SIPARISDT": {
+   "satir_eski": 60146,
+   "satir_yeni": 61714,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1568,
+   "silinen": 0,
+   "degisen": 287,
+   "yeni_anahtar": [
+    "912417",
+    "913985"
+   ],
+   "yeni_tarih": {
+    "ISLEMTARIHI": [
+     "2026-11-11T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "TESLIMTARIHI": [
+     "2026-11-16T20:59:00",
+     "2026-11-16T20:59:00"
+    ],
+    "HAZIRLANMATARIHI": [
+     null,
+     null
+    ],
+    "HAZIRTARIHI": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "DURUMKODU": {
+     "satir": 286,
+     "ornek": [
+      [
+       "SP_Bekliyor",
+       "SP_Karsilandi",
+       285
+      ],
+      [
+       "SP_Bekliyor",
+       "SP_IptalEdildi",
+       1
+      ]
+     ]
+    },
+    "KARSILANAN": {
+     "satir": 285,
+     "ornek": [
+      [
+       null,
+       "1.000000",
+       266
+      ],
+      [
+       null,
+       "2.000000",
+       12
+      ],
+      [
+       null,
+       "3.000000",
+       4
+      ]
+     ]
+    },
+    "DURUMU": {
+     "satir": 285,
+     "ornek": [
+      [
+       null,
+       "Hazır",
+       284
+      ],
+      [
+       null,
+       "İptal Edildi",
+       1
+      ]
+     ]
+    },
+    "KalanMiktar2": {
+     "satir": 285,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       285
+      ]
+     ]
+    },
+    "KalanMiktar3": {
+     "satir": 285,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       285
+      ]
+     ]
+    },
+    "KALAN": {
+     "satir": 285,
+     "ornek": [
+      [
+       "1.000000",
+       "0.000000",
+       266
+      ],
+      [
+       "2.000000",
+       "0.000000",
+       12
+      ],
+      [
+       "3.000000",
+       "0.000000",
+       4
+      ]
+     ]
+    },
+    "BEKLEYENMIKTAR": {
+     "satir": 285,
+     "ornek": [
+      [
+       "1.000000",
+       "0.000000",
+       266
+      ],
+      [
+       "2.000000",
+       "0.000000",
+       12
+      ],
+      [
+       "3.000000",
+       "0.000000",
+       4
+      ]
+     ]
+    },
+    "INDTL": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       5
+      ]
+     ]
+    },
+    "KDVTL": {
+     "satir": 5,
+     "ornek": [
+      [
+       "763.640000",
+       "700.000000",
+       2
+      ],
+      [
+       "41.660000",
+       "41.665000",
+       1
+      ],
+      [
+       "181.820000",
+       "181.817300",
+       1
+      ]
+     ]
+    },
+    "OTVTUTARI": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       5
+      ]
+     ]
+    },
+    "CARIADI": {
+     "satir": 5,
+     "ornek": [
+      [
+       "ŞE*** UZ***",
+       "TR***",
+       1
+      ],
+      [
+       "Ha*** Bu*** Do***",
+       "TR***",
+       1
+      ],
+      [
+       "ra*** ma***",
+       "TR***",
+       1
+      ]
+     ]
+    },
+    "TOTALSTOK": {
+     "satir": 5,
+     "ornek": [
+      [
+       null,
+       "1.000000",
+       5
+      ]
+     ]
+    },
+    "CARIKODU": {
+     "satir": 3,
+     "ornek": [
+      [
+       "TRENDYOL00001",
+       "TRENDYOL00",
+       3
+      ]
+     ]
+    },
+    "ACIKLAMA": {
+     "satir": 3,
+     "ornek": [
+      [
+       "Pierre Cardin Legend Travel Sistem Bebek Arabası Gri",
+       "Pierre Cardin Legend Travel Sistem Bebek Arabası Gri [13 han",
+       1
+      ],
+      [
+       "Wee Baby Çatal Kaşık Seti Mavi 134",
+       "Wee Baby Çatal Kaşık Seti Pembe 134",
+       1
+      ],
+      [
+       "Manuel_Stok",
+       "Vicco Getto Erkek Bebe Bot Lacivert 946.B24K.440",
+       1
+      ]
+     ]
+    },
+    "TESLIMTARIHI": {
+     "satir": 3,
+     "ornek": [
+      [
+       null,
+       "2026-11-12T20:59:00",
+       2
+      ],
+      [
+       null,
+       "2026-11-13T20:59:00",
+       1
+      ]
+     ]
+    },
+    "KDVSIZTOPLAM": {
+     "satir": 3,
+     "ornek": [
+      [
+       "7636.350000",
+       "7000.000000",
+       2
+      ],
+      [
+       "1999.990000",
+       "1818.170000",
+       1
+      ]
+     ]
+    },
+    "SATIRTUTARI": {
+     "satir": 3,
+     "ornek": [
+      [
+       "7636.350000",
+       "7000.000000",
+       2
+      ],
+      [
+       "1999.990000",
+       "1818.170000",
+       1
+      ]
+     ]
+    },
+    "StokKart_FID": {
+     "satir": 2,
+     "ornek": [
+      [
+       "121233",
+       "268760",
+       1
+      ],
+      [
+       "119999",
+       "300584",
+       1
+      ]
+     ]
+    },
+    "BIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       "8399.990000",
+       "7700.000000",
+       2
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 2,
+     "ornek": [
+      [
+       "8399.990000",
+       "7700.000000",
+       2
+      ]
+     ]
+    },
+    "KODU": {
+     "satir": 2,
+     "ornek": [
+      [
+       "025664",
+       "036541",
+       1
+      ],
+      [
+       null,
+       "068178",
+       1
+      ]
+     ]
+    },
+    "DVZBIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       "8399.990000",
+       "7700.000000",
+       2
+      ]
+     ]
+    },
+    "STOKDOVIZEDERI": {
+     "satir": 2,
+     "ornek": [
+      [
+       "8399.990000",
+       "7700.000000",
+       2
+      ]
+     ]
+    },
+    "ANABIRIMFIYAT": {
+     "satir": 2,
+     "ornek": [
+      [
+       "8399.990000",
+       "7700.000000",
+       2
+      ]
+     ]
+    },
+    "KDV": {
+     "satir": 1,
+     "ornek": [
+      [
+       "0.000000",
+       "10.000000",
+       1
+      ]
+     ]
+    },
+    "BARKOD": {
+     "satir": 1,
+     "ornek": [
+      [
+       "[13 hane]",
+       "",
+       1
+      ]
+     ]
+    },
+    "TEVKIFAT": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "True",
+       1
+      ]
+     ]
+    },
+    "SEVIYE": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "-1",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "SIPARIS_DEL": {
+   "satir_eski": 63,
+   "satir_yeni": 64,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "895133",
+    "895133"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-14T00:00:00",
+     "2026-11-14T00:00:00"
+    ],
+    "TESLIMTARIHI": [
+     "2026-11-16T20:59:00",
+     "2026-11-16T20:59:00"
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   }
+  },
+  "STOKFISI": {
+   "satir_eski": 842,
+   "satir_yeni": 848,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 6,
+   "silinen": 0,
+   "degisen": 7,
+   "yeni_anahtar": [
+    "2936",
+    "2941"
+   ],
+   "yeni_tarih": {
+    "TARIH": [
+     "2026-11-12T00:00:00",
+     "2026-11-16T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "VADESI": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "ToplamMiktar": {
+     "satir": 7,
+     "ornek": [
+      [
+       "28.000000",
+       "27.000000",
+       1
+      ],
+      [
+       "25.000000",
+       "24.000000",
+       1
+      ],
+      [
+       "11.000000",
+       "12.000000",
+       1
+      ]
+     ]
+    },
+    "ToplamReferansMiktar": {
+     "satir": 7,
+     "ornek": [
+      [
+       "28.000000",
+       "27.000000",
+       1
+      ],
+      [
+       "25.000000",
+       "24.000000",
+       1
+      ],
+      [
+       "11.000000",
+       "12.000000",
+       1
+      ]
+     ]
+    },
+    "KDV": {
+     "satir": 4,
+     "ornek": [
+      [
+       "1146.777500",
+       "1076.779500",
+       1
+      ],
+      [
+       "976.652000",
+       "950.792000",
+       1
+      ],
+      [
+       "521.129000",
+       "551.372000",
+       1
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482245.930000",
+       1
+      ],
+      [
+       "11224.840000",
+       "10874.850000",
+       1
+      ],
+      [
+       "9766.520000",
+       "9507.920000",
+       1
+      ]
+     ]
+    },
+    "NETALACAK": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482765.930000",
+       1
+      ],
+      [
+       "12371.620000",
+       "11951.630000",
+       1
+      ],
+      [
+       "10743.170000",
+       "10458.710000",
+       1
+      ]
+     ]
+    },
+    "TLALACAK": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482765.928000",
+       1
+      ],
+      [
+       "12371.617500",
+       "11951.629500",
+       1
+      ],
+      [
+       "10743.172000",
+       "10458.712000",
+       1
+      ]
+     ]
+    },
+    "DOVIZALACAK": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482765.928000",
+       1
+      ],
+      [
+       "12371.617500",
+       "11951.629500",
+       1
+      ],
+      [
+       "10743.172000",
+       "10458.712000",
+       1
+      ]
+     ]
+    },
+    "ARATOPLAM": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482245.930000",
+       1
+      ],
+      [
+       "11224.840000",
+       "10874.850000",
+       1
+      ],
+      [
+       "9766.520000",
+       "9507.920000",
+       1
+      ]
+     ]
+    },
+    "Alacak": {
+     "satir": 4,
+     "ornek": [
+      [
+       "479645.940000",
+       "482765.928000",
+       1
+      ],
+      [
+       "12371.617500",
+       "11951.629500",
+       1
+      ],
+      [
+       "10743.172000",
+       "10458.712000",
+       1
+      ]
+     ]
+    },
+    "MFIndirim": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "STOKFISIDT": {
+   "satir_eski": 25745,
+   "satir_yeni": 25751,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 14,
+   "silinen": 8,
+   "degisen": 7,
+   "yeni_anahtar": [
+    "31741",
+    "31754"
+   ],
+   "yeni_tarih": {
+    "ISLEMTARIHI": [
+     "2026-11-12T00:00:00",
+     "2026-11-16T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "IRSALIYETARIHI": [
+     "2026-11-12T00:00:00",
+     "2026-11-16T00:00:00"
+    ]
+   },
+   "degisen_kolonlar": {
+    "MIKTARI": {
+     "satir": 7,
+     "ornek": [
+      [
+       "2.000000",
+       "3.000000",
+       2
+      ],
+      [
+       "1.000000",
+       "4.000000",
+       2
+      ],
+      [
+       "16.000000",
+       "17.000000",
+       1
+      ]
+     ]
+    },
+    "GIRENMIKTAR": {
+     "satir": 5,
+     "ornek": [
+      [
+       "16.000000",
+       "17.000000",
+       1
+      ],
+      [
+       "1.000000",
+       "4.000000",
+       1
+      ],
+      [
+       "12.000000",
+       "14.000000",
+       1
+      ]
+     ]
+    },
+    "KDVTL": {
+     "satir": 4,
+     "ornek": [
+      [
+       "30.242000",
+       "120.969000",
+       2
+      ],
+      [
+       null,
+       "519.998000",
+       1
+      ],
+      [
+       null,
+       "0.000000",
+       1
+      ]
+     ]
+    },
+    "TOTALSTOK": {
+     "satir": 4,
+     "ornek": [
+      [
+       "1.000000",
+       "4.000000",
+       2
+      ],
+      [
+       "2.000000",
+       "3.000000",
+       2
+      ]
+     ]
+    },
+    "TOPLAM": {
+     "satir": 3,
+     "ornek": [
+      [
+       "302.420000",
+       "1209.690000",
+       2
+      ],
+      [
+       "2599.990000",
+       "5199.980000",
+       1
+      ]
+     ]
+    },
+    "STOKDOVIZEDERI": {
+     "satir": 3,
+     "ornek": [
+      [
+       "302.420000",
+       "1209.690000",
+       2
+      ],
+      [
+       null,
+       "5199.980000",
+       1
+      ]
+     ]
+    },
+    "KDVSIZTOPLAM": {
+     "satir": 3,
+     "ornek": [
+      [
+       "302.420000",
+       "1209.690000",
+       2
+      ],
+      [
+       "2599.990000",
+       "5199.980000",
+       1
+      ]
+     ]
+    },
+    "CIKANMIKTAR": {
+     "satir": 2,
+     "ornek": [
+      [
+       "1.000000",
+       "4.000000",
+       1
+      ],
+      [
+       "2.000000",
+       "3.000000",
+       1
+      ]
+     ]
+    },
+    "INDTL": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       2
+      ]
+     ]
+    },
+    "OTVTUTARI": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       2
+      ]
+     ]
+    },
+    "TOPLAMMALIYET": {
+     "satir": 1,
+     "ornek": [
+      [
+       "2599.990000",
+       "5199.980000",
+       1
+      ]
+     ]
+    },
+    "DVZTOPLAMMALIYET": {
+     "satir": 1,
+     "ornek": [
+      [
+       "2599.990000",
+       "5199.980000",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "STOKFISIDT_DEL": {
+   "satir_eski": 3999,
+   "satir_yeni": 4007,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 8,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "21507",
+    "31498"
+   ],
+   "yeni_tarih": {
+    "ISLEMTARIHI": [
+     "2026-02-10T00:00:00",
+     "2026-09-27T00:00:00"
+    ],
+    "SEVKTARIHI": [
+     null,
+     null
+    ],
+    "IRSALIYETARIHI": [
+     "2026-02-10T00:00:00",
+     "2026-09-27T00:00:00"
+    ],
+    "DeleteDateTime": [
+     "2026-11-14T10:07:53",
+     "2026-11-16T14:25:02"
+    ]
+   }
+  },
+  "STOKKART": {
+   "satir_eski": 35660,
+   "satir_yeni": 35699,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 39,
+   "silinen": 0,
+   "degisen": 4627,
+   "yeni_anahtar": [
+    "301927",
+    "301965"
+   ],
+   "yeni_tarih": {
+    "SonHareketTarihi": [
+     "2026-11-14T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "SonKullanmaTarihi": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "MobilStok": {
+     "satir": 3483,
+     "ornek": [
+      [
+       null,
+       "False",
+       3482
+      ],
+      [
+       null,
+       "True",
+       1
+      ]
+     ]
+    },
+    "DurumKodu": {
+     "satir": 3450,
+     "ornek": [
+      [
+       "Aktif",
+       "Pasif",
+       3439
+      ],
+      [
+       "Aktif",
+       null,
+       11
+      ]
+     ]
+    },
+    "FIYATD": {
+     "satir": 2843,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       90
+      ],
+      [
+       "32.890000",
+       "36.542500",
+       16
+      ],
+      [
+       "27.900000",
+       "48.762500",
+       14
+      ]
+     ]
+    },
+    "FIYATC": {
+     "satir": 2459,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       139
+      ],
+      [
+       "19.900000",
+       "39.900000",
+       33
+      ],
+      [
+       "19.900000",
+       "29.900000",
+       26
+      ]
+     ]
+    },
+    "FIYATF": {
+     "satir": 2127,
+     "ornek": [
+      [
+       "19.900000",
+       "28.000000",
+       21
+      ],
+      [
+       "19.900000",
+       "29.900000",
+       18
+      ],
+      [
+       "54.900000",
+       "37.400000",
+       13
+      ]
+     ]
+    },
+    "FIYATE": {
+     "satir": 1879,
+     "ornek": [
+      [
+       "14.240000",
+       "19.470000",
+       21
+      ],
+      [
+       null,
+       "0.000000",
+       12
+      ],
+      [
+       "14.240000",
+       "21.830000",
+       11
+      ]
+     ]
+    },
+    "FIYATB": {
+     "satir": 1530,
+     "ornek": [
+      [
+       "19.900000",
+       "57.150000",
+       25
+      ],
+      [
+       "21.900000",
+       "24.000000",
+       17
+      ],
+      [
+       null,
+       "0.000000",
+       12
+      ]
+     ]
+    },
+    "FIYATG": {
+     "satir": 1515,
+     "ornek": [
+      [
+       null,
+       "1424.990000",
+       11
+      ],
+      [
+       null,
+       "31.100000",
+       10
+      ],
+      [
+       null,
+       "1529.980000",
+       9
+      ]
+     ]
+    },
+    "FIYATA": {
+     "satir": 1491,
+     "ornek": [
+      [
+       "0.000000",
+       "54.450000",
+       18
+      ],
+      [
+       "19.900000",
+       "22.900000",
+       17
+      ],
+      [
+       "1469.990000",
+       "1639.990000",
+       11
+      ]
+     ]
+    },
+    "SonHareketTarihi": {
+     "satir": 1069,
+     "ornek": [
+      [
+       "2026-01-01T00:00:00",
+       null,
+       104
+      ],
+      [
+       "2026-11-11T00:00:00",
+       "2026-11-18T00:00:00",
+       46
+      ],
+      [
+       null,
+       "2026-11-15T00:00:00",
+       32
+      ]
+     ]
+    },
+    "FIYATH": {
+     "satir": 1064,
+     "ornek": [
+      [
+       "32.890000",
+       "31.100000",
+       16
+      ],
+      [
+       "29.900000",
+       "41.500000",
+       11
+      ],
+      [
+       "24.900000",
+       "31.100000",
+       9
+      ]
+     ]
+    },
+    "MEVCUT": {
+     "satir": 859,
+     "ornek": [
+      [
+       "1.000000",
+       null,
+       82
+      ],
+      [
+       "2.000000",
+       "1.000000",
+       67
+      ],
+      [
+       "3.000000",
+       "2.000000",
+       59
+      ]
+     ]
+    },
+    "NetMiktar": {
+     "satir": 844,
+     "ornek": [
+      [
+       "1.[12 hane]",
+       null,
+       81
+      ],
+      [
+       "2.[12 hane]",
+       "1.[12 hane]",
+       68
+      ],
+      [
+       "3.[12 hane]",
+       "2.[12 hane]",
+       58
+      ]
+     ]
+    },
+    "CIKAN": {
+     "satir": 825,
+     "ornek": [
+      [
+       "1.000000",
+       "2.000000",
+       82
+      ],
+      [
+       "2.000000",
+       "3.000000",
+       66
+      ],
+      [
+       "3.000000",
+       "4.000000",
+       56
+      ]
+     ]
+    },
+    "CikanMiktarToplam": {
+     "satir": 822,
+     "ornek": [
+      [
+       "1.[8 hane]",
+       "2.[8 hane]",
+       62
+      ],
+      [
+       "3.[8 hane]",
+       "4.[8 hane]",
+       51
+      ],
+      [
+       "2.[8 hane]",
+       "3.[8 hane]",
+       47
+      ]
+     ]
+    },
+    "BIRIMTANIMKODU": {
+     "satir": 652,
+     "ornek": [
+      [
+       "0",
+       "[9 hane]",
+       354
+      ],
+      [
+       "Adet",
+       "[9 hane]",
+       239
+      ],
+      [
+       null,
+       "[9 hane]",
+       55
+      ]
+     ]
+    },
+    "GununUrunu": {
+     "satir": 409,
+     "ornek": [
+      [
+       null,
+       "False",
+       404
+      ],
+      [
+       "False",
+       "True",
+       3
+      ],
+      [
+       null,
+       "True",
+       2
+      ]
+     ]
+    },
+    "SATISFIYATI": {
+     "satir": 378,
+     "ornek": [
+      [
+       "729.990000",
+       "819.990000",
+       3
+      ],
+      [
+       "499.990000",
+       "399.990000",
+       3
+      ],
+      [
+       "349.990000",
+       "250.000000",
+       3
+      ]
+     ]
+    },
+    "DovizToplamMaliyet": {
+     "satir": 353,
+     "ornek": [
+      [
+       null,
+       "0E-8",
+       211
+      ],
+      [
+       null,
+       "14262.[8 hane]",
+       4
+      ],
+      [
+       "2561.[8 hane]",
+       "7446.[8 hane]",
+       2
+      ]
+     ]
+    },
+    "TakimMiktarEksi": {
+     "satir": 289,
+     "ornek": [
+      [
+       null,
+       "False",
+       289
+      ]
+     ]
+    },
+    "VarsayilanBirim_FID": {
+     "satir": 233,
+     "ornek": [
+      [
+       null,
+       "1",
+       233
+      ]
+     ]
+    },
+    "ACIKLAMA": {
+     "satir": 183,
+     "ornek": [
+      [
+       null,
+       "BebettoFriend Rabbıtinterlok Zıbın Set 10 lu Z 666 pembe",
+       1
+      ],
+      [
+       null,
+       "Aziz Bebe Aylık 3 lü Puanlı Sarı Kapşonlu Takım 3148",
+       1
+      ],
+      [
+       null,
+       "Aziz Bebe Kelebekli  3 lüTakım Ekru 3243",
+       1
+      ]
+     ]
+    },
+    "GRUBU": {
+     "satir": 172,
+     "ornek": [
+      [
+       "",
+       null,
+       161
+      ],
+      [
+       "BEST KİDS 2017 KIŞ",
+       null,
+       5
+      ],
+      [
+       "BEST KİDS 2018 YAZ",
+       null,
+       3
+      ]
+     ]
+    },
+    "ORTMALIYET": {
+     "satir": 169,
+     "ornek": [
+      [
+       null,
+       "356.[22 hane]",
+       4
+      ],
+      [
+       "213.[22 hane]",
+       "232.[22 hane]",
+       2
+      ],
+      [
+       "78.[22 hane]",
+       "75.[22 hane]",
+       1
+      ]
+     ]
+    },
+    "GIREN": {
+     "satir": 152,
+     "ornek": [
+      [
+       "4.000000",
+       "5.000000",
+       9
+      ],
+      [
+       "5.000000",
+       "6.000000",
+       7
+      ],
+      [
+       null,
+       "0.000000",
+       7
+      ]
+     ]
+    },
+    "AlisMiktari": {
+     "satir": 151,
+     "ornek": [
+      [
+       "4.000000",
+       "5.000000",
+       10
+      ],
+      [
+       null,
+       "0.000000",
+       7
+      ],
+      [
+       "6.000000",
+       "7.000000",
+       7
+      ]
+     ]
+    },
+    "GirenMiktarToplam": {
+     "satir": 148,
+     "ornek": [
+      [
+       "4.[8 hane]",
+       "5.[8 hane]",
+       6
+      ],
+      [
+       "2.[8 hane]",
+       "3.[8 hane]",
+       5
+      ],
+      [
+       "6.[8 hane]",
+       "7.[8 hane]",
+       5
+      ]
+     ]
+    },
+    "VerilenKonsinye": {
+     "satir": 139,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       126
+      ],
+      [
+       "0.000000",
+       null,
+       12
+      ],
+      [
+       "295.000000",
+       "297.000000",
+       1
+      ]
+     ]
+    },
+    "AlinanKonsinye": {
+     "satir": 138,
+     "ornek": [
+      [
+       null,
+       "0.000000",
+       126
+      ],
+      [
+       "0.000000",
+       null,
+       12
+      ]
+     ]
+    },
+    "ALISFIYATI": {
+     "satir": 124,
+     "ornek": [
+      [
+       null,
+       "356.554500",
+       4
+      ],
+      [
+       "213.467500",
+       "244.240500",
+       2
+      ],
+      [
+       "213.468333",
+       "244.240250",
+       2
+      ]
+     ]
+    },
+    "TakimBozma": {
+     "satir": 122,
+     "ornek": [
+      [
+       null,
+       "False",
+       122
+      ]
+     ]
+    },
+    "REZERVMIKAR": {
+     "satir": 88,
+     "ornek": [
+      [
+       "1.000000",
+       null,
+       51
+      ],
+      [
+       "2.000000",
+       null,
+       12
+      ],
+      [
+       "3.000000",
+       null,
+       5
+      ]
+     ]
+    },
+    "BIRIMTANIMADI": {
+     "satir": 61,
+     "ornek": [
+      [
+       null,
+       "Adet",
+       50
+      ],
+      [
+       "Birim Set - 0",
+       "Adet",
+       8
+      ],
+      [
+       "",
+       "Adet",
+       3
+      ]
+     ]
+    },
+    "BIRIMA": {
+     "satir": 56,
+     "ornek": [
+      [
+       null,
+       "Adet",
+       53
+      ],
+      [
+       "",
+       "Adet",
+       3
+      ]
+     ]
+    },
+    "VarsayilanBirim": {
+     "satir": 45,
+     "ornek": [
+      [
+       null,
+       "Adet",
+       45
+      ]
+     ]
+    },
+    "Upt_Flg": {
+     "satir": 42,
+     "ornek": [
+      [
+       "1",
+       "2",
+       41
+      ],
+      [
+       null,
+       "2",
+       1
+      ]
+     ]
+    },
+    "IslemKodu": {
+     "satir": 36,
+     "ornek": [
+      [
+       null,
+       "ST_TicariMal",
+       36
+      ]
+     ]
+    },
+    "STOKADI": {
+     "satir": 4,
+     "ornek": [
+      [
+       "Aptamil 1 Bebek Devam Sütü 800 gr",
+       "Aptamil Pronutra 1 Bebek Sütü 800 gr",
+       1
+      ],
+      [
+       "Aptamil 1 Bebek Devam Sütü 350 gr",
+       "Aptamil Pronutra 1 Bebek Sütü 350 gr",
+       1
+      ],
+      [
+       "Aptamil 1 Bebek Devam Sütü 1200 Gr",
+       "Aptamil Pronutra 1 Bebek Sütü 1200 Gr",
+       1
+      ]
+     ]
+    },
+    "BARKODU": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "TYBK50VFKBD12ZFM",
+       1
+      ],
+      [
+       "[15 hane]",
+       "[16 hane]",
+       1
+      ]
+     ]
+    },
+    "ResimSayisi": {
+     "satir": 2,
+     "ornek": [
+      [
+       "15",
+       "5",
+       1
+      ],
+      [
+       "18",
+       "6",
+       1
+      ]
+     ]
+    },
+    "OZELKOD3": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "255;255;255",
+       1
+      ]
+     ]
+    },
+    "Markasi_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       "552",
+       "553",
+       1
+      ]
+     ]
+    },
+    "Takip": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "False",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "STOKRESIM": {
+   "satir_eski": 84279,
+   "satir_yeni": 84265,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 8,
+   "silinen": 22,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "2105506",
+    "2105513"
+   ],
+   "yeni_tarih": {
+    "EklenmeTarihi": [
+     "2026-11-13T11:57:09",
+     "2026-11-13T11:59:24"
+    ]
+   }
+  },
+  "TABLODEGKISI": {
+   "satir_eski": 104885,
+   "satir_yeni": 110544,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 5659,
+   "silinen": 0,
+   "degisen": 80,
+   "yeni_anahtar": [
+    "107828",
+    "113486"
+   ],
+   "yeni_tarih": {
+    "EKLEMETARIHI": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "DEGISMETARIHI": [
+     "2026-11-12T00:00:00",
+     "2026-11-18T00:00:00"
+    ],
+    "ONAYTARIHI": [
+     null,
+     null
+    ],
+    "AktarmaTarihi": [
+     null,
+     null
+    ]
+   },
+   "degisen_kolonlar": {
+    "DEGISMETARIHI": {
+     "satir": 80,
+     "ornek": [
+      [
+       "2026-06-19T00:00:00",
+       "2026-11-13T00:00:00",
+       14
+      ],
+      [
+       null,
+       "2026-11-14T00:00:00",
+       4
+      ],
+      [
+       null,
+       "2026-11-18T00:00:00",
+       3
+      ]
+     ]
+    },
+    "DEGISTIRMESAATI": {
+     "satir": 80,
+     "ornek": [
+      [
+       "16:41:49",
+       "17:59:37",
+       1
+      ],
+      [
+       null,
+       "10:12:14",
+       1
+      ],
+      [
+       "15:32:47",
+       "16:05:50",
+       1
+      ]
+     ]
+    },
+    "DE_KULLANICI_ID": {
+     "satir": 18,
+     "ornek": [
+      [
+       null,
+       "6",
+       10
+      ],
+      [
+       "9",
+       "6",
+       4
+      ],
+      [
+       "3",
+       "6",
+       2
+      ]
+     ]
+    },
+    "DE_KULLANICIADI": {
+     "satir": 18,
+     "ornek": [
+      [
+       null,
+       "***",
+       10
+      ],
+      [
+       "***",
+       "***",
+       4
+      ],
+      [
+       "***",
+       "***",
+       2
+      ]
+     ]
+    },
+    "EBelgeGonderenKullanici_FID": {
+     "satir": 2,
+     "ornek": [
+      [
+       null,
+       "6",
+       1
+      ],
+      [
+       null,
+       "3",
+       1
+      ]
+     ]
+    },
+    "ONAYLAYAN": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "ticaret",
+       1
+      ]
+     ]
+    },
+    "ONAYTARIHI": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "2026-11-14T00:00:00",
+       1
+      ]
+     ]
+    },
+    "ONAYSAATI": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "14:45:17",
+       1
+      ]
+     ]
+    },
+    "ONAY": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "False",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "TMP": {
+   "satir_eski": 170399,
+   "satir_yeni": 174763,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 4364,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "8536858",
+    "8541221"
+   ]
+  },
+  "__AKTARIM": {
+   "satir_eski": 64994,
+   "satir_yeni": 65019,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 25,
+   "silinen": 0,
+   "degisen": 211,
+   "yeni_anahtar": [
+    "90905",
+    "90929"
+   ],
+   "degisen_kolonlar": {
+    "Aktarim": {
+     "satir": 211,
+     "ornek": [
+      [
+       "True",
+       "False",
+       210
+      ],
+      [
+       "False",
+       "True",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "__HB_ALTSTOK": {
+   "satir_eski": 27159,
+   "satir_yeni": 27174,
+   "not": "birincil anahtar yok/farklı: yalnız satır sayısı"
+  },
+  "__HB_STOK": {
+   "satir_eski": 45183,
+   "satir_yeni": 45227,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 45,
+   "silinen": 1,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "97448",
+    "97492"
+   ]
+  },
+  "__HIZMETESLESTIR": {
+   "satir_eski": 1331,
+   "satir_yeni": 1332,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 1,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "2334",
+    "2334"
+   ]
+  },
+  "__SECENEKLER": {
+   "satir_eski": 6,
+   "satir_yeni": 6,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 0,
+   "silinen": 0,
+   "degisen": 2,
+   "degisen_kolonlar": {
+    "PAVOTS": {
+     "satir": 2,
+     "ornek": [
+      [
+       "64256",
+       "65440",
+       1
+      ],
+      [
+       "48880",
+       "49794",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "__SQLLOG": {
+   "satir_eski": 263153,
+   "satir_yeni": 269644,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 6491,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "16992136",
+    "16998626"
+   ],
+   "yeni_tarih": {
+    "TarihSaat": [
+     "2026-11-12T10:06:43",
+     "2026-11-18T14:35:47"
+    ]
+   }
+  },
+  "__STOKKARTSEO": {
+   "satir_eski": 1721,
+   "satir_yeni": 1736,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 15,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "283568",
+    "301949"
+   ]
+  },
+  "__STOKKARTURUNDURUM": {
+   "satir_eski": 39724,
+   "satir_yeni": 39735,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 11,
+   "silinen": 0,
+   "degisen": 2,
+   "yeni_anahtar": [
+    "804882",
+    "804892"
+   ],
+   "degisen_kolonlar": {
+    "Desi": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0.0",
+       1
+      ]
+     ]
+    },
+    "EskiOzelKategori_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0",
+       1
+      ]
+     ]
+    },
+    "EskiOzelKategori2_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0",
+       1
+      ]
+     ]
+    },
+    "EskiOzelKategori3_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0",
+       1
+      ]
+     ]
+    },
+    "EskiOzelKategori4_FID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "0",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "__TICIMAXSTOK": {
+   "satir_eski": 30747,
+   "satir_yeni": 30759,
+   "not": "birincil anahtar yok/farklı: yalnız satır sayısı"
+  },
+  "__TY_ATTRIBUTE": {
+   "satir_eski": 142125,
+   "satir_yeni": 142331,
+   "not": "birincil anahtar yok/farklı: yalnız satır sayısı"
+  },
+  "__TY_STOK": {
+   "satir_eski": 11545,
+   "satir_yeni": 11550,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 5,
+   "silinen": 0,
+   "degisen": 1,
+   "yeni_anahtar": [
+    "44769",
+    "44773"
+   ],
+   "degisen_kolonlar": {
+    "Title": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "",
+       1
+      ]
+     ]
+    },
+    "MarkaID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "-1",
+       1
+      ]
+     ]
+    },
+    "MarkaAdi": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "",
+       1
+      ]
+     ]
+    },
+    "KategoriID": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "-1",
+       1
+      ]
+     ]
+    },
+    "Kargo": {
+     "satir": 1,
+     "ornek": [
+      [
+       null,
+       "7",
+       1
+      ]
+     ]
+    },
+    "Aktif": {
+     "satir": 1,
+     "ornek": [
+      [
+       "False",
+       "True",
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "__VARDIYA": {
+   "satir_eski": 635,
+   "satir_yeni": 648,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 13,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "1634",
+    "1646"
+   ],
+   "yeni_tarih": {
+    "Vardiya_Baslangic": [
+     "2026-11-12T08:44:17",
+     "2026-11-18T10:27:02"
+    ],
+    "Vardiya_Bitis": [
+     "2026-11-12T19:55:11",
+     "2026-11-17T20:32:06"
+    ]
+   }
+  },
+  "rpr_DELETEDRECORDS": {
+   "satir_eski": 22437,
+   "satir_yeni": 25531,
+   "yeni_kolonlar": [],
+   "silinen_kolonlar": [],
+   "yeni": 3094,
+   "silinen": 0,
+   "degisen": 0,
+   "yeni_anahtar": [
+    "25423",
+    "28516"
+   ],
+   "yeni_tarih": {
+    "DeletedDatetime": [
+     "2026-11-12T10:12:49",
+     "2026-11-18T14:36:33"
+    ]
+   }
+  }
+ }
+}

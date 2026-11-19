@@ -1,0 +1,81 @@
+MUSTAHSILPM:
+  durum: taslak
+  ozet: 'Çekirdek: müstahsil makbuzu kişi kaydı (TC no, baba adı, doğum yeri/tarihi, cins, miktar, stopaj/borsa/Bağ-Kur kesintileri). Bütün kaynaklarda boş. Kişisel veri kolonları içerir.'
+__DARALAR:
+  durum: taslak
+  ozet: 🟧 Dara tanımları (ad, miktar, aktif, sıra). Bütün kaynaklarda boş; GeraPOSWeb kullanmıyor. Kesimde dara ağırlığı tartımdan (FATURADT.Miktar2) ve parçalama reçetesindeki kanca değerlerinden (__URETIMRCT
+    DEGER5-8 'Kanca') geliyor.
+__HayvanCikisStokFisiDTKaydet:
+  durum: taslak
+  ozet: 🟧 Kesim çıkış fişine 0 miktarlı canlı hayvan satırı ekler (KG, açıklama müstahsil satırından, KODU = stok kodu). Giriş eşinden farklı olarak ID döndürmez. GeraPOSWeb'de çağrısı yok.
+  tanim_hash: 72cf5a5016
+__HayvanGirisStokFisiDTKaydet:
+  durum: taslak
+  ozet: '🟧 Kesim giriş fişine 0 miktarlı bir parça satırı ekler (KG, LOKASYON = kulak no, FATURA_FID/FFFaturaDT_FID = müstahsil satırı); ağırlık sonra __Hayvan_Kucukbas_DetaylariGuncelle ile yazılır. Hata:
+    KODU''na stok kodu yerine stok ID''si yazılıyor. ID döndürür. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: 8f86cd0c0e
+__Hayvan_BuyukBasStokFisiCikisDtYaz:
+  durum: taslak
+  ozet: '🟧 Büyükbaş kesimde canlı hayvanın stoktan çıkışını yazar: çıkış fişine tek STOKFISIDT satırı (hayvanın stoğu, CIKANMIKTAR = @cikisMiktar, LOKASYON = kulak no, FFFaturaDT_FID = müstahsil satırı).
+    Depo, stoğun ilk __URETIMRCT reçetesinden alınır (@depoId parametresi ezilir). Tekil alt sorgular aynı kulak no birden çok satırda geçerse hata verir. GeraPOSWeb ''api/Hayvan/HayvanBuyukBasStokFisiDetayCikisYaz''
+    çağırır.'
+  tanim_hash: f9aec5c449
+__Hayvan_BuyukBasStokFisiCikisYaz:
+  durum: taslak
+  ozet: 🟧 Büyükbaş kesim çıkış fişi başlığı (STOKFISI 'ST_UretimCikis', GC 2); giriş başlığıyla aynı alanlar. GeraPOSWeb 'api/Hayvan/HayvanBuyukBasStokFisiCikisYaz' çağırır.
+  tanim_hash: 081acce88c
+__Hayvan_BuyukBasStokFisiDtGuncelle:
+  durum: taslak
+  ozet: '🟧 Kesim fişinde bir parçanın tartımını günceller: GIRENMIKTAR, MIKTARI, Miktar2, Miktar3, URETICIKODU (cins), depo. @ozelkod2 > 0 ise yalnız o yarım karkas satırı (OZELKOD2 = 1/2), değilse fiş
+    + stoktaki bütün satırlar. UPDATE WITH (READPAST): kilitli satır sessizce atlanır. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: e9ba101531
+__Hayvan_BuyukBasStokFisiGirisYaz:
+  durum: taslak
+  ozet: '🟧 Büyükbaş kesim giriş fişi başlığı (STOKFISI ''ST_UretimGiris'', GC 1): IRSALIYENO = kulak no, FATURA_FID = müstahsil makbuzu, ACIKLAMA2 = rapor no. ACIKLAMA''ya cari ID''si yazılır (metin kolonuna
+    sayı). GeraPOSWeb ''api/Hayvan/HayvanBuyukBasStokFisiGirisYaz'' çağırır; tarih ve rapor no faturadan alınır.'
+  tanim_hash: b56c2c7e27
+__Hayvan_Faturadt_StokfisiGirisdt_StokfisiCikisdt_Guncelle:
+  durum: taslak
+  ozet: '🟧 Kesimi bitirir: kulak numaralı FATURADT satırlarında OZELKOD3 = ''sıra-içsıra'', EKALAN2 = ''Kesim Bitti'', MIKTARI = GIRENMIKTAR = birim ağırlık. Aynı kulak numaralı çıkış fişi satırlarında
+    OZELKOD aynı sıra, CIKANMIKTAR = MIKTARI = birim ağırlık, depo = parçalama reçetesi deposu. READPAST ile günceller. GeraPOSWeb''de çağrısı yok (muhtemelen küçükbaş/masaüstü akışı).'
+  tanim_hash: c90a79cdce
+__Hayvan_Faturadt_stokfisiDtCikis_Guncelle:
+  durum: taslak
+  ozet: '🟧 Kulak numarasına göre ağırlık günceller: FATURADT GIRENMIKTAR/MIKTARI = birim ağırlık, Miktar2 = kanca ağırlığı; çıkış fişi satırında CIKANMIKTAR/MIKTARI = birim ağırlık. READPAST. GeraPOSWeb''de
+    çağrısı yok.'
+  tanim_hash: d73ff4b906
+__Hayvan_Kucukbas_DetaylariGuncelle:
+  durum: taslak
+  ozet: '🟧 Küçükbaş tartımı: verilen giriş fişi satırıyla aynı kulak no + stoktaki giriş satırlarına kancasız ağırlık, birim kanca (Miktar2), kancalı ağırlık (Miktar3) ve depo yazar. FATURADT ve çıkış fişi
+    satırlarının miktarını aynı ağırlığa çeker. READPAST. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: 85de24f879
+__Hayvan_Kucukbas_StokDegistir:
+  durum: taslak
+  ozet: '🟧 Küçükbaş hayvanın stok kartını değiştirir (ör. tür düzeltme): kulak numaralı bütün FATURADT satırlarında ve eski stoklu çıkış fişi satırında stok, kod ve açıklamayı yeniler. FATURADT güncellemesi
+    stok/işlem kodu süzmez: aynı kulak no başka belgede geçiyorsa o satır da değişir. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: e257e26688
+__Hayvan_Onliste_HayvanFaturaYaz:
+  durum: taslak
+  ozet: '🟧 Ön listeden müstahsil makbuzu başlığı açar (FATURA, ''FT_Mustahsil'', ''Müstahsil Makbuzu'', bugünün tarihi). İki sürüm: A (V21, V1, V2, V8, db mobilya, elitra, brango) FATURANO = sipariş no;
+    B (Altın, V3, adım) SP$GetLastSeriNo ile ''FT_Mustahsil'' serisinden yeni no. GeraPOSWeb ''api/Hayvan/HayvanOnlisteHayvanFaturaYaz'' çağırır; yeni ID''yi döndürür.'
+  tanim_hash: ba807d8247
+__Hayvan_Onliste_HayvanSiparisDetayYaz:
+  durum: taslak
+  ozet: '🟧 Ön listeye bir hayvan satırı ekler (SIPARISDT, 1 ADET / KG): LOKASYON = kulak no, TESLIMTARIHI = doğum tarihi, EKACIKLAMA = hayvan türü, EKALAN1 = hayvan sahibi, EKALAN2 = sahibinin TC kimlik
+    no (kişisel veri), SATIR = satır değeri. Hayvan 36 aylık (1080 gün) ya da daha yaşlıysa URETICIKODU = ''Analiz Takip''. GeraPOSWeb ''api/Hayvan/HayvanOnlisteHayvanSiparisDetayYaz'' çağırır.'
+  tanim_hash: 70aced3b44
+__Hayvan_Onliste_HayvanSiparisYaz:
+  durum: taslak
+  ozet: '🟧 Mezbaha ön listesinin başlığını açar: SIPARIS (ISLEMKODU ''FT_Mustahsil'', ISLEMTIPI ''Müstahsil Makbuzu'', DURUMKODU ''SP_Bekliyor''). OZELKOD = araç plakası, ACIKLAMA2 = rapor no, ACIKLAMA3
+    = alt müşteri adı, SevkAdres_FID = alt müşteri ID. Cari HESAPKODU ile LIKE eşleşmesiyle bulunur. Tevk_Payi/Paydasi 2/3 sabit yazılır (anlamı bilinmiyor). GeraPOSWeb ''api/Hayvan/HayvanOnlisteHayvanSiparisYaz''
+    çağırır; yeni ID''yi döndürür.'
+  tanim_hash: 066ab16fd1
+__Hayvan_StokFisiCikis:
+  durum: taslak
+  ozet: '🟧 Kesim çıkış fişi başlığı (eski/küçükbaş yolu): __Hayvan_StokFisiGiris''in ''ST_UretimCikis'' (GC 2) karşılığı, Fason_FID yok. ID döndürür. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: 64d07adeb3
+__Hayvan_StokFisiGiris:
+  durum: taslak
+  ozet: '🟧 Kesim giriş fişi başlığı (eski/küçükbaş yolu): bugünün tarihiyle STOKFISI ''ST_UretimGiris''; IRSALIYENO = kulak no, Fatura_FID = kulak numaralı ilk müstahsil satırının faturası, Fason_FID parametreden,
+    ACIKLAMA2 faturadan. ID döndürür. GeraPOSWeb''de çağrısı yok.'
+  tanim_hash: 41ada376bd

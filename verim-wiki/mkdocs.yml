@@ -1,0 +1,121 @@
+site_name: Verim ERP Veritabanı Wiki
+site_description: Verim ERP (VerimSQL + Verim_N) veritabanı şemasının, iş akışlarının ve sektöre göre kullanımının ayrıntılı dokümantasyonu
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+
+theme:
+  name: material
+  language: tr
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: { icon: material/weather-night, name: Koyu tema }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: { icon: material/weather-sunny, name: Açık tema }
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.path
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search:
+      lang: [tr, en]
+      separator: '[\s\-\.]+'
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+# Otomatik üretilen binlerce nesne sayfası menüde tek tek listelenmez; indeks sayfalarından ve aramadan ulaşılır.
+not_in_nav: |
+  /ref/firma/tablolar/*
+  /ref/firma/viewler/*
+  /ref/firma/prosedurler/*
+  /ref/firma/triggerlar/*
+  /ref/firma/fonksiyonlar/*
+  /ref/firma/moduller/*
+  /ref/sistem/*/*
+
+validation:
+  omitted_files: ignore
+  absolute_links: ignore
+  unrecognized_links: ignore
+
+nav:
+  - Ana Sayfa: index.md
+  - Rehber:
+      - Bu wiki nasıl kullanılır: rehber/kullanim.md
+      - Mimari ve temel kurallar: rehber/mimari.md
+      - Not yazma kuralları: rehber/not-yazma.md
+  - Firma DB:
+      - ref/firma/index.md
+      - Modüller: ref/firma/moduller/index.md
+      - Tablolar: ref/firma/tablolar/index.md
+      - View'lar: ref/firma/viewler/index.md
+      - Stored Procedure'ler: ref/firma/prosedurler/index.md
+      - Trigger'lar: ref/firma/triggerlar/index.md
+      - Fonksiyonlar: ref/firma/fonksiyonlar/index.md
+      - Köken haritası (çekirdek / __): ref/firma/koken.md
+      - Sektöre göre kolonlar: ref/firma/sektor-kolonlari.md
+      - Sürüm farkları: ref/firma/surum-farklari.md
+  - VerimSQL:
+      - ref/sistem/index.md
+      - Tablolar: ref/sistem/tablolar/index.md
+      - View'lar: ref/sistem/viewler/index.md
+      - Stored Procedure'ler: ref/sistem/prosedurler/index.md
+      - Trigger'lar: ref/sistem/triggerlar/index.md
+      - Fonksiyonlar: ref/sistem/fonksiyonlar/index.md
+  - İş Akışları:
+      - akislar/index.md
+      - Fatura: akislar/fatura.md
+      - Stok, fiyat, pazar yeri senkronu: akislar/stok.md
+      - Cari, bakiye, ekstre: akislar/cari.md
+      - Restoran / POS: akislar/restoran.md
+      - Yemek platformları: akislar/yemek.md
+      - e-Fatura / e-Arşiv / e-İrsaliye: akislar/efatura.md
+      - Sipariş ve sevkiyat: akislar/siparis.md
+      - İrsaliye ve stok fişi: akislar/irsaliye-stokfisi.md
+      - Depo, sayım, lot/seri: akislar/depo.md
+      - Pazar yeri ve e-ticaret: akislar/pazaryeri.md
+      - Kasa, banka, çek, dekont: akislar/finans.md
+      - Muhasebe, KDV, e-Defter: akislar/muhasebe.md
+      - Sistem veritabanı (VerimSQL): akislar/verimsql.md
+      - Ayarlar, bakım, günlükler: akislar/sistem-log.md
+      - Üretim: akislar/uretim.md
+      - Mezbaha: akislar/mezbaha.md
+  - İnceleme Raporları:
+      - SQL ilk inceleme: inceleme/00-sql-ilk-inceleme.md
+      - Mevcut API (GeraPOSWeb): inceleme/01-mevcut-api-inceleme.md
+      - Test sunucusu: inceleme/02-test-sunucusu-inceleme.md
+      - Zaman karşılaştırması (Altın, 12→13 Kasım): inceleme/03-zaman-karsilastirmasi.md
+      - Genel kontrol (API öncesi): inceleme/04-genel-kontrol.md
+  - Yeni API:
+      - Kararlar ve yol haritası: api/index.md
+      - Giriş ve yetki: api/yetki.md
+  - Durum: ref/durum.md

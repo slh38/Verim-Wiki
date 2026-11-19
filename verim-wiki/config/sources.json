@@ -1,0 +1,136 @@
+{
+  "_aciklama": "Wiki'nin beslendiği veritabanları. Parola ASLA buraya yazılmaz; passwordEnv ile verilen ortam değişkeninden okunur.",
+  "servers": {
+    "local": {
+      "server": ".",
+      "auth": "windows",
+      "aciklama": "Bu PC'deki SQL Server 2025 Developer — müşteri yedeklerinin restore edildiği yer"
+    },
+    "test": {
+      "server": "192.168.1.171,555",
+      "auth": "sql",
+      "user": "sa",
+      "passwordEnv": "VERIM_TEST_SQL_PASSWORD",
+      "aciklama": "Test cihazı, SQL Server 2014 Express"
+    }
+  },
+  "databases": [
+    {
+      "key": "local-verimsql",
+      "kisa": "SQL·tipis",
+      "server": "local",
+      "db": "VerimSQL",
+      "rol": "sistem",
+      "sektor": "sistem",
+      "musteri": "tipistipis (Nisan 2026 yedeği)"
+    },
+    {
+      "key": "local-verim21",
+      "kisa": "eTic·V21",
+      "server": "local",
+      "db": "Verim_21",
+      "rol": "firma",
+      "sektor": "eticaret",
+      "musteri": "TıpışTıpış — e-ticaret + GeraPOS hızlı satış"
+    },
+    {
+      "key": "local-altintabak",
+      "kisa": "Rest·Altın",
+      "server": "local",
+      "db": "Verim_1-altın",
+      "rol": "firma",
+      "sektor": "restoran",
+      "musteri": "Altıntabak restoran"
+    },
+    {
+      "key": "test-verimsql",
+      "kisa": "SQL·test",
+      "server": "test",
+      "db": "VerimSQL",
+      "rol": "sistem",
+      "sektor": "sistem",
+      "musteri": "Test cihazı"
+    },
+    {
+      "key": "test-verim1",
+      "kisa": "Sip·V1",
+      "server": "test",
+      "db": "Verim_1",
+      "rol": "firma",
+      "sektor": "siparis",
+      "musteri": "SÜSLER TEST — çok kullanıcılı, sipariş/sevkiyat"
+    },
+    {
+      "key": "test-verim2",
+      "kisa": "Rest·V2",
+      "server": "test",
+      "db": "Verim_2",
+      "rol": "firma",
+      "sektor": "restoran",
+      "musteri": "Test Firma 2 — restoran"
+    },
+    {
+      "key": "test-verim3",
+      "kisa": "Mezb·V3",
+      "server": "test",
+      "db": "Verim_3",
+      "rol": "firma",
+      "sektor": "mezbaha",
+      "musteri": "MEZBAHA test"
+    },
+    {
+      "key": "test-verim8",
+      "kisa": "Topt·V8",
+      "server": "test",
+      "db": "Verim_8",
+      "rol": "firma",
+      "sektor": "toptan",
+      "musteri": "TURKA — üretim/toptan, e-belge"
+    },
+    {
+      "key": "local-adim",
+      "kisa": "eTic·Adım",
+      "server": "local",
+      "db": "adim_Verim_2",
+      "rol": "firma",
+      "sektor": "eticaret",
+      "musteri": "adım reklam — e-ticaret (2026, Firma 2; Kasım 2026 yedeği)"
+    },
+    {
+      "key": "local-dbmobilya",
+      "kisa": "eTic·DBMob",
+      "server": "local",
+      "db": "dbmobilya_Verim_4",
+      "rol": "firma",
+      "sektor": "eticaret",
+      "musteri": "db mobilya — mobilya satış + e-ticaret senkronu (2026, Firma 4)"
+    },
+    {
+      "key": "local-elitra",
+      "kisa": "Ürt·Elitra",
+      "server": "local",
+      "db": "elitra_Verim_25",
+      "rol": "firma",
+      "sektor": "uretim",
+      "musteri": "elitra mobilya üretim (2026, Firma 25; __URETIM yoğun)"
+    },
+    {
+      "key": "local-zelmira",
+      "kisa": "Ürt·Zelmira",
+      "server": "local",
+      "db": "zelmira_Verim_9",
+      "rol": "firma",
+      "sektor": "uretim",
+      "musteri": "zelmira mobilya üretim (2026, Firma 9; __ nesnesi yok, saf çekirdek)"
+    },
+    {
+      "key": "local-brango",
+      "kisa": "Ürt·Brango",
+      "server": "local",
+      "db": "brango_Verim_34",
+      "rol": "firma",
+      "sektor": "uretim",
+      "musteri": "brango çelik kapı (2026, Firma 34)"
+    }
+  ]
+}
