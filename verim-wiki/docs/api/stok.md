@@ -1,6 +1,6 @@
 # Stok modülü (API + rapor)
 
-> Durum: **1. adım (veri kontrolü) tamam**, 2026-11-19. Sıradaki: sorular cevaplanınca uç noktalar planı. Kaynak: tıpış tıpış `Verim_21` (18 Kasım), karşılaştırma için `tipis_Verim_20` (2025), `tipis_V21_1112` (12 Kasım) ve diğer müşteri veritabanları. Yalnız `SELECT`.
+> Durum: **veri kontrolü ve ana taslak tamam**, 2026-11-19. Sıradaki: proje sahibinin onayı, sonra kod. Sorular cevapsız kaldı; varsayılan kararlarla ilerleniyor (§2.1), öğrenildikçe değişecek. Kaynak: tıpış tıpış `Verim_21` (18 Kasım), karşılaştırma için `tipis_Verim_20` (2025), `tipis_V21_1112` (12 Kasım) ve diğer müşteri veritabanları. Yalnız `SELECT`.
 > Döngü ve başlama koşulları: [Kararlar ve yol haritası](index.md).
 
 ## 1. Veri kontrolü
@@ -76,21 +76,142 @@
 5. **Resimler:** Stok resim dosyaları hangi sunucuda / klasörde ya da web adresinde? API resmi göstermeli mi, yoksa yalnız dosya adı yeter mi?
 6. *(düşük öncelik)* 19 kartta ±1 miktar farkı biliniyor mu? Verim'in "stok kartı toplamlarını düzelt" bakımı çalıştırılıyor mu?
 
-## 2. Uç noktalar (plan)
+## 2. Ana taslak (ortak stok yapısı)
 
-Sorular cevaplanınca yazılacak. İlk sürüm yalnız okuma:
-- stok listesi (süzgeç: durum, grup, marka, stoklu)
-- kart ayrıntısı (barkodlar, fiyatlar, varyantlar, resim adları)
-- depo bazlı miktar
-- fiyat listesi
-- stok hareketleri
-- değişenleri çekme (`SatirVerNo` + `rpr_DELETEDRECORDS`)
+Proje sahibinin kararı (2026-11-19): sorular şimdilik cevapsız; mevcut verilerle **bütün sektörlerde ortak** bir stok yapısı kurulur, raporlar ve sektöre özel ekranlar istek geldikçe eklenir. Kaynak: 11 firma veritabanı (e-ticaret, restoran, sipariş, mezbaha, toptan, üretim).
+
+### 2.1 Varsayılan kararlar (cevapsız sorular yerine)
+
+| Soru | Varsayılan | Neden / ne zaman değişir |
+|---|---|---|
+| 1. Depolar, eksi bakiye | Bütün depolar olduğu gibi gösterilir, eksi bakiye dahil; gizleme yok. Depo adı `DEPOLAR`'dan. | Verim masaüstü de böyle gösteriyor. Gizlenecek depo öğrenilirse ayara eklenir. |
+| 2. Fiyat grubu −3 / −4 | `FIYATGRUBU`'nda tanımı olmayan gruplar listelenmez. | Anlamı öğrenilince eklenir. |
+| 3. Varyant miktarı | İkisi ayrı alan: kart toplamı (`mevcut`) ve varyant satırları (`varyantlar[].mevcut`, `ALTSTOK`'tan). Birbirine zorlanmaz. | Fark eden kartlar rapor ekranında işaretlenir. |
+| 4. Mevcut / satılabilir | İkisi birden: `mevcut` ve `satilabilir` = mevcut − açık alınan sipariş (Verim'in `FN$VaryantToplamlari` kuralı). | |
+| 5. Resim | API'de yok. | İstenirse sonra. |
+| 6. ±1 farkı | Bilinmiyor; bakılmaz. | |
+
+### 2.2 Miktarın tek kuralı
+
+Bütün sektörlerde stok hareketi iki tablodadır: `FATURADT` (fatura + irsaliye satırları) ve `STOKFISIDT` (devir, sayım, transfer, üretim). Restoranda adisyon da `FATURADT`'ye `FT_Satis` olarak yazılıyor; üretim `ST_UretimGiris/Cikis` ile `STOKFISIDT`'de.
+
+- **API'nin miktarı = hareketlerin toplamı** (`GIRENMIKTAR − CIKANMIKTAR`, ana birim cinsinden), depo bazında. Verim'in kendi `FN$StokMevcut` fonksiyonu da böyle hesaplıyor.
+- Kart toplamı `STOKKART.MEVCUT` yalnız karşılaştırma için döner (`kartMevcut`). Tıpış tıpış'ta ikisi neredeyse aynı, ama Altın, Elitra ve Adım'da çok farklı (§1, bulgu 1). Hareket toplamı her sektörde aynı kuralla hesaplandığı için ortak yapıya o esas alınır.
+- Verim'in `View_STOKHAREKETLERI_KISA` view'ı `UNION` kullanıyor; bu hem yavaş hem de aynı değerli iki satırı teke indirebilir. API kendi sorgusunda **`UNION ALL`** kullanır.
+
+### 2.3 Ortak stok kartı (her sektörde dolu alanlar)
+
+Doluluk 11 veritabanında `col_summary.py STOKKART` ile ölçüldü.
+
+| API alanı | Kaynak | Not |
+|---|---|---|
+| `id` | `StokKart_ID` | Yıllar arasında aynı kalıyor |
+| `kod` | `STOKKODU` | Her yerde %100 dolu, tekil |
+| `ad` | `STOKADI` | %100 |
+| `birim` | `BIRIMA` / `BIRIMTANIMADI` | %99+ |
+| `kdv` | `KDV` | e-ticaret, toptan ve restoranda dolu; üretimde %40 |
+| `durum` | `DurumKodu` ('Aktif' / 'Pasif') | %100. `Aktif` kolonu kullanılmıyor |
+| `grup` | `StokGrubu_FID` → ad | Çoğu sektörde %60–99 |
+| `kategori` | `StokKategori_FID` → ad | Restoranda %99, e-ticarette %26 |
+| `marka` | `Markasi_FID` → ad | Yalnız e-ticaret ve sipariş |
+| `ureticiKodu` | `URETICIKODU` | e-ticaret %87 |
+| `tur` | `IslemKodu` (ST_TicariMal, ST_Demirbas…) | %100 |
+| `doviz` | `DOVIZTURU` | Üretim ve mobilyada $ / € var |
+| `barkodlar[]` | `BARKOD` | Kartın `BARKODU` kolonu yalnız birinci barkod |
+| `fiyatlar[]` | `FIYAT` + `FIYATGRUBU` | §2.4 |
+| `varyantlar[]` | `ALTSTOK` + `ALTSTOKBOYUT1/2` | Yalnız varyant kullanan firmada (bugün tıpış tıpış) |
+| `mevcut`, `depolar[]` | Hareket toplamı | §2.2 |
+| `satilabilir` | mevcut − açık `SP_AlinanSiparis` | |
+| `sonHareket` | `SonHareketTarihi` | |
+| `degisim` | `SatirVerNo` | Değişenleri çekmek için |
+
+Kullanılmayan ya da sektöre göre anlamı değişen kolonlar ortak yapıya alınmaz: `FIYATA–H`, `OZELKOD*`, `MEVCUT2`, `RETAILSIRA`, web kolonları. Gerekirse sektör ekranında eklenir.
+
+**Maliyet alanları** (`ALISFIYATI`, `ORTMALIYET`, `FATURADT.TOPLAMMALIYET`) yalnız `MaliyetIzleme` yetkisi olan kullanıcıya döner ([yetki](yetki.md), madde 4). Doluluk düşük (%0–88), bu yüzden kâr raporları "maliyeti olan satırlar" diye işaretlenir.
+
+### 2.4 Fiyat
+
+- Anahtar: **stok + fiyat grubu + birim**. `Fiyat_ID` kullanılmaz.
+- Fiyat grubunun adı ve KDV dahil/hariç bilgisi `FIYATGRUBU`'ndan gelir. Alış fiyatı grubu (`FiyatTurKodu = 'Alis_Fiyati'`) maliyet yetkisine bağlıdır.
+- Tarihli ve cariye özel fiyat bugün hiçbir müşteride yok. Yapı ileride eklemeye açık bırakılır, ilk sürümde bu alanlar yok.
+
+### 2.5 Satış (raporların ortak temeli)
+
+Bütün sektörlerde satış `FATURADT` satırıdır:
+
+| `ISLEMKODU` | Etki |
+|---|---|
+| `FT_Satis`, `FT_SatisIK`, `FT_Ihracat` | Satış (+) |
+| `FT_SatisIade` | İade (−) |
+| `IR_Satis`, `IR_KonsinyeCikis` | Yalnız stok; faturaya dönüşünce sayılır. Satış raporunda **yok** (çift sayım olmaması için) |
+
+- `FATURA.Iptal = 1` olan satırlar satış raporundan çıkarılır.
+- Tutar: `SatirEderiTL` (KDV hariç, iskonto sonrası, TL). Boşsa `KDVSIZTOPLAM`.
+- Miktar: `CIKANMIKTAR` (satış), `GIRENMIKTAR` (iade), ana birim cinsinden.
+- Tarih: `ISLEMTARIHI`. Şube: `FATURA.Sube_FID` (şube yetkisi süzgeci).
+
+### 2.6 Uç noktalar (ilk sürüm, yalnız okuma)
+
+| Uç | Ne döner | Yetki kodu |
+|---|---|---|
+| `GET /rapor/stok/ozellikler` | Bu firmada kullanılan özellikler: varyant var mı, depo sayısı, fiyat grupları, döviz, üretim fişi var mı, maliyet dolu mu. **Arayüz hangi ekranları açacağını buradan öğrenir** (kurulumda sektör sormanın yerine ya da yanında). | `StokIzleme` |
+| `GET /rapor/stok` | Liste. Süzgeçler: `durum`, `grup`, `kategori`, `marka`, `stoklu`, `ara` (kod/ad/barkod), sayfalama | `StokIzleme` |
+| `GET /rapor/stok/{id}` | Kart ayrıntısı: barkodlar, fiyatlar, varyantlar, depo miktarları | `StokIzleme` |
+| `GET /rapor/stok/barkod/{barkod}` | Barkodla kart; birden çok sonuç dönebilir | `StokIzleme` |
+| `GET /rapor/stok/miktar` | Stok × depo miktar tablosu (`mevcut`, `satilabilir`), süzgeçler listeyle aynı | `StokIzleme` |
+| `GET /rapor/stok/fiyat` | Fiyat listesi (grup seçilerek) | `Fiyat Gor` |
+| `GET /rapor/stok/{id}/hareketler` | Hareket listesi: tarih, belge, işlem kodu, depo, giren, çıkan, bakiye | `StokHareketleriIzleme` |
+| `GET /rapor/stok/satis` | Satış özeti; `kirilim` = `ay` / `stok` / `grup` / `marka` / `kategori` / `depo` / `sube`; tarih aralığı; `ilk=N` (en çok satan N) | `GenelRaporlar` |
+| `GET /rapor/stok/degisenler?sonra={SatirVerNo}` | Değişen kartlar (`STOKKART`, `FIYAT`, `BARKOD` `SatirVerNo`) + silinenler (`rpr_DELETEDRECORDS`) + yeni imleç | `StokIzleme` |
+
+Örnek istekler (proje sahibinin verdiği örnekler):
+
+- **Stoğun aylara göre satış grafiği:** `GET /rapor/stok/satis?stok=123&kirilim=ay&bas=2026-01-01&bit=2026-12-31`
+- **Hangi çelik kapı daha çok satılıyor:** `GET /rapor/stok/satis?kirilim=stok&grup=<çelik kapı grubu>&ilk=20&siralama=miktar`
+
+Satış özeti ilk sürümde doğrudan sorguyla hesaplanır. Tıpış tıpış'ta 2026'da 100 bin satış satırı var; **ölçüldü (2026-11-19, yerel):** en çok satan 5 stok 0,05 sn, tek stoğun aylık satışı 0,03 sn, bütün stok × depo miktarı 0,07 sn (Elitra 0,19 sn). Veri büyüyüp yavaşlarsa günlük özet tablosu düşünülür (bu yeni bir tablo demek, onay gerekir).
+
+Örnek sorgu (SQL 2014 uyumlu, aylık satış):
+
+```sql
+SELECT YEAR(d.ISLEMTARIHI) AS Yil, MONTH(d.ISLEMTARIHI) AS Ay,
+       SUM(CASE WHEN d.ISLEMKODU = 'FT_SatisIade' THEN -COALESCE(d.GIRENMIKTAR,0) ELSE COALESCE(d.CIKANMIKTAR,0) END) AS Miktar,
+       SUM(CASE WHEN d.ISLEMKODU = 'FT_SatisIade' THEN -1 ELSE 1 END * COALESCE(d.SatirEderiTL, d.KDVSIZTOPLAM, 0)) AS TutarKdvHaric
+FROM FATURADT d
+JOIN FATURA f ON f.Fatura_ID = d.Fatura_FID
+WHERE d.StokKart_FID = @StokKart_ID
+  AND d.ISLEMKODU IN ('FT_Satis','FT_SatisIK','FT_Ihracat','FT_SatisIade')
+  AND COALESCE(f.Iptal, 0) = 0
+  AND d.ISLEMTARIHI >= @Bas AND d.ISLEMTARIHI < @Bit
+GROUP BY YEAR(d.ISLEMTARIHI), MONTH(d.ISLEMTARIHI)
+ORDER BY Yil, Ay;
+```
+
+### 2.7 Sektöre özel ekranlar
+
+API ortak kalır; farklılık arayüzde olur. `ozellikler` ucu firmada hangi verinin dolu olduğunu söyler, arayüz buna göre ekran açar:
+
+| Özellik | Açılan ekran / alan | Bugün kimde |
+|---|---|---|
+| Varyant (`ALTSTOK` dolu) | Renk/beden matrisi | tıpış tıpış |
+| Çok fiyat grubu (`FIYATGRUBU` > 5) | Fiyat listesi karşılaştırması (pazar yeri, bayi) | tıpış tıpış (18), Toptan V8 ve Zelmira (11), DB Mobilya (9), Elitra (8), Adım (6) |
+| Üretim fişi (`ST_Uretim*`) | Hammadde tüketimi, mamul girişi | Elitra, Adım, Brango, Zelmira |
+| Döviz | Döviz bazlı fiyat ve maliyet | Adım, DB Mobilya, Elitra, Brango |
+| Birden çok depo | Depo karşılaştırması, transfer | tıpış tıpış, DB Mobilya, Brango |
+
+Kurulumda sektör sorulursa (proje sahibinin fikri), bu tablo varsayılan ekran setini belirler; `ozellikler` ucu da eksik ya da fazla açılmış ekranı yakalar.
+
+### 2.8 Bilinen sınırlar
+
+- Barkod silmesi izlenemiyor; `degisenler` barkodları kart bazında tam liste olarak döndürür.
+- Restoran ve üretimde kart toplamı hareketlerle tutmuyor; API hareket toplamını esas alıyor. Verim masaüstündeki stok raporundan farklı sayı çıkarsa doğrulama adımında incelenir.
+- İrsaliyesi kesilip faturası kesilmemiş satış raporda görünmez.
 
 ## Yapılacaklar
 
 - [x] Veri kontrolü (2026-11-19)
-- [ ] Soruların cevapları
-- [ ] Uç noktalar planı ve örnek yanıtlar
+- [x] Ana taslak: ortak yapı, varsayılan kararlar, uç noktalar (2026-11-19)
+- [ ] Soruların cevapları (öğrenildikçe; §2.1)
 - [ ] Proje sahibinin onayı
 - [ ] Kod
 - [ ] Doğrulama (Verim masaüstü stok raporlarıyla)

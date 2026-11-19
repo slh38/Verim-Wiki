@@ -27,7 +27,7 @@
 3. ✅ Şu ana kadarki bütün SQL inceleme yapısının gözden geçirilmesi → [Genel kontrol](../inceleme/04-genel-kontrol.md).
 4. ✅ GitHub: geçmişsiz tek commit olarak private repoya gönderildi (`slh38/Verim-Wiki`, 2026-11-19). Eski geçmiş yalnız yerelde `yerel-eski-gecmis` dalında; **bu dal asla gönderilmez.**
 5. ✅ **Stok kontrolü** ([Stok](stok.md), 2026-11-19): `STOKKART`, `FIYAT`, `BARKOD`, birim, kategori, depo bazlı miktar tabloları ve onları yazan trigger/`__` nesneler bütün kaynaklarda yeniden incelenir. Çıktı: `docs/api/stok.md` → "Veri kontrolü" + toplu sorular.
-6. ⬜ **Stok planı** (`docs/api/stok.md`): ilk sürüm yalnız okuma: stok listesi, kart ayrıntısı, depo bazlı miktar, fiyat listesi, hareketler, değişenleri çekme (`SatirVerNo`). Her ucun tablosu, yetki kodu, örnek yanıtı.
+6. ✅ **Stok planı** (ana taslak, 2026-11-19; sorular varsayılanla) (`docs/api/stok.md`): ilk sürüm yalnız okuma: stok listesi, kart ayrıntısı, depo bazlı miktar, fiyat listesi, hareketler, değişenleri çekme (`SatirVerNo`). Her ucun tablosu, yetki kodu, örnek yanıtı.
 7. ⬜ **Proje sahibinin onayı.** Kod bu onaydan önce yazılmaz.
 8. ⬜ **Kod iskeleti:** giriş + yetki, kayıt numaralı hata logu, sağlık ucu, ilk uç `GET /rapor/stok`. Geliştirme yerel `Verim_21` üzerinde salt-okur.
 9. ⬜ Stok rapor uçları + **doğrulama** (sayılar Verim masaüstü raporlarıyla karşılaştırılır).
