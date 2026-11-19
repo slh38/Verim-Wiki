@@ -18,6 +18,7 @@
 | K4 | Değişenleri çekme `SatirVerNo` (rowversion) ile; silinenler `*_DEL` tablolarından ya da `rpr_DELETEDRECORDS` günlüğünden. | `STOKKART`, `CARIKART`, `FATURA`, `FIYAT`, `BARKOD`'da var; şemaya dokunmadan eşitleme. **Düzeltme (2026-11-19):** `STOKKART_DEL`/`BARKOD_DEL` yok; stok kartı silmesi `rpr_DELETEDRECORDS`'ta, tek barkod silmesi hiçbir yerde → barkodlar periyodik tam liste ([Stok](stok.md)). |
 | K5 | Dil ve yapı: C# / **.NET 10 LTS** (2026-11-19: .NET 8'in desteği 10 Kasım 2026'da bitti; proje sahibi onayıyla 10'a geçildi, destek Kasım 2028'e kadar), ASP.NET Core minimal API, Dapper, SQL 2014 uyumlu sorgular; modüler tek uygulama. | Ekip C# biliyor; Dapper trigger'lı ve şeması değiştirilemeyen ERP'ye uygun. |
 | K6 | Yetki ilk günden: kullanıcı Verim kullanıcısıyla girer; firma/yıl ve şube/depo yetkisi her istekte uygulanır. Rapor/ekran bazlı ayrıntılı yetki sonra. | Sonradan eklemek bütün raporları yeniden dolaşmayı gerektirir. Ayrıntı: [Giriş ve yetki](yetki.md). |
+| K8 | Web arayüzü: React + TypeScript + Vite (Node yalnız geliştirmede); ECharts (grafik), AG Grid Community (tablo), TanStack Query, lucide simgeleri. Derlenen arayüz API ile aynı adresten sunulur. Açık/koyu tema. (2026-11-19) | Proje sahibinin örnek ekranı ve isteği: modern, görsel, ileride React Native'e taşınabilir; API istemcisi ve veri hook'ları React'ten ayrı. |
 | K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** |
 
 ## İş sırası
@@ -31,7 +32,7 @@
 7. ✅ **Proje sahibinin onayı** (2026-11-19).
 8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [api/README.md](https://github.com/slh38/Verim-Wiki/blob/main/api/README.md).
 9. 🟡 Stok rapor uçları **yazıldı ve yerel Verim_21'de denendi** (2026-11-19). Kalan: **doğrulama**, sayıların Verim masaüstü raporlarıyla karşılaştırılması (proje sahibiyle).
-10. ✅ Stok web rapor ekranı (2026-11-19): API ile aynı adresten sunulan sade HTML/JS; stok listesi, kart (miktar, varyant matrisi, aylık satış grafiği, fiyat, barkod, hareket), satış raporu. Masaüstü ve telefonda denendi.
+10. ✅ Web arayüzü (2026-11-19): ilk sürüm sade HTML/JS idi; proje sahibinin örnek ekranıyla **React + Vite**'a geçildi (K8). Rapor paneli (satış, alış, stok değeri, satış yapılan cari, aylık trend, stok dağılımı, hızlı raporlar, en çok satanlar), stok listesi, stok kartı, satış raporu (ayrıntıya inen grafik). Açık/koyu tema, telefon görünümü denendi. Ayrıntı: `api/README.md`.
 11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
 
 Sonra aynı döngüyle cari → fatura → sipariş.

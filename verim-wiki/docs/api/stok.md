@@ -163,6 +163,7 @@ Bütün sektörlerde satış `FATURADT` satırıdır:
 | `GET /rapor/stok/fiyat` | Fiyat listesi (grup seçilerek) | `Fiyat Gor` |
 | `GET /rapor/stok/{id}/hareketler` | Hareket listesi: tarih, belge, işlem kodu, depo, giren, çıkan, bakiye | `StokHareketleriIzleme` |
 | `GET /rapor/stok/satis` | Satış özeti; `kirilim` = `ay` / `stok` / `grup` / `marka` / `kategori` / `depo` / `sube`; tarih aralığı; `ilk=N` (en çok satan N) | `GenelRaporlar` |
+| `GET /rapor/panel?bas&bit` | Ana sayfa: satış ve alış (bu dönem + aynı uzunlukta önceki dönem), stok değeri (pozitif mevcut × maliyet: ortalama maliyet → alış fiyat listesi → kart alış fiyatı; kapsam oranıyla), aylık satış/alış trendi, stok dağılımı (ilk 5 grup), en çok satan 5 stok. Doğrudan SQL ile karşılaştırıldı (Kasım: satış 5.530.084,61, alış 2.979.966,35, 845 cari) | `StokIzleme`; satış `GenelRaporlar`, alış/stok değeri maliyet yetkisi |
 | `GET /rapor/stok/degisenler?sonra={SatirVerNo}` | Değişen kartlar (`STOKKART`, `FIYAT`, `BARKOD` `SatirVerNo`) + silinenler (`rpr_DELETEDRECORDS`) + yeni imleç | `StokIzleme` |
 
 Örnek istekler (proje sahibinin verdiği örnekler):

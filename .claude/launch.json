@@ -12,6 +12,12 @@
       "runtimeExecutable": "C:\\Program Files\\dotnet\\dotnet.exe",
       "runtimeArgs": ["run", "--no-build", "--launch-profile", "http", "--project", "C:\\Users\\USER\\Desktop\\SQL-API\\api\\src\\VerimApi\\VerimApi.csproj"],
       "port": 5080
+    },
+    {
+      "name": "verim-web",
+      "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+      "runtimeArgs": ["C:\\Users\\USER\\Desktop\\SQL-API\\api\\web\\node_modules\\vite\\bin\\vite.js", "--config", "C:\\Users\\USER\\Desktop\\SQL-API\\api\\web\\vite.config.ts", "C:\\Users\\USER\\Desktop\\SQL-API\\api\\web"],
+      "port": 5173
     }
   ]
 }

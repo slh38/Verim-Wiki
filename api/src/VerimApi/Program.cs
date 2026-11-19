@@ -10,6 +10,7 @@ using Serilog.Formatting.Compact;
 using VerimApi.Altyapi;
 using VerimApi.Giris;
 using VerimApi.Moduller.Saglik;
+using VerimApi.Moduller.Panel;
 using VerimApi.Moduller.Stok;
 using VerimApi.Yetki;
 
@@ -33,6 +34,7 @@ builder.Services.AddSingleton<Veritabani>();
 builder.Services.AddSingleton<YetkiServisi>();
 builder.Services.AddSingleton<AnahtarKaynagi>();
 builder.Services.AddSingleton<StokSorgulari>();
+builder.Services.AddSingleton<PanelSorgulari>();
 
 // ---- Hata yanıtı: ProblemDetails + kayıt numarası
 builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = c =>
@@ -97,14 +99,15 @@ app.UseSerilogRequestLogging(o =>
 });
 app.UseExceptionHandler();
 app.UseStatusCodePages();
-// Web rapor ekranı: wwwroot (derleme aracı yok; sade HTML/JS). Veriyi aynı adresteki API'den alır.
+// Web arayüzü: api/web (React + Vite) derlenip wwwroot'a yazılır. Veriyi aynı adresteki API'den alır.
+// style-src 'unsafe-inline': AG Grid tema stillerini çalışma anında ekliyor.
 app.Use(async (ctx, next) =>
 {
     ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
     ctx.Response.Headers["Referrer-Policy"] = "no-referrer";
     if (!ctx.Request.Path.StartsWithSegments("/scalar"))
         ctx.Response.Headers["Content-Security-Policy"] =
-            "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'";
+            "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'";
     await next();
 });
 app.UseDefaultFiles();
@@ -126,5 +129,9 @@ if (app.Environment.IsDevelopment())
 SaglikUclari.Ekle(app);
 GirisUclari.Ekle(app);
 StokUclari.Ekle(app);
+PanelUclari.Ekle(app);
+
+// Tek sayfa uygulama: bilinmeyen adresler (ör. /stok/123) arayüze düşer; API yolları 404 döner.
+app.MapFallbackToFile("index.html");
 
 app.Run();

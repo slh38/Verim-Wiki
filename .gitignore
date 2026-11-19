@@ -24,3 +24,6 @@ api/**/obj/
 api/**/logs/
 *.user
 .vs/
+# Web arayüzü: bağımlılıklar ve derleme çıktısı (kaynak api/web/src'de)
+api/web/node_modules/
+api/src/VerimApi/wwwroot/

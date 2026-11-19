@@ -13,22 +13,45 @@ cd api/src/VerimApi
 dotnet run --launch-profile http
 ```
 
-- Adres: http://localhost:5080 → **web rapor ekranı**. API belgesi: http://localhost:5080/scalar (OpenAPI: `/openapi/v1.json`).
+- Adres: http://localhost:5080 → **web arayüzü** (önce `api/web` içinde `npm run build`). API belgesi: http://localhost:5080/scalar (OpenAPI: `/openapi/v1.json`).
 - Geliştirme ayarı (`appsettings.Development.json`) yerel SQL Server'a Windows kimliğiyle bağlanır (`VerimSQL`, `Verim_21`); parola yok.
 - `POST /gelistirme/token?kullaniciId=1`: **yalnız geliştirmede**, yalnız bu bilgisayardan, gerçek parola kullanmadan test token'ı. Üretimde bu uç tanımlanmaz.
 
-## Web rapor ekranı
+## Web arayüzü (api/web)
 
-`src/VerimApi/wwwroot/` (`index.html`, `app.js`, `app.css`): sade HTML/JS, derleme aracı ve dış kütüphane yok; API ile aynı adresten sunulur (CORS gerekmez). Grafikler SVG ile çizilir, internetsiz kurulumda da çalışır.
+React 19 + TypeScript + Vite. Derlenince API'nin `wwwroot` klasörüne yazılır ve API ile aynı adresten sunulur; **sunucuya Node gerekmez**.
 
-- **Stok:** liste (arama, durum, grup, marka, kategori, stoklu süzgeci, sayfalama) → kart: miktar (depolar, renk/beden matrisi), aylık satış grafiği, fiyatlar, barkodlar, hareketler.
-- **Satış raporu:** tarih aralığı, kırılım (ay, gün, stok, grup, marka, kategori, depo, şube), süzgeçler, en çok satan N; grafik + tablo + pay.
-- Yetki: `GenelRaporlar` yoksa satış sekmesi gizlenir; maliyet yalnız yetkiliye görünür; 403 alan bölümde "yetkiniz yok" yazar.
-- Hata: mesaj + kayıt numarası gösterilir. Oturum anahtarı `sessionStorage`'da (sekme kapanınca silinir).
-- Telefonda tek sütun; ikincil sütunlar gizlenir.
-- Statik dosyalar `Cache-Control: no-cache` ile sunulur: güncellemeden sonra eski ekran kalmaz.
+| Kütüphane | Ne için |
+|---|---|
+| React Router | Sayfa adresleri (`/`, `/stok`, `/stok/:id`, `/satis`) |
+| TanStack Query | Veri çekme, önbellek, yükleniyor/hata durumu |
+| Apache ECharts | Grafikler (alan, halka, çubuk); yalnız kullanılan türler yüklenir |
+| AG Grid Community | Tablolar: sıralama, süzme, sütun boyutlama, sayfalama |
+| lucide-react | Simgeler |
 
-Yeni ekran eklemek: `index.html`'e sekme + bölüm, `app.js`'e yükleme fonksiyonu. Bütün metin `textContent`/`el()` ile yazılır (ürün adları HTML olarak yorumlanmaz; CSP satır içi betiğe izin vermez).
+Tasarım çerçevesi yok: bütün görünüm `src/stil.css` içinde, renkler CSS değişkenleri (açık: `:root`, koyu: `[data-tema="koyu"]`).
+
+```bash
+cd api/web
+npm install          # ilk sefer
+npm run dev          # http://localhost:5173 (API isteklerini 5080'e yönlendirir; değişiklik anında görünür)
+npm run build        # tip denetimi + derleme → ../src/VerimApi/wwwroot
+```
+
+Klasörler:
+
+```
+src/
+  api/          istemci.ts (fetch + kayıt no'lu hata), tipler.ts, sorgular.ts (hook'lar) → React Native'e taşınabilir
+  bilesenler/   Grafik, Tablo, DonemSecici, Ortak (Kart, Gosterge, Yukleniyor, Hata)
+  sayfalar/     Giris, Panel, StokListesi, StokKarti, SatisRaporu, Yakinda
+  uygulama/     moduller.ts (menü), oturum, tema, Yerlesim, sonRaporlar
+  stil.css      tasarım
+```
+
+Yeni modül (ör. Cari): API ucu → `api/tipler.ts` + `api/sorgular.ts`'e hook → `sayfalar/CariRaporu.tsx` → `uygulama/moduller.ts`'te `hazir: true` → `main.tsx`'e yol. Gösterge, grafik ve tablo için hazır bileşenler kullanılır.
+
+Kurallar: grafik renkleri `uygulama/tema.tsx` → `renkler()`; tarih/sayı biçimi `bicim.ts`; ekranda doğrulanmamış rakam gösterilmez (hazır olmayan modül "yakında"). `wwwroot` derleme çıktısıdır, git'te yok.
 
 ## Ayarlar
 
