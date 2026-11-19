@@ -97,6 +97,22 @@ app.UseSerilogRequestLogging(o =>
 });
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+// Web rapor ekranı: wwwroot (derleme aracı yok; sade HTML/JS). Veriyi aynı adresteki API'den alır.
+app.Use(async (ctx, next) =>
+{
+    ctx.Response.Headers["X-Content-Type-Options"] = "nosniff";
+    ctx.Response.Headers["Referrer-Policy"] = "no-referrer";
+    if (!ctx.Request.Path.StartsWithSegments("/scalar"))
+        ctx.Response.Headers["Content-Security-Policy"] =
+            "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'";
+    await next();
+});
+app.UseDefaultFiles();
+// no-cache: tarayıcı her açılışta dosyanın değişip değişmediğini sorar (ETag); güncellemeden sonra eski ekran kalmaz.
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = c => c.Context.Response.Headers.CacheControl = "no-cache",
+});
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();

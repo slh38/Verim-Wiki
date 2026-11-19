@@ -13,9 +13,22 @@ cd api/src/VerimApi
 dotnet run --launch-profile http
 ```
 
-- Adres: http://localhost:5080. API belgesi: http://localhost:5080/scalar (OpenAPI: `/openapi/v1.json`).
+- Adres: http://localhost:5080 → **web rapor ekranı**. API belgesi: http://localhost:5080/scalar (OpenAPI: `/openapi/v1.json`).
 - Geliştirme ayarı (`appsettings.Development.json`) yerel SQL Server'a Windows kimliğiyle bağlanır (`VerimSQL`, `Verim_21`); parola yok.
 - `POST /gelistirme/token?kullaniciId=1`: **yalnız geliştirmede**, yalnız bu bilgisayardan, gerçek parola kullanmadan test token'ı. Üretimde bu uç tanımlanmaz.
+
+## Web rapor ekranı
+
+`src/VerimApi/wwwroot/` (`index.html`, `app.js`, `app.css`): sade HTML/JS, derleme aracı ve dış kütüphane yok; API ile aynı adresten sunulur (CORS gerekmez). Grafikler SVG ile çizilir, internetsiz kurulumda da çalışır.
+
+- **Stok:** liste (arama, durum, grup, marka, kategori, stoklu süzgeci, sayfalama) → kart: miktar (depolar, renk/beden matrisi), aylık satış grafiği, fiyatlar, barkodlar, hareketler.
+- **Satış raporu:** tarih aralığı, kırılım (ay, gün, stok, grup, marka, kategori, depo, şube), süzgeçler, en çok satan N; grafik + tablo + pay.
+- Yetki: `GenelRaporlar` yoksa satış sekmesi gizlenir; maliyet yalnız yetkiliye görünür; 403 alan bölümde "yetkiniz yok" yazar.
+- Hata: mesaj + kayıt numarası gösterilir. Oturum anahtarı `sessionStorage`'da (sekme kapanınca silinir).
+- Telefonda tek sütun; ikincil sütunlar gizlenir.
+- Statik dosyalar `Cache-Control: no-cache` ile sunulur: güncellemeden sonra eski ekran kalmaz.
+
+Yeni ekran eklemek: `index.html`'e sekme + bölüm, `app.js`'e yükleme fonksiyonu. Bütün metin `textContent`/`el()` ile yazılır (ürün adları HTML olarak yorumlanmaz; CSP satır içi betiğe izin vermez).
 
 ## Ayarlar
 

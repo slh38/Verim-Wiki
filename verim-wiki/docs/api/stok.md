@@ -246,4 +246,4 @@ Denenmeyenler:
 - [x] Proje sahibinin onayı (2026-11-19)
 - [x] Kod: 11 uç nokta, yerel Verim_21'de denendi (2026-11-19) → [§3](#3-kod-durumu)
 - [ ] Doğrulama (Verim masaüstü stok raporlarıyla)
-- [ ] Web rapor ekranı
+- [x] Web rapor ekranı, ilk sürüm (2026-11-19)

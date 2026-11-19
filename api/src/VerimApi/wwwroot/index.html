@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verim Rapor</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Giriş -->
+  <main id="giris" class="giris" hidden>
+    <form id="girisFormu" class="kart giris-kart" autocomplete="on">
+      <h1>Verim Rapor</h1>
+      <p class="soluk">Verim kullanıcı adınız ve parolanızla girin.</p>
+      <label>Kullanıcı adı <input name="kullanici" autocomplete="username" required></label>
+      <label>Parola <input name="parola" type="password" autocomplete="current-password" required></label>
+      <button type="submit" class="birincil">Giriş</button>
+      <p id="girisHata" class="hata" role="alert" hidden></p>
+      <details id="gelistirme" class="gelistirme" hidden>
+        <summary>Geliştirme girişi (yalnız bu bilgisayar)</summary>
+        <label>Kullanıcı ID <input id="gelistirmeId" type="number" min="1" value="1"></label>
+        <button type="button" id="gelistirmeGiris">Parolasız gir</button>
+      </details>
+    </form>
+  </main>
+
+  <!-- Uygulama -->
+  <div id="uygulama" hidden>
+    <header class="ust">
+      <strong class="marka">Verim Rapor</strong>
+      <nav class="sekmeler" role="tablist">
+        <button data-sekme="stok" class="sekme etkin" role="tab">Stok</button>
+        <button data-sekme="satis" class="sekme" role="tab">Satış raporu</button>
+      </nav>
+      <span id="oturum" class="oturum soluk"></span>
+      <button id="cikis" class="ince">Çıkış</button>
+    </header>
+
+    <!-- Stok listesi -->
+    <section id="sekme-stok" class="sayfa">
+      <form id="stokSuzgec" class="suzgec">
+        <input name="ara" type="search" placeholder="Kod, ad ya da barkod" aria-label="Ara">
+        <select name="durum" aria-label="Durum">
+          <option value="Aktif">Aktif</option><option value="Pasif">Pasif</option><option value="">Hepsi</option>
+        </select>
+        <select name="grup" aria-label="Grup"><option value="">Bütün gruplar</option></select>
+        <select name="marka" aria-label="Marka"><option value="">Bütün markalar</option></select>
+        <select name="kategori" aria-label="Kategori"><option value="">Bütün kategoriler</option></select>
+        <select name="stoklu" aria-label="Stok durumu">
+          <option value="">Stoklu + stoksuz</option><option value="true">Yalnız stoklu</option><option value="false">Stoksuz / eksi</option>
+        </select>
+        <button type="submit" class="birincil">Listele</button>
+      </form>
+      <div id="stokOzet" class="soluk"></div>
+      <div class="tablo-kap"><table id="stokTablo" class="tablo">
+        <thead><tr><th>Kod</th><th>Ad</th><th class="genis">Grup</th><th class="genis">Marka</th><th class="genis">Durum</th><th class="sag">Mevcut</th><th class="sag">Satılabilir</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="sayfalama">
+        <button id="oncekiSayfa" class="ince">‹ Önceki</button>
+        <span id="sayfaBilgi" class="soluk"></span>
+        <button id="sonrakiSayfa" class="ince">Sonraki ›</button>
+      </div>
+    </section>
+
+    <!-- Satış raporu -->
+    <section id="sekme-satis" class="sayfa" hidden>
+      <form id="satisSuzgec" class="suzgec">
+        <label>Başlangıç <input name="bas" type="date"></label>
+        <label>Bitiş <input name="bit" type="date"></label>
+        <label>Kırılım
+          <select name="kirilim">
+            <option value="ay">Ay</option><option value="gun">Gün</option><option value="stok">Stok</option>
+            <option value="grup">Grup</option><option value="marka">Marka</option><option value="kategori">Kategori</option>
+            <option value="depo">Depo</option><option value="sube">Şube</option>
+          </select>
+        </label>
+        <select name="grup" aria-label="Grup"><option value="">Bütün gruplar</option></select>
+        <select name="marka" aria-label="Marka"><option value="">Bütün markalar</option></select>
+        <select name="kategori" aria-label="Kategori"><option value="">Bütün kategoriler</option></select>
+        <label>Sırala
+          <select name="siralama"><option value="miktar">Miktar</option><option value="tutar">Tutar</option></select>
+        </label>
+        <label>İlk <input name="ilk" type="number" min="1" max="5000" value="20" class="kisa"></label>
+        <button type="submit" class="birincil">Raporla</button>
+      </form>
+      <div id="satisToplam" class="ozet-kartlar"></div>
+      <div id="satisGrafik" class="grafik kart"></div>
+      <div class="tablo-kap"><table id="satisTablo" class="tablo">
+        <thead><tr><th>Ad</th><th class="sag">Miktar</th><th class="sag">Tutar (KDV hariç)</th><th class="sag genis">Pay</th><th class="sag genis">Satır</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="soluk not">Satış − iade; iptal faturalar ve faturalanmamış irsaliyeler hariç. Tutar KDV hariç, iskonto sonrası TL.</p>
+    </section>
+  </div>
+
+  <!-- Stok kartı -->
+  <dialog id="kartPencere" class="pencere">
+    <div class="pencere-ust">
+      <div><div id="kartKod" class="soluk"></div><h2 id="kartAd"></h2></div>
+      <button id="kartKapat" class="ince" aria-label="Kapat">✕</button>
+    </div>
+    <div id="kartBilgi" class="bilgi-izgara"></div>
+    <nav class="sekmeler alt" role="tablist">
+      <button data-ksekme="miktar" class="sekme etkin">Miktar</button>
+      <button data-ksekme="satis" class="sekme">Satış</button>
+      <button data-ksekme="fiyat" class="sekme">Fiyatlar</button>
+      <button data-ksekme="barkod" class="sekme">Barkodlar</button>
+      <button data-ksekme="hareket" class="sekme">Hareketler</button>
+    </nav>
+    <div id="kartIcerik" class="kart-icerik"></div>
+  </dialog>
+
+  <div id="bildirim" class="bildirim" role="alert" hidden></div>
+</body>
+</html>

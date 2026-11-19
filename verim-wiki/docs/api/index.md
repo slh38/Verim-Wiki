@@ -31,7 +31,7 @@
 7. ✅ **Proje sahibinin onayı** (2026-11-19).
 8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [api/README.md](https://github.com/slh38/Verim-Wiki/blob/main/api/README.md).
 9. 🟡 Stok rapor uçları **yazıldı ve yerel Verim_21'de denendi** (2026-11-19). Kalan: **doğrulama**, sayıların Verim masaüstü raporlarıyla karşılaştırılması (proje sahibiyle).
-10. ⬜ Stok web rapor ekranı (ayrı ajan, API sözleşmesi oturduktan sonra).
+10. ✅ Stok web rapor ekranı (2026-11-19): API ile aynı adresten sunulan sade HTML/JS; stok listesi, kart (miktar, varyant matrisi, aylık satış grafiği, fiyat, barkod, hareket), satış raporu. Masaüstü ve telefonda denendi.
 11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
 
 Sonra aynı döngüyle cari → fatura → sipariş.

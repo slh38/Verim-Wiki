@@ -6,6 +6,12 @@
       "runtimeExecutable": "C:\\Users\\USER\\Desktop\\SQL-API\\verim-wiki\\.venv\\Scripts\\mkdocs.exe",
       "runtimeArgs": ["serve", "-f", "C:\\Users\\USER\\Desktop\\SQL-API\\verim-wiki\\mkdocs.yml", "--dev-addr", "127.0.0.1:8000"],
       "port": 8000
+    },
+    {
+      "name": "verim-api",
+      "runtimeExecutable": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "runtimeArgs": ["run", "--no-build", "--launch-profile", "http", "--project", "C:\\Users\\USER\\Desktop\\SQL-API\\api\\src\\VerimApi\\VerimApi.csproj"],
+      "port": 5080
     }
   ]
 }
