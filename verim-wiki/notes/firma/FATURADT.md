@@ -78,11 +78,11 @@ kolonlar:
   TOPLAM:
     genel: Satır brüt tutarı.
   KDVSIZTOPLAM:
-    genel: KDV hariç satır toplamı.
+    genel: "KDV hariç satır toplamı, iskonto ÖNCESİ, belge dövizinde. TL ve iskonto sonrası tutar için SatirEderiTL kullanın (TL faturada SatirEderiTL = KDVSIZTOPLAM − INDTL; Verim_21 satış satırlarının %97'sinde birebir, dövizli müşterilerde farklı)."
   SATIRTUTARI:
     genel: İskontolar düşülmüş KDV hariç satır tutarı.
   SatirEderiTL:
-    genel: Satırın TL değeri (KDV hariç, iskonto sonrası).
+    genel: "Satırın TL değeri (KDV hariç, iskonto sonrası). Satış raporunun tutar kolonu. Bir faturanın satırlarındaki toplamı FATURA.ARATOPLAM'a eşit (Verim_21: 73.386 satış faturasının 72.561'inde; kalan 825'te toplam 11.662 TL fark, 483'ü kuruş yuvarlaması). Satış satırlarında hemen hep dolu (7 müşteride boş olan 1 satır)."
   SatirBirimEderiTL:
     genel: Birim TL değer.
   KDV:
@@ -311,6 +311,7 @@ sorular:
   - DeleteDateTime kolonunu hangi uygulama dolduruyor ve anlamı ne?
   - e-Ticarette EKALAN1 ve EKALAN2 hangi pazar yeri alanlarına karşılık geliyor?
 kaynaklar:
+  - "API doğrulaması 2026-11-19: SatirEderiTL ↔ FATURA.ARATOPLAM ve KDVSIZTOPLAM − INDTL karşılaştırması (docs/api/stok.md §3)"
   - TGR_FaturaDT_After_Insert / After_Update / After_Delete / InsteadOf_Delete / InsteadOf_Update
   - __FaturaWebIslemleri, __FaturaIslemleri, __J_FATURADT_DELETE
   - Profil verisi (6 firma DB)

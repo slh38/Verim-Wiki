@@ -41,6 +41,8 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
     private static string Like(string s) =>
         s.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
 
+    private static string? Bos(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
+
     private static int Sayfa(int sayfa) => Math.Max(1, sayfa);
     private static int Boyut(int boyut) =>
         boyut is < 1 or > AzamiBoyut ? throw new IstekHatasi($"boyut 1–{AzamiBoyut} arası olmalı.") : boyut;
@@ -49,6 +51,8 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
 
     public async Task<Sayfali<StokSatiri>> Liste(Oturum o, StokSuzgeci s, int[]? idler = null, CancellationToken ct = default)
     {
+        // Boş parametre (?durum=) "hepsi" demek.
+        s = s with { Durum = Bos(s.Durum), Ara = Bos(s.Ara) };
         if (s.Durum is not (null or "Aktif" or "Pasif"))
             throw new IstekHatasi("durum 'Aktif' ya da 'Pasif' olmalı.");
         var sayfa = Sayfa(s.Sayfa);
@@ -148,7 +152,7 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
                    f.Birimi AS Birim, f.BirimFiyati AS Tutar, f.ParaBirimi AS ParaBirimi
             FROM FIYAT f
             JOIN FIYATGRUBU g ON g.FiyatGrubu_ID = f.FiyatGrubu_FID
-            WHERE f.StokKart_FID = @id{alisGizle}
+            WHERE f.StokKart_FID = @id AND COALESCE(f.BirimFiyati, 0) > 0{alisGizle}  -- Verim (FN$YeniFiyatGetir) 0/boş satırı fiyat saymaz; boş olanlar indirim/zam kuralı
             ORDER BY g.SiraNo, f.Birimi;
 
             SELECT a.BOYUT1_FID AS Boyut1Id, b1.Tanim AS Boyut1, a.BOYUT2_FID AS Boyut2Id, b2.Tanim AS Boyut2,
@@ -202,8 +206,9 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
             throw new YetkiHatasi(YetkiServisi.MaliyetKodu);
         sayfa = Sayfa(sayfa); boyut = Boyut(boyut);
 
-        var w = new List<string> { "f.FiyatGrubu_FID = @grup" };
+        var w = new List<string> { "f.FiyatGrubu_FID = @grup", "COALESCE(f.BirimFiyati, 0) > 0" };
         var p = new DynamicParameters(new { grup, atla = (sayfa - 1) * boyut, boyut });
+        durum = Bos(durum);
         if (durum is not null) { w.Add("s.DurumKodu = @durum"); p.Add("durum", Veritabani.Ansi(durum, 25)); }
         if (!string.IsNullOrWhiteSpace(ara))
         {
@@ -302,7 +307,7 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
         var sira = kirilim is "ay" or "gun" ? "Anahtar"
                  : siralama == "tutar" ? "Tutar DESC" : "Miktar DESC";
         const string miktar = "SUM(CASE WHEN d.ISLEMKODU = 'FT_SatisIade' THEN -COALESCE(d.GIRENMIKTAR, 0) ELSE COALESCE(d.CIKANMIKTAR, 0) END)";
-        const string tutar = "SUM(CASE WHEN d.ISLEMKODU = 'FT_SatisIade' THEN -1 ELSE 1 END * COALESCE(d.SatirEderiTL, d.KDVSIZTOPLAM, 0))";
+        const string tutar = "SUM(CASE WHEN d.ISLEMKODU = 'FT_SatisIade' THEN -1 ELSE 1 END * COALESCE(d.SatirEderiTL, d.KDVSIZTOPLAM - COALESCE(d.INDTL, 0), 0))";
         const string kaynak = """
             FROM FATURADT d
             JOIN FATURA f ON f.Fatura_ID = d.Fatura_FID

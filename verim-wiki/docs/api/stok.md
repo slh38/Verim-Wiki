@@ -146,7 +146,8 @@ Bütün sektörlerde satış `FATURADT` satırıdır:
 | `IR_Satis`, `IR_KonsinyeCikis` | Yalnız stok; faturaya dönüşünce sayılır. Satış raporunda **yok** (çift sayım olmaması için) |
 
 - `FATURA.Iptal = 1` olan satırlar satış raporundan çıkarılır.
-- Tutar: `SatirEderiTL` (KDV hariç, iskonto sonrası, TL). Boşsa `KDVSIZTOPLAM`.
+- Tutar: `SatirEderiTL` (KDV hariç, iskonto sonrası, TL). Boşsa `KDVSIZTOPLAM − INDTL` (`KDVSIZTOPLAM` iskonto öncesidir; pratikte boş satır yok).
+- Yalnız stok kartlı satırlar (`StokKart_FID > 0`): hizmet satırları (ör. tıpış tıpış'ta 51 satır, 0,84 milyon TL) stok satış raporuna girmez.
 - Miktar: `CIKANMIKTAR` (satış), `GIRENMIKTAR` (iade), ana birim cinsinden.
 - Tarih: `ISLEMTARIHI`. Şube: `FATURA.Sube_FID` (şube yetkisi süzgeci).
 
@@ -232,6 +233,25 @@ Uygulanan yetki kuralları (varsayılan; [yetki.md](yetki.md)):
 - Maliyet: `MaliyetIzleme` + `KULLANICI.MALIYETGIZLE`. `StokMaliyetiIzleme` firma 21'de hiç tanımlı değil, kullanılmıyor.
 - Depo/şube: kullanıcının satırı yoksa hepsi açık; satırı varsa yalnız izinliler.
 
+### Doğrulama: Verim'in kendi hesabıyla karşılaştırma (2026-11-19)
+
+API'nin döndürdüğü sayılar, Verim masaüstünün kullandığı veritabanı fonksiyonlarıyla karşılaştırıldı (yalnız SELECT; `Verim_21`, 18 Kasım).
+
+| Kontrol | Karşılaştırılan | Sonuç |
+|---|---|---|
+| Depo bazlı miktar | `GET /rapor/stok/miktar` ↔ `FN$DepolarinStokMevcudu`, **bütün 35.699 stok** | Fark yok |
+| Hareket bakiyesi | `/hareketler` son bakiye ↔ mevcut, 200 rastgele stok | Fark yok |
+| Fiyat | Kart fiyatları ↔ `FN$YeniFiyatGetir`, 300 stok, 1.846 fiyat | İlk denemede fark: API fiyatı boş/0 olan satırları da gösteriyordu (18.759 satır; Verim bunları fiyat saymaz, boş olanlar indirim/zam kuralı). **Düzeltildi**, şimdi fark yok |
+| Satış toplamı | `/satis` ↔ doğrudan SQL | Birebir (122.068 adet, 78.641.281,03 TL). Hizmet satırları dahil edilince fark 0,84 milyon TL; bunlar stok satışı değil |
+| Satır ↔ fatura başlığı | Satır `SatirEderiTL` toplamı ↔ `FATURA.ARATOPLAM` | 73.386 faturanın 72.561'i aynı; 825'te toplam 11.662 TL fark (on binde 1,5; 483'ü kuruş). Bilinen fark: stok bazlı rapor satırdan hesaplanır |
+| Açık sipariş | API (`SIPARISDT`) ↔ pazar yeri (`FN$VaryantToplamlari`, `ALTSTOKSIPARIS`) | Aynı durum süzgeci; şu an varyantlı açık sipariş yok (açık: 19 satır, 30 adet) |
+
+Bu karşılaştırmada düzeltilenler:
+
+1. `?durum=` boş gönderilince 400 dönüyordu; artık "hepsi" demek.
+2. Fiyat listesi ve kart fiyatlarında boş/0 fiyatlı satırlar artık yok (Verim kuralı).
+3. Satır tutarı boşsa yedek formül `KDVSIZTOPLAM` (iskonto öncesi) idi; `KDVSIZTOPLAM − INDTL` yapıldı.
+
 Denenmeyenler:
 
 - Gerçek parolayla giriş. Müşterinin parolaları kullanılmadı; test için yalnız geliştirmede çalışan parolasız token kullanıldı. Hatalı girişte 401 ve 10 denemeden sonra 429 denendi.
@@ -245,5 +265,6 @@ Denenmeyenler:
 - [ ] Soruların cevapları (öğrenildikçe; §2.1)
 - [x] Proje sahibinin onayı (2026-11-19)
 - [x] Kod: 11 uç nokta, yerel Verim_21'de denendi (2026-11-19) → [§3](#3-kod-durumu)
-- [ ] Doğrulama (Verim masaüstü stok raporlarıyla)
+- [x] Doğrulama: Verim'in kendi fonksiyonlarıyla (2026-11-19) → §3
+- [ ] Ekran üzerinden masaüstü raporlarıyla göz kontrolü (proje sahibi)
 - [x] Web rapor ekranı, ilk sürüm (2026-11-19)

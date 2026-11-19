@@ -122,7 +122,7 @@ WHERE F.ISLEMKODU = 'FT_Satis' AND ISNULL(F.Iptal, 0) = 0
 | 56 | `OTV` | decimal(18,6) | ✓ | ÖTV oranı. | · | · | · | · | · | · | 0.1 | · | · | · | · |
 | 57 | `OTVTUTARI` | decimal(18,6) | ✓ | ÖTV tutarı. | · | · | · | · | · | · | 0.1 | · | · | · | · |
 | 58 | `BARKOD` | varchar(30) | ✓ | Satılan barkod.<br>**eticaret:** Pazar yeri barkodu (Trendyol TYB… ya da EAN-13). | **85.4** | · | 1.2 | · | · | · | 30.8 | **69.2** | · | · | 8.3 |
-| 59 | `KDVSIZTOPLAM` | decimal(18,6) | ✓ | KDV hariç satır toplamı. | **98.9** | **99.0** | **98.8** | **100.0** | **71.4** | **99.2** | **99.6** | **100.0** | **99.0** | **99.3** | **99.3** |
+| 59 | `KDVSIZTOPLAM` | decimal(18,6) | ✓ | KDV hariç satır toplamı, iskonto ÖNCESİ, belge dövizinde. TL ve iskonto sonrası tutar için SatirEderiTL kullanın (TL faturada SatirEderiTL = KDVSIZTOPLAM − INDTL; Verim_21 satış satırlarının %97'sinde birebir, dövizli müşterilerde farklı). | **98.9** | **99.0** | **98.8** | **100.0** | **71.4** | **99.2** | **99.6** | **100.0** | **99.0** | **99.3** | **99.3** |
 | 60 | `IR_SATIR` | varchar(8) | ✓ | İrsaliyedeki satır sırası. | 0.1 | · | 2.4 | · | 7.1 | 0.9 | 4.3 | · | 33.7 | · | 0.3 |
 | 61 | `TEVKIFAT` | bit | ✓ | Satırda tevkifat var mı. DİKKAT — bazı kurulumlarda UPDATE ile değiştirilemez. | 6.1 | · | 13.4 | · | · | 7.8 | 12.0 | 26.3 | 22.2 | **92.1** | **71.2** |
 | 62 | `TEVKIFAT_KDVSI` | decimal(18,6) | ✓ | Tevkif edilen KDV. | · | · | · | · | · | · | 0.7 | · | · | · | 0.8 |
@@ -171,7 +171,7 @@ WHERE F.ISLEMKODU = 'FT_Satis' AND ISNULL(F.Iptal, 0) = 0
 | 105 | `TevkifatYuzde` hesaplanan | decimal(38,16) | ✓ | Tevkifat yüzdesi. | · | · | · | · | · | · | 0.7 | · | · | · | 0.8 |
 | 106 | `Miktar4` | decimal(18,6) | ✓ | Dördüncü miktar.<br>**mezbaha:** Müstahsil satırında **canlı ağırlık** (kg; GeraPOSWeb KarkasiFaturayaYazSirali 'canliKg'). | · | · | · | · | · | · | · | · | · | · | · |
 | 107 | `KdvEderiTL` | decimal(18,6) | ✓ | KDV tutarı (TL) — yeni alan, KDVTL ile aynı. | **93.1** | **77.2** | **90.2** | **84.2** | 35.7 | **94.7** | **88.9** | **99.6** | 31.8 | 42.5 | 23.1 |
-| 108 | `SatirEderiTL` | decimal(18,6) | ✓ | Satırın TL değeri (KDV hariç, iskonto sonrası). | **98.7** | **77.1** | 29.3 | **84.2** | **64.3** | **99.2** | **99.7** | **99.9** | **99.0** | **99.3** | **99.0** |
+| 108 | `SatirEderiTL` | decimal(18,6) | ✓ | Satırın TL değeri (KDV hariç, iskonto sonrası). Satış raporunun tutar kolonu. Bir faturanın satırlarındaki toplamı FATURA.ARATOPLAM'a eşit (Verim_21: 73.386 satış faturasının 72.561'inde; kalan 825'te toplam 11.662 TL fark, 483'ü kuruş yuvarlaması). Satış satırlarında hemen hep dolu (7 müşteride boş olan 1 satır). | **98.7** | **77.1** | 29.3 | **84.2** | **64.3** | **99.2** | **99.7** | **99.9** | **99.0** | **99.3** | **99.0** |
 | 109 | `TakimUrun` | bit | ✓ | Satır bir takım (set) ürün mü. Siliminde bağlı STOKFISI de silinir. | · | · | · | · | · | · | 20.4 | · | 16.6 | 42.0 | · |
 | 110 | `EkVergiler` | decimal(18,6) | ✓ | Ek vergiler. | · | · | · | · | · | · | · | · | · | · | · |
 | 111 | `MatrahEkVergi` | decimal(18,6) | ✓ | Ek vergi matrahı. | · | · | · | · | · | · | · | · | · | · | · |

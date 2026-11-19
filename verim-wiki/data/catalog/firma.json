@@ -1,5 +1,5 @@
 {
- "uretim": "2026-11-19T11:48:04",
+ "uretim": "2026-11-19T16:52:42",
  "kaynaklar": [
   {
    "key": "local-verim21",
@@ -137254,7 +137254,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "KDV hariç satır toplamı."
+      "genel": "KDV hariç satır toplamı, iskonto ÖNCESİ, belge dövizinde. TL ve iskonto sonrası tutar için SatirEderiTL kullanın (TL faturada SatirEderiTL = KDVSIZTOPLAM − INDTL; Verim_21 satış satırlarının %97'sinde birebir, dövizli müşterilerde farklı)."
      }
     },
     {
@@ -137787,7 +137787,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Satırın TL değeri (KDV hariç, iskonto sonrası)."
+      "genel": "Satırın TL değeri (KDV hariç, iskonto sonrası). Satış raporunun tutar kolonu. Bir faturanın satırlarındaki toplamı FATURA.ARATOPLAM'a eşit (Verim_21: 73.386 satış faturasının 72.561'inde; kalan 825'te toplam 11.662 TL fark, 483'ü kuruş yuvarlaması). Satış satırlarında hemen hep dolu (7 müşteride boş olan 1 satır)."
      }
     },
     {
