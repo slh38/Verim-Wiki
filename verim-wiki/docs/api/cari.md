@@ -18,7 +18,7 @@
 - **Bakiye**: `CARIKART.BORC/ALACAK` = `CARIEXTR` döviz borç/alacak toplamı (`SP$BakimCariKartToplamlariTEK`). Cari dövizindedir (`CARIDOVIZI`).
     - Doğrulama: kart bakiyesi hareket toplamıyla **tıpış tıpış, Altın, Elitra, Brango'da birebir**; DB Mobilya ve Zelmira'da 1, Adım'da 11 kart farklı.
     - TL karşılığı (`TLBORC/TLALACAK`) dövizli carilerde hareketlerden farklı (kur); TL özetinde dövizli cariler ayrı gösterilir.
-- İptal fatura hiçbir veritabanında yok; Verim ekstresi iptal süzgeci uygulamıyor.
+- İptal faturalarda (`Iptal = 1`, tıpış tıpış 282) cari bağlantısı boşaltılıyor; bu yüzden ekstreye ve bakiyeye girmiyorlar. Verim ekstresinin ayrıca iptal süzgeci yok (düzeltme 2026-11-19, fatura turu).
 - **Plasiyer** (satış elemanı) satış faturalarının %45–97'sinde dolu (tıpış tıpış 11 kişi, %96). Faturada Verim kullanıcısını tutan kolon yok → "kullanıcı bazlı satış" = **plasiyer bazlı satış**.
 - **Kişisel veri**: kartta TC, telefon, adres, e-posta var. Raporlar yalnız **kod, ad, il, tür, grup** kullanır; diğerleri hiçbir uçta dönmez.
 

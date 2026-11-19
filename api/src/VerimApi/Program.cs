@@ -11,6 +11,7 @@ using VerimApi.Altyapi;
 using VerimApi.Giris;
 using VerimApi.Moduller.Saglik;
 using VerimApi.Moduller.Cari;
+using VerimApi.Moduller.Fatura;
 using VerimApi.Moduller.Panel;
 using VerimApi.Moduller.Stok;
 using VerimApi.Yetki;
@@ -37,6 +38,7 @@ builder.Services.AddSingleton<AnahtarKaynagi>();
 builder.Services.AddSingleton<StokSorgulari>();
 builder.Services.AddSingleton<PanelSorgulari>();
 builder.Services.AddSingleton<CariSorgulari>();
+builder.Services.AddSingleton<FaturaSorgulari>();
 
 // ---- Hata yanıtı: ProblemDetails + kayıt numarası
 builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = c =>
@@ -133,6 +135,7 @@ GirisUclari.Ekle(app);
 StokUclari.Ekle(app);
 PanelUclari.Ekle(app);
 CariUclari.Ekle(app);
+FaturaUclari.Ekle(app);
 
 // Tek sayfa uygulama: bilinmeyen adresler (ör. /stok/123) arayüze düşer; API yolları 404 döner.
 app.MapFallbackToFile("index.html");

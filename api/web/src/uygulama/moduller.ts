@@ -15,5 +15,5 @@ export const raporlar: Modul[] = [
   { yol: '/alis', ad: 'Alış Raporları', aciklama: 'Alış, tedarikçi, fiyat analizi', ikon: Truck, hazir: false, renk: 'turuncu' },
   { yol: '/finans', ad: 'Kasa / Finans', aciklama: 'Kasa, banka, çek', ikon: Wallet, hazir: false, renk: 'yesil' },
   { yol: '/satis?kirilim=plasiyer', ad: 'Plasiyer Satışları', aciklama: 'Satış elemanı bazlı satış', ikon: UserCog, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
-  { yol: '/fatura', ad: 'Fatura Raporları', aciklama: 'Fatura, e-belge durumu', ikon: Receipt, hazir: false, renk: 'mavi' },
+  { yol: '/fatura', ad: 'Fatura Raporları', aciklama: 'Fatura listesi, KDV, e-belge takibi', ikon: Receipt, yetki: 'FT_SatisIzleme', hazir: true, renk: 'mavi' },
 ]

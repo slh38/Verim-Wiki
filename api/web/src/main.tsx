@@ -7,6 +7,8 @@ import { ApiHatasi } from './api/istemci'
 import { Yukleniyor } from './bilesenler/Ortak'
 import { CariKarti } from './sayfalar/CariKarti'
 import { CariRaporu } from './sayfalar/CariRaporu'
+import { FaturaDetay } from './sayfalar/FaturaDetay'
+import { FaturaRaporu } from './sayfalar/FaturaRaporu'
 import { Giris } from './sayfalar/Giris'
 import { Panel } from './sayfalar/Panel'
 import { SatisRaporu } from './sayfalar/SatisRaporu'
@@ -47,6 +49,8 @@ const yonlendirici = createBrowserRouter([
       { path: 'satis', element: <SatisRaporu /> },
       { path: 'cari', element: <CariRaporu /> },
       { path: 'cari/:id', element: <CariKarti /> },
+      { path: 'fatura', element: <FaturaRaporu /> },
+      { path: 'fatura/:id', element: <FaturaDetay /> },
       { path: 'giris', element: <Navigate to="/" replace /> },
       { path: '*', element: <Yakinda /> },
     ],

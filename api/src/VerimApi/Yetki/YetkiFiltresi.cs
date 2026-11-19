@@ -22,6 +22,15 @@ public static class YetkiUzantilari
             return await next(ctx);
         }).WithMetadata(new YetkiKoduMeta(kod));
 
+    /// <summary>Yalnız giriş ister ve Oturum'u hazırlar; yetki kontrolü sorguda yapılır
+    /// (ör. fatura: tür bazında "{ISLEMKODU}Izleme").</summary>
+    public static RouteHandlerBuilder Oturumlu(this RouteHandlerBuilder b) =>
+        b.RequireAuthorization().AddEndpointFilter(async (ctx, next) =>
+        {
+            await OturumAc(ctx.HttpContext);
+            return await next(ctx);
+        });
+
     public static async Task<Oturum> OturumAc(HttpContext http)
     {
         if (http.Items.TryGetValue(nameof(Oturum), out var o) && o is Oturum hazir)

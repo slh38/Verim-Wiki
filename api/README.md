@@ -44,7 +44,7 @@ Klasörler:
 src/
   api/          istemci.ts (fetch + kayıt no'lu hata), tipler.ts, sorgular.ts (hook'lar) → React Native'e taşınabilir
   bilesenler/   Grafik, Tablo, DonemSecici, Ortak (Kart, Gosterge, Yukleniyor, Hata)
-  sayfalar/     Giris, Panel, StokListesi, StokKarti, SatisRaporu, CariRaporu, CariKarti, Yakinda
+  sayfalar/     Giris, Panel, StokListesi, StokKarti, SatisRaporu, CariRaporu, CariKarti, FaturaRaporu, FaturaDetay, Yakinda
   uygulama/     moduller.ts (menü), oturum, tema, Yerlesim, sonRaporlar
   stil.css      tasarım
 ```

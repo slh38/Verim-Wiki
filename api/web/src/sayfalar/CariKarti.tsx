@@ -141,7 +141,7 @@ export function CariKarti() {
               </tbody>
             </table>
           ) : <Bos metin="Bu yıl satış yok." />}
-          <div className="kart-alt"><Link className="baglanti" to={`/satis?kirilim=stok&cari=${id}`}>Bu carinin bütün satışları →</Link></div>
+          <div className="kart-alt"><Link className="baglanti" to={`/satis?kirilim=stok&cari=${id}`}>Bu carinin bütün satışları →</Link> · <Link className="baglanti" to={`/fatura?cari=${id}&bas=${yil}-01-01`}>Faturaları →</Link></div>
         </Kart>
       )}
     </div>

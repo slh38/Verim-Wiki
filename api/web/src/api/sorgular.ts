@@ -1,7 +1,7 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { Ben, CariAyrintisi, CariOzeti, CariSatiri, Ekstre, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
+import type { Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
@@ -47,3 +47,17 @@ export const useEkstre = (id: number, s: Sorgu, acik: boolean) =>
 
 export const useCariTanimlar = () =>
   useQuery({ queryKey: ['cari', 'tanimlar'], queryFn: ({ signal }) => api<{ gruplar: { id: number; ad: string | null; cari: number }[] }>('/rapor/cari/tanimlar', { signal }), staleTime: 10 * dk })
+
+// ---------- Fatura ----------
+export const useFaturaListesi = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['fatura', 'liste', s], queryFn: ({ signal }) => api<FaturaListesi>('/rapor/fatura', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useFatura = (id: number) =>
+  useQuery({ queryKey: ['fatura', id], queryFn: ({ signal }) => api<FaturaAyrintisi>(`/rapor/fatura/${id}`, { signal }) })
+export const useFaturaOzet = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['fatura', 'ozet', s], queryFn: ({ signal }) => api<FaturaOzeti>('/rapor/fatura/ozet', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useKdv = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['fatura', 'kdv', s], queryFn: ({ signal }) => api<KdvRaporu>('/rapor/fatura/kdv', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useEBelge = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['fatura', 'ebelge', s], queryFn: ({ signal }) => api<EBelgeRaporu>('/rapor/fatura/ebelge', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useTutarsiz = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['fatura', 'tutarsiz', s], queryFn: ({ signal }) => api<TutarsizlikRaporu>('/rapor/fatura/tutarsiz', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })

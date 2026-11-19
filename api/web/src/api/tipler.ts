@@ -82,3 +82,41 @@ export type CariOzeti = {
   enCokBorclu: CariSatiri[]; enCokAlacakli: CariSatiri[]; gruplar: { grup: string | null; bakiye: number; cari: number }[]
   vadeToplami: Yaslandirma; not: string
 }
+
+// ---------- Fatura ----------
+export type FaturaSatiri = {
+  id: number; tarih: string | null; vade: string | null; no: string | null; belgeNo: string | null; tur: string | null
+  cariId: number | null; cariKod: string | null; cariAd: string | null; kanal: string | null; odeme: string | null
+  sube: string | null; plasiyer: string | null; doviz: string
+  araToplam: number; iskonto: number; kdv: number; genelToplam: number; genelToplamTL: number
+  iptal: boolean; eBelge: boolean; senaryo: string | null; eDurum: string | null
+}
+export type FaturaToplamlari = { adet: number; araToplamTL: number; kdvTL: number; genelToplamTL: number }
+export type FaturaListesi = { kayitlar: FaturaSatiri[]; toplam: number; sayfa: number; boyut: number; ozet: FaturaToplamlari; turler: string[]; not: string }
+export type FaturaKalemi = {
+  sira: string | null; stokId: number | null; kod: string | null; ad: string | null; varyant: string | null; miktar: number; birim: string | null
+  birimFiyat: number | null; iskontoYuzde: number | null; iskonto: number; kdvOrani: number | null; kdv: number; tutar: number; depo: string | null; hizmet: boolean
+}
+export type FaturaAyrintisi = {
+  baslik: FaturaSatiri; kalemler: FaturaKalemi[]; aciklama: string | null; satirToplami: number; satirKdv: number
+  eBelge: { uuid: string | null; senaryo: string | null; tipi: string | null; profil: string | null; durum: string | null; mesaj: string | null } | null
+}
+export type Dagilim = { ad: string | null; adet: number; tutar: number }
+export type FaturaOzeti = {
+  bas: string; bit: string
+  turler: { tur: string; adet: number; araToplamTL: number; kdvTL: number; genelToplamTL: number }[]
+  aylik: { ay: string; satis: number; alis: number; satisIade: number; alisIade: number }[]
+  kanallar: Dagilim[]; odemeler: Dagilim[]; subeler: Dagilim[]; eBelge: Dagilim[]; iptaller: Dagilim; not: string
+}
+export type KdvRaporu = {
+  bas: string; bit: string; satirlar: { yon: 'satis' | 'alis'; oran: number | null; matrah: number; kdv: number; satir: number }[]
+  hesaplananKdv: number; indirilecekKdv: number; fark: number; baslikSatisKdv: number; baslikAlisKdv: number; not: string
+}
+export type EBelgeRaporu = {
+  bas: string; bit: string; durumlar: { senaryo: string | null; durum: string | null; adet: number; tutar: number }[]
+  sorunlu: FaturaSatiri[]; eBelgesizSeriler: { seri: string | null; adet: number; tutar: number }[]; not: string
+}
+export type TutarsizlikRaporu = {
+  bas: string; bit: string; adet: number; toplamFark: number; not: string
+  faturalar: { id: number; tarih: string | null; no: string | null; tur: string | null; cariAd: string | null; doviz: string; baslikAraToplamTL: number; satirToplamiTL: number; fark: number; satir: number }[]
+}

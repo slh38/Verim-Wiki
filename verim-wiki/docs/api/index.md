@@ -37,7 +37,9 @@
 
 12. ✅ **Cari modülü** (2026-11-19): veri turu, rapor planı, API, ekranlar, Verim fonksiyonlarıyla doğrulama → [Cari](cari.md).
 
-Sonraki modüller aynı döngüyle (istek sırasına göre): fatura, sipariş, alış, kasa/finans, üretim.
+13. ✅ **Fatura modülü** (2026-11-19): liste, detay, özet, KDV, e-belge ve tutarlılık kontrolleri → [Fatura](fatura.md).
+
+Sonraki modüller aynı döngüyle (istek sırasına göre): sipariş, alış, kasa/finans, üretim.
 
 ## Her modülün döngüsü
 

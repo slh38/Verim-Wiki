@@ -34,6 +34,7 @@ export const islemAdi: Record<string, string> = {
   FT_SatisIK: 'Satış (iç)', FT_Ihracat: 'İhracat', IR_Satis: 'Satış irsaliyesi', IR_Alis: 'Alış irsaliyesi',
   IR_KonsinyeCikis: 'Konsinye çıkış', ST_Devir: 'Devir', ST_MalSayimi: 'Sayım', ST_DepoTransferi: 'Depo transferi',
   ST_UretimGiris: 'Üretim girişi', ST_UretimCikis: 'Üretim çıkışı', ST_SairGiris: 'Diğer giriş', ST_SairCikis: 'Diğer çıkış',
+  FT_AlisIK: 'Alış (ihraç kayıtlı)', FT_Mustahsil: 'Müstahsil makbuzu', FT_VerilenFF: 'Verilen fiyat farkı', FT_AlinanFF: 'Alınan fiyat farkı',
 }
 
 export const cariTurleri: Record<string, string> = {

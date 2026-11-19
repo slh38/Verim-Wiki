@@ -120,4 +120,5 @@ nav:
       - Giriş ve yetki: api/yetki.md
       - Stok modülü: api/stok.md
       - Cari modülü: api/cari.md
+      - Fatura modülü: api/fatura.md
   - Durum: ref/durum.md
