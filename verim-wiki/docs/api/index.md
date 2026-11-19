@@ -39,7 +39,9 @@
 
 13. ✅ **Fatura modülü** (2026-11-19): liste, detay, özet, KDV, e-belge ve tutarlılık kontrolleri → [Fatura](fatura.md).
 
-Sonraki modüller aynı döngüyle (istek sırasına göre): sipariş, alış, kasa/finans, üretim.
+14. ✅ **Sipariş modülü** (2026-11-19): liste, detay, özet (kanal, iptal, faturalama süresi), açık siparişler → [Sipariş](siparis.md).
+
+Sonraki modüller aynı döngüyle (istek sırasına göre): alış, kasa/finans, üretim.
 
 ## Her modülün döngüsü
 

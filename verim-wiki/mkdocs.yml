@@ -121,4 +121,5 @@ nav:
       - Stok modülü: api/stok.md
       - Cari modülü: api/cari.md
       - Fatura modülü: api/fatura.md
+      - Sipariş modülü: api/siparis.md
   - Durum: ref/durum.md

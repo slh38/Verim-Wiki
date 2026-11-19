@@ -10,6 +10,8 @@ import { CariRaporu } from './sayfalar/CariRaporu'
 import { FaturaDetay } from './sayfalar/FaturaDetay'
 import { FaturaRaporu } from './sayfalar/FaturaRaporu'
 import { Giris } from './sayfalar/Giris'
+import { SiparisDetay } from './sayfalar/SiparisDetay'
+import { SiparisRaporu } from './sayfalar/SiparisRaporu'
 import { Panel } from './sayfalar/Panel'
 import { SatisRaporu } from './sayfalar/SatisRaporu'
 import { StokKarti } from './sayfalar/StokKarti'
@@ -51,6 +53,8 @@ const yonlendirici = createBrowserRouter([
       { path: 'cari/:id', element: <CariKarti /> },
       { path: 'fatura', element: <FaturaRaporu /> },
       { path: 'fatura/:id', element: <FaturaDetay /> },
+      { path: 'siparis', element: <SiparisRaporu /> },
+      { path: 'siparis/:id', element: <SiparisDetay /> },
       { path: 'giris', element: <Navigate to="/" replace /> },
       { path: '*', element: <Yakinda /> },
     ],

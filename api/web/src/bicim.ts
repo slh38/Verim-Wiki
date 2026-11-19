@@ -45,3 +45,11 @@ export const cariTurleri: Record<string, string> = {
 /** Döviz tutarı: TL için ₺, diğerleri kodla. */
 export const dovizli = (n: number | null | undefined, doviz = 'TL') =>
   n == null ? '' : doviz === 'TL' ? para(n) : `${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} ${doviz}`
+
+export const siparisDurumu: Record<string, string> = {
+  SP_Bekliyor: 'Bekliyor', SP_OnayBekliyor: 'Onay bekliyor', SP_Onaylandi: 'Onaylandı', SP_Planlaniyor: 'Planlanıyor', SP_Uretiliyor: 'Üretiliyor',
+  SP_Hazir: 'Hazır', SP_Hazirlaniyor: 'Hazırlanıyor', SP_Karsilandi: 'Karşılandı', SP_Tamamlandi: 'Tamamlandı', SP_IptalEdildi: 'İptal',
+}
+export const siparisTuru: Record<string, string> = {
+  SP_AlinanSiparis: 'Alınan sipariş', SP_VerilenSiparis: 'Verilen sipariş', SP_AlinanTeklif: 'Alınan teklif', SP_VerilenTeklif: 'Verilen teklif', SP_Tedarik: 'Tedarik talebi',
+}

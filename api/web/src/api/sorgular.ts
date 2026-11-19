@@ -1,7 +1,7 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
+import type { AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
@@ -61,3 +61,13 @@ export const useEBelge = (s: Sorgu, acik = true) =>
   useQuery({ queryKey: ['fatura', 'ebelge', s], queryFn: ({ signal }) => api<EBelgeRaporu>('/rapor/fatura/ebelge', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
 export const useTutarsiz = (s: Sorgu, acik = true) =>
   useQuery({ queryKey: ['fatura', 'tutarsiz', s], queryFn: ({ signal }) => api<TutarsizlikRaporu>('/rapor/fatura/tutarsiz', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+
+// ---------- Sipariş ----------
+export const useSiparisListesi = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['siparis', 'liste', s], queryFn: ({ signal }) => api<SiparisListesi>('/rapor/siparis', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useSiparis = (id: number) =>
+  useQuery({ queryKey: ['siparis', id], queryFn: ({ signal }) => api<SiparisAyrintisi>(`/rapor/siparis/${id}`, { signal }) })
+export const useSiparisOzet = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['siparis', 'ozet', s], queryFn: ({ signal }) => api<SiparisOzeti>('/rapor/siparis/ozet', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useAcikSiparis = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['siparis', 'acik', s], queryFn: ({ signal }) => api<AcikRaporu>('/rapor/siparis/acik', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })

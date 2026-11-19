@@ -120,3 +120,31 @@ export type TutarsizlikRaporu = {
   bas: string; bit: string; adet: number; toplamFark: number; not: string
   faturalar: { id: number; tarih: string | null; no: string | null; tur: string | null; cariAd: string | null; doviz: string; baslikAraToplamTL: number; satirToplamiTL: number; fark: number; satir: number }[]
 }
+
+// ---------- Sipariş ----------
+export type SiparisSatiri = {
+  id: number; tarih: string | null; no: string | null; tur: string | null; cariId: number | null; cariKod: string | null; cariAd: string | null
+  kanal: string | null; pazarYeriNo: string | null; kargo: string | null; kargoTakip: string | null; durum: string | null; teslim: string | null
+  doviz: string; araToplam: number; kdv: number; genelToplam: number; genelToplamTL: number
+  satir: number; miktar: number; karsilanan: number; kalan: number; ilkFatura: string | null
+}
+export type SiparisListesi = { kayitlar: SiparisSatiri[]; toplam: number; sayfa: number; boyut: number; ozet: FaturaToplamlari; turler: string[]; not: string }
+export type SiparisKalemi = {
+  id: number; stokId: number | null; kod: string | null; ad: string | null; varyant: string | null; birim: string | null
+  miktar: number; karsilanan: number; kalan: number; birimFiyat: number | null; tutar: number; kdvOrani: number | null; durum: string | null; teslim: string | null
+}
+export type SiparisAyrintisi = {
+  baslik: SiparisSatiri; kalemler: SiparisKalemi[]; faturalar: { id: number; no: string | null; tarih: string | null; tur: string | null; miktar: number }[]; aciklama: string | null
+}
+export type SiparisOzeti = {
+  bas: string; bit: string; durumlar: { tur: string | null; durum: string | null; adet: number; tutar: number }[]
+  aylik: { ay: string; adet: number; tutar: number; iptal: number; karsilanan: number }[]
+  kanallar: { kanal: string | null; adet: number; tutar: number; iptal: number; iptalOrani: number; ortGun: number | null }[]
+  kargolar: { kargo: string | null; adet: number }[]; ortFaturalamaGun: number | null; not: string
+}
+export type AcikRaporu = {
+  tur: string; satirSayisi: number; kalanTutar: number; geciken: number; not: string
+  satirlar: { siparisId: number; no: string | null; tur: string | null; tarih: string | null; teslim: string | null; gecikme: number | null; cariAd: string | null
+    stokId: number | null; kod: string | null; ad: string | null; varyant: string | null; durum: string | null; miktar: number; kalan: number; birim: string | null; kalanTutar: number }[]
+  stoklar: { stokId: number; kod: string | null; ad: string | null; kalan: number; siparis: number; enErkenTeslim: string | null; mevcut: number | null; eksik: number | null }[]
+}
