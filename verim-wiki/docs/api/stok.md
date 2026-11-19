@@ -207,12 +207,43 @@ Kurulumda sektör sorulursa (proje sahibinin fikri), bu tablo varsayılan ekran 
 - Restoran ve üretimde kart toplamı hareketlerle tutmuyor; API hareket toplamını esas alıyor. Verim masaüstündeki stok raporundan farklı sayı çıkarsa doğrulama adımında incelenir.
 - İrsaliyesi kesilip faturası kesilmemiş satış raporda görünmez.
 
+## 3. Kod durumu
+
+`api/src/VerimApi/Moduller/Stok/` (2026-11-19). Bütün uçlar yerel `Verim_21` (18 Kasım) üzerinde iki kullanıcıyla (tam yetkili ve kısıtlı) denendi.
+
+| Uç | Sonuç | Süre (yerel) |
+|---|---|---|
+| `GET /rapor/stok/ozellikler` | 35.699 kart, 29.737 aktif, varyant var, 3 depo (2'si hareketli), 18 fiyat grubu, döviz ve üretim yok | 0,07 sn (sonra önbellek) |
+| `GET /rapor/stok/tanimlar` | Grup, marka, kategori, depo, fiyat grubu listeleri | önbellek |
+| `GET /rapor/stok` | Süzgeçler çalışıyor; `ara` kod/ad/barkod | 0,17 sn (`ara` ile 0,6 sn) |
+| `GET /rapor/stok/miktar` | Depo kırılımı | 0,15 sn |
+| `GET /rapor/stok/{id}` | Barkod, fiyat, varyant, depo; maliyet yalnız yetkiliye | 0,11 sn |
+| `GET /rapor/stok/barkod/{barkod}` | | |
+| `GET /rapor/stok/fiyat?grup=` | Alış fiyatı grubu maliyet yetkisi istiyor (403 denendi) | 0,12 sn |
+| `GET /rapor/stok/{id}/hareketler` | Devreden + yürüyen bakiye | 0,06 sn |
+| `GET /rapor/stok/satis` | Doğrudan SQL ile aynı sonuç (stok 88014: 6.152 adet, 915.369 TL; aylık dağılım aynı). `kirilim` = ay, gun, stok, grup, marka, kategori, depo, sube | 0,08–0,17 sn |
+| `GET /rapor/stok/degisenler` | İlk çağrı 35.699 kart + 40 silinen; ikinci çağrı boş | 0,11 sn |
+
+Yetki denemesi: `GenelRaporlar` kapalı kullanıcıya satış raporu 403; `MaliyetIzleme` kapalı kullanıcıya alış fiyatı listesi 403.
+
+Uygulanan yetki kuralları (varsayılan; [yetki.md](yetki.md)):
+
+- Aynı yetki kodu için birden çok satır varsa hepsi izinli olmalı; satır yoksa kapalı.
+- Maliyet: `MaliyetIzleme` + `KULLANICI.MALIYETGIZLE`. `StokMaliyetiIzleme` firma 21'de hiç tanımlı değil, kullanılmıyor.
+- Depo/şube: kullanıcının satırı yoksa hepsi açık; satırı varsa yalnız izinliler.
+
+Denenmeyenler:
+
+- Gerçek parolayla giriş. Müşterinin parolaları kullanılmadı; test için yalnız geliştirmede çalışan parolasız token kullanıldı. Hatalı girişte 401 ve 10 denemeden sonra 429 denendi.
+- SQL hatası (500) yolu.
+- SQL Server 2014 (test sunucusu) üzerinde çalışma: bu bilgisayarda test sunucusunun parolası yok.
+
 ## Yapılacaklar
 
 - [x] Veri kontrolü (2026-11-19)
 - [x] Ana taslak: ortak yapı, varsayılan kararlar, uç noktalar (2026-11-19)
 - [ ] Soruların cevapları (öğrenildikçe; §2.1)
-- [ ] Proje sahibinin onayı
-- [ ] Kod
+- [x] Proje sahibinin onayı (2026-11-19)
+- [x] Kod: 11 uç nokta, yerel Verim_21'de denendi (2026-11-19) → [§3](#3-kod-durumu)
 - [ ] Doğrulama (Verim masaüstü stok raporlarıyla)
 - [ ] Web rapor ekranı

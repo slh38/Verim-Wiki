@@ -16,7 +16,7 @@
 | K2 | Rapor ve entegrasyon için tek API, iki bölüm (`/rapor` salt-okur SQL kullanıcısı, `/entegrasyon` yazma yetkili ayrı kullanıcı). | Tek kod tabanı daha hızlı geliştirilir; yük artarsa rapor bölümü ayrı sunucuya alınır. |
 | K3 | Yazma tablo bazlı CRUD ile değil, belge bazlı komutlarla yapılır; yazma Verim'in kendi prosedürleri üzerinden ve tek transaction içinde. | Trigger'lar atlanmaz, yarım belge kalmaz. |
 | K4 | Değişenleri çekme `SatirVerNo` (rowversion) ile; silinenler `*_DEL` tablolarından ya da `rpr_DELETEDRECORDS` günlüğünden. | `STOKKART`, `CARIKART`, `FATURA`, `FIYAT`, `BARKOD`'da var; şemaya dokunmadan eşitleme. **Düzeltme (2026-11-19):** `STOKKART_DEL`/`BARKOD_DEL` yok; stok kartı silmesi `rpr_DELETEDRECORDS`'ta, tek barkod silmesi hiçbir yerde → barkodlar periyodik tam liste ([Stok](stok.md)). |
-| K5 | Dil ve yapı: C# / .NET 8 LTS, ASP.NET Core Web API, Dapper, SQL 2014 uyumlu sorgular; modüler tek uygulama. | Ekip C# biliyor; Dapper trigger'lı ve şeması değiştirilemeyen ERP'ye uygun. |
+| K5 | Dil ve yapı: C# / **.NET 10 LTS** (2026-11-19: .NET 8'in desteği 10 Kasım 2026'da bitti; proje sahibi onayıyla 10'a geçildi, destek Kasım 2028'e kadar), ASP.NET Core minimal API, Dapper, SQL 2014 uyumlu sorgular; modüler tek uygulama. | Ekip C# biliyor; Dapper trigger'lı ve şeması değiştirilemeyen ERP'ye uygun. |
 | K6 | Yetki ilk günden: kullanıcı Verim kullanıcısıyla girer; firma/yıl ve şube/depo yetkisi her istekte uygulanır. Rapor/ekran bazlı ayrıntılı yetki sonra. | Sonradan eklemek bütün raporları yeniden dolaşmayı gerektirir. Ayrıntı: [Giriş ve yetki](yetki.md). |
 | K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** |
 
@@ -28,9 +28,9 @@
 4. ✅ GitHub: geçmişsiz tek commit olarak private repoya gönderildi (`slh38/Verim-Wiki`, 2026-11-19). Eski geçmiş yalnız yerelde `yerel-eski-gecmis` dalında; **bu dal asla gönderilmez.**
 5. ✅ **Stok kontrolü** ([Stok](stok.md), 2026-11-19): `STOKKART`, `FIYAT`, `BARKOD`, birim, kategori, depo bazlı miktar tabloları ve onları yazan trigger/`__` nesneler bütün kaynaklarda yeniden incelenir. Çıktı: `docs/api/stok.md` → "Veri kontrolü" + toplu sorular.
 6. ✅ **Stok planı** (ana taslak, 2026-11-19; sorular varsayılanla) (`docs/api/stok.md`): ilk sürüm yalnız okuma: stok listesi, kart ayrıntısı, depo bazlı miktar, fiyat listesi, hareketler, değişenleri çekme (`SatirVerNo`). Her ucun tablosu, yetki kodu, örnek yanıtı.
-7. ⬜ **Proje sahibinin onayı.** Kod bu onaydan önce yazılmaz.
-8. ⬜ **Kod iskeleti:** giriş + yetki, kayıt numaralı hata logu, sağlık ucu, ilk uç `GET /rapor/stok`. Geliştirme yerel `Verim_21` üzerinde salt-okur.
-9. ⬜ Stok rapor uçları + **doğrulama** (sayılar Verim masaüstü raporlarıyla karşılaştırılır).
+7. ✅ **Proje sahibinin onayı** (2026-11-19).
+8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [api/README.md](https://github.com/slh38/Verim-Wiki/blob/main/api/README.md).
+9. 🟡 Stok rapor uçları **yazıldı ve yerel Verim_21'de denendi** (2026-11-19). Kalan: **doğrulama**, sayıların Verim masaüstü raporlarıyla karşılaştırılması (proje sahibiyle).
 10. ⬜ Stok web rapor ekranı (ayrı ajan, API sözleşmesi oturduktan sonra).
 11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
 
@@ -54,7 +54,7 @@ Sonra aynı döngüyle cari → fatura → sipariş.
 | Stok kontrolü ve `stok.md` planı | ⬜ |
 | Proje sahibinin plan onayı | ⬜ |
 | [Yetki](yetki.md) soruları 1 (çift yetki satırı) ve 4 (canlı VerimSQL erişimi) | ⬜ Cevap bekliyor |
-| .NET 8 SDK kurulumu (bu PC'de yok, 2026-11-19) | ⬜ |
+| .NET 10 SDK kurulumu | ✅ 2026-11-19 (10.0.404) |
 
 Başlamayı engellemeyenler: `__API_ESLEME` onayı (yalnız yazma uçları), güncel VerimSQL yedeği (canlıya çıkmadan önce şart).
 

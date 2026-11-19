@@ -48,7 +48,7 @@ Stok modülünü ilgilendiren yetki kodları:
 
 ## Açık sorular
 
-1. **Çift yetki satırları:** `StokFiyatIsleme` firma 21'de 10 kullanıcı için 20 satır (çift kayıt, bkz. `__COKLAMISYETKITEMIZLE`). Çiftlerden biri izinli biri kapalıysa masaüstü hangisine bakıyor? Öneri: herhangi biri kapalıysa kapalı say.
+1. **Çift yetki satırları:** `StokFiyatIsleme` firma 21'de 10 kullanıcı için 20 satır (çift kayıt, bkz. `__COKLAMISYETKITEMIZLE`). Çiftlerden biri izinli biri kapalıysa masaüstü hangisine bakıyor? **API'de uygulanan varsayılan (2026-11-19):** herhangi biri kapalıysa kapalı; satır yoksa kapalı.
 2. `KULLANICI.PAROLA2` ne için kullanılıyor (onay parolası mı)?
 3. Rapor ekranları için Verim'deki `GenelRaporlar` yeterli mi, yoksa rapor bazlı yetki mi istenir (`RAPORYETKI` boş)?
 4. Canlı VerimSQL'e API hangi sunucudan erişecek? (Yerel kopya Nisan 2026 tarihli.)

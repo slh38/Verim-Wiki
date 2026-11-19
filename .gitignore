@@ -17,3 +17,10 @@ verim-wiki/site/
 # Yerel gizli bilgiler
 *.secret
 .env
+
+# .NET derleme çıktısı ve loglar
+api/**/bin/
+api/**/obj/
+api/**/logs/
+*.user
+.vs/
