@@ -53,3 +53,23 @@ export const siparisDurumu: Record<string, string> = {
 export const siparisTuru: Record<string, string> = {
   SP_AlinanSiparis: 'Alınan sipariş', SP_VerilenSiparis: 'Verilen sipariş', SP_AlinanTeklif: 'Alınan teklif', SP_VerilenTeklif: 'Verilen teklif', SP_Tedarik: 'Tedarik talebi',
 }
+
+// ---------- finans ----------
+export const finansKategori: Record<string, string> = {
+  Tahsilat: 'Tahsilat', Odeme: 'Ödeme', BankaIslemi: 'Banka işlemi', IcTransfer: 'İç transfer', Acilis: 'Açılış (devir)', Diger: 'Diğer',
+}
+export const finansIslem: Record<string, string> = {
+  KS_Tahsil: 'Nakit tahsilat', KS_Odeme: 'Nakit ödeme', KS_BankayaYatan: 'Bankaya yatan', KS_BankadanCekilen: 'Bankadan çekilen',
+  KS_AcilisKarti: 'Kasa açılışı', KS_VirmanBorc: 'Kasa virmanı (giriş)', KS_VirmanAlacak: 'Kasa virmanı (çıkış)',
+  KS_DovizAlis: 'Döviz alış', KS_DovizAlisE: 'Döviz alış (döviz kasası)', KS_DovizSatis: 'Döviz satış', KS_DovizSatisA: 'Döviz satış (döviz kasası)',
+  BN_PosKartTahsil: 'POS tahsilat', BN_PosKartOdeme: 'Kredi kartıyla ödeme', BN_GelenHavale: 'Gelen havale', BN_GonderilenHavale: 'Gönderilen havale',
+  BN_KasadanYatan: 'Kasadan yatan', BN_KasayaAktarilan: 'Kasaya aktarılan', BN_VirmanBorc: 'Banka virmanı (giriş)', BN_VirmanAlacak: 'Banka virmanı (çıkış)',
+  BN_BankaIslemi: 'Banka işlemi', BN_CekTahsil: 'Çek tahsili', BN_SenetTahsil: 'Senet tahsili', BN_CekOdemeBanka: 'Çek ödemesi', BN_AcilisKarti: 'Banka açılışı',
+}
+export const cekDurumu: Record<string, string> = {
+  Portfoyde: 'Portföyde', Tahsilde: 'Tahsilde', Bankada: 'Bankada', Teminatta: 'Teminatta', TahsilEdildi: 'Tahsil edildi', CiroEdildi: 'Ciro edildi',
+  Odendi: 'Ödendi', KendiCekimiz: 'Kendi çekimiz', KendiSenedimiz: 'Kendi senedimiz', IadeVerildi: 'İade verildi', Karsiliksiz: 'Karşılıksız',
+}
+export const cekTuru: Record<string, string> = {
+  CK_MusteriCeki: 'Müşteri çeki', CK_MusteriSenedi: 'Müşteri senedi', CK_KendiCekimiz: 'Kendi çekimiz', CK_KendiSenedimiz: 'Kendi senedimiz',
+}

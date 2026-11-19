@@ -43,7 +43,9 @@
 
 15. ✅ **Alış modülü** (2026-11-19): özet, tedarikçi, ürün fiyatı, gider, faturasız irsaliye; stok kartında alış fiyatı geçmişi → [Alış](alis.md).
 
-Sonraki modüller aynı döngüyle (istek sırasına göre): kasa/finans, üretim.
+16. ✅ **Kasa / banka / çek modülü** (2026-11-19): nakit pozisyonu, hesaplar ve ekstre, nakit akışı, cari tahsilat/ödeme, çek vade takvimi → [Kasa / Finans](finans.md).
+
+Sonraki modüller aynı döngüyle (istek sırasına göre): üretim.
 
 ## Her modülün döngüsü
 

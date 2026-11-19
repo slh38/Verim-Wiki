@@ -12,7 +12,8 @@ type OturumDegeri = {
   gir: (kullanici: string, parola: string) => Promise<void>
   gelistirmeGiris: (kullaniciId: number) => Promise<void>
   cik: () => void
-  yetki: (kod: string) => boolean
+  /** Dizi verilirse herhangi biri yeter. */
+  yetki: (kod: string | string[]) => boolean
 }
 
 const OturumBag = createContext<OturumDegeri | null>(null)
@@ -45,7 +46,7 @@ export function OturumSaglayici({ children }: { children: ReactNode }) {
     gir: (kullanici, parola) => tokenAl('/giris', { kullanici, parola }),
     gelistirmeGiris: id => tokenAl(`/gelistirme/token?kullaniciId=${id}`),
     cik,
-    yetki: kod => !!ben.data?.yetkiler.includes(kod),
+    yetki: kod => (Array.isArray(kod) ? kod : [kod]).some(k => !!ben.data?.yetkiler.includes(k)),
   }
   return <OturumBag.Provider value={deger}>{children}</OturumBag.Provider>
 }

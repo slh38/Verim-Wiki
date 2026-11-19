@@ -33,7 +33,7 @@ flowchart LR
 ```
 
 - **Kasadan bankaya:** yalnız KASAISLEM yazılır, banka kaydını trigger açar (V21: 650 ↔ 650, 47 ↔ 47 eşleşiyor). 🟧 `__KasadanBankaya` da bu yolu kullanır.
-- **Kart toplamları:** KASAKART ve BANKAKART toplamları V21'de hareket toplamlarıyla birebir tutuyor.
+- **Kart toplamları:** KASAKART ve BANKAKART toplamları 7 veritabanının 5'inde hareket toplamlarıyla birebir tutuyor (yalnız kart dövizindeki hareketler sayılır). Altın'da (veri Ağustos 2026'dan başlıyor) ve Elitra'da 7 kart tutmuyor; API bakiyeyi hareketlerden hesaplar ([API](../api/finans.md)).
 - **Kasa dövizi:** kasa dövizinden farklı dövizli kasa işlemi kasa toplamına hiç yazılmaz.
 
 ### Restoran: adisyon ödemesi (🟧)
@@ -97,12 +97,14 @@ Her hareket bir **bordro** (CEKBORDRO + satırları); satır trigger'ı çekin d
 8. `FN$KurBilgisi` yalnız tam tarih eşleşmesi; kur girilmemiş günde NULL.
 9. `ISLEMTIPI` metinleri tutarsız ('Odeme' / 'Ödeme'); `IslemKodu` kullanılmalı.
 10. Insert/update trigger'larının çoğu tek satır varsayıyor (silmeler imleçle güvenli, POSTAHSIL hariç).
+11. `FN$KasaBakiyeHesapla` sonuç tablosunda `ParaBirimi` `int` tanımlı; 'TL' ya da '$' çevrilemediği için her kasada hata veriyor (Elitra'da denendi). Kaynağı `View_KasaBakiyeleri` `SUM(BORC) − SUM(ALACAK)` hesaplıyor; girişi hiç olmayan kasada NULL çıkıyor. Bakiye için hareketler ya da `KASAKART.GIREN/CIKAN` kullanılmalı ([API](../api/finans.md)).
+12. `DOVIZBORC/DOVIZALACAK` güvenilmez (dövizli kasada bazı satırlarda TL tutar); hareket tutarı `BORC/ALACAK` (hareketin dövizinde), TL karşılığı `TLBORC/TLALACAK`.
 
 ## API için öneriler
 
 - Tahsilat/ödeme yazarken satırları tek tek yazın; cari bakiye, kasa/banka toplamı ve karşı kayıtlar trigger'larla oluşur — API ayrıca yazmamalı.
 - Kasadan bankaya transferde yalnız KASAISLEM yazın (banka tarafı otomatik).
-- Bakiye okurken kart toplamları (KASAKART.BAKIYE, BANKAKART.BAKIYE) V21'de güvenilir; doğrulama için `View_KasaBakiyeleri` ve hareket toplamları.
+- Bakiye okurken hareketlerden hesaplayın: kart dövizindeki satırların `Σ(BORC − ALACAK)`. Kart toplamları çoğu firmada tutuyor ama Altın ve Elitra'da tutmuyor; `View_KasaBakiyeleri` / `FN$KasaBakiyeHesapla` kullanılamaz (Bilinen sorunlar 11).
 - Tür filtrelerinde `IslemKodu` / `ISLEMKODU`, metin değil.
 - Döviz dönüşümü için tarihten önceki en yakın kuru kullanın (`FN$KurBilgisi` gibi tam tarih değil).
 

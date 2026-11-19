@@ -3,7 +3,7 @@
 import type { LucideIcon } from 'lucide-react'
 import { Boxes, ClipboardList, Factory, LayoutDashboard, Receipt, ShoppingCart, Truck, UserCog, Users, Wallet } from 'lucide-react'
 
-export type Modul = { yol: string; ad: string; aciklama: string; ikon: LucideIcon; yetki?: string; hazir: boolean; renk: string }
+export type Modul = { yol: string; ad: string; aciklama: string; ikon: LucideIcon; yetki?: string | string[]; hazir: boolean; renk: string }
 
 export const anaSayfa: Modul = { yol: '/', ad: 'Ana Sayfa', aciklama: 'Rapor paneli', ikon: LayoutDashboard, hazir: true, renk: 'mavi' }
 
@@ -14,7 +14,7 @@ export const raporlar: Modul[] = [
   { yol: '/siparis', ad: 'Sipariş Raporları', aciklama: 'Sipariş, kanal, açık siparişler', ikon: ClipboardList, yetki: 'SP_AlinanSiparisIzleme', hazir: true, renk: 'turuncu' },
   { yol: '/uretim', ad: 'Üretim Raporları', aciklama: 'Üretim emri, sarf, maliyet', ikon: Factory, hazir: false, renk: 'turuncu' },
   { yol: '/alis', ad: 'Alış Raporları', aciklama: 'Tedarikçi, ürün fiyatı, gider analizi', ikon: Truck, yetki: 'FT_AlisIzleme', hazir: true, renk: 'turuncu' },
-  { yol: '/finans', ad: 'Kasa / Finans', aciklama: 'Kasa, banka, çek', ikon: Wallet, hazir: false, renk: 'yesil' },
+  { yol: '/finans', ad: 'Kasa / Finans', aciklama: 'Kasa, banka, nakit akışı, çek', ikon: Wallet, yetki: ['KasaIzleme', 'BankaIzleme', 'CekSenetIzleme'], hazir: true, renk: 'yesil' },
   { yol: '/satis?kirilim=plasiyer', ad: 'Plasiyer Satışları', aciklama: 'Satış elemanı bazlı satış', ikon: UserCog, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
   { yol: '/fatura', ad: 'Fatura Raporları', aciklama: 'Fatura listesi, KDV, e-belge takibi', ikon: Receipt, yetki: 'FT_SatisIzleme', hazir: true, renk: 'mavi' },
 ]

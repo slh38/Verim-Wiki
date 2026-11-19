@@ -123,4 +123,5 @@ nav:
       - Fatura modülü: api/fatura.md
       - Sipariş modülü: api/siparis.md
       - Alış modülü: api/alis.md
+      - Kasa / Finans modülü: api/finans.md
   - Durum: ref/durum.md

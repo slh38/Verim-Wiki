@@ -106,6 +106,8 @@ label > input { color: var(--metin); font-size: 14px; }
 .tarih-araligi { display: flex; align-items: center; gap: 6px; }
 .tarih-araligi input { padding: 6px 10px; }
 .suzgec { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 12px; }
+.kutucuk { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--soluk); cursor: pointer; white-space: nowrap; }
+.kutucuk input { accent-color: var(--ana); width: 15px; height: 15px; }
 .segment { display: inline-flex; background: var(--yuzey-2); border: 1px solid var(--cizgi); border-radius: 10px; padding: 3px; flex-wrap: wrap; }
 .segment button { border: 0; background: none; padding: 6px 12px; border-radius: 8px; cursor: pointer; color: var(--soluk); font-weight: 500; }
 .segment button.etkin { background: var(--yuzey); color: var(--ana); box-shadow: var(--golge); }

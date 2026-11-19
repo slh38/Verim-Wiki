@@ -170,3 +170,47 @@ export type FiyatGecmisi = {
 }
 export type GiderRaporu = { bas: string; bit: string; toplam: number; gelirToplam: number; kalemler: { kartId: number | null; ad: string | null; satir: number; fatura: number; tutar: number; pay: number; gelir: boolean }[]; aylik: AlisAyi[]; not: string }
 export type IrsaliyeRaporu = { adet: number; tutar: number; not: string; irsaliyeler: { irsaliyeId: number | null; no: string | null; tarih: string | null; cariId: number | null; tedarikci: string | null; satir: number; miktar: number; tutar: number; gun: number }[] }
+
+// ---------- finans (kasa / banka / çek) ----------
+export type Hesap = {
+  tur: 'kasa' | 'banka'; id: number; kod: string | null; ad: string | null; banka: string | null; sube: string | null; hesapNo: string | null
+  doviz: string; pos: boolean; durum: string | null; giris: number; cikis: number; bakiye: number; bakiyeIslemTL: number; bakiyeTL: number
+  kur: number | null; kartGiris: number; kartCikis: number; tutarli: boolean; hareket: number; farkliDoviz: number; sonHareket: string | null
+}
+export type HesapListesi = { kurTarihi: string; hesaplar: Hesap[]; not: string }
+export type CekToplami = { adet: number; tutar: number; vadesiGecmis: number; vadesiGecmisTutar: number; gun30: number }
+export type FinansKategori = 'Tahsilat' | 'Odeme' | 'BankaIslemi' | 'IcTransfer' | 'Acilis' | 'Diger'
+export type FinansOzeti = {
+  bas: string; bit: string
+  yetki: { kasa: boolean; kasaHareket: boolean; banka: boolean; bankaHareket: boolean; cek: boolean }
+  kasaTL: number; bankaTL: number
+  dovizler: { tur: string; doviz: string; bakiye: number; bakiyeTL: number }[]
+  enBuyukHesaplar: Hesap[]
+  musteriCeki: CekToplami | null; kendiCeki: CekToplami | null
+  kategoriler: { kategori: FinansKategori; giris: number; cikis: number; adet: number }[]
+  aylik: { ay: string; tahsilat: number; odeme: number; bankaIslemi: number; diger: number; giris: number; cikis: number }[]
+  tutarsizHesap: number; not: string
+}
+export type HesapSatiri = {
+  id: number; tarih: string | null; islemKodu: string | null; kategori: FinansKategori; belgeNo: string | null; aciklama: string | null
+  cariId: number | null; cari: string | null; doviz: string | null; giris: number; cikis: number; girisTL: number; cikisTL: number
+  bakiye: number | null; faturaId: number | null
+}
+export type HesapEkstresi = { hesap: Hesap; bas: string; bit: string; devreden: number; giris: number; cikis: number; bakiye: number; satirlar: HesapSatiri[]; not: string }
+export type NakitAkisi = {
+  bas: string; bit: string; kirilim: string
+  satirlar: { donem: string; kategori: FinansKategori; giris: number; cikis: number; adet: number }[]
+  kodlar: { kaynak: string; islemKodu: string | null; kategori: FinansKategori; giris: number; cikis: number; adet: number }[]
+  not: string
+}
+export type CariFinans = {
+  cariId: number; kod: string | null; ad: string | null; tahsilatNakit: number; tahsilatBanka: number; tahsilatCek: number; tahsilat: number
+  odemeNakit: number; odemeBanka: number; odemeCek: number; odeme: number; net: number; adet: number; son: string | null
+}
+export type CariFinansRaporu = { bas: string; bit: string; toplam: number; tahsilat: number; odeme: number; cariler: CariFinans[]; not: string }
+export type Cek = {
+  id: number; yon: 'musteri' | 'kendi' | 'diger'; turKodu: string | null; durum: string | null; cekNo: string | null; vade: string | null
+  duzenleme: string | null; tutar: number; doviz: string | null; dovizTutar: number; banka: string | null; cariId: number | null
+  cari: string | null; devirHesap: string | null; gun: number
+}
+export type CekRaporu = { durum: string; musteri: CekToplami; kendi: CekToplami; takvim: { ay: string; musteri: number; kendi: number }[]; cekler: Cek[]; not: string }

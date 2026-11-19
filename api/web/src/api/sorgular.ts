@@ -1,7 +1,7 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
+import type { CariFinansRaporu, CekRaporu, FinansOzeti, HesapEkstresi, HesapListesi, NakitAkisi, AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
@@ -85,3 +85,17 @@ export const useGider = (s: Sorgu, acik = true) =>
   useQuery({ queryKey: ['alis', 'gider', s], queryFn: ({ signal }) => api<GiderRaporu>('/rapor/alis/gider', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
 export const useAlisIrsaliye = (acik = true) =>
   useQuery({ queryKey: ['alis', 'irsaliye'], queryFn: ({ signal }) => api<IrsaliyeRaporu>('/rapor/alis/irsaliye', { signal }), enabled: acik })
+
+// ---------- finans ----------
+export const useFinansOzet = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['finans', 'ozet', s], queryFn: ({ signal }) => api<FinansOzeti>('/rapor/finans/ozet', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useHesaplar = (acik = true) =>
+  useQuery({ queryKey: ['finans', 'hesap'], queryFn: ({ signal }) => api<HesapListesi>('/rapor/finans/hesap', { signal }), enabled: acik })
+export const useHesapEkstresi = (tur: string, id: number, s: Sorgu) =>
+  useQuery({ queryKey: ['finans', 'ekstre', tur, id, s], queryFn: ({ signal }) => api<HesapEkstresi>(`/rapor/finans/hesap/${tur}/${id}`, { sorgu: s, signal }), placeholderData: keepPreviousData })
+export const useNakitAkisi = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['finans', 'nakit', s], queryFn: ({ signal }) => api<NakitAkisi>('/rapor/finans/nakit', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useCariFinans = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['finans', 'cari', s], queryFn: ({ signal }) => api<CariFinansRaporu>('/rapor/finans/cari', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useCekler = (durum: string, acik = true) =>
+  useQuery({ queryKey: ['finans', 'cek', durum], queryFn: ({ signal }) => api<CekRaporu>('/rapor/finans/cek', { sorgu: { durum }, signal }), enabled: acik })
