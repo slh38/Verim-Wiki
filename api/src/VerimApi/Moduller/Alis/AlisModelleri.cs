@@ -4,6 +4,7 @@ public sealed class AlisToplami
 {
     public decimal StokAlisi { get; set; }
     public decimal Gider { get; set; }
+    public decimal Gelir { get; set; }
     public decimal Iade { get; set; }
     public decimal Net { get; set; }
     public int Fatura { get; set; }
@@ -15,6 +16,7 @@ public sealed class AlisAyi
     public string Ay { get; set; } = "";
     public decimal StokAlisi { get; set; }
     public decimal Gider { get; set; }
+    public decimal Gelir { get; set; }
     public decimal Iade { get; set; }
 }
 
@@ -30,6 +32,7 @@ public sealed class Tedarikci
     public int Fatura { get; set; }
     public decimal StokAlisi { get; set; }
     public decimal Gider { get; set; }
+    public decimal Gelir { get; set; }
     public decimal Iade { get; set; }
     public decimal Net { get; set; }
     public decimal Pay { get; set; }
@@ -89,9 +92,10 @@ public sealed class GiderKalemi
     public int Fatura { get; set; }
     public decimal Tutar { get; set; }
     public decimal Pay { get; set; }
+    public bool Gelir { get; set; }
 }
 
-public sealed record GiderRaporu(DateTime Bas, DateTime Bit, decimal Toplam, IReadOnlyList<GiderKalemi> Kalemler, IReadOnlyList<AlisAyi> Aylik, string Not);
+public sealed record GiderRaporu(DateTime Bas, DateTime Bit, decimal Toplam, decimal GelirToplam, IReadOnlyList<GiderKalemi> Kalemler, IReadOnlyList<AlisAyi> Aylik, string Not);
 
 public sealed class FaturasizIrsaliye
 {

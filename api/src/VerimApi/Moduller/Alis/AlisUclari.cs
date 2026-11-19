@@ -29,7 +29,7 @@ public static class AlisUclari
             .Oturumlu().WithSummary("Bir stoğun alış fiyatı geçmişi");
 
         g.MapGet("/gider", (HttpContext h, AlisSorgulari q, IOptions<VerimAyarlari> a, DateTime? bas, DateTime? bit, CancellationToken ct) =>
-                q.Gider(h.Oturum(), Yil(h, a), bas, bit, ct))
+                q.GiderAnalizi(h.Oturum(), Yil(h, a), bas, bit, ct))
             .Oturumlu().WithSummary("Gider analizi: hizmet/masraf kartına göre");
 
         g.MapGet("/irsaliye", (HttpContext h, AlisSorgulari q, CancellationToken ct) => q.Irsaliyeler(h.Oturum(), ct))

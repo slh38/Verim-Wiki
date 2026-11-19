@@ -80,5 +80,10 @@
 **Bulgular (proje sahibine):**
 
 1. **Gider:** Alış faturaları gider defteri olarak da kullanılıyor. Elitra'da maaş 23,7 milyon, SGK 5,3 milyon TL; Brango'da personel maaşı ve fason işçilik; tıpış tıpış'ta kargo ve komisyon. Gider raporu bunları kalem kalem gösteriyor.
-2. **Gelir kalemleri:** tıpış tıpış'ta alış faturası satırlarında "Komisyon Geliri" (425 bin TL) ve "MP Kargo Destek Geliri" (749 bin TL) gibi gelir adlı kalemler var. **Soru:** bunlar pazar yerinin kestiği faturalar mı (gelir olarak mı izlenmeli)?
+2. **Gelir kalemleri (proje sahibi, 2026-11-19: "gelir diye biliyorum"):** alış faturalarındaki "Komisyon Geliri", "MP Kargo Destek Geliri" gibi kalemler gelir olarak ayrıldı. Hizmet kartının türü (`TURU`) ayırt etmiyor, hepsi "Hizmet"; kural ada göre: **adında "gelir" geçen hizmet kartı, "gelir vergisi" hariç** (Brango'da "GELİR VERGİSİ-MUHTASAR" giderdir).
+    - Gelir, gider toplamına ve net alışa girmez; özette uyarı, tedarikçide ayrı sütun, gider sayfasında ayrı tablo olarak görünür.
+    - tıpış tıpış 2026: 6 kalem, 1.319.450,75 TL. Gider 4.144.675,74 → 2.825.224,99; net alış 52.600.176,22 → 51.280.725,47 TL.
+    - Kontrol: stok alışı + gider + gelir = 53.332.817,12 TL, ayrımdan önceki toplamla aynı; tedarikçi toplamı = net alış.
+    - Diğer firmalarda bu kurala uyan alış satırı yok.
+    - Kural yanlış çıkarsa tek yerden değiştirilir (`AlisSorgulari.Gelir`).
 3. **Şüpheli fiyatlar:** Bazı stoklarda alış fiyatı %6.000'in üzerinde değişiyor (muhtemelen birim/miktar giriş hatası). Ürün raporunda "şüpheli" olarak işaretli; "şüphelileri gizle" ile gerçek fiyat artışları görülür.

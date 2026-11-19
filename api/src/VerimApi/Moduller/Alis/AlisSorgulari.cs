@@ -17,6 +17,10 @@ public sealed class AlisSorgulari(Veritabani db)
     private const string Tutar = "COALESCE(d.SatirEderiTL, d.KDVSIZTOPLAM - COALESCE(d.INDTL, 0), 0)";
     private const string Iade = "f.ISLEMKODU = 'FT_AlisIade'";
     private const string Stoklu = "d.StokKart_FID > 0";
+    /// <summary>Gelir kalemi: adında "gelir" geçen hizmet kartı, "gelir vergisi" hariç (proje sahibi 2026-11-19: "Komisyon Geliri",
+    /// "MP Kargo Destek Geliri" gelirdir; kart türü (TURU) ayırt etmiyor, hepsi "Hizmet"). Gider ve net alıştan çıkarılır, ayrı gösterilir.</summary>
+    private const string Gelir = "(COALESCE(d.StokKart_FID, 0) <= 0 AND COALESCE(h.ACIKLAMA, '') LIKE '%gelir%' AND COALESCE(h.ACIKLAMA, '') NOT LIKE '%gelir vergi%')";
+    private const string Gider = $"(COALESCE(d.StokKart_FID, 0) <= 0 AND NOT {Gelir})";
 
     private static string? Bos(string? s) => string.IsNullOrWhiteSpace(s) ? null : s.Trim();
     private static string Like(string s) => s.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
@@ -38,6 +42,7 @@ public sealed class AlisSorgulari(Veritabani db)
         if (o.Yetki.Subeler is not null) { sube = " AND f.Sube_FID IN @subeler"; p.Add("subeler", o.Yetki.Subeler); }
         return ($"""
             FROM FATURADT d JOIN FATURA f ON f.Fatura_ID = d.Fatura_FID
+            LEFT JOIN INDMASHIZ h ON h.IndMasHiz_ID = d.IndMasHiz_FID
             WHERE f.ISLEMKODU IN @turler AND COALESCE(f.Iptal, 0) = 0 AND f.TARIH >= @bas AND f.TARIH < @bit{sube}
             """, p);
     }
@@ -53,21 +58,23 @@ public sealed class AlisSorgulari(Veritabani db)
         var kYil = k.Replace("f.TARIH >= @bas AND f.TARIH < @bit", "f.TARIH >= @yb AND f.TARIH < @ys");
         var sql = $"""
             SELECT SUM(CASE WHEN NOT ({Iade}) AND {Stoklu} THEN {Tutar} ELSE 0 END) AS StokAlisi,
-                   SUM(CASE WHEN NOT ({Iade}) AND COALESCE(d.StokKart_FID, 0) <= 0 THEN {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN NOT ({Iade}) AND {Gider} THEN {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN NOT ({Iade}) AND {Gelir} THEN {Tutar} ELSE 0 END) AS Gelir,
                    SUM(CASE WHEN {Iade} THEN {Tutar} ELSE 0 END) AS Iade,
-                   SUM({Isaret} * {Tutar}) AS Net,
+                   SUM(CASE WHEN {Gelir} THEN 0 ELSE {Isaret} * {Tutar} END) AS Net,
                    COUNT(DISTINCT CASE WHEN NOT ({Iade}) THEN f.Fatura_ID END) AS Fatura,
                    COUNT(DISTINCT CASE WHEN NOT ({Iade}) THEN f.CariKart_FID END) AS Tedarikci
             {k};
 
             SELECT CONVERT(char(7), f.TARIH, 120) AS Ay,
                    SUM(CASE WHEN NOT ({Iade}) AND {Stoklu} THEN {Tutar} ELSE 0 END) AS StokAlisi,
-                   SUM(CASE WHEN NOT ({Iade}) AND COALESCE(d.StokKart_FID, 0) <= 0 THEN {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN NOT ({Iade}) AND {Gider} THEN {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN NOT ({Iade}) AND {Gelir} THEN {Tutar} ELSE 0 END) AS Gelir,
                    SUM(CASE WHEN {Iade} THEN {Tutar} ELSE 0 END) AS Iade
             {kYil}
             GROUP BY CONVERT(char(7), f.TARIH, 120) ORDER BY Ay;
 
-            SELECT TOP 5 f.CariKart_FID AS CariId, MAX(f.HESAPKODU) AS Kod, MAX(f.HESAPADI) AS Ad, SUM({Isaret} * {Tutar}) AS Net
+            SELECT TOP 5 f.CariKart_FID AS CariId, MAX(f.HESAPKODU) AS Kod, MAX(f.HESAPADI) AS Ad, SUM(CASE WHEN {Gelir} THEN 0 ELSE {Isaret} * {Tutar} END) AS Net
             {k} GROUP BY f.CariKart_FID ORDER BY Net DESC;
 
             SELECT COUNT(DISTINCT COALESCE(d.Irsaliye_FID, -d.FaturaDT_ID)) AS Adet, COALESCE(SUM({Tutar}), 0) AS Tutar
@@ -83,7 +90,7 @@ public sealed class AlisSorgulari(Veritabani db)
             foreach (var x in top) x.Pay = t.Net != 0 ? 100 * x.Net / t.Net : 0;
             var (b, e) = Donem(p);
             return new AlisOzeti(b, e, t, aylik, Math.Round(pay, 1), top, irs.Adet, irs.Tutar,
-                "Tutarlar satırlardan, KDV hariç, iskonto sonrası TL. Stok alışı = stok kartlı satırlar; gider = hizmet/masraf satırları (kargo, komisyon, maaş, kira…). Net = alış − iade. İptal faturalar hariç.");
+                "Tutarlar satırlardan, KDV hariç, iskonto sonrası TL. Stok alışı = stok kartlı satırlar; gider = hizmet/masraf satırları (kargo, komisyon, maaş, kira…); gelir = adında 'gelir' geçen hizmet kartları (gelir vergisi hariç), gider ve net alışa girmez. Net = stok alışı + gider − iade. İptal faturalar hariç.");
         }, ct: ct);
     }
 
@@ -102,15 +109,16 @@ public sealed class AlisSorgulari(Veritabani db)
                 SELECT f.CariKart_FID AS CariId,
                        COUNT(DISTINCT CASE WHEN NOT ({Iade}) THEN f.Fatura_ID END) AS Fatura,
                        SUM(CASE WHEN NOT ({Iade}) AND {Stoklu} THEN {Tutar} ELSE 0 END) AS StokAlisi,
-                       SUM(CASE WHEN NOT ({Iade}) AND COALESCE(d.StokKart_FID, 0) <= 0 THEN {Tutar} ELSE 0 END) AS Gider,
+                       SUM(CASE WHEN NOT ({Iade}) AND {Gider} THEN {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN NOT ({Iade}) AND {Gelir} THEN {Tutar} ELSE 0 END) AS Gelir,
                        SUM(CASE WHEN {Iade} THEN {Tutar} ELSE 0 END) AS Iade,
-                       SUM({Isaret} * {Tutar}) AS Net,
+                       SUM(CASE WHEN {Gelir} THEN 0 ELSE {Isaret} * {Tutar} END) AS Net,
                        COUNT(DISTINCT CASE WHEN {Stoklu} THEN d.StokKart_FID END) AS Urun,
                        MAX(f.TARIH) AS SonAlis, MAX(f.HESAPKODU) AS FKod, MAX(f.HESAPADI) AS FAd
                 {k}
                 GROUP BY f.CariKart_FID)
             SELECT TOP 1000 t.CariId, COALESCE(c.HESAPKODU, t.FKod) AS Kod, COALESCE(c.HESAPADI, t.FAd) AS Ad, c.IslemKodu AS Tur,
-                   t.Fatura, t.StokAlisi, t.Gider, t.Iade, t.Net, t.Urun, t.SonAlis,
+                   t.Fatura, t.StokAlisi, t.Gider, t.Gelir, t.Iade, t.Net, t.Urun, t.SonAlis,
                    COALESCE(c.BORC, 0) - COALESCE(c.ALACAK, 0) AS Bakiye,
                    CASE WHEN c.CARIDOVIZI IS NULL OR c.CARIDOVIZI IN ('', 'TL', 'TRY') THEN 'TL' ELSE c.CARIDOVIZI END AS Doviz
             FROM t LEFT JOIN CARIKART c ON c.CariKart_ID = t.CariId
@@ -210,20 +218,21 @@ public sealed class AlisSorgulari(Veritabani db)
 
     // ---------- gider ----------
 
-    public async Task<GiderRaporu> Gider(Oturum o, int yil, DateTime? bas, DateTime? bit, CancellationToken ct)
+    public async Task<GiderRaporu> GiderAnalizi(Oturum o, int yil, DateTime? bas, DateTime? bit, CancellationToken ct)
     {
         var (k, p) = Taban(o, yil, bas, bit);
         p.Add("yb", new DateTime(yil, 1, 1)); p.Add("ys", new DateTime(yil + 1, 1, 1));
         var kYil = k.Replace("f.TARIH >= @bas AND f.TARIH < @bit", "f.TARIH >= @yb AND f.TARIH < @ys");
         var sql = $"""
             SELECT d.IndMasHiz_FID AS KartId, COALESCE(MAX(h.ACIKLAMA), MAX(NULLIF(d.ACIKLAMA, '')), MAX(d.KODU), '(tanımsız)') AS Ad,
-                   COUNT(*) AS Satir, COUNT(DISTINCT f.Fatura_ID) AS Fatura, SUM({Isaret} * {Tutar}) AS Tutar
-            FROM FATURADT d JOIN FATURA f ON f.Fatura_ID = d.Fatura_FID LEFT JOIN INDMASHIZ h ON h.IndMasHiz_ID = d.IndMasHiz_FID
-            {k.Substring(k.IndexOf("WHERE", StringComparison.Ordinal))} AND COALESCE(d.StokKart_FID, 0) <= 0
+                   COUNT(*) AS Satir, COUNT(DISTINCT f.Fatura_ID) AS Fatura, SUM({Isaret} * {Tutar}) AS Tutar,
+                   CAST(MAX(CASE WHEN {Gelir} THEN 1 ELSE 0 END) AS bit) AS Gelir
+            {k} AND COALESCE(d.StokKart_FID, 0) <= 0
             GROUP BY d.IndMasHiz_FID, CASE WHEN d.IndMasHiz_FID > 0 THEN NULL ELSE COALESCE(NULLIF(d.ACIKLAMA, ''), d.KODU) END
             ORDER BY Tutar DESC;
 
-            SELECT CONVERT(char(7), f.TARIH, 120) AS Ay, 0 AS StokAlisi, SUM({Isaret} * {Tutar}) AS Gider, 0 AS Iade
+            SELECT CONVERT(char(7), f.TARIH, 120) AS Ay, 0 AS StokAlisi, SUM(CASE WHEN {Gider} THEN {Isaret} * {Tutar} ELSE 0 END) AS Gider,
+                   SUM(CASE WHEN {Gelir} THEN {Isaret} * {Tutar} ELSE 0 END) AS Gelir, 0 AS Iade
             {kYil} AND COALESCE(d.StokKart_FID, 0) <= 0
             GROUP BY CONVERT(char(7), f.TARIH, 120) ORDER BY Ay;
             """;
@@ -231,11 +240,12 @@ public sealed class AlisSorgulari(Veritabani db)
         {
             var kalem = (await g.ReadAsync<GiderKalemi>()).AsList();
             var aylik = (await g.ReadAsync<AlisAyi>()).AsList();
-            var toplam = kalem.Sum(x => x.Tutar);
-            foreach (var x in kalem) x.Pay = toplam != 0 ? Math.Round(100 * x.Tutar / toplam, 2) : 0;
+            var toplam = kalem.Where(x => !x.Gelir).Sum(x => x.Tutar);
+            var gelir = kalem.Where(x => x.Gelir).Sum(x => x.Tutar);
+            foreach (var x in kalem) x.Pay = x.Gelir ? 0 : toplam != 0 ? Math.Round(100 * x.Tutar / toplam, 2) : 0;
             var (b, e) = Donem(p);
-            return new GiderRaporu(b, e, toplam, kalem, aylik,
-                "Alış faturalarındaki stok kartı olmayan satırlar (hizmet/masraf kartı = INDMASHIZ). Alış iadesindeki gider satırları düşülmüştür. KDV hariç TL.");
+            return new GiderRaporu(b, e, toplam, gelir, kalem, aylik,
+                "Alış faturalarındaki stok kartı olmayan satırlar (hizmet/masraf kartı = INDMASHIZ), alış iadesindekiler düşülmüş, KDV hariç TL. Adında \"gelir\" geçen kartlar (gelir vergisi hariç) gelir olarak ayrıldı; gider toplamına girmez.");
         }, ct: ct);
     }
 

@@ -1,5 +1,5 @@
 import type { ColDef } from 'ag-grid-community'
-import { ArrowDownLeft, FileWarning, Package, Search, Truck, Users, Wallet } from 'lucide-react'
+import { ArrowDownLeft, FileWarning, Package, Search, TrendingUp, Truck, Users, Wallet } from 'lucide-react'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useAlisIrsaliye, useAlisOzet, useAlisUrun, useGider, useTedarikciler } from '../api/sorgular'
@@ -47,6 +47,7 @@ export function AlisRaporu() {
     sayiSutun<Tedarikci>('fatura', 'Fatura', sayi, { width: 85 }),
     sayiSutun<Tedarikci>('stokAlisi', 'Stok alışı', sayi, { width: 130 }),
     sayiSutun<Tedarikci>('gider', 'Gider', sayi, { width: 115 }),
+    sayiSutun<Tedarikci>('gelir', 'Gelir', n => (n ? sayi(n) : ''), { width: 105 }),
     sayiSutun<Tedarikci>('iade', 'İade', n => (n ? sayi(n) : ''), { width: 105 }),
     sayiSutun<Tedarikci>('net', 'Net', sayi, { width: 135, cellClass: 'kalin' }),
     sayiSutun<Tedarikci>('pay', 'Pay', n => '%' + sayi(n), { width: 80 }),
@@ -131,6 +132,10 @@ export function AlisRaporu() {
             <Gosterge baslik="Alış iadesi" ikon={ArrowDownLeft} renk="kirmizi" deger={para(ozet.data.toplam.iade)} />
             <Gosterge baslik="Net alış" ikon={Truck} renk="mor" deger={para(ozet.data.toplam.net)} alt={`${sayi(ozet.data.toplam.tedarikci)} tedarikçi · ilk 5'in payı %${sayi(ozet.data.ilk5Pay)}`} />
           </div>
+          {ozet.data.toplam.gelir !== 0 && (
+            <p className="uyari"><TrendingUp size={16} /> Alış faturalarında {para(ozet.data.toplam.gelir)} gelir kalemi var (komisyon, kargo destek…); gider ve net alışa katılmadı.
+              <button className="baglanti" onClick={() => ayarla({ gorunum: 'gider' })}>Ayrıntı</button></p>
+          )}
           {ozet.data.faturasizIrsaliye > 0 && (
             <p className="uyari"><FileWarning size={16} /> {sayi(ozet.data.faturasizIrsaliye)} alış irsaliyesi faturalanmamış ({para(ozet.data.faturasizIrsaliyeTutar)}).
               <button className="baglanti" onClick={() => ayarla({ gorunum: 'irsaliye' })}>Listele</button></p>
@@ -178,18 +183,28 @@ export function AlisRaporu() {
               <Grafik yukseklik={290} secenek={r => ({
                 tooltip: { trigger: 'item', valueFormatter: (v: unknown) => para(v as number) },
                 series: [{ type: 'pie', radius: ['45%', '75%'], label: { show: false }, itemStyle: { borderColor: r.yuzey, borderWidth: 2, borderRadius: 4 },
-                  data: [...gider.data!.kalemler.slice(0, 7).map(k => ({ name: k.ad ?? '', value: Math.round(k.tutar) })),
-                    ...(gider.data!.kalemler.length > 7 ? [{ name: 'Diğer', value: Math.round(gider.data!.kalemler.slice(7).reduce((t, k) => t + k.tutar, 0)) }] : [])] }],
+                  data: (() => { const gk = gider.data!.kalemler.filter(k => !k.gelir); return [...gk.slice(0, 7).map(k => ({ name: k.ad ?? '', value: Math.round(k.tutar) })),
+                    ...(gk.length > 7 ? [{ name: 'Diğer', value: Math.round(gk.slice(7).reduce((t, k) => t + k.tutar, 0)) }] : [])] })() }],
               })} />
             </Kart>
           </div>
           <Kart baslik="Gider kalemleri">
             <table className="basit-tablo">
               <thead><tr><th>Kalem</th><th className="sag">Fatura</th><th className="sag">Tutar</th><th className="sag">Pay</th></tr></thead>
-              <tbody>{gider.data.kalemler.map((k, i) => (
+              <tbody>{gider.data.kalemler.filter(k => !k.gelir).map((k, i) => (
                 <tr key={i}><td>{k.ad}</td><td className="sag">{sayi(k.fatura)}</td><td className="sag">{para(k.tutar)}</td><td className="sag">%{sayi(k.pay)}</td></tr>))}</tbody>
             </table>
           </Kart>
+          {gider.data.kalemler.some(k => k.gelir) && (
+            <Kart baslik={`Gelir kalemleri (alış faturalarında) · ${para(gider.data.gelirToplam)}`}>
+              <table className="basit-tablo">
+                <thead><tr><th>Kalem</th><th className="sag">Fatura</th><th className="sag">Tutar</th></tr></thead>
+                <tbody>{gider.data.kalemler.filter(k => k.gelir).map((k, i) => (
+                  <tr key={i}><td>{k.ad}</td><td className="sag">{sayi(k.fatura)}</td><td className="sag">{para(k.tutar)}</td></tr>))}</tbody>
+              </table>
+              <p className="not soluk" style={{ marginTop: 8 }}>Adında "gelir" geçen hizmet kartları (gelir vergisi hariç). Gider toplamına girmez.</p>
+            </Kart>
+          )}
           <p className="not soluk">{gider.data.not}</p>
         </>
       ))}

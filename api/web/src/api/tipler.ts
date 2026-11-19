@@ -150,13 +150,13 @@ export type AcikRaporu = {
 }
 
 // ---------- Alış ----------
-export type AlisAyi = { ay: string; stokAlisi: number; gider: number; iade: number }
+export type AlisAyi = { ay: string; stokAlisi: number; gider: number; gelir?: number; iade: number }
 export type Tedarikci = {
-  cariId: number | null; kod: string | null; ad: string | null; tur: string | null; fatura: number; stokAlisi: number; gider: number
+  cariId: number | null; kod: string | null; ad: string | null; tur: string | null; fatura: number; stokAlisi: number; gider: number; gelir: number
   iade: number; net: number; pay: number; urun: number; sonAlis: string | null; bakiye: number | null; doviz: string | null
 }
 export type AlisOzeti = {
-  bas: string; bit: string; toplam: { stokAlisi: number; gider: number; iade: number; net: number; fatura: number; tedarikci: number }
+  bas: string; bit: string; toplam: { stokAlisi: number; gider: number; gelir: number; iade: number; net: number; fatura: number; tedarikci: number }
   aylik: AlisAyi[]; ilk5Pay: number; enBuyukTedarikciler: Tedarikci[]; faturasizIrsaliye: number; faturasizIrsaliyeTutar: number; not: string
 }
 export type UrunAlisi = {
@@ -168,5 +168,5 @@ export type FiyatGecmisi = {
   stokId: number; kod: string | null; ad: string | null; birim: string | null; sonFiyatVerim: number | null; not: string
   alislar: { tarih: string | null; faturaId: number; faturaNo: string | null; tedarikci: string | null; miktar: number; tutar: number; birimFiyat: number; doviz: string | null }[]
 }
-export type GiderRaporu = { bas: string; bit: string; toplam: number; kalemler: { kartId: number | null; ad: string | null; satir: number; fatura: number; tutar: number; pay: number }[]; aylik: AlisAyi[]; not: string }
+export type GiderRaporu = { bas: string; bit: string; toplam: number; gelirToplam: number; kalemler: { kartId: number | null; ad: string | null; satir: number; fatura: number; tutar: number; pay: number; gelir: boolean }[]; aylik: AlisAyi[]; not: string }
 export type IrsaliyeRaporu = { adet: number; tutar: number; not: string; irsaliyeler: { irsaliyeId: number | null; no: string | null; tarih: string | null; cariId: number | null; tedarikci: string | null; satir: number; miktar: number; tutar: number; gun: number }[] }
