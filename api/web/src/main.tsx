@@ -5,6 +5,7 @@ import { createBrowserRouter, Navigate } from 'react-router'
 import { RouterProvider } from 'react-router/dom'
 import { ApiHatasi } from './api/istemci'
 import { Yukleniyor } from './bilesenler/Ortak'
+import { AlisRaporu } from './sayfalar/AlisRaporu'
 import { CariKarti } from './sayfalar/CariKarti'
 import { CariRaporu } from './sayfalar/CariRaporu'
 import { FaturaDetay } from './sayfalar/FaturaDetay'
@@ -54,6 +55,7 @@ const yonlendirici = createBrowserRouter([
       { path: 'fatura', element: <FaturaRaporu /> },
       { path: 'fatura/:id', element: <FaturaDetay /> },
       { path: 'siparis', element: <SiparisRaporu /> },
+      { path: 'alis', element: <AlisRaporu /> },
       { path: 'siparis/:id', element: <SiparisDetay /> },
       { path: 'giris', element: <Navigate to="/" replace /> },
       { path: '*', element: <Yakinda /> },

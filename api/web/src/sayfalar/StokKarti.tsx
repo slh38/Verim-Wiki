@@ -1,8 +1,8 @@
 import type { ColDef } from 'ag-grid-community'
 import { ArrowLeft, Banknote, Boxes, PackageCheck, ShoppingCart } from 'lucide-react'
 import { useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { useHareketler, useSatis, useStok } from '../api/sorgular'
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
+import { useAlisFiyat, useHareketler, useSatis, useStok } from '../api/sorgular'
 import type { Barkod, Fiyat, Hareket, Varyant } from '../api/tipler'
 import { ayEtiketi, islemAdi, kisa, para, sayi, tarih } from '../bicim'
 import { Grafik } from '../bilesenler/Grafik'
@@ -10,14 +10,17 @@ import { Bos, Gosterge, Hata, Kart, Yukleniyor } from '../bilesenler/Ortak'
 import { sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 
-const sekmeler = [['genel', 'Miktar'], ['satis', 'Satış'], ['fiyat', 'Fiyatlar'], ['barkod', 'Barkodlar'], ['hareket', 'Hareketler']] as const
+const sekmeler = [['genel', 'Miktar'], ['satis', 'Satış'], ['alis', 'Alış fiyatları'], ['fiyat', 'Fiyatlar'], ['barkod', 'Barkodlar'], ['hareket', 'Hareketler']] as const
 type Sekme = (typeof sekmeler)[number][0]
 
 export function StokKarti() {
   const id = Number(useParams().id)
   const { yetki, ben } = useOturum()
   const q = useStok(id)
-  const [sekme, setSekme] = useState<Sekme>('genel')
+  const [url] = useSearchParams()
+  const git = useNavigate()
+  const [sekme, setSekme] = useState<Sekme>(() => (sekmeler.find(s => s[0] === url.get('sekme'))?.[0] ?? 'genel') as Sekme)
+  const alis = useAlisFiyat(id, sekme === 'alis' && yetki('FT_AlisIzleme'))
   const satis = useSatis({ stok: id, kirilim: 'ay' }, yetki('GenelRaporlar'))
   const hareket = useHareketler(id, sekme === 'hareket')
 
@@ -95,6 +98,31 @@ export function StokKarti() {
             })} />
           ) : <Bos metin="Bu yıl satış yok." />}
         </Kart>
+      )}
+
+      {sekme === 'alis' && (
+        !yetki('FT_AlisIzleme') ? <Bos metin="Alış faturası izleme yetkiniz yok." /> : alis.isPending ? <Yukleniyor /> : alis.isError ? <Hata hata={alis.error} /> : alis.data!.alislar.length ? (
+          <>
+            <Kart baslik={`Alış fiyatı geçmişi (${alis.data!.birim ?? 'ana birim'} başına, KDV hariç, iskontolu)`}>
+              <Grafik yukseklik={280} secenek={r => ({
+                grid: { left: 8, right: 16, top: 16, bottom: 4, containLabel: true },
+                tooltip: { trigger: 'axis', valueFormatter: (v: unknown) => para(v as number) },
+                xAxis: { type: 'category', data: alis.data!.alislar.map(a => tarih(a.tarih)), axisLabel: { color: r.soluk }, axisLine: { lineStyle: { color: r.cizgi } } },
+                yAxis: { type: 'value', scale: true, axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
+                series: [{ name: 'Birim fiyat', type: 'line', step: 'end', symbolSize: 7, lineStyle: { width: 3 }, data: alis.data!.alislar.map(a => +a.birimFiyat.toFixed(2)) }],
+              })} />
+            </Kart>
+            <Kart baslik="Alışlar">
+              <div className="yatay-kaydir"><table className="basit-tablo genis-tablo">
+                <thead><tr><th>Tarih</th><th>Fatura</th><th>Tedarikçi</th><th className="sag">Miktar</th><th className="sag">Birim fiyat</th><th className="sag">Tutar</th></tr></thead>
+                <tbody>{[...alis.data!.alislar].reverse().map((a, i) => (
+                  <tr key={i} className="tiklanir" onClick={() => git(`/fatura/${a.faturaId}`)}>
+                    <td>{tarih(a.tarih)}</td><td>{a.faturaNo}</td><td>{a.tedarikci}</td><td className="sag">{sayi(a.miktar)}</td>
+                    <td className="sag">{para(a.birimFiyat)}</td><td className="sag">{para(a.tutar)}</td></tr>))}</tbody>
+              </table></div>
+            </Kart>
+          </>
+        ) : <Bos metin="Bu stokun alış faturası yok." />
       )}
 
       {sekme === 'fiyat' && <FiyatTablosu f={fiyatlar} />}

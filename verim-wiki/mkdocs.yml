@@ -122,4 +122,5 @@ nav:
       - Cari modülü: api/cari.md
       - Fatura modülü: api/fatura.md
       - Sipariş modülü: api/siparis.md
+      - Alış modülü: api/alis.md
   - Durum: ref/durum.md

@@ -10,6 +10,7 @@ using Serilog.Formatting.Compact;
 using VerimApi.Altyapi;
 using VerimApi.Giris;
 using VerimApi.Moduller.Saglik;
+using VerimApi.Moduller.Alis;
 using VerimApi.Moduller.Cari;
 using VerimApi.Moduller.Fatura;
 using VerimApi.Moduller.Siparis;
@@ -41,6 +42,7 @@ builder.Services.AddSingleton<PanelSorgulari>();
 builder.Services.AddSingleton<CariSorgulari>();
 builder.Services.AddSingleton<FaturaSorgulari>();
 builder.Services.AddSingleton<SiparisSorgulari>();
+builder.Services.AddSingleton<AlisSorgulari>();
 
 // ---- Hata yanıtı: ProblemDetails + kayıt numarası
 builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = c =>
@@ -139,6 +141,7 @@ PanelUclari.Ekle(app);
 CariUclari.Ekle(app);
 FaturaUclari.Ekle(app);
 SiparisUclari.Ekle(app);
+AlisUclari.Ekle(app);
 
 // Tek sayfa uygulama: bilinmeyen adresler (ör. /stok/123) arayüze düşer; API yolları 404 döner.
 app.MapFallbackToFile("index.html");

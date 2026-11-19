@@ -253,3 +253,6 @@ button.baglanti { background: none; border: 0; padding: 0; cursor: pointer; }
 .bilgi-satirlari > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 13px; }
 .kirp { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 900px) { .bilgi-satirlari { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Çok sütunlu basit tablo: hücreler kırılmaz, kap yatay kaydırılır */
+.basit-tablo.genis-tablo td, .basit-tablo.genis-tablo th { white-space: nowrap; }
+.basit-tablo.genis-tablo td:first-child { width: auto; max-width: none; }
