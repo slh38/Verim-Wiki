@@ -55,7 +55,7 @@ Ayrıntı: [Üretim akışı](../../../akislar/uretim.md).
 | 7 | `MAMULADI` | varchar(100) | ✓ | Mamul adı (kopya). |  |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | – | **100.0** |
 | 8 | `URETIMMIKTARI` | decimal(18,6) | ✓ | Planlanan üretim miktarı. |  |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | – | **100.0** |
 | 9 | `BIRIMFIYATI` | decimal(18,6) | ✓ | Mamul birim maliyeti/fiyatı; giriş satırına yazılır. |  |  | **100.0** |  | **100.0** | **100.0** | 48.1 |  | **98.9** | – | **89.0** |
-| 10 | `TOPLAM` | decimal(18,6) | ✓ | KDV'siz toplam. |  |  | · |  | · | **100.0** | 48.1 |  | **98.9** | – | **89.0** |
+| 10 | `TOPLAM` | decimal(18,6) | ✓ | KDV'siz toplam olarak adlandırılmış ama planlanan maliyetle tutmuyor (Brango 1.143 / 1.477, Elitra 33.447 / 33.857 emirde farklı). Planlanan maliyet = BIRIMFIYATI × URETIMMIKTARI = Σ __URETIMDT.TOPLAMFIYATI (docs/api/uretim.md). |  |  | · |  | · | **100.0** | 48.1 |  | **98.9** | – | **89.0** |
 | 11 | `MASRAF` | decimal(18,6) | ✓ |  |  |  | · |  | · | · | · |  | · | – | · |
 | 12 | `KDV` | decimal(18,6) | ✓ | KDV tutarı. |  |  | · |  | · | **100.0** | 48.1 |  | **98.8** | – | **81.9** |
 | 13 | `NETTUTAR` | decimal(18,6) | ✓ | KDV dahil toplam. |  |  | · |  | · | **100.0** | 48.1 |  | **98.9** | – | **89.0** |

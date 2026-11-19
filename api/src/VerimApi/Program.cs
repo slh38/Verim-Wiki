@@ -12,6 +12,7 @@ using VerimApi.Giris;
 using VerimApi.Moduller.Saglik;
 using VerimApi.Moduller.Alis;
 using VerimApi.Moduller.Finans;
+using VerimApi.Moduller.Uretim;
 using VerimApi.Moduller.Cari;
 using VerimApi.Moduller.Fatura;
 using VerimApi.Moduller.Siparis;
@@ -45,6 +46,7 @@ builder.Services.AddSingleton<FaturaSorgulari>();
 builder.Services.AddSingleton<SiparisSorgulari>();
 builder.Services.AddSingleton<AlisSorgulari>();
 builder.Services.AddSingleton<FinansSorgulari>();
+builder.Services.AddSingleton<UretimSorgulari>();
 
 // ---- Hata yanıtı: ProblemDetails + kayıt numarası
 builder.Services.AddProblemDetails(o => o.CustomizeProblemDetails = c =>
@@ -145,6 +147,7 @@ FaturaUclari.Ekle(app);
 SiparisUclari.Ekle(app);
 AlisUclari.Ekle(app);
 FinansUclari.Ekle(app);
+UretimUclari.Ekle(app);
 
 // Tek sayfa uygulama: bilinmeyen adresler (ör. /stok/123) arayüze düşer; API yolları 404 döner.
 app.MapFallbackToFile("index.html");

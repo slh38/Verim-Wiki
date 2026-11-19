@@ -1,7 +1,7 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { CariFinansRaporu, CekRaporu, FinansOzeti, HesapEkstresi, HesapListesi, NakitAkisi, AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
+import type { AsamaRaporu, PartiRaporu, TuketimRaporu, UretimEmirAyrintisi, UretimEmirListesi, UretimOzeti, CariFinansRaporu, CekRaporu, FinansOzeti, HesapEkstresi, HesapListesi, NakitAkisi, AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
@@ -99,3 +99,17 @@ export const useCariFinans = (s: Sorgu, acik = true) =>
   useQuery({ queryKey: ['finans', 'cari', s], queryFn: ({ signal }) => api<CariFinansRaporu>('/rapor/finans/cari', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
 export const useCekler = (durum: string, acik = true) =>
   useQuery({ queryKey: ['finans', 'cek', durum], queryFn: ({ signal }) => api<CekRaporu>('/rapor/finans/cek', { sorgu: { durum }, signal }), enabled: acik })
+
+// Üretim
+export const useUretimOzet = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['uretim', 'ozet', s], queryFn: ({ signal }) => api<UretimOzeti>('/rapor/uretim/ozet', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useUretimEmirleri = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['uretim', 'emir', s], queryFn: ({ signal }) => api<UretimEmirListesi>('/rapor/uretim/emir', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useUretimEmri = (id: number) =>
+  useQuery({ queryKey: ['uretim', 'emir', id], queryFn: ({ signal }) => api<UretimEmirAyrintisi>(`/rapor/uretim/emir/${id}`, { signal }) })
+export const useAsamaRaporu = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['uretim', 'asama', s], queryFn: ({ signal }) => api<AsamaRaporu>('/rapor/uretim/asama', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const usePartiRaporu = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['uretim', 'parti', s], queryFn: ({ signal }) => api<PartiRaporu>('/rapor/uretim/parti', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+export const useTuketimRaporu = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['uretim', 'tuketim', s], queryFn: ({ signal }) => api<TuketimRaporu>('/rapor/uretim/tuketim', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })

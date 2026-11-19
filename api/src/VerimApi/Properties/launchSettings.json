@@ -18,6 +18,32 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
+    },
+    "brango": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5081",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Verim__SistemBaglanti": "Server=.;Database=brango_VerimSQL;Integrated Security=true;Encrypt=false;Application Name=VerimApi",
+        "Verim__Firmalar__0__Id": "34",
+        "Verim__Firmalar__0__Yil": "2026",
+        "Verim__Firmalar__0__Baglanti": "Server=.;Database=brango_Verim_34;Integrated Security=true;Encrypt=false;Application Name=VerimApi"
+      }
+    },
+    "elitra": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5082",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Verim__SistemBaglanti": "Server=.;Database=elitra_VerimSQL;Integrated Security=true;Encrypt=false;Application Name=VerimApi",
+        "Verim__Firmalar__0__Id": "25",
+        "Verim__Firmalar__0__Yil": "2026",
+        "Verim__Firmalar__0__Baglanti": "Server=.;Database=elitra_Verim_25;Integrated Security=true;Encrypt=false;Application Name=VerimApi"
+      }
     }
   }
 }

@@ -67,8 +67,12 @@ flowchart TB
 5. **Sabit kullanıcıya bağlı anahtar:** Mezbaha davranışı `__SECENEKLER`'de `Kullanici_FID = 1` satırının terazi ayarına bağlı.
 6. **Fason trigger'ları:** Tek satır varsayıyorlar.
 7. **Reçete şişmesi:** Elitra'da 55 bin reçete var ve yıl devrinde taşınıyor. Sipariş kopyaları hiç temizlenmiyor.
+8. **Stok fişi tarihi bildirim tarihi değil:** `__UretimGirisCikisYap` fiş satırlarına emrin `URETIMTARIHI`'ni yazar (Elitra 35.504 / 35.504 giriş satırı). Gerçek üretim zamanı yalnız okutmalarda; okutmasız tamamlanan emirlerin (Elitra 21.673) bitiş tarihi bilinmez.
+9. **Kullanılamayan tutar kolonları:** `__URETIM.TOPLAM` / `NETTUTAR` planlanan maliyetle tutmuyor; doğru değer `BIRIMFIYATI × URETIMMIKTARI` (= Σ `__URETIMDT.TOPLAMFIYATI`).
 
 ## API için öneriler
+
+Uygulanan raporlar ve doğrulama: [Üretim modülü (API)](../api/uretim.md).
 
 - Üretim için yalnız 🟧 `__URETIM*` tablolarını okuyun; çekirdek `URETIM*` boş.
 - Ana reçete = `ISLEMKODU = 'Orjinal'`. Sipariş kopyası `OZELKOD`'dan sipariş satırına bağlanır.

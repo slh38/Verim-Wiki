@@ -45,7 +45,9 @@
 
 16. ✅ **Kasa / banka / çek modülü** (2026-11-19): nakit pozisyonu, hesaplar ve ekstre, nakit akışı, cari tahsilat/ödeme, çek vade takvimi → [Kasa / Finans](finans.md).
 
-Sonraki modüller aynı döngüyle (istek sırasına göre): üretim.
+17. ✅ **Üretim modülü** (2026-11-19): iş emri, durum, aşama yükü, parti, hammadde tüketimi; Brango ve Elitra'da doğrulandı → [Üretim](uretim.md).
+
+Sonraki modüller aynı döngüyle (istek sırasına göre): henüz belirlenmedi.
 
 ## Her modülün döngüsü
 

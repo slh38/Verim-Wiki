@@ -73,3 +73,8 @@ export const cekDurumu: Record<string, string> = {
 export const cekTuru: Record<string, string> = {
   CK_MusteriCeki: 'Müşteri çeki', CK_MusteriSenedi: 'Müşteri senedi', CK_KendiCekimiz: 'Kendi çekimiz', CK_KendiSenedimiz: 'Kendi senedimiz',
 }
+
+export const uretimDurumu: Record<string, string> = { tamam: 'Tamamlandı', devam: 'Devam ediyor', bekliyor: 'Bekliyor' }
+const oranB = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 })
+/** İşaretsiz oran (0–100): "%95,8". Değişim için yuzde kullanılır. */
+export const oran = (n: number) => '%' + oranB.format(n)

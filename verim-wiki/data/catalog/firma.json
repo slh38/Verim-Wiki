@@ -1,5 +1,5 @@
 {
- "uretim": "2026-11-19T21:06:40",
+ "uretim": "2026-11-19T23:54:07",
  "kaynaklar": [
   {
    "key": "local-verim21",
@@ -98820,7 +98820,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "KDV'siz toplam."
+      "genel": "KDV'siz toplam olarak adlandırılmış ama planlanan maliyetle tutmuyor (Brango 1.143 / 1.477, Elitra 33.447 / 33.857 emirde farklı). Planlanan maliyet = BIRIMFIYATI × URETIMMIKTARI = Σ __URETIMDT.TOPLAMFIYATI (docs/api/uretim.md)."
      }
     },
     {

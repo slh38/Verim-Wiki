@@ -19,6 +19,8 @@ import { Panel } from './sayfalar/Panel'
 import { SatisRaporu } from './sayfalar/SatisRaporu'
 import { StokKarti } from './sayfalar/StokKarti'
 import { StokListesi } from './sayfalar/StokListesi'
+import { UretimEmri } from './sayfalar/UretimEmri'
+import { UretimRaporu } from './sayfalar/UretimRaporu'
 import { Yakinda } from './sayfalar/Yakinda'
 import { OturumSaglayici, useOturum } from './uygulama/oturum'
 import { TemaSaglayici } from './uygulama/tema'
@@ -60,6 +62,8 @@ const yonlendirici = createBrowserRouter([
       { path: 'alis', element: <AlisRaporu /> },
       { path: 'finans', element: <FinansRaporu /> },
       { path: 'finans/:tur/:id', element: <HesapEkstresi /> },
+      { path: 'uretim', element: <UretimRaporu /> },
+      { path: 'uretim/emir/:id', element: <UretimEmri /> },
       { path: 'siparis/:id', element: <SiparisDetay /> },
       { path: 'giris', element: <Navigate to="/" replace /> },
       { path: '*', element: <Yakinda /> },

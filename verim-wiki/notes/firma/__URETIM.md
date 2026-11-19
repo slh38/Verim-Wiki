@@ -56,7 +56,7 @@ kolonlar:
   BIRIMFIYATI:
     genel: Mamul birim maliyeti/fiyatı; giriş satırına yazılır.
   TOPLAM:
-    genel: KDV'siz toplam.
+    genel: "KDV'siz toplam olarak adlandırılmış ama planlanan maliyetle tutmuyor (Brango 1.143 / 1.477, Elitra 33.447 / 33.857 emirde farklı). Planlanan maliyet = BIRIMFIYATI × URETIMMIKTARI = Σ __URETIMDT.TOPLAMFIYATI (docs/api/uretim.md)."
   KDV:
     genel: KDV tutarı.
   NETTUTAR:
@@ -103,6 +103,7 @@ kaynaklar:
   - "__UretimGirisCikisYap, __UretimIcinCikisDTInsert, __URETIM_INSERT/UPDATE, __TGR_Uretim_InsteadOf_Delete, __FASONDTCEKILENINSERT, __FASONDELETE"
   - "_ref GeraPOSWeb: UretimsController (ParcaBagimsiz, UretimAsamaIlerlet → __UretimGirisCikisYapAltUretimli)"
   - "elitra_Verim_25 / brango_Verim_34 salt okuma sorguları: siparişe bağlı emir oranı, stok fişi olan emir sayısı, yetim kayıtlar"
+  - "API doğrulaması 2026-11-19 (docs/api/uretim.md): GERCEKLESENURT = Σ ST_UretimGiris (%100); fiş ISLEMTARIHI = URETIMTARIHI"
 sorular:
   - "adım'daki PARTINO '31-12-2056' ve OZELKOD 'E375' neyi kodluyor?"
   - "Brango'da 1.477 emrin yalnız 6'sının stok fişi var: üretim stok girişi başka yoldan mı (fatura/irsaliye) yapılıyor? [veri karşılaştırması]"

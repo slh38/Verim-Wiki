@@ -214,3 +214,40 @@ export type Cek = {
   cari: string | null; devirHesap: string | null; gun: number
 }
 export type CekRaporu = { durum: string; musteri: CekToplami; kendi: CekToplami; takvim: { ay: string; musteri: number; kendi: number }[]; cekler: Cek[]; not: string }
+
+// Üretim (docs/api/uretim.md)
+export type UretimEmri = {
+  id: number; parti: string | null; tarih: string | null; teslim: string | null; stokId: number | null; mamulKodu: string | null; mamulAdi: string | null
+  grup: string | null; etiket: string | null; siparisId: number | null; siparisNo: string | null; cari: string | null; depoId: number | null; depo: string | null
+  birim: string | null; plan: number; gerceklesen: number; asama: number; biten: number; okutulan: number; sonAsama: string | null; sonHareket: string | null
+  bitis: string | null; durum: 'tamam' | 'devam' | 'bekliyor'; gecikme: number | null; maliyet: number | null
+}
+export type UretimEmirListesi = { toplam: number; emirler: UretimEmri[]; not: string }
+export type AsamaYuku = { asamaId: number; ad: string; sira: number | null; bekleyenEmir: number; bekleyenMiktar: number; hareket: number; islenen: number }
+export type UretimOzeti = {
+  kullaniliyor: boolean; bas: string; bit: string
+  gostergeler: {
+    emir: number; plan: number; gerceklesen: number; tamam: number; devam: number; bekliyor: number; ortalamaGun: number | null; gecTamamlanan: number
+    maliyet: number | null; acikEmir: number; acikMiktar: number; geciken: number; acik30: number; uretilen: number; okutma: number
+  } | null
+  aylik: { ay: string; acilan: number; planMiktar: number; uretilen: number; okutulan: number }[]
+  asamalar: AsamaYuku[]; gruplar: { grup: string | null; emir: number; plan: number; gerceklesen: number; tamam: number }[]; not: string
+}
+export type UretimHareketi = { id: number; tarih: string | null; zaman: string | null; islem: string | null; miktar: number; miktar2: number | null; miktar3: number | null }
+export type UretimStokCikisi = { stokId: number | null; kod: string | null; ad: string | null; birim: string | null; miktar: number; tutar: number | null; satir: number; son: string | null }
+export type UretimEmirAyrintisi = {
+  emir: UretimEmri
+  baslik: {
+    receteKodu: string | null; receteAdi: string | null; siparisSatirId: number | null; siparisUrunu: string | null; aciklama: string | null
+    en: number | null; boy: number | null; yukseklik: number | null; enAdi: string | null; boyAdi: string | null; yukseklikAdi: string | null
+    birimMaliyet: number | null; girisFisi: number | null; cikisFisi: number | null
+  }
+  asamalar: { asamaId: number; ad: string | null; sira: number | null; islenen: number; hareket: number; son: string | null; bitti: boolean }[]
+  hareketler: UretimHareketi[]
+  hammadde: { satir: string | null; tur: string | null; stokId: number | null; kod: string | null; ad: string | null; birim: string | null; birimMiktar: number; miktar: number; birimFiyat: number | null; tutar: number | null }[]
+  cikislar: UretimStokCikisi[]; girisler: UretimHareketi[]; not: string
+}
+export type AsamaRaporu = { bas: string; bit: string; kirilim: string; satirlar: { donem: string; asamaId: number; asama: string; hareket: number; miktar: number }[]; asamalar: AsamaYuku[]; not: string }
+export type UretimPartisi = { ad: string | null; emir: number; plan: number; gerceklesen: number; tamam: number; okutulan: number; ilk: string | null; son: string | null; sonUretim: string | null; maliyet: number | null }
+export type PartiRaporu = { bas: string; bit: string; partiler: UretimPartisi[]; not: string }
+export type TuketimRaporu = { bas: string; bit: string; cikanTutar: number; cikanSatir: number; emir: number; girenMiktar: number; girenTutar: number | null; hammaddeler: UretimStokCikisi[]; not: string }

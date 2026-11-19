@@ -12,7 +12,7 @@ export const raporlar: Modul[] = [
   { yol: '/satis', ad: 'Satış Raporları', aciklama: 'Satış, kârlılık, ürün analizi', ikon: ShoppingCart, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
   { yol: '/cari', ad: 'Cari Raporları', aciklama: 'Bakiye, ekstre, vade analizi', ikon: Users, yetki: 'CariIzleme', hazir: true, renk: 'yesil' },
   { yol: '/siparis', ad: 'Sipariş Raporları', aciklama: 'Sipariş, kanal, açık siparişler', ikon: ClipboardList, yetki: 'SP_AlinanSiparisIzleme', hazir: true, renk: 'turuncu' },
-  { yol: '/uretim', ad: 'Üretim Raporları', aciklama: 'Üretim emri, sarf, maliyet', ikon: Factory, hazir: false, renk: 'turuncu' },
+  { yol: '/uretim', ad: 'Üretim Raporları', aciklama: 'İş emri, aşama, parti, hammadde tüketimi', ikon: Factory, yetki: 'UretimEmriIzleme', hazir: true, renk: 'turuncu' },
   { yol: '/alis', ad: 'Alış Raporları', aciklama: 'Tedarikçi, ürün fiyatı, gider analizi', ikon: Truck, yetki: 'FT_AlisIzleme', hazir: true, renk: 'turuncu' },
   { yol: '/finans', ad: 'Kasa / Finans', aciklama: 'Kasa, banka, nakit akışı, çek', ikon: Wallet, yetki: ['KasaIzleme', 'BankaIzleme', 'CekSenetIzleme'], hazir: true, renk: 'yesil' },
   { yol: '/satis?kirilim=plasiyer', ad: 'Plasiyer Satışları', aciklama: 'Satış elemanı bazlı satış', ikon: UserCog, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
