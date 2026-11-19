@@ -21,6 +21,9 @@ kolonlar:
     genel: Sipariş tarihi.
   TESLIMTARIHI:
     genel: Teslim (termin) tarihi.
+    sektor:
+      eticaret: "Gerçek teslim hedefi değil: e-ticaret entegrasyonu siparişi otomatik olarak aynı günün akşamına (ör. 20:59) kapanış zamanı olarak yazıyor (proje sahibi, 2026-11-19). Açık siparişte bu tarihin geçmesi = gününde kapanmayan sipariş."
+      uretim: Satır bazında termin tarihi (Elitra %99 dolu); gecikme hesabında kullanılır.
   CariKart_FID:
     genel: Cari → CARIKART.
   HESAPKODU:
@@ -118,6 +121,7 @@ kolonlar:
 sorular:
   - "[veri karşılaştırması] Sipariş firmasında (V1) SIPARIS.Rota = '3' neyi gösteriyor?"
 kaynaklar:
+  - "proje sahibi (2026-11-19): e-ticarette TESLIMTARIHI otomatik akşam kapanış zamanı"
   - TGR_SiparisDT_After_Insert/Update/Delete, TGR_Siparis_After_Update, SP$SiparisDTKalanToplamlari, SP$SiparisFisDurumunuYaz
   - __SiparisWebIslemleri
   - VerimSQL.ISLEMKODU (SP_*)

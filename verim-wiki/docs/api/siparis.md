@@ -68,4 +68,4 @@ Bu karşılaştırmada düzeltilenler:
 1. **Zaman aşımı:** Özet 30 saniyede zaman aşımına düşüyordu (504, kayıt numaralı). Faturalama süresi her sipariş için `FATURADT`'de ayrı aranıyordu; `FATURADT.SiparisDT_FID` indekssiz. Bütün siparişler için tek toplu sorguya çevrildi → 0,4 sn. Liste de aynı yönteme geçti.
 2. **Gereksiz alan:** Detayda okunan, anlamı belirsiz bir alan kaldırıldı.
 
-**Not:** e-ticarette başlıktaki `TESLIMTARIHI` muhtemelen pazar yerinin kargoya verme son zamanı (ör. sipariş günü 20:59; veriden çıkarım, doğrulanmadı). Açık siparişlerde gecikme bu tarihe göre hesaplanır. **Soru:** bu alan kargoya teslim son tarihi mi?
+**Teslim tarihi (proje sahibi, 2026-11-19):** e-ticarette `TESLIMTARIHI` gerçek teslim hedefi değil; entegrasyon siparişi otomatik olarak aynı günün akşamına (ör. 20:59) kapanış zamanı yazıyor. Açık siparişlerdeki "gecikme" e-ticarette **gününde kapanmayan sipariş** demektir. Üretim müşterilerinde (Elitra) satırdaki teslim tarihi gerçek termindir.

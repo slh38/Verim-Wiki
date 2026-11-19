@@ -1,5 +1,5 @@
 {
- "uretim": "2026-11-19T16:52:42",
+ "uretim": "2026-11-19T19:18:16",
  "kaynaklar": [
   {
    "key": "local-verim21",
@@ -169558,7 +169558,11 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Teslim (termin) tarihi."
+      "genel": "Teslim (termin) tarihi.",
+      "sektor": {
+       "eticaret": "Gerçek teslim hedefi değil: e-ticaret entegrasyonu siparişi otomatik olarak aynı günün akşamına (ör. 20:59) kapanış zamanı olarak yazıyor (proje sahibi, 2026-11-19). Açık siparişte bu tarihin geçmesi = gününde kapanmayan sipariş.",
+       "uretim": "Satır bazında termin tarihi (Elitra %99 dolu); gecikme hesabında kullanılır."
+      }
      }
     },
     {
