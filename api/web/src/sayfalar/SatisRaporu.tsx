@@ -12,7 +12,7 @@ import { sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
-const kirilimlar = [['ay', 'Ay'], ['gun', 'Gün'], ['stok', 'Stok'], ['grup', 'Grup'], ['marka', 'Marka'], ['kategori', 'Kategori'], ['depo', 'Depo'], ['sube', 'Şube']] as const
+const kirilimlar = [['ay', 'Ay'], ['gun', 'Gün'], ['stok', 'Stok'], ['grup', 'Grup'], ['marka', 'Marka'], ['kategori', 'Kategori'], ['depo', 'Depo'], ['sube', 'Şube'], ['cari', 'Müşteri'], ['carigrubu', 'Cari grubu'], ['plasiyer', 'Plasiyer']] as const
 
 export function SatisRaporu() {
   const { ben } = useOturum()
@@ -31,7 +31,7 @@ export function SatisRaporu() {
   const kirilim = url.get('kirilim') ?? (ay ? 'gun' : 'ay')
   const olcu = url.get('olcu') === 'miktar' ? 'miktar' : 'tutar'
   const zaman = kirilim === 'ay' || kirilim === 'gun'
-  const s = { ...apiDonem(donem), kirilim, grup: url.get('grup') ?? '', marka: url.get('marka') ?? '', kategori: url.get('kategori') ?? '', ilk: zaman ? 5000 : +(url.get('ilk') ?? 20), siralama: olcu }
+  const s = { ...apiDonem(donem), kirilim, grup: url.get('grup') ?? '', marka: url.get('marka') ?? '', kategori: url.get('kategori') ?? '', cari: url.get('cari') ?? '', ilk: zaman ? 5000 : +(url.get('ilk') ?? 20), siralama: olcu }
   const q = useSatis(s)
 
   const ayarla = (d: Record<string, string>) => {
@@ -57,6 +57,7 @@ export function SatisRaporu() {
     const r = satirlar[i]
     if (!r?.anahtar) return
     if (kirilim === 'stok') git(`/stok/${r.anahtar}`)
+    else if (kirilim === 'cari') git(`/cari/${r.anahtar}`)
     else if (kirilim === 'ay') ayarla({ ay: r.anahtar, kirilim: 'gun', bas: '', bit: '' })
     else if (kirilim === 'grup' || kirilim === 'marka' || kirilim === 'kategori') ayarla({ [kirilim]: r.anahtar, kirilim: 'stok' })
   }
@@ -93,6 +94,7 @@ export function SatisRaporu() {
         )}
       </div>
 
+      {url.get('cari') && <p className="uyari">Tek cari süzülüyor. <button className="baglanti" onClick={() => ayarla({ cari: '' })}>Süzgeci kaldır</button></p>}
       {q.isError && <Hata hata={q.error} />}
       <div className="gostergeler uclu">
         <Gosterge baslik="Satış Tutarı (KDV hariç)" ikon={Banknote} renk="yesil" deger={q.data ? para(q.data.toplamTutar) : '–'} alt={q.data ? `${tarih(q.data.bas)} – ${tarih(new Date(Date.parse(q.data.bit) - 864e5))}` : ''} />
@@ -123,7 +125,7 @@ export function SatisRaporu() {
       </Kart>
 
       <Tablo satirlar={satirlar} sutunlar={sutunlar} yukleniyor={q.isFetching} yukseklik={480}
-        onSatir={kirilim === 'stok' ? r => r.anahtar && git(`/stok/${r.anahtar}`) : undefined} />
+        onSatir={kirilim === 'stok' ? r => r.anahtar && git(`/stok/${r.anahtar}`) : kirilim === 'cari' ? r => r.anahtar && git(`/cari/${r.anahtar}`) : undefined} />
       {q.data && <p className="not soluk">{q.data.not} Hizmet satırları stok satışı olmadığı için dahil değil.</p>}
     </div>
   )

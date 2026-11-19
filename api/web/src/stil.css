@@ -234,3 +234,15 @@ tr.tiklanir:hover td { background: var(--yuzey-2); }
 .basit-tablo td.sag, .basit-tablo th.sag { white-space: nowrap; }
 .hucre-iki > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .hucre-iki .soluk { max-width: none; }
+
+/* Cari */
+.mini-ozet { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.mini-ozet > div { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1px solid var(--cizgi); border-radius: 12px; font-size: 12px; min-width: 0; }
+.mini-ozet strong { font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.iyi-renk { color: var(--yesil); } .eksi-renk, .ag-cell.eksi-renk { color: var(--kirmizi); }
+.kart-alt { margin-top: 10px; text-align: right; }
+.uyari { font-size: 13px; padding: 8px 12px; border-radius: 10px; background: var(--ana-yumusak); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+button.baglanti { background: none; border: 0; padding: 0; cursor: pointer; }
+@media (max-width: 600px) { .mini-ozet { grid-template-columns: minmax(0, 1fr); } }
+/* Büyük tutarlar kartta tek satırda kalsın */
+.gosterge-deger { font-size: clamp(17px, 1.45vw, 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; overflow-wrap: normal; }

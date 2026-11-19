@@ -119,4 +119,5 @@ nav:
       - Kararlar ve yol haritası: api/index.md
       - Giriş ve yetki: api/yetki.md
       - Stok modülü: api/stok.md
+      - Cari modülü: api/cari.md
   - Durum: ref/durum.md

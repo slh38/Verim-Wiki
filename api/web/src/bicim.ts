@@ -35,3 +35,12 @@ export const islemAdi: Record<string, string> = {
   IR_KonsinyeCikis: 'Konsinye çıkış', ST_Devir: 'Devir', ST_MalSayimi: 'Sayım', ST_DepoTransferi: 'Depo transferi',
   ST_UretimGiris: 'Üretim girişi', ST_UretimCikis: 'Üretim çıkışı', ST_SairGiris: 'Diğer giriş', ST_SairCikis: 'Diğer çıkış',
 }
+
+export const cariTurleri: Record<string, string> = {
+  CRK_Alici: 'Alıcı', CRK_Satici: 'Satıcı', CRK_AliciSatici: 'Alıcı/Satıcı', CRK_Perakende: 'Perakende',
+  CRK_Personel: 'Personel', CRK_Masraf: 'Masraf', CRK_Ortak: 'Ortak', CRK_Ozel: 'Özel',
+}
+
+/** Döviz tutarı: TL için ₺, diğerleri kodla. */
+export const dovizli = (n: number | null | undefined, doviz = 'TL') =>
+  n == null ? '' : doviz === 'TL' ? para(n) : `${new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n)} ${doviz}`

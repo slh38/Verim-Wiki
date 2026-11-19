@@ -10,10 +10,10 @@ export const anaSayfa: Modul = { yol: '/', ad: 'Ana Sayfa', aciklama: 'Rapor pan
 export const raporlar: Modul[] = [
   { yol: '/stok', ad: 'Stok Raporları', aciklama: 'Stok durumu, depo, hareket', ikon: Boxes, yetki: 'StokIzleme', hazir: true, renk: 'mavi' },
   { yol: '/satis', ad: 'Satış Raporları', aciklama: 'Satış, kârlılık, ürün analizi', ikon: ShoppingCart, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
-  { yol: '/cari', ad: 'Cari Raporları', aciklama: 'Bakiye, hareket, yaşlandırma', ikon: Users, hazir: false, renk: 'yesil' },
+  { yol: '/cari', ad: 'Cari Raporları', aciklama: 'Bakiye, ekstre, vade analizi', ikon: Users, yetki: 'CariIzleme', hazir: true, renk: 'yesil' },
   { yol: '/uretim', ad: 'Üretim Raporları', aciklama: 'Üretim emri, sarf, maliyet', ikon: Factory, hazir: false, renk: 'turuncu' },
   { yol: '/alis', ad: 'Alış Raporları', aciklama: 'Alış, tedarikçi, fiyat analizi', ikon: Truck, hazir: false, renk: 'turuncu' },
   { yol: '/finans', ad: 'Kasa / Finans', aciklama: 'Kasa, banka, çek', ikon: Wallet, hazir: false, renk: 'yesil' },
-  { yol: '/kullanici', ad: 'Kullanıcı Raporları', aciklama: 'Kullanıcı bazlı satış ve işlem', ikon: UserCog, hazir: false, renk: 'mor' },
+  { yol: '/satis?kirilim=plasiyer', ad: 'Plasiyer Satışları', aciklama: 'Satış elemanı bazlı satış', ikon: UserCog, yetki: 'GenelRaporlar', hazir: true, renk: 'mor' },
   { yol: '/fatura', ad: 'Fatura Raporları', aciklama: 'Fatura, e-belge durumu', ikon: Receipt, hazir: false, renk: 'mavi' },
 ]

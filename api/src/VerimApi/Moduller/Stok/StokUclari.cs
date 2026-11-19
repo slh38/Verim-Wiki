@@ -46,9 +46,9 @@ public static class StokUclari
             .Yetki("StokHareketleriIzleme").WithSummary("Stok hareketleri ve yürüyen bakiye");
 
         g.MapGet("/satis", (HttpContext h, StokSorgulari q, IOptions<VerimAyarlari> a, string? kirilim, DateTime? bas, DateTime? bit,
-                    int? stok, int? grup, int? marka, int? kategori, int? ilk, string? siralama, CancellationToken ct) =>
-                q.Satis(h.Oturum(), a.Value.Firma(h.Oturum().FirmaId).Yil, kirilim ?? "ay", bas, bit, stok, grup, marka, kategori, ilk, siralama, ct))
-            .Yetki("GenelRaporlar").WithSummary("Satış özeti: kirilim = ay | gun | stok | grup | marka | kategori | depo | sube");
+                    int? stok, int? cari, int? grup, int? marka, int? kategori, int? ilk, string? siralama, CancellationToken ct) =>
+                q.Satis(h.Oturum(), a.Value.Firma(h.Oturum().FirmaId).Yil, kirilim ?? "ay", bas, bit, stok, grup, marka, kategori, ilk, siralama, ct, cari))
+            .Yetki("GenelRaporlar").WithSummary("Satış özeti: kirilim = ay | gun | stok | grup | marka | kategori | depo | sube | cari | carigrubu | plasiyer");
 
         g.MapGet("/degisenler", (HttpContext h, StokSorgulari q, string? imlec, CancellationToken ct) =>
                 q.DegisenleriGetir(h.Oturum(), imlec, ct))

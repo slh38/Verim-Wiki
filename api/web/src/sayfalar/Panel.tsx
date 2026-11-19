@@ -1,7 +1,7 @@
 import { Boxes, ChevronRight, Clock, Package, ShoppingCart, Truck, Users } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { usePanel } from '../api/sorgular'
+import { useCariOzet, usePanel } from '../api/sorgular'
 import { ayEtiketi, degisim, kisa, para, sayi, tarihSaat } from '../bicim'
 import { apiDonem, DonemSecici, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
 import { Grafik } from '../bilesenler/Grafik'
@@ -18,6 +18,8 @@ export function Panel() {
   const p = q.data
   const git = useNavigate()
   const son = sonRaporlar()
+  const cari = useCariOzet(yetki('CariIzleme'))
+  const tlCari = cari.data?.dovizler.find(x => x.doviz === 'TL')
 
   const toplamDagilim = p?.stokDagilimi.reduce((t, d) => t + d.deger, 0) ?? 0
 
@@ -149,12 +151,29 @@ export function Panel() {
             </table>
           ) : q.isPending ? <Yukleniyor /> : <Bos metin="Bu dönemde satış yok." />}
         </Kart>
-        <Kart baslik="Cari Bakiye Özeti">
-          <div className="yakinda-kutu">
-            <Boxes size={28} className="soluk" />
-            <p><strong>Cari modülü yakında.</strong></p>
-            <p className="soluk">Bakiye kuralları wiki'de doğrulandıktan sonra eklenecek; doğrulanmamış rakam gösterilmez.</p>
-          </div>
+        <Kart baslik="Cari Bakiye Özeti" sag={yetki('CariIzleme') && <Link to="/cari" className="baglanti">Tümü</Link>}>
+          {!yetki('CariIzleme') ? (
+            <div className="yakinda-kutu"><Boxes size={28} className="soluk" /><p className="soluk">Cari izleme yetkiniz yok.</p></div>
+          ) : cari.isPending ? <Yukleniyor /> : cari.isError ? <Hata hata={cari.error} /> : (
+            <>
+              <div className="mini-ozet">
+                <div><span className="soluk">Alacaklarımız</span><strong className="iyi-renk">{para(tlCari?.borcluToplam ?? 0)}</strong><span className="soluk">{sayi(tlCari?.borcluSayisi ?? 0)} cari</span></div>
+                <div><span className="soluk">Borçlarımız</span><strong className="eksi-renk">{para(tlCari?.alacakliToplam ?? 0)}</strong><span className="soluk">{sayi(tlCari?.alacakliSayisi ?? 0)} cari</span></div>
+                <div><span className="soluk">Vadesi geçmiş</span><strong>{para(cari.data!.vadeToplami.geciken)}</strong><Link to="/cari?gorunum=vade" className="baglanti">Vade analizi</Link></div>
+              </div>
+              <table className="basit-tablo">
+                <thead><tr><th>En çok borçlu cariler</th><th className="sag">Bakiye</th></tr></thead>
+                <tbody>
+                  {cari.data!.enCokBorclu.map(c => (
+                    <tr key={c.id} className="tiklanir" onClick={() => git(`/cari/${c.id}`)}>
+                      <td><div className="hucre-iki"><strong>{c.ad}</strong><span className="soluk">{c.kod}</span></div></td>
+                      <td className="sag">{para(c.bakiye)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
         </Kart>
       </div>
 

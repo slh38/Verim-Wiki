@@ -35,7 +35,9 @@
 10. ✅ Web arayüzü (2026-11-19): ilk sürüm sade HTML/JS idi; proje sahibinin örnek ekranıyla **React + Vite**'a geçildi (K8). Rapor paneli (satış, alış, stok değeri, satış yapılan cari, aylık trend, stok dağılımı, hızlı raporlar, en çok satanlar), stok listesi, stok kartı, satış raporu (ayrıntıya inen grafik). Açık/koyu tema, telefon görünümü denendi. Ayrıntı: `api/README.md`.
 11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
 
-Sonra aynı döngüyle cari → fatura → sipariş.
+12. ✅ **Cari modülü** (2026-11-19): veri turu, rapor planı, API, ekranlar, Verim fonksiyonlarıyla doğrulama → [Cari](cari.md).
+
+Sonraki modüller aynı döngüyle (istek sırasına göre): fatura, sipariş, alış, kasa/finans, üretim.
 
 ## Her modülün döngüsü
 

@@ -55,3 +55,30 @@ export type PanelOzeti = {
   enCokSatan: { id: number; kod: string | null; ad: string | null; miktar: number; tutar: number }[]
   not: string
 }
+
+// ---------- Cari ----------
+export type CariSatiri = {
+  id: number; kod: string | null; ad: string | null; tur: string | null; durum: string | null
+  grupId: number | null; grup: string | null; il: string | null; plasiyer: string | null; doviz: string
+  borc: number; alacak: number; bakiye: number; sonIslem: string | null; riskLimiti: number | null; vadeGunu: number | null
+}
+export type Yaslandirma = {
+  cariId: number; kod: string | null; ad: string | null; doviz: string; bakiye: number
+  vadesiz: number; g0_30: number; g31_60: number; g61_90: number; g90: number; geciken: number; enEskiGun: number
+}
+export type YaslandirmaRaporu = { tarih: string; toplamlar: Yaslandirma[]; cariler: Yaslandirma[]; toplam: number; sayfa: number; boyut: number; not: string }
+export type EkstreSatiri = {
+  tarih: string | null; vade: string | null; kaynak: string; belgeId: number; belgeNo: string | null
+  islemKodu: string | null; islem: string | null; aciklama: string | null; borc: number; alacak: number; bakiye: number
+}
+export type Ekstre = { cariId: number; doviz: string; devreden: number; toplamBorc: number; toplamAlacak: number; bakiye: number; satirlar: EkstreSatiri[]; kesildi: boolean }
+export type CariAyrintisi = {
+  kart: CariSatiri; aylik: { ay: string; borc: number; alacak: number }[]; vade: Yaslandirma | null
+  satisTutari: number | null; satisMiktari: number | null
+  enCokAldigi: { id: number; kod: string | null; ad: string | null; miktar: number; tutar: number }[]
+}
+export type CariOzeti = {
+  dovizler: { doviz: string; borcluSayisi: number; borcluToplam: number; alacakliSayisi: number; alacakliToplam: number }[]
+  enCokBorclu: CariSatiri[]; enCokAlacakli: CariSatiri[]; gruplar: { grup: string | null; bakiye: number; cari: number }[]
+  vadeToplami: Yaslandirma; not: string
+}

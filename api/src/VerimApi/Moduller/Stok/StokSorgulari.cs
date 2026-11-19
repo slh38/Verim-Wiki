@@ -277,10 +277,14 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
         ["kategori"] = ("CAST(s.StokKategori_FID AS varchar(20))", "MAX(kt.KategoriAdi)", "LEFT JOIN STOKKATEGORI kt ON kt.StokKategori_ID = s.StokKategori_FID"),
         ["depo"] = ("CAST(d.Depolar_FID AS varchar(20))", "MAX(dp.DEPOADI)", "LEFT JOIN DEPOLAR dp ON dp.Depolar_ID = d.Depolar_FID"),
         ["sube"] = ("CAST(f.Sube_FID AS varchar(20))", "MAX(sb.SubeAdi)", "LEFT JOIN SUBE sb ON sb.Sube_ID = f.Sube_FID"),
+        // Müşteri ve satış elemanı (cari modülü). Plasiyer = faturadaki satış elemanı ("kullanıcı bazlı satış").
+        ["cari"] = ("CAST(f.CariKart_FID AS varchar(20))", "MAX(c.HESAPKODU + ' ' + COALESCE(c.HESAPADI, ''))", "LEFT JOIN CARIKART c ON c.CariKart_ID = f.CariKart_FID"),
+        ["carigrubu"] = ("CAST(c.CariGrubu_FID AS varchar(20))", "MAX(cg.OZELKOD)", "LEFT JOIN CARIKART c ON c.CariKart_ID = f.CariKart_FID LEFT JOIN OZELLIST cg ON cg.OzelList_ID = c.CariGrubu_FID"),
+        ["plasiyer"] = ("CAST(f.Plasiyer_FID AS varchar(20))", "MAX(pl.KISAADI)", "LEFT JOIN PLASIYER pl ON pl.Plasiyer_ID = f.Plasiyer_FID"),
     };
 
     public async Task<SatisOzeti> Satis(Oturum o, int yil, string kirilim, DateTime? bas, DateTime? bit,
-        int? stok, int? grup, int? marka, int? kategori, int? ilk, string? siralama, CancellationToken ct)
+        int? stok, int? grup, int? marka, int? kategori, int? ilk, string? siralama, CancellationToken ct, int? cari = null)
     {
         if (!Kirilimlar.TryGetValue(kirilim, out var k))
             throw new IstekHatasi($"kirilim şunlardan biri olmalı: {string.Join(", ", Kirilimlar.Keys)}.");
@@ -297,6 +301,7 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
             $"d.ISLEMKODU IN {SatisKodlari}", "COALESCE(f.Iptal, 0) = 0", "d.ISLEMTARIHI >= @bas", "d.ISLEMTARIHI < @bit",
         };
         if (stok is not null) w.Add("d.StokKart_FID = @stok");
+        if (cari is not null) w.Add("f.CariKart_FID = @cari");
         if (grup is not null) w.Add("s.StokGrubu_FID = @grup");
         if (marka is not null) w.Add("s.Markasi_FID = @marka");
         if (kategori is not null) w.Add("(s.StokKategori_FID = @kategori OR s.StokKategori2_FID = @kategori OR s.StokKategori3_FID = @kategori)");
@@ -327,7 +332,7 @@ public sealed class StokSorgulari(Veritabani db, IMemoryCache onbellek)
             WHERE {kosul};
             """;
 
-        var p = new { ilk = n, bas = b, bit = e, stok, grup, marka, kategori, depolar = o.Yetki.Depolar, subeler = o.Yetki.Subeler };
+        var p = new { ilk = n, bas = b, bit = e, stok, cari, grup, marka, kategori, depolar = o.Yetki.Depolar, subeler = o.Yetki.Subeler };
         return await db.Coklu(o.FirmaId, sql, p, async g =>
         {
             var satirlar = (await g.ReadAsync<SatisSatiri>()).AsList();

@@ -7,6 +7,9 @@ import { useTema } from './tema'
 
 function MenuOgesi({ m, kapat }: { m: Modul; kapat: () => void }) {
   const Ikon = m.ikon
+  const yer = useLocation()
+  const sorgulu = m.yol.includes('?')
+  const etkinMi = (a: boolean) => (sorgulu ? yer.pathname + yer.search === m.yol : a && !(m.yol === '/satis' && yer.search.includes('kirilim=plasiyer')))
   if (!m.hazir)
     return (
       <span className="menu-oge pasif" title="Yakında">
@@ -14,7 +17,7 @@ function MenuOgesi({ m, kapat }: { m: Modul; kapat: () => void }) {
       </span>
     )
   return (
-    <NavLink to={m.yol} end={m.yol === '/'} className={({ isActive }) => 'menu-oge' + (isActive ? ' etkin' : '')} onClick={kapat}>
+    <NavLink to={m.yol} end={m.yol === '/'} className={({ isActive }) => 'menu-oge' + (etkinMi(isActive) ? ' etkin' : '')} onClick={kapat}>
       <Ikon size={17} /> <span>{m.yol === '/' ? m.ad : m.ad.replace(' Raporları', '')}</span>
     </NavLink>
   )

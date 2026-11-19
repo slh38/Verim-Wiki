@@ -1,7 +1,7 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { Ben, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar } from './tipler'
+import type { Ben, CariAyrintisi, CariOzeti, CariSatiri, Ekstre, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
@@ -28,3 +28,22 @@ export const useHareketler = (id: number, acik: boolean) =>
 
 export const useSatis = (s: Sorgu, acik = true) =>
   useQuery({ queryKey: ['satis', s], queryFn: ({ signal }) => api<SatisOzeti>('/rapor/stok/satis', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+
+// ---------- Cari ----------
+export const useCariListesi = (s: Sorgu) =>
+  useQuery({ queryKey: ['cari', 'liste', s], queryFn: ({ signal }) => api<Sayfali<CariSatiri>>('/rapor/cari', { sorgu: s, signal }), placeholderData: keepPreviousData })
+
+export const useCariOzet = (acik = true) =>
+  useQuery({ queryKey: ['cari', 'ozet'], queryFn: ({ signal }) => api<CariOzeti>('/rapor/cari/ozet', { signal }), enabled: acik, staleTime: 2 * dk })
+
+export const useYaslandirma = (s: Sorgu, acik = true) =>
+  useQuery({ queryKey: ['cari', 'yas', s], queryFn: ({ signal }) => api<YaslandirmaRaporu>('/rapor/cari/yaslandirma', { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+
+export const useCari = (id: number) =>
+  useQuery({ queryKey: ['cari', id], queryFn: ({ signal }) => api<CariAyrintisi>(`/rapor/cari/${id}`, { signal }) })
+
+export const useEkstre = (id: number, s: Sorgu, acik: boolean) =>
+  useQuery({ queryKey: ['cari', id, 'ekstre', s], queryFn: ({ signal }) => api<Ekstre>(`/rapor/cari/${id}/ekstre`, { sorgu: s, signal }), enabled: acik, placeholderData: keepPreviousData })
+
+export const useCariTanimlar = () =>
+  useQuery({ queryKey: ['cari', 'tanimlar'], queryFn: ({ signal }) => api<{ gruplar: { id: number; ad: string | null; cari: number }[] }>('/rapor/cari/tanimlar', { signal }), staleTime: 10 * dk })
