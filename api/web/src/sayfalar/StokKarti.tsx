@@ -6,11 +6,12 @@ import { useAlisFiyat, useHareketler, useSatis, useStok } from '../api/sorgular'
 import type { Barkod, Fiyat, Hareket, Varyant } from '../api/tipler'
 import { ayEtiketi, islemAdi, kisa, para, sayi, tarih } from '../bicim'
 import { Grafik } from '../bilesenler/Grafik'
-import { Bos, Gosterge, Hata, Kart, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { Bos, Gosterge, Hata, IslemRozeti, Kart, Yukleniyor } from '../bilesenler/Ortak'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
+import { MaliyetSekmesi } from './StokMaliyet'
 
-const sekmeler = [['genel', 'Miktar'], ['satis', 'Satış'], ['alis', 'Alış fiyatları'], ['fiyat', 'Fiyatlar'], ['barkod', 'Barkodlar'], ['hareket', 'Hareketler']] as const
+const sekmeler = [['genel', 'Miktar'], ['satis', 'Satış'], ['alis', 'Alış fiyatları'], ['maliyet', 'Maliyet ve kâr'], ['fiyat', 'Fiyatlar'], ['barkod', 'Barkodlar'], ['hareket', 'Hareketler']] as const
 type Sekme = (typeof sekmeler)[number][0]
 
 export function StokKarti() {
@@ -55,7 +56,7 @@ export function StokKarti() {
       </div>
 
       <nav className="sekmeler" role="tablist">
-        {sekmeler.map(([kod, ad]) => (
+        {sekmeler.filter(([kod]) => kod !== 'maliyet' || ben?.maliyetGorur).map(([kod, ad]) => (
           <button key={kod} role="tab" aria-selected={sekme === kod} className={'sekme' + (sekme === kod ? ' etkin' : '')} onClick={() => setSekme(kod)}>{ad}</button>
         ))}
       </nav>
@@ -125,6 +126,7 @@ export function StokKarti() {
         ) : <Bos metin="Bu stokun alış faturası yok." />
       )}
 
+      {sekme === 'maliyet' && ben?.maliyetGorur && <MaliyetSekmesi id={id} birim={k.birim} />}
       {sekme === 'fiyat' && <FiyatTablosu f={fiyatlar} />}
       {sekme === 'barkod' && <BarkodTablosu b={barkodlar} />}
       {sekme === 'hareket' && (hareket.isError ? <Hata hata={hareket.error} /> : <HareketTablosu h={hareket.data?.hareketler} yukleniyor={hareket.isPending} />)}
@@ -181,11 +183,11 @@ function HareketTablosu({ h, yukleniyor }: { h: Hareket[] | undefined; yukleniyo
   const satirlar = useMemo(() => (h ? [...h].reverse() : undefined), [h])
   const s = useMemo<ColDef<Hareket>[]>(() => [
     { field: 'tarih', headerName: 'Tarih', width: 120, valueFormatter: p => tarih(p.value), filter: 'agDateColumnFilter' },
-    { field: 'islemKodu', headerName: 'İşlem', flex: 1, valueFormatter: p => islemAdi[p.value] ?? p.value ?? '' },
-    { field: 'belgeNo', headerName: 'Belge', flex: 1 },
-    { field: 'depo', headerName: 'Depo', width: 130 },
-    sayiSutun<Hareket>('giren', 'Giren', n => (n ? sayi(n) : ''), { width: 100 }),
-    sayiSutun<Hareket>('cikan', 'Çıkan', n => (n ? sayi(n) : ''), { width: 100 }),
+    { field: 'islemKodu', headerName: 'İşlem', flex: 1, minWidth: 160, valueFormatter: p => islemAdi[p.value] ?? p.value ?? '', cellRenderer: (p: { value: string | null }) => <IslemRozeti kod={p.value} /> },
+    { ...ikincil, field: 'belgeNo', headerName: 'Belge', flex: 1, minWidth: 160, tooltipField: 'belgeNo' },
+    { ...ikincil, field: 'depo', headerName: 'Depo', width: 130, tooltipField: 'depo' },
+    sayiSutun<Hareket>('giren', 'Giren', n => (n ? sayi(n) : ''), { width: 100, cellClass: 'iyi-renk' }),
+    sayiSutun<Hareket>('cikan', 'Çıkan', n => (n ? sayi(n) : ''), { width: 100, cellClass: 'eksi-renk' }),
     sayiSutun<Hareket>('bakiye', 'Bakiye', sayi, { width: 110, cellClass: 'kalin' }),
   ], [])
   return <Tablo satirlar={satirlar} sutunlar={s} yukleniyor={yukleniyor} yukseklik={560} sayfali />

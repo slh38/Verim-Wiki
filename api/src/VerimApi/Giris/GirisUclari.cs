@@ -10,6 +10,7 @@ using VerimApi.Yetki;
 namespace VerimApi.Giris;
 
 public sealed record GirisIstegi(string Kullanici, string Parola, int? Firma);
+public sealed record FirmaDegistirIstegi(int Firma);
 public sealed record GirisYaniti(string Token, DateTime Bitis, object Kullanici, object Firma);
 
 /// <summary>
@@ -24,10 +25,32 @@ public static class GirisUclari
         app.MapPost("/giris", Giris).AllowAnonymous().RequireRateLimiting("giris")
             .WithTags("Giriş").WithSummary("Verim kullanıcısıyla giriş; token döner");
 
+        // Giriş ekranı bilgisi: firma/yıl listesi (yalnız ad ve yıl) ve geliştirme girişinin açık olup olmadığı.
+        var gelistirme = app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Gelistirme:ParolasizGiris");
+        app.MapGet("/giris/bilgi", (HttpContext http, IOptions<VerimAyarlari> a) => Results.Ok(new
+        {
+            gelistirme = gelistirme && System.Net.IPAddress.IsLoopback(http.Connection.RemoteIpAddress!),
+            firmalar = a.Value.GiristeFirmaListesi ? a.Value.TumFirmalar.Select(FirmaOzeti) : null,
+        })).AllowAnonymous().WithTags("Giriş").WithSummary("Giriş ekranı için firma/yıl listesi");
+
+        app.MapGet("/ben/firmalar", async (HttpContext http, Veritabani db, IOptions<VerimAyarlari> a, CancellationToken ct) =>
+        {
+            var k = http.User.Kullanici();
+            var izinli = await IzinliFirmalar(k.Id, db, ct);
+            return Results.Ok(a.Value.TumFirmalar.Where(f => izinli.Contains(f.Id)).Select(FirmaOzeti));
+        }).RequireAuthorization().WithTags("Giriş").WithSummary("Kullanıcının girebildiği firmalar");
+
+        app.MapPost("/firma-degistir", async (FirmaDegistirIstegi istek, HttpContext http, Veritabani db, IOptions<VerimAyarlari> a,
+            IOptions<JwtAyarlari> jwt, AnahtarKaynagi anahtar, ILoggerFactory lf, CancellationToken ct) =>
+        {
+            var k = http.User.Kullanici();
+            return await TokenVer(k.Id, k.Ad, a.Value.Firma(istek.Firma), db, jwt, anahtar, lf.CreateLogger("Giris"), ct);
+        }).RequireAuthorization().WithTags("Giriş").WithSummary("Başka firma/yıla geç; yeni token döner");
+
         // YALNIZ GELİŞTİRME: gerçek parola kullanmadan test etmek için. Development ortamı + ayar açık + istek bu bilgisayardan.
         if (app.Environment.IsDevelopment() && app.Configuration.GetValue<bool>("Gelistirme:ParolasizGiris"))
         {
-            app.MapPost("/gelistirme/token", async (HttpContext http, int kullaniciId, Veritabani db, IOptions<VerimAyarlari> ayar,
+            app.MapPost("/gelistirme/token", async (HttpContext http, int kullaniciId, int? firma, Veritabani db, IOptions<VerimAyarlari> ayar,
                 IOptions<JwtAyarlari> jwt, AnahtarKaynagi anahtar, ILoggerFactory lf, CancellationToken ct) =>
             {
                 if (!System.Net.IPAddress.IsLoopback(http.Connection.RemoteIpAddress!))
@@ -35,7 +58,8 @@ public static class GirisUclari
                 var ad = (await db.SistemListe<string>("SELECT KULLANICI FROM KULLANICI WHERE Kullanici_ID = @k", new { k = kullaniciId }, ct))
                     .FirstOrDefault() ?? throw new BulunamadiHatasi($"Kullanıcı {kullaniciId} yok.");
                 lf.CreateLogger("Giris").LogWarning("GELİŞTİRME parolasız token {KullaniciId}", kullaniciId);
-                return await TokenVer(kullaniciId, ad, ayar.Value.Firmalar.First(), db, jwt, anahtar, lf.CreateLogger("Giris"), ct);
+                var f = firma is int fid ? ayar.Value.Firma(fid) : ayar.Value.TumFirmalar[0];
+                return await TokenVer(kullaniciId, ad, f, db, jwt, anahtar, lf.CreateLogger("Giris"), ct);
             }).AllowAnonymous().WithTags("Geliştirme");
         }
 
@@ -46,7 +70,7 @@ public static class GirisUclari
             return Results.Ok(new
             {
                 kullanici = new { o.Kullanici.Id, o.Kullanici.Ad },
-                firma = new { f.Id, f.Yil },
+                firma = FirmaOzeti(f),
                 yetkiler = o.Yetki.Izinli.Order(),
                 o.Yetki.MaliyetGorur,
                 depolar = o.Yetki.Depolar,
@@ -62,8 +86,8 @@ public static class GirisUclari
         if (string.IsNullOrWhiteSpace(istek.Kullanici) || string.IsNullOrEmpty(istek.Parola))
             throw new IstekHatasi("Kullanıcı adı ve parola gerekli.");
 
-        // İlk sürüm tek firma (2026); istemci firma göndermezse listedeki ilk firma.
-        var firma = istek.Firma is int fid ? ayar.Value.Firma(fid) : ayar.Value.Firmalar.First();
+        // İstemci firma göndermezse en yeni yılın ilk firması.
+        var firma = istek.Firma is int fid ? ayar.Value.Firma(fid) : ayar.Value.TumFirmalar[0];
 
         var adaylar = await db.SistemListe<(int Id, string Ad, string? Parola)>(
             "SELECT Kullanici_ID, KULLANICI, PAROLA FROM KULLANICI WHERE KULLANICI = @ad",
@@ -107,8 +131,16 @@ public static class GirisUclari
 
         log.LogInformation("Giriş {KullaniciId} {FirmaId}", k.Id, firma.Id);
         return Results.Ok(new GirisYaniti(token, bitis,
-            new { k.Id, Ad = k.Ad.Trim() }, new { firma.Id, firma.Yil }));
+            new { k.Id, Ad = k.Ad.Trim() }, FirmaOzeti(firma)));
     }
+
+    private static object FirmaOzeti(FirmaAyari f) => new { f.Id, f.Yil, Ad = f.Ad ?? $"Firma {f.Id}" };
+
+    /// <summary>Kullanıcının yetkili olduğu firmalar (FIRMAYETKISI; çift satır varsa hepsi açık olmalı, TokenVer ile aynı kural).</summary>
+    private static async Task<HashSet<int>> IzinliFirmalar(int kullaniciId, Veritabani db, CancellationToken ct) =>
+        (await db.SistemListe<int>(
+            "SELECT Firma_FID FROM FIRMAYETKISI WHERE Kullanici_FID = @k GROUP BY Firma_FID HAVING MIN(CASE WHEN COALESCE(Yetkisi, 0) = 1 THEN 1 ELSE 0 END) = 1",
+            new { k = kullaniciId }, ct)).ToHashSet();
 
     private static IResult Hatali() =>
         Results.Problem(statusCode: 401, title: "Giriş başarısız", detail: "Kullanıcı adı veya parola hatalı.");

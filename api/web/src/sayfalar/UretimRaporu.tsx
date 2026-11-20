@@ -8,7 +8,7 @@ import { ayEtiketi, kisa, para, sayi, tarih, oran, uretimDurumu } from '../bicim
 import { apiDonem, DonemSecici, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
 import { Grafik } from '../bilesenler/Grafik'
 import { Bos, Gosterge, Hata, Kart, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
@@ -53,21 +53,21 @@ export function UretimRaporu() {
   const emirSutun = useMemo<ColDef<UretimEmri>[]>(() => [
     { field: 'id', headerName: 'Emir', width: 90, pinned: 'left' },
     { field: 'durum', headerName: 'Durum', width: 125, cellRenderer: (p: { value: string }) => <DurumRozeti d={p.value} /> },
-    { field: 'parti', headerName: 'Parti', width: 100 },
+    { ...ikincil, field: 'parti', headerName: 'Parti', width: 100 },
     { field: 'tarih', headerName: 'Tarih', width: 100, valueFormatter: p => tarih(p.value) },
-    { field: 'mamulKodu', headerName: 'Mamul kodu', width: 120 },
+    { ...ikincil, field: 'mamulKodu', headerName: 'Mamul kodu', width: 120 },
     { field: 'mamulAdi', headerName: 'Mamul', flex: 2, minWidth: 220 },
-    { field: 'grup', headerName: 'Grup', width: 130 },
+    { ...ikincil, field: 'grup', headerName: 'Grup', width: 130 },
     sayiSutun<UretimEmri>('plan', 'Plan', sayi, { width: 80 }),
     sayiSutun<UretimEmri>('gerceklesen', 'Gerçekleşen', n => (n ? sayi(n) : ''), { width: 105 }),
     { headerName: 'Aşama', width: 120, valueGetter: p => (p.data ? ilerleme(p.data) : '') },
-    { field: 'sonAsama', headerName: 'Son okutma', width: 130, valueFormatter: p => (p.value === 'GCFIS' ? 'Stok bildirimi' : p.value ?? '') },
-    { field: 'sonHareket', headerName: 'Son okutma tarihi', width: 120, valueFormatter: p => tarih(p.value) },
+    { ...ikincil, field: 'sonAsama', headerName: 'Son okutma', width: 130, valueFormatter: p => (p.value === 'GCFIS' ? 'Stok bildirimi' : p.value ?? '') },
+    { ...ikincil, field: 'sonHareket', headerName: 'Son okutma tarihi', width: 120, valueFormatter: p => tarih(p.value) },
     { field: 'teslim', headerName: 'Teslim', width: 100, valueFormatter: p => tarih(p.value) },
     sayiSutun<UretimEmri>('gecikme', 'Gecikme (gün)', n => (n > 0 ? sayi(n) : ''), { width: 110, cellClassRules: { 'eksi-renk': p => (p.value ?? 0) > 0 } }),
-    { field: 'siparisNo', headerName: 'Sipariş', width: 150 },
-    { field: 'cari', headerName: 'Cari', flex: 1, minWidth: 180 },
-    { field: 'etiket', headerName: 'Etiket', width: 130 },
+    { ...ikincil, field: 'siparisNo', headerName: 'Sipariş', width: 150 },
+    { ...ikincil, field: 'cari', headerName: 'Cari', flex: 1, minWidth: 180 },
+    { ...ikincil, field: 'etiket', headerName: 'Etiket', width: 130 },
     { field: 'depo', headerName: 'Depo', width: 130 },
     ...(maliyet ? [sayiSutun<UretimEmri>('maliyet', 'Plan maliyet', para, { width: 120 })] : []),
   ], [maliyet])
@@ -156,7 +156,7 @@ export function UretimRaporu() {
                     yAxis: { type: 'value', axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
                     series: [
                       { name: 'Plan (açılan emir)', type: 'bar', barMaxWidth: 22, itemStyle: { color: '#94a3b8', borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.planMiktar) },
-                      { name: 'Stoğa giren', type: 'bar', barMaxWidth: 22, itemStyle: { color: '#10b981', borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.uretilen) },
+                      { name: 'Stoğa giren', type: 'bar', barMaxWidth: 22, itemStyle: { color: r.uretim, borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.uretilen) },
                       { name: 'Aşama okutma (miktar)', type: 'line', smooth: true, itemStyle: { color: '#6366f1' }, data: o.aylik.map(a => a.okutulan) },
                     ],
                   })} /> : <Bos metin="Seçili dönemde emir yok." />}

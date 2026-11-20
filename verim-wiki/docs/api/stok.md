@@ -259,6 +259,67 @@ Denenmeyenler:
 - SQL hatası (500) yolu.
 - SQL Server 2014 (test sunucusu) üzerinde çalışma: bu bilgisayarda test sunucusunun parolası yok.
 
+### Maliyet ve kâr (2026-11-20)
+
+Proje sahibinin isteği: "alışına göre ortalama, FIFO, LIFO maliyetini yaz; şu anki satış fiyatını yaz; aradaki kârı göster". Uç: `GET /rapor/stok/{id}/maliyet` (`StokIzleme` + maliyet yetkisi; yetkisiz kullanıcı 403, denendi). Ekran: stok kartı → **Maliyet ve kâr** sekmesi.
+
+**Kurallar (varsayılan kararlar):**
+
+| Konu | Kural |
+|---|---|
+| Kapsam | Oturumdaki firma veritabanı (bir mali yıl), bütün depolar. Maliyet şirket düzeyindedir. Depo transferi ve iptal faturalar hariç. |
+| Sıra | Tarih; aynı gün önce girişler, sonra çıkışlar; fatura önce, fiş sonra; satır numarası. |
+| Giriş maliyeti | Alış (`FT_Alis`, `FT_AlisIK`, `FT_Mustahsil`, `IR_Alis`): `SatirEderiTL / GIRENMIKTAR` (KDV hariç, iskontolu, TL, ana birim). Stok fişi (devir, üretim girişi, sayım fazlası, sair giriş): `BIRIMMALIYET`, yoksa `TOPLAMMALIYET / GIRENMIKTAR`. |
+| Maliyeti olmayan giriş | Satış iadesi ve maliyetsiz sayım fazlası: o anki ağırlıklı ortalama. Maliyetsiz devir (stok sıfırken): yılın ilk bilinen giriş maliyeti → kart `ALISFIYATI` → alış fiyat listesi. Bunlar **tahmini** işaretlenir. |
+| Çıkış | Bütün çıkışlar (satış, üretim çıkışı, sayım eksiği, alış iadesi) partileri tüketir. Alış iadesi de FIFO/LIFO'da sıradaki partiden düşer (yaklaşık). |
+| Eksi stok | Parti yokken çıkış "açık" kalır; sonraki giriş önce açığı kapatır. Açık kalan çıkışların FIFO/LIFO maliyeti ortalamayla alınır. |
+| Yöntemler | Hareketli ağırlıklı ortalama; FIFO; LIFO; son alış (alış yoksa son üretim girişi). |
+| "Sıradaki" maliyet | Kâr hesabında kullanılan birim maliyet: FIFO en eski kalan parti, LIFO en yeni kalan parti, ortalama, son alış. |
+| Satış fiyatı | `FIYAT` satış grupları (`FiyatTurKodu = 'Satis_Fiyati'`), TL, ana birimde olanlar. KDV dahil listeler kartın `KDV` oranıyla KDV hariçe çevrilir. Ek olarak bu yıl gerçekleşen ortalama satış fiyatı (satış − iade, KDV hariç) ve son satış fiyatı. |
+| Kâr | Birim kâr = KDV hariç fiyat − sıradaki maliyet. Marj = kâr ÷ fiyat; kâr oranı = kâr ÷ maliyet. Dönem brüt kârı = satış tutarı − satılan malın maliyeti (her yöntemle). |
+
+**Doğrulama:** Her firmada en çok alışı olan 40 stok; FIFO stok değeri, ağırlıklı ortalama, kalan miktar ve tahmini miktar ayrı yazılmış bir Python hesabıyla karşılaştırıldı: tıpış 40/40, Brango 40/40, Elitra 40/40.
+
+**Verim'in kendi alanları:**
+
+- `STOKKART.ORTMALIYET`: hareketli ortalama değil, dönem alışlarının ortalaması (`DovizToplamMaliyet / AlisMiktari`). Brango'da bizim ortalamayla 40/40 aynı; tıpış'ta medyan %9, Elitra'da %4,5 farklı. Ekranda "Verim'in alış ortalaması" diye karşılaştırma için gösterilir.
+- `STOKKART.DVRMALIYETI` (devir maliyeti): üç firmada da hiç dolu değil.
+- `STOKKART.FIFOMALIYETI`: tıpış'ta bizim FIFO ile aynı çıkan örnekler var; Elitra'da eski ve tutarsız (ör. 0,04 karşı 1,90). Kullanılmadı.
+
+**Bilinen sınırlar:**
+
+- **Devir maliyeti:** tıpış'ta devir satırlarının yalnız %13'ünde, Elitra'da hiçbirinde maliyet yok. Devir partileri tahminidir. Önceki yılın veritabanı aynı sunucudaysa oradan kapanış maliyeti alınabilir (yapılmadı).
+- **Brango:** Kapılar stoğa girilmeden satılıyor (üretim girişi 1.477 emrin 6'sında). Satışların yarısından fazlası stoksuzsa ekran kâr rakamlarının güvenilir olmadığını kırmızı uyarıyla söyler.
+- **Elitra hammaddeleri:** Üretim çıkışları alışlardan çok olduğu için birçok hammadde büyük eksidedir (ör. −70.489).
+- Fiyat listesi ana birimde değilse (tıpış 1.826 satır) kâr hesabına girmez.
+
+### Birim kontrolü (2026-11-20)
+
+Proje sahibinin isteği: birim ya da çarpanı yanlış girilmiş satırları bulmak. Uç: `GET /rapor/stok/kontrol/birim?oran=5&stok=` (`StokIzleme` + maliyet yetkisi; yetkisiz 403 denendi). Ekran: Stok listesi → **Birim kontrolü** (`/stok/kontrol`). Stok kartının maliyet sekmesi de alış maliyetleri arasında 5 kattan fazla fark varsa uyarır.
+
+| Kural | Tanım |
+|---|---|
+| Alış fiyatı sapması | Aynı stokun bu yılki alış birim maliyetleri (`SatirEderiTL / GIRENMIKTAR`; ana birim, KDV hariç, iskontolu TL) arasında en düşük/en yüksek oranı eşiği (3, 5 ya da 10 kat; varsayılan 5) aşıyor. İptal hariç. Satır, kendisi dışındaki alışların ortancasından eşik kadar sapıyorsa "şüpheli" işaretlenir (iki alışlı stokta ikisi de). |
+| Çarpanı eksik satır | Fatura satırının birimi (`BIRIMI`) stokun ana biriminden (`BIRIMA`) farklı ama `REFCARP = 1`: miktar ana birime çevrilmemiş. Bütün fatura türleri; boş birimler ve büyük/küçük harf farkı sayılmaz. |
+
+**Sonuç (bu yıl, 5 kat):**
+
+| Firma | Alış fiyatı sapan stok | Çarpanı eksik satır |
+|---|---|---|
+| tıpış | 22 / 4.953 | 1 |
+| Brango | 25 / 1.102 | 0 |
+| Elitra | 32 / 769 | 40 (12 stok) |
+
+Sayılar doğrudan SQL ile karşılaştırıldı, aynı.
+
+Örnekler (Elitra):
+
+- Bir üründe aynı tedarikçiden iki alış: $6,875 ve $0,001. İkincisi neredeyse sıfır fiyatlı.
+- Birimi KOLİ olan bir üründe iki alış: koli başına ₺38,50 ve ₺1.650. Biri büyük olasılıkla adet fiyatı.
+- `S-000065 "diğer"`: 175 alışlı toplama kartı, fiyatlar doğal olarak çok farklı. Kontrol bunu da listeler.
+
+Belge birim fiyatı dövizli faturada belge dövizindedir; karşılaştırma TL ana birim maliyetiyle yapılır.
+
 ## Yapılacaklar
 
 - [x] Veri kontrolü (2026-11-19)

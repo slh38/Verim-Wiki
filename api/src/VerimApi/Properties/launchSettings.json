@@ -27,9 +27,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "Verim__SistemBaglanti": "Server=.;Database=brango_VerimSQL;Integrated Security=true;Encrypt=false;Application Name=VerimApi",
-        "Verim__Firmalar__0__Id": "34",
-        "Verim__Firmalar__0__Yil": "2026",
-        "Verim__Firmalar__0__Baglanti": "Server=.;Database=brango_Verim_34;Integrated Security=true;Encrypt=false;Application Name=VerimApi"
+        "Verim__FirmaVeritabaniKalibi": "brango_Verim_{0}"
       }
     },
     "elitra": {
@@ -40,9 +38,7 @@
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "Verim__SistemBaglanti": "Server=.;Database=elitra_VerimSQL;Integrated Security=true;Encrypt=false;Application Name=VerimApi",
-        "Verim__Firmalar__0__Id": "25",
-        "Verim__Firmalar__0__Yil": "2026",
-        "Verim__Firmalar__0__Baglanti": "Server=.;Database=elitra_Verim_25;Integrated Security=true;Encrypt=false;Application Name=VerimApi"
+        "Verim__FirmaVeritabaniKalibi": "elitra_Verim_{0}"
       }
     }
   }

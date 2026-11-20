@@ -18,6 +18,7 @@ import { SiparisRaporu } from './sayfalar/SiparisRaporu'
 import { Panel } from './sayfalar/Panel'
 import { SatisRaporu } from './sayfalar/SatisRaporu'
 import { StokKarti } from './sayfalar/StokKarti'
+import { StokKontrol } from './sayfalar/StokKontrol'
 import { StokListesi } from './sayfalar/StokListesi'
 import { UretimEmri } from './sayfalar/UretimEmri'
 import { UretimRaporu } from './sayfalar/UretimRaporu'
@@ -52,6 +53,7 @@ const yonlendirici = createBrowserRouter([
     children: [
       { index: true, element: <Panel /> },
       { path: 'stok', element: <StokListesi /> },
+      { path: 'stok/kontrol', element: <StokKontrol /> },
       { path: 'stok/:id', element: <StokKarti /> },
       { path: 'satis', element: <SatisRaporu /> },
       { path: 'cari', element: <CariRaporu /> },

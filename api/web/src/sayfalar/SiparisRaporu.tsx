@@ -8,7 +8,7 @@ import { ayEtiketi, kisa, para, sayi, siparisDurumu, siparisTuru, tarih } from '
 import { apiDonem, DonemSecici, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
 import { Grafik } from '../bilesenler/Grafik'
 import { Bos, Gosterge, Hata, Kart, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
@@ -47,14 +47,14 @@ export function SiparisRaporu() {
     { field: 'tarih', headerName: 'Tarih', width: 105, valueFormatter: p => tarih(p.value), pinned: 'left' },
     { field: 'no', headerName: 'Sipariş no', width: 140 },
     { field: 'cariAd', headerName: 'Cari', flex: 2, minWidth: 180 },
-    { field: 'kanal', headerName: 'Kanal', width: 85 },
-    { field: 'kargo', headerName: 'Kargo', width: 150 },
+    { ...ikincil, field: 'kanal', headerName: 'Kanal', width: 85 },
+    { ...ikincil, field: 'kargo', headerName: 'Kargo', width: 150 },
     { field: 'durum', headerName: 'Durum', width: 125, valueFormatter: p => siparisDurumu[p.value] ?? p.value ?? '',
       cellClassRules: { 'eksi-renk': p => p.value === 'SP_IptalEdildi', 'iyi-renk': p => p.value === 'SP_Karsilandi' } },
-    { field: 'teslim', headerName: 'Teslim', width: 105, valueFormatter: p => tarih(p.value) },
+    { ...ikincil, field: 'teslim', headerName: 'Teslim', width: 105, valueFormatter: p => tarih(p.value) },
     sayiSutun<SiparisSatiri>('kalan', 'Kalan', sayi, { width: 85 }),
     sayiSutun<SiparisSatiri>('genelToplam', 'Genel toplam', sayi, { width: 130, cellClass: 'kalin' }),
-    { field: 'ilkFatura', headerName: 'Faturalandı', width: 115, valueFormatter: p => tarih(p.value) },
+    { ...ikincil, field: 'ilkFatura', headerName: 'Faturalandı', width: 115, valueFormatter: p => tarih(p.value) },
   ], [])
   const acikSutun = useMemo<ColDef<Acik>[]>(() => [
     { field: 'teslim', headerName: 'Teslim', width: 105, valueFormatter: p => tarih(p.value), pinned: 'left' },

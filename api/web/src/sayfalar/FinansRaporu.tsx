@@ -167,8 +167,8 @@ export function FinansRaporu() {
                     xAxis: { type: 'category', data: o.aylik.map(a => ayEtiketi(a.ay)), axisLabel: { color: r.soluk }, axisLine: { lineStyle: { color: r.cizgi } } },
                     yAxis: { type: 'value', axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
                     series: [
-                      { name: 'Giriş', type: 'bar', barMaxWidth: 22, itemStyle: { color: '#10b981', borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.giris) },
-                      { name: 'Çıkış', type: 'bar', barMaxWidth: 22, itemStyle: { color: '#ef4444', borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.cikis) },
+                      { name: 'Giriş', type: 'bar', barMaxWidth: 22, itemStyle: { color: r.giris, borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.giris) },
+                      { name: 'Çıkış', type: 'bar', barMaxWidth: 22, itemStyle: { color: r.cikis, borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.cikis) },
                       { name: 'Net', type: 'line', smooth: true, itemStyle: { color: '#6366f1' }, data: o.aylik.map(a => a.giris - a.cikis) },
                     ],
                   })} /> : <Bos metin="Bu yıl hareket yok." />}

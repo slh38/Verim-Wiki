@@ -7,7 +7,7 @@ import type { CariSatiri, Yaslandirma } from '../api/tipler'
 import { cariTurleri, dovizli, kisa, para, sayi, tarih } from '../bicim'
 import { Grafik } from '../bilesenler/Grafik'
 import { Gosterge, Hata, Kart, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
 const BOYUT = 100
@@ -43,14 +43,14 @@ export function CariRaporu() {
   const bakiyeSutun = useMemo<ColDef<CariSatiri>[]>(() => [
     { field: 'kod', headerName: 'Kod', width: 150, pinned: 'left' },
     { field: 'ad', headerName: 'Ünvan', flex: 2, minWidth: 220 },
-    { field: 'tur', headerName: 'Tür', width: 120, valueFormatter: p => cariTurleri[p.value] ?? p.value ?? '' },
-    { field: 'grup', headerName: 'Grup', flex: 1 },
-    { field: 'il', headerName: 'İl', width: 110 },
+    { ...ikincil, field: 'tur', headerName: 'Tür', width: 120, valueFormatter: p => cariTurleri[p.value] ?? p.value ?? '' },
+    { ...ikincil, field: 'grup', headerName: 'Grup', flex: 1 },
+    { ...ikincil, field: 'il', headerName: 'İl', width: 110 },
     sayiSutun<CariSatiri>('borc', 'Borç', n => sayi(n), { width: 140 }),
     sayiSutun<CariSatiri>('alacak', 'Alacak', n => sayi(n), { width: 140 }),
     sayiSutun<CariSatiri>('bakiye', 'Bakiye', n => sayi(n), { width: 150, cellClass: 'kalin', valueFormatter: p => (p.data ? dovizli(p.data.bakiye, p.data.doviz) : '') }),
-    { headerName: 'B/A', width: 70, valueGetter: p => (!p.data ? '' : p.data.bakiye > 0.005 ? 'B' : p.data.bakiye < -0.005 ? 'A' : '') },
-    { field: 'sonIslem', headerName: 'Son işlem', width: 115, valueFormatter: p => tarih(p.value) },
+    { ...ikincil, headerName: 'B/A', width: 70, valueGetter: p => (!p.data ? '' : p.data.bakiye > 0.005 ? 'B' : p.data.bakiye < -0.005 ? 'A' : '') },
+    { ...ikincil, field: 'sonIslem', headerName: 'Son işlem', width: 115, valueFormatter: p => tarih(p.value) },
   ], [])
 
   const vadeSutun = useMemo<ColDef<Yaslandirma>[]>(() => [

@@ -1,10 +1,14 @@
 // Veri hook'ları (TanStack Query). Her ekran veriyi buradan alır; önbellek, yükleniyor ve hata durumu otomatik.
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { api, type Sorgu } from './istemci'
-import type { AsamaRaporu, PartiRaporu, TuketimRaporu, UretimEmirAyrintisi, UretimEmirListesi, UretimOzeti, CariFinansRaporu, CekRaporu, FinansOzeti, HesapEkstresi, HesapListesi, NakitAkisi, AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
+import type { BirimKontrolu, StokMaliyeti, FirmaOzeti, GirisBilgisi, AsamaRaporu, PartiRaporu, TuketimRaporu, UretimEmirAyrintisi, UretimEmirListesi, UretimOzeti, CariFinansRaporu, CekRaporu, FinansOzeti, HesapEkstresi, HesapListesi, NakitAkisi, AlisOzeti, FiyatGecmisi, GiderRaporu, IrsaliyeRaporu, Tedarikci, UrunAlisi, AcikRaporu, SiparisAyrintisi, SiparisListesi, SiparisOzeti, Ben, CariAyrintisi, CariOzeti, CariSatiri, EBelgeRaporu, Ekstre, FaturaAyrintisi, FaturaListesi, FaturaOzeti, KdvRaporu, TutarsizlikRaporu, HareketListesi, Ozellikler, PanelOzeti, Sayfali, SatisOzeti, StokAyrintisi, StokSatiri, Tanimlar, YaslandirmaRaporu } from './tipler'
 
 const dk = 60_000
 
+export const useGirisBilgisi = () =>
+  useQuery({ queryKey: ['giris-bilgi'], queryFn: ({ signal }) => api<GirisBilgisi>('/giris/bilgi', { signal }), staleTime: 5 * dk, retry: 1 })
+export const useFirmalarim = (acik: boolean) =>
+  useQuery({ queryKey: ['ben-firmalar'], queryFn: ({ signal }) => api<FirmaOzeti[]>('/ben/firmalar', { signal }), enabled: acik, staleTime: 5 * dk })
 export const useBen = (acik: boolean) =>
   useQuery({ queryKey: ['ben'], queryFn: ({ signal }) => api<Ben>('/ben', { signal }), enabled: acik, staleTime: 5 * dk })
 
@@ -23,6 +27,10 @@ export const useStokListesi = (s: Sorgu) =>
 export const useStok = (id: number) =>
   useQuery({ queryKey: ['stok', id], queryFn: ({ signal }) => api<StokAyrintisi>(`/rapor/stok/${id}`, { signal }) })
 
+export const useBirimKontrolu = (s: Sorgu) =>
+  useQuery({ queryKey: ['stok', 'kontrol', 'birim', s], queryFn: ({ signal }) => api<BirimKontrolu>('/rapor/stok/kontrol/birim', { sorgu: s, signal }), placeholderData: keepPreviousData })
+export const useMaliyet = (id: number, acik: boolean) =>
+  useQuery({ queryKey: ['stok', id, 'maliyet'], queryFn: ({ signal }) => api<StokMaliyeti>(`/rapor/stok/${id}/maliyet`, { signal }), enabled: acik })
 export const useHareketler = (id: number, acik: boolean) =>
   useQuery({ queryKey: ['stok', id, 'hareket'], queryFn: ({ signal }) => api<HareketListesi>(`/rapor/stok/${id}/hareketler`, { signal }), enabled: acik })
 

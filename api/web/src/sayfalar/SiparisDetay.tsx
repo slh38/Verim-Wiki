@@ -4,8 +4,8 @@ import { useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useSiparis } from '../api/sorgular'
 import type { SiparisKalemi } from '../api/tipler'
-import { dovizli, islemAdi, sayi, siparisDurumu, siparisTuru, tarih } from '../bicim'
-import { Bos, Gosterge, Hata, Kart, Yukleniyor } from '../bilesenler/Ortak'
+import { dovizli, sayi, siparisDurumu, siparisTuru, tarih } from '../bicim'
+import { Bos, Gosterge, Hata, IslemRozeti, Kart, Yukleniyor } from '../bilesenler/Ortak'
 import { sayiSutun, Tablo } from '../bilesenler/Tablo'
 
 export function SiparisDetay() {
@@ -64,7 +64,7 @@ export function SiparisDetay() {
             <thead><tr><th>Tarih</th><th>Belge</th><th>Tür</th><th className="sag">Miktar</th></tr></thead>
             <tbody>{faturalar.map(f => (
               <tr key={f.id} className="tiklanir" onClick={() => git(`/fatura/${f.id}`)}>
-                <td>{tarih(f.tarih)}</td><td>{f.no}</td><td>{islemAdi[f.tur ?? ''] ?? f.tur}</td><td className="sag">{sayi(f.miktar)}</td>
+                <td>{tarih(f.tarih)}</td><td>{f.no}</td><td><IslemRozeti kod={f.tur} /></td><td className="sag">{sayi(f.miktar)}</td>
               </tr>))}</tbody>
           </table>
         ) : <Bos metin="Bu siparişten henüz fatura/irsaliye kesilmemiş." />}

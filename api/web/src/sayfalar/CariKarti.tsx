@@ -7,8 +7,8 @@ import type { EkstreSatiri } from '../api/tipler'
 import { ayEtiketi, cariTurleri, dovizli, kisa, para, sayi, tarih } from '../bicim'
 import { DonemSecici, apiDonem, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
 import { Grafik } from '../bilesenler/Grafik'
-import { Bos, Gosterge, Hata, Kart, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { Bos, Gosterge, Hata, IslemRozeti, Kart, YazdirDugmesi, Yukleniyor } from '../bilesenler/Ortak'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { kovaRenk, kovalar } from './CariRaporu'
 
@@ -27,10 +27,10 @@ export function CariKarti() {
 
   const ekstreSutun = useMemo<ColDef<EkstreSatiri>[]>(() => [
     { field: 'tarih', headerName: 'Tarih', width: 110, valueFormatter: p => tarih(p.value) },
-    { field: 'vade', headerName: 'Vade', width: 110, valueFormatter: p => tarih(p.value) },
-    { field: 'islem', headerName: 'İşlem', flex: 1, minWidth: 150 },
-    { field: 'belgeNo', headerName: 'Belge', width: 170 },
-    { field: 'aciklama', headerName: 'Açıklama', flex: 1, minWidth: 160 },
+    { ...ikincil, field: 'vade', headerName: 'Vade', width: 110, valueFormatter: p => tarih(p.value) },
+    { field: 'islem', headerName: 'İşlem', flex: 1, minWidth: 170, cellRenderer: (p: { value: string | null; data?: EkstreSatiri }) => <IslemRozeti kod={p.data?.islemKodu} metin={p.value} /> },
+    { field: 'belgeNo', headerName: 'Belge', width: 170, tooltipField: 'belgeNo' },
+    { ...ikincil, field: 'aciklama', headerName: 'Açıklama', flex: 1, minWidth: 160 },
     sayiSutun<EkstreSatiri>('borc', 'Borç', n => (n ? sayi(n) : ''), { width: 130 }),
     sayiSutun<EkstreSatiri>('alacak', 'Alacak', n => (n ? sayi(n) : ''), { width: 130 }),
     sayiSutun<EkstreSatiri>('bakiye', 'Bakiye', sayi, { width: 140, cellClass: 'kalin' }),
@@ -87,8 +87,8 @@ export function CariKarti() {
                 xAxis: { type: 'category', data: aylik.map(a => ayEtiketi(a.ay)), axisLabel: { color: r.soluk }, axisLine: { lineStyle: { color: r.cizgi } } },
                 yAxis: { type: 'value', axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
                 series: [
-                  { name: 'Borç (satış, fiş)', type: 'bar', barMaxWidth: 22, itemStyle: { borderRadius: [5, 5, 0, 0] }, data: aylik.map(a => a.borc) },
-                  { name: 'Alacak (tahsilat, iade)', type: 'bar', barMaxWidth: 22, itemStyle: { borderRadius: [5, 5, 0, 0], color: '#16a34a' }, data: aylik.map(a => a.alacak) },
+                  { name: 'Borç (satış, fiş)', type: 'bar', barMaxWidth: 22, itemStyle: { color: r.satis, borderRadius: [5, 5, 0, 0] }, data: aylik.map(a => a.borc) },
+                  { name: 'Alacak (tahsilat, iade)', type: 'bar', barMaxWidth: 22, itemStyle: { borderRadius: [5, 5, 0, 0], color: r.giris }, data: aylik.map(a => a.alacak) },
                 ],
               })} />
             ) : <Bos metin="Bu yıl hareket yok." />}
@@ -111,7 +111,7 @@ export function CariKarti() {
       {sekme === 'ekstre' && (
         !yetki('CariHareketleriIzleme') ? <Bos metin="Cari hareketleri yetkiniz yok." /> : (
           <>
-            <DonemSecici donem={donem} yil={yil} degisti={setDonem} />
+            <div className="arac-satiri"><DonemSecici donem={donem} yil={yil} degisti={setDonem} /><YazdirDugmesi /></div>
             {ekstre.isError && <Hata hata={ekstre.error} />}
             {ekstre.data && (
               <div className="gostergeler">

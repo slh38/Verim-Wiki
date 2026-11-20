@@ -1,6 +1,6 @@
 // Dönem seçici: Bugün / Bu hafta / Bu ay / Bu yıl + tarih aralığı. bit dahil gün; API'ye ertesi gün gönderilir.
 import { CalendarDays } from 'lucide-react'
-import { isoGun } from '../bicim'
+import { isoGun, tarih } from '../bicim'
 
 export type Donem = { bas: string; bit: string; hazir?: string }
 
@@ -28,6 +28,7 @@ export function DonemSecici({ donem, yil, degisti }: { donem: Donem; yil: number
       {secenekler.map(([k, ad]) => (
         <button key={k} className={'secim' + (donem.hazir === k ? ' etkin' : '')} onClick={() => degisti(hazirDonem(k, yil))}>{ad}</button>
       ))}
+      <span className="yalniz-yazdir">Dönem: {tarih(donem.bas)} – {tarih(donem.bit)}</span>
       <div className="tarih-araligi">
         <input type="date" value={donem.bas} min={`${yil}-01-01`} max={`${yil}-12-31`} onChange={e => e.target.value && degisti({ bas: e.target.value, bit: donem.bit })} aria-label="Başlangıç" />
         <span className="soluk">–</span>

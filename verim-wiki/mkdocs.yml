@@ -125,4 +125,5 @@ nav:
       - Alış modülü: api/alis.md
       - Kasa / Finans modülü: api/finans.md
       - Üretim modülü: api/uretim.md
+      - 'Üretim v2: ek veritabanı': api/uretim-ek-db.md
   - Durum: ref/durum.md

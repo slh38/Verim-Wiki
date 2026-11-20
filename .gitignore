@@ -27,3 +27,6 @@ api/**/logs/
 # Web arayüzü: bağımlılıklar ve derleme çıktısı (kaynak api/web/src'de)
 api/web/node_modules/
 api/src/VerimApi/wwwroot/
+
+# Kurulum paketi çıktısı (api/kurulum/Paketle.ps1)
+api/dagitim/

@@ -6,7 +6,7 @@
 
 1. **Stabil, performanslı ve hızlı geliştirilebilir** bir yapı. İşi uzatacak katman ve şablonlardan kaçınılır.
 2. **Hataları yakalayıp hemen çözebilmek.** Rapor, entegrasyon ya da başka iş fark etmez: her hata kayıt numarasıyla loglanır, kimin hangi istekte hangi SQL hatasını aldığı tek yerden görülür.
-3. **Kapsam: şimdilik yalnız 2026 mali yılı.** Diğer yıllar (`Verim_20` …) sonra eklenecek. Yapı yıl seçimine açık kurulur, ama ilk sürüm yalnız 2026 yılının veritabanına bağlanır.
+3. **Kapsam: şimdilik yalnız 2026 mali yılı.** Diğer yıllar (`Verim_20` …) sonra eklenecek. Yapı yıl seçimine açık kurulur, ama ilk sürüm yalnız 2026 yılının veritabanına bağlanır. **Güncelleme (2026-11-20):** proje sahibinin isteğiyle firma ve yıl giriş ekranında seçiliyor (K9). Raporlar her yılda çalışır; 2026 dışındaki yıllar henüz SQL ile doğrulanmadı.
 
 ## Kararlar
 
@@ -20,6 +20,8 @@
 | K6 | Yetki ilk günden: kullanıcı Verim kullanıcısıyla girer; firma/yıl ve şube/depo yetkisi her istekte uygulanır. Rapor/ekran bazlı ayrıntılı yetki sonra. | Sonradan eklemek bütün raporları yeniden dolaşmayı gerektirir. Ayrıntı: [Giriş ve yetki](yetki.md). |
 | K8 | Web arayüzü: React + TypeScript + Vite (Node yalnız geliştirmede); ECharts (grafik), AG Grid Community (tablo), TanStack Query, lucide simgeleri. Derlenen arayüz API ile aynı adresten sunulur. Açık/koyu tema. (2026-11-19) | Proje sahibinin örnek ekranı ve isteği: modern, görsel, ileride React Native'e taşınabilir; API istemcisi ve veri hook'ları React'ten ayrı. |
 | K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** |
+| K9 | Firma ve mali yıl giriş ekranında seçilir; oturum içinde menüden değiştirilir (yeni token). Firma listesi `VerimSQL.FIRMA`'dan otomatik (arşivlenmemiş + veritabanı sunucuda), 10 dakikada bir yenilenir; kullanıcı yalnız `FIRMAYETKISI`'nde açık firmaya girer. (2026-11-20) | Proje sahibi: "login olmadan bir yıl seçmem gerekebilir". Yeni yıl açılınca ayar değiştirmeye gerek kalmaz. |
+| K10 | İlk dağıtım müşteride yerel: tek paket, Windows hizmeti, HTTPS (kuruluma özel sertifika), sunucu düzeyinde salt okunur SQL kullanıcısı + `FIRMA` parola kolonlarına `DENY`. Multi-tenant ve mobil sonra. (2026-11-20) | Proje sahibi: "şimdilik localde yani müşteride kuracaz, ileride multi tenant". Ayrıntı: `api/kurulum/KURULUM.md`. |
 
 ## İş sırası
 
@@ -46,6 +48,12 @@
 16. ✅ **Kasa / banka / çek modülü** (2026-11-19): nakit pozisyonu, hesaplar ve ekstre, nakit akışı, cari tahsilat/ödeme, çek vade takvimi → [Kasa / Finans](finans.md).
 
 17. ✅ **Üretim modülü** (2026-11-19): iş emri, durum, aşama yükü, parti, hammadde tüketimi; Brango ve Elitra'da doğrulandı → [Üretim](uretim.md).
+
+18. 🟡 **Üretim v2** (2026-11-20): proje sahibi kendi veritabanı ve kendi API'siyle devam etmek istiyor (`__` nesneleri mümkünse kullanılmadan; mobil, masaüstü, web birlikte). Sıra: rakip araştırması → karar → backend → React → [Üretim v2](uretim-ek-db.md).
+
+19. ✅ **Web ayrıntıları ve kurulum** (2026-11-20): işlem türü renkli rozetler, Excel'e aktarma, dar ekran sütunları, grafik renkleri, A4 yazdırma; firma/yıl seçimli giriş (K9); müşteri kurulum paketi (K10). Müşteride gerçek kurulum denenmedi.
+
+20. ✅ **Stok maliyet ve kâr** (2026-11-20): stok kartında ortalama, FIFO, LIFO, son alış/üretim maliyeti; fiyat listelerine ve gerçekleşen satışa göre birim kâr; dönem brüt kârı. Bağımsız hesapla 3 firmada 40/40 → [Stok](stok.md) "Maliyet ve kâr". **Birim kontrolü**: alış fiyatı sapması ve çarpanı eksik satırlar (`/stok/kontrol`). Tablolar artık yan yana sıkışmıyor (tablolu ızgaralar tek sütun).
 
 Sonraki modüller aynı döngüyle (istek sırasına göre): henüz belirlenmedi.
 

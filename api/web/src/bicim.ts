@@ -37,6 +37,29 @@ export const islemAdi: Record<string, string> = {
   FT_AlisIK: 'Alış (ihraç kayıtlı)', FT_Mustahsil: 'Müstahsil makbuzu', FT_VerilenFF: 'Verilen fiyat farkı', FT_AlinanFF: 'Alınan fiyat farkı',
 }
 
+/**
+ * İşlem kodunun renk sınıfı (rozet). Aynı renk bütün ekranlarda aynı anlama gelir:
+ * mavi satış · yeşil alış / tahsilat · kırmızı iade / ödeme · mor sayım, devir, açılış · turuncu üretim · gri transfer ve diğer.
+ */
+export function islemRengi(kod: string | null | undefined): string {
+  const k = (kod ?? '').trim()
+  if (!k) return 'gri'
+  if (/Iade/i.test(k)) return 'kirmizi'
+  if (/Uretim/.test(k)) return 'turuncu'
+  if (/MalSayimi|Devir|Acilis/.test(k)) return 'mor'
+  if (/Transfer|Virman|FF$|Sair/.test(k)) return 'gri'
+  if (/^(FT|IR)_(Satis|Ihracat|Konsinye)/.test(k)) return 'mavi'
+  if (/^(FT|IR)_(Alis|Mustahsil)/.test(k)) return 'yesil'
+  if (/Tahsil|GelenHavale/.test(k)) return 'yesil'
+  if (/Odeme|GonderilenHavale/.test(k)) return 'kirmizi'
+  return 'gri'
+}
+
+/** Finans kategorisinin renk sınıfı. */
+export const finansRengi: Record<string, string> = {
+  Tahsilat: 'yesil', Odeme: 'kirmizi', BankaIslemi: 'turuncu', IcTransfer: 'gri', Acilis: 'mor', Diger: 'gri',
+}
+
 export const cariTurleri: Record<string, string> = {
   CRK_Alici: 'Alıcı', CRK_Satici: 'Satıcı', CRK_AliciSatici: 'Alıcı/Satıcı', CRK_Perakende: 'Perakende',
   CRK_Personel: 'Personel', CRK_Masraf: 'Masraf', CRK_Ortak: 'Ortak', CRK_Ozel: 'Özel',

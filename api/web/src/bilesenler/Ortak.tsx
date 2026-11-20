@@ -1,9 +1,9 @@
 // Küçük ortak parçalar: kart, gösterge kartı, durum kutuları, sayfa başlığı.
 import type { LucideIcon } from 'lucide-react'
-import { AlertTriangle, ArrowDownRight, ArrowUpRight, Loader2 } from 'lucide-react'
+import { AlertTriangle, ArrowDownRight, ArrowUpRight, Loader2, Printer } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ApiHatasi } from '../api/istemci'
-import { yuzde } from '../bicim'
+import { islemAdi, islemRengi, yuzde } from '../bicim'
 
 export function Kart({ baslik, sag, children, className = '' }: { baslik?: ReactNode; sag?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -80,4 +80,16 @@ export function Hata({ hata }: { hata: unknown }) {
 
 export function Bos({ metin }: { metin: string }) {
   return <div className="durum soluk">{metin}</div>
+}
+
+/** İşlem türü rozeti: kodun rengi `islemRengi` ile, metin verilmezse `islemAdi`'ndan. */
+export function IslemRozeti({ kod, metin }: { kod: string | null | undefined; metin?: string | null }) {
+  const yazi = metin ?? islemAdi[kod ?? ''] ?? kod ?? ''
+  if (!yazi) return null
+  return <span className={'rozet ' + islemRengi(kod)} title={yazi}>{yazi}</span>
+}
+
+/** A4 yazdırma: menü, düğmeler ve süzgeçler gizlenir; tablolar bütün satırlarıyla basılır (Tablo, yazdırma anında sayfalamayı kapatır). */
+export function YazdirDugmesi() {
+  return <button type="button" className="dugme kucuk" onClick={() => window.print()} title="A4 yazdır ya da PDF olarak kaydet"><Printer size={14} /> Yazdır</button>
 }

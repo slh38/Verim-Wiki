@@ -32,17 +32,17 @@ export function Panel() {
 
       <div className="gostergeler">
         {p?.satis ? (
-          <Gosterge baslik="Toplam Satış" ikon={ShoppingCart} renk="yesil" deger={para(p.satis.bu.tutar)}
+          <Gosterge baslik="Toplam Satış" ikon={ShoppingCart} renk="mavi" deger={para(p.satis.bu.tutar)}
             degisim={degisim(p.satis.bu.tutar, p.satis.onceki.tutar)} />
-        ) : <Gosterge baslik="Toplam Satış" ikon={ShoppingCart} renk="yesil" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Yetki yok'} />}
+        ) : <Gosterge baslik="Toplam Satış" ikon={ShoppingCart} renk="mavi" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Yetki yok'} />}
         {p?.alis ? (
-          <Gosterge baslik="Toplam Alış" ikon={Truck} renk="mor" deger={para(p.alis.bu.tutar)}
+          <Gosterge baslik="Toplam Alış" ikon={Truck} renk="yesil" deger={para(p.alis.bu.tutar)}
             degisim={degisim(p.alis.bu.tutar, p.alis.onceki.tutar)} ters />
-        ) : <Gosterge baslik="Toplam Alış" ikon={Truck} renk="mor" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Maliyet yetkisi gerekli'} />}
+        ) : <Gosterge baslik="Toplam Alış" ikon={Truck} renk="yesil" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Maliyet yetkisi gerekli'} />}
         {p?.stokDegeri ? (
-          <Gosterge baslik="Stok Değeri" ikon={Package} renk="mavi" deger={para(p.stokDegeri.deger)}
+          <Gosterge baslik="Stok Değeri" ikon={Package} renk="mor" deger={para(p.stokDegeri.deger)}
             alt={`${sayi(p.stokDegeri.stokluKart)} stoklu kartın ${sayi(p.stokDegeri.maliyetliKart)}'inde maliyet var`} />
-        ) : <Gosterge baslik="Stok Değeri" ikon={Package} renk="mavi" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Maliyet yetkisi gerekli'} />}
+        ) : <Gosterge baslik="Stok Değeri" ikon={Package} renk="mor" deger="–" alt={q.isPending ? 'Yükleniyor…' : 'Maliyet yetkisi gerekli'} />}
         {p?.satis ? (
           <Gosterge baslik="Satış Yapılan Cari" ikon={Users} renk="turuncu" deger={sayi(p.satis.bu.cari)}
             degisim={degisim(p.satis.bu.cari, p.satis.onceki.cari)} />
@@ -62,8 +62,8 @@ export function Panel() {
                 xAxis: { type: 'category', boundaryGap: false, data: p.trend.map(t => ayEtiketi(t.ay)), axisLine: { lineStyle: { color: r.cizgi } }, axisLabel: { color: r.soluk } },
                 yAxis: { type: 'value', axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
                 series: [
-                  { name: 'Satış', type: 'line', smooth: true, symbolSize: 7, data: p.trend.map(t => t.satis), areaStyle: { opacity: 0.18 }, lineStyle: { width: 3 } },
-                  ...(p.alis ? [{ name: 'Alış', type: 'line', smooth: true, symbolSize: 7, data: p.trend.map(t => t.alis), areaStyle: { opacity: 0.12 }, lineStyle: { width: 3 } }] : []),
+                  { name: 'Satış', type: 'line', smooth: true, symbolSize: 7, itemStyle: { color: r.satis }, data: p.trend.map(t => t.satis), areaStyle: { opacity: 0.18 }, lineStyle: { width: 3 } },
+                  ...(p.alis ? [{ name: 'Alış', type: 'line', smooth: true, symbolSize: 7, itemStyle: { color: r.alis }, data: p.trend.map(t => t.alis), areaStyle: { opacity: 0.12 }, lineStyle: { width: 3 } }] : []),
                 ],
               })}
             />

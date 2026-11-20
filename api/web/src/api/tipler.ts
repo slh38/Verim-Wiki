@@ -2,7 +2,7 @@
 
 export type Ben = {
   kullanici: { id: number; ad: string }
-  firma: { id: number; yil: number }
+  firma: FirmaOzeti
   yetkiler: string[]
   maliyetGorur: boolean
   depolar: number[] | null
@@ -251,3 +251,26 @@ export type AsamaRaporu = { bas: string; bit: string; kirilim: string; satirlar:
 export type UretimPartisi = { ad: string | null; emir: number; plan: number; gerceklesen: number; tamam: number; okutulan: number; ilk: string | null; son: string | null; sonUretim: string | null; maliyet: number | null }
 export type PartiRaporu = { bas: string; bit: string; partiler: UretimPartisi[]; not: string }
 export type TuketimRaporu = { bas: string; bit: string; cikanTutar: number; cikanSatir: number; emir: number; girenMiktar: number; girenTutar: number | null; hammaddeler: UretimStokCikisi[]; not: string }
+
+/** Firma = şirket × mali yıl (Verim_<id>). */
+export type FirmaOzeti = { id: number; yil: number; ad: string }
+export type GirisBilgisi = { gelistirme: boolean; firmalar: FirmaOzeti[] | null }
+
+// ---------- stok maliyet ve kâr ----------
+export type MaliyetYontemi = { kod: 'ortalama' | 'fifo' | 'lifo' | 'son'; ad: string; siradaki: number | null; stokDegeri: number; stokBirim: number | null; smm: number; brutKar: number; brutKarOrani: number | null }
+export type MaliyetFiyati = { grup: string; birim: string | null; fiyat: number; kdvDahil: boolean; kdvHaric: number; anaBirim: boolean }
+export type MaliyetPartisi = { tarih: string | null; islem: string | null; miktar: number; birimMaliyet: number; tahmini: boolean }
+export type StokMaliyeti = {
+  stokId: number; kod: string | null; ad: string | null; birim: string | null; kdv: number
+  mevcut: number; yontemler: MaliyetYontemi[]
+  satisMiktari: number; satisTutari: number; ortalamaSatisFiyati: number | null; sonSatisFiyati: number | null; sonSatisTarihi: string | null
+  sonAlisMaliyeti: number | null; sonAlisTarihi: string | null; sonUretimMaliyeti: number | null; sonUretimTarihi: string | null
+  fiyatlar: MaliyetFiyati[]; fifoPartileri: MaliyetPartisi[]
+  tahminiMiktar: number; eksiyeDusen: number; verimOrtalamaMaliyet: number | null; alisMinimum: number | null; alisMaksimum: number | null; not: string
+}
+
+// ---------- birim tutarsızlığı kontrolü ----------
+export type SupheliAlisSatiri = { faturaId: number; faturaNo: string | null; tarih: string | null; tedarikci: string | null; birim: string | null; carpan: number; miktar: number; anaBirimMiktari: number; belgeBirimFiyati: number; doviz: string; birimMaliyet: number; sapma: number; supheli: boolean }
+export type FiyatSapmasi = { stokId: number; kod: string | null; ad: string | null; anaBirim: string | null; satir: number; enDusuk: number; enYuksek: number; oran: number; ortanca: number; satirlar: SupheliAlisSatiri[] }
+export type CarpanEksigi = { faturaId: number; faturaNo: string | null; tarih: string | null; tur: string | null; stokId: number; kod: string | null; ad: string | null; anaBirim: string | null; satirBirimi: string | null; carpan: number; miktar: number }
+export type BirimKontrolu = { esik: number; alisliStok: number; fiyatSapmalari: FiyatSapmasi[]; carpanEksikleri: CarpanEksigi[]; not: string }

@@ -1,6 +1,7 @@
-import { BarChart3, ChevronDown, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react'
-import { useEffect, useState, type FormEvent } from 'react'
+import { BarChart3, Building2, Check, ChevronDown, ChevronsUpDown, Loader2, LogOut, Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
+import { useFirmalarim } from '../api/sorgular'
 import { anaSayfa, raporlar, type Modul } from './moduller'
 import { useOturum } from './oturum'
 import { useTema } from './tema'
@@ -20,6 +21,62 @@ function MenuOgesi({ m, kapat }: { m: Modul; kapat: () => void }) {
     <NavLink to={m.yol} end={m.yol === '/'} className={({ isActive }) => 'menu-oge' + (etkinMi(isActive) ? ' etkin' : '')} onClick={kapat}>
       <Ikon size={17} /> <span>{m.yol === '/' ? m.ad : m.ad.replace(' Raporları', '')}</span>
     </NavLink>
+  )
+}
+
+/** Menünün altındaki firma kutusu: tıklanınca kullanıcının girebildiği firmalar (yıla göre). Seçim yeni token alır ve ana sayfaya döner. */
+function FirmaSecici() {
+  const { ben, firmaDegistir } = useOturum()
+  const [acik, setAcik] = useState(false)
+  const [bekle, setBekle] = useState<number | null>(null)
+  const [hata, setHata] = useState<string | null>(null)
+  const kap = useRef<HTMLDivElement>(null)
+  const liste = useFirmalarim(acik)
+  const git = useNavigate()
+
+  useEffect(() => {
+    if (!acik) return
+    const dis = (e: MouseEvent) => { if (kap.current && !kap.current.contains(e.target as Node)) setAcik(false) }
+    const esc = (e: globalThis.KeyboardEvent) => { if (e.key === 'Escape') setAcik(false) }
+    document.addEventListener('mousedown', dis); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('mousedown', dis); document.removeEventListener('keydown', esc) }
+  }, [acik])
+
+  const sec = async (id: number) => {
+    if (id === ben?.firma.id) { setAcik(false); return }
+    setBekle(id); setHata(null)
+    try { await firmaDegistir(id); setAcik(false); git('/') } catch (e) { setHata(e instanceof Error ? e.message : 'Firma değiştirilemedi.') } finally { setBekle(null) }
+  }
+  const yillar = [...new Set((liste.data ?? []).map(f => f.yil))]
+
+  return (
+    <div className="firma-secici" ref={kap}>
+      {acik && (
+        <div className="firma-liste" role="listbox" aria-label="Firma ve yıl">
+          {liste.isPending && <div className="soluk"><Loader2 className="donen" size={14} /> Yükleniyor…</div>}
+          {yillar.map(y => (
+            <div key={y}>
+              <div className="firma-yil">{y}</div>
+              {liste.data!.filter(f => f.yil === y).map(f => (
+                <button key={f.id} role="option" aria-selected={f.id === ben?.firma.id} className={'firma-secenek' + (f.id === ben?.firma.id ? ' secili' : '')} onClick={() => sec(f.id)} disabled={bekle != null}>
+                  <span>{f.ad}</span>
+                  {bekle === f.id ? <Loader2 className="donen" size={14} /> : f.id === ben?.firma.id && <Check size={14} />}
+                </button>
+              ))}
+            </div>
+          ))}
+          {hata && <div className="hata">{hata}</div>}
+        </div>
+      )}
+      <button className="firma-kutu" onClick={() => setAcik(a => !a)} aria-expanded={acik} title="Firma / yıl değiştir">
+        <Building2 size={16} className="soluk" />
+        <span className="firma-metin">
+          <span className="firma-ad">{ben?.firma.ad ?? `Firma ${ben?.firma.id ?? ''}`}</span>
+          <span className="soluk">{ben?.firma.yil} mali yılı</span>
+        </span>
+        <ChevronsUpDown size={14} className="soluk" />
+      </button>
+    </div>
   )
 }
 
@@ -57,10 +114,7 @@ export function Yerlesim() {
           </button>
           {raporAcik && gorunen.map(m => <MenuOgesi key={m.yol} m={m} kapat={() => setMenuAcik(false)} />)}
         </nav>
-        <div className="firma-kutu">
-          <div className="firma-ad">Firma {ben?.firma.id}</div>
-          <div className="soluk">{ben?.firma.yil} mali yılı</div>
-        </div>
+        <FirmaSecici />
       </aside>
       <div className="perde" onClick={() => setMenuAcik(false)} />
 
@@ -83,7 +137,10 @@ export function Yerlesim() {
           </div>
         </header>
         <main className="icerik">
-          <Outlet />
+          <div className="yalniz-yazdir yazdir-baslik">
+            <strong>{ben?.firma.ad}</strong> · {ben?.firma.yil} mali yılı · Yazdıran: {ben?.kullanici.ad} · {new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' })}
+          </div>
+          <Outlet key={ben?.firma.id} />
         </main>
       </div>
     </div>

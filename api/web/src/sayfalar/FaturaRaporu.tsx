@@ -7,8 +7,8 @@ import type { Dagilim, FaturaSatiri } from '../api/tipler'
 import { ayEtiketi, islemAdi, isoGun, kisa, para, sayi, tarih } from '../bicim'
 import { apiDonem, DonemSecici, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
 import { Grafik } from '../bilesenler/Grafik'
-import { Bos, Gosterge, Hata, Kart, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { Bos, Gosterge, Hata, IslemRozeti, Kart, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
@@ -19,16 +19,16 @@ type Gorunum = (typeof gorunumler)[number][0]
 export const faturaSutunlari = (): ColDef<FaturaSatiri>[] => [
   { field: 'tarih', headerName: 'Tarih', width: 105, valueFormatter: p => tarih(p.value), pinned: 'left' },
   { field: 'no', headerName: 'Fatura no', width: 170 },
-  { field: 'tur', headerName: 'Tür', width: 135, valueFormatter: p => islemAdi[p.value] ?? p.value ?? '' },
+  { field: 'tur', headerName: 'Tür', width: 150, valueFormatter: p => islemAdi[p.value] ?? p.value ?? '', cellRenderer: (p: { value: string | null }) => <IslemRozeti kod={p.value} /> },
   { field: 'cariAd', headerName: 'Cari', flex: 2, minWidth: 200 },
-  { field: 'kanal', headerName: 'Kanal', width: 90 },
-  { field: 'odeme', headerName: 'Ödeme', width: 110 },
+  { ...ikincil, field: 'kanal', headerName: 'Kanal', width: 90 },
+  { ...ikincil, field: 'odeme', headerName: 'Ödeme', width: 110 },
   sayiSutun<FaturaSatiri>('araToplam', 'Ara toplam', sayi, { width: 125 }),
   sayiSutun<FaturaSatiri>('kdv', 'KDV', sayi, { width: 110 }),
   sayiSutun<FaturaSatiri>('genelToplam', 'Genel toplam', sayi, { width: 135, cellClass: 'kalin' }),
-  { field: 'doviz', headerName: 'Döviz', width: 75 },
-  { headerName: 'e-Belge', width: 140, valueGetter: p => (!p.data ? '' : !p.data.eBelge ? '—' : `${(p.data.senaryo ?? '').startsWith('EAr') ? 'e-Arşiv' : p.data.senaryo ? 'e-Fatura' : 'UUID'}${p.data.eDurum ? ' · ' + p.data.eDurum : ''}`) },
-  { field: 'iptal', headerName: 'İptal', width: 80, valueFormatter: p => (p.value ? 'İptal' : ''), cellClassRules: { 'eksi-renk': p => !!p.value } },
+  { ...ikincil, field: 'doviz', headerName: 'Döviz', width: 75 },
+  { ...ikincil, headerName: 'e-Belge', width: 140, valueGetter: p => (!p.data ? '' : !p.data.eBelge ? '—' : `${(p.data.senaryo ?? '').startsWith('EAr') ? 'e-Arşiv' : p.data.senaryo ? 'e-Fatura' : 'UUID'}${p.data.eDurum ? ' · ' + p.data.eDurum : ''}`) },
+  { ...ikincil, field: 'iptal', headerName: 'İptal', width: 80, valueFormatter: p => (p.value ? 'İptal' : ''), cellClassRules: { 'eksi-renk': p => !!p.value } },
 ]
 
 export function FaturaRaporu() {
@@ -175,7 +175,7 @@ export function FaturaRaporu() {
                     {tutarsiz.data.faturalar.slice(0, 50).map(t => (
                       <tr key={t.id} className="tiklanir" onClick={() => git(`/fatura/${t.id}`)}>
                         <td>{tarih(t.tarih)}</td><td><div className="hucre-iki"><strong>{t.no}</strong><span className="soluk">{t.cariAd}</span></div></td>
-                        <td>{islemAdi[t.tur ?? ''] ?? t.tur}</td><td className="sag">{para(t.baslikAraToplamTL)}</td><td className="sag">{para(t.satirToplamiTL)}</td>
+                        <td><IslemRozeti kod={t.tur} /></td><td className="sag">{para(t.baslikAraToplamTL)}</td><td className="sag">{para(t.satirToplamiTL)}</td>
                         <td className={'sag ' + (t.fark < 0 ? 'eksi-renk' : '')}>{para(t.fark)}</td>
                       </tr>
                     ))}
@@ -220,9 +220,9 @@ function OzetGorunumu({ o, yil, ayarla }: { o: NonNullable<ReturnType<typeof use
           xAxis: { type: 'category', data: o.aylik.map(a => ayEtiketi(a.ay)), axisLabel: { color: r.soluk }, axisLine: { lineStyle: { color: r.cizgi } } },
           yAxis: { type: 'value', axisLabel: { color: r.soluk, formatter: (v: number) => kisa(v) }, splitLine: { lineStyle: { color: r.cizgi } } },
           series: [
-            { name: 'Satış', type: 'bar', barMaxWidth: 20, itemStyle: { borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.satis) },
-            { name: 'Alış', type: 'bar', barMaxWidth: 20, itemStyle: { borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.alis) },
-            { name: 'Satış iadesi', type: 'line', smooth: true, data: o.aylik.map(a => a.satisIade) },
+            { name: 'Satış', type: 'bar', barMaxWidth: 20, itemStyle: { color: r.satis, borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.satis) },
+            { name: 'Alış', type: 'bar', barMaxWidth: 20, itemStyle: { color: r.alis, borderRadius: [5, 5, 0, 0] }, data: o.aylik.map(a => a.alis) },
+            { name: 'Satış iadesi', type: 'line', smooth: true, itemStyle: { color: r.iade }, data: o.aylik.map(a => a.satisIade) },
           ],
         })} />
       </Kart>

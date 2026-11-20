@@ -41,6 +41,14 @@ public static class StokUclari
                 q.FiyatListesi(h.Oturum(), grup, durum, ara, sayfa ?? 1, boyut ?? 50, ct))
             .Yetki("Fiyat Gor").WithSummary("Bir fiyat grubunun fiyat listesi (alış fiyatı maliyet yetkisi ister)");
 
+        g.MapGet("/kontrol/birim", (HttpContext h, BirimKontrolSorgulari q, decimal? oran, int? stok, CancellationToken ct) =>
+                q.Getir(h.Oturum(), oran ?? 5, stok, ct))
+            .Yetki("StokIzleme").WithSummary("Birim tutarsızlığı: alış fiyatı sapması (oran kat) ve çarpanı eksik satırlar (maliyet yetkisi ister)");
+
+        g.MapGet("/{id:int}/maliyet", (HttpContext h, MaliyetSorgulari q, int id, CancellationToken ct) =>
+                q.Hesapla(h.Oturum(), id, ct))
+            .Yetki("StokIzleme").WithSummary("Maliyet ve kâr: ortalama, FIFO, LIFO, son alış; fiyat listeleri ve gerçekleşen satışla (maliyet yetkisi ister)");
+
         g.MapGet("/{id:int}/hareketler", (HttpContext h, StokSorgulari q, int id, DateTime? bas, DateTime? bit, CancellationToken ct) =>
                 q.Hareketler(h.Oturum(), id, bas, bit, ct))
             .Yetki("StokHareketleriIzleme").WithSummary("Stok hareketleri ve yürüyen bakiye");

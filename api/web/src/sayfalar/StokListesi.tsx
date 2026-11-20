@@ -1,12 +1,13 @@
 import type { ColDef } from 'ag-grid-community'
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Scale, Search } from 'lucide-react'
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useOzellikler, useStokListesi, useTanimlar } from '../api/sorgular'
 import type { StokSatiri } from '../api/tipler'
 import { sayi } from '../bicim'
 import { Hata, SayfaBasligi } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
 const BOYUT = 200
@@ -14,6 +15,7 @@ const BOYUT = 200
 export function StokListesi() {
   const [url, setUrl] = useSearchParams()
   const git = useNavigate()
+  const { ben } = useOturum()
   const tanim = useTanimlar()
   const oz = useOzellikler()
   const [aramaMetni, setAramaMetni] = useState(url.get('ara') ?? '')
@@ -40,17 +42,17 @@ export function StokListesi() {
   const sutunlar = useMemo<ColDef<StokSatiri>[]>(() => [
     { field: 'kod', headerName: 'Kod', width: 110, pinned: 'left' },
     { field: 'ad', headerName: 'Ad', flex: 2, minWidth: 260 },
-    { field: 'grup', headerName: 'Grup', flex: 1 },
-    { field: 'marka', headerName: 'Marka', flex: 1 },
-    { field: 'kategori', headerName: 'Kategori', flex: 1, hide: (oz.data?.kategoriliKart ?? 0) === 0 },
-    { field: 'durum', headerName: 'Durum', width: 100, cellRenderer: (p: { value: string }) => <span className={'rozet ' + (p.value === 'Pasif' ? 'gri' : 'yesil')}>{p.value}</span> },
+    { ...ikincil, field: 'grup', headerName: 'Grup', flex: 1 },
+    { ...ikincil, field: 'marka', headerName: 'Marka', flex: 1 },
+    { ...ikincil, field: 'kategori', headerName: 'Kategori', flex: 1, hide: (oz.data?.kategoriliKart ?? 0) === 0 },
+    { ...ikincil, field: 'durum', headerName: 'Durum', width: 100, cellRenderer: (p: { value: string }) => <span className={'rozet ' + (p.value === 'Pasif' ? 'gri' : 'yesil')}>{p.value}</span> },
     ...(cokDepo ? depolar.map(d => sayiSutun<StokSatiri>('', d.ad ?? `Depo ${d.id}`, sayi, {
       colId: 'depo' + d.id, field: undefined, width: 110,
       valueGetter: p => p.data?.depolar?.find(x => x.depoId === d.id)?.mevcut ?? null,
     })) : []),
     sayiSutun<StokSatiri>('mevcut', 'Mevcut', sayi, { width: 110, cellClass: 'kalin' }),
     sayiSutun<StokSatiri>('satilabilir', 'Satılabilir', sayi, { width: 115 }),
-    { field: 'birim', headerName: 'Birim', width: 90 },
+    { ...ikincil, field: 'birim', headerName: 'Birim', width: 90 },
   ], [depolar.map(d => d.id).join(), cokDepo, oz.data]) // eslint-disable-line
 
   const toplamSayfa = Math.max(1, Math.ceil((q.data?.toplam ?? 0) / BOYUT))
@@ -64,7 +66,8 @@ export function StokListesi() {
 
   return (
     <div className="sayfa">
-      <SayfaBasligi baslik="Stok Raporları" aciklama="Stok durumu, depo bazlı miktar ve satılabilir miktar. Satıra tıklayınca stok kartı açılır." />
+      <SayfaBasligi baslik="Stok Raporları" aciklama="Stok durumu, depo bazlı miktar ve satılabilir miktar. Satıra tıklayınca stok kartı açılır."
+        sag={ben?.maliyetGorur && <button className="dugme" onClick={() => git('/stok/kontrol')}><Scale size={16} /> Birim kontrolü</button>} />
       <div className="kart suzgec">
         <form onSubmit={ara} className="arama genis">
           <Search size={16} className="soluk" />

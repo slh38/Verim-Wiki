@@ -3,7 +3,8 @@
 Verim ERP veritabanları üzerine yeni rapor ve entegrasyon API'si. Kararlar ve plan: [verim-wiki/docs/api](../verim-wiki/docs/api/index.md).
 
 - **.NET 10 (LTS)**, ASP.NET Core minimal API, Dapper, Microsoft.Data.SqlClient. Sorgular SQL Server 2014 uyumlu.
-- İlk sürüm: yalnız **2026 (firma 21)**, yalnız **okuma** (stok modülü).
+- Yalnız **okuma**. Firma ve mali yıl giriş ekranında seçilir; firma listesi `VerimSQL.FIRMA`'dan otomatik bulunur (K9).
+- Müşteriye kurulum: [kurulum/KURULUM.md](kurulum/KURULUM.md) (Windows hizmeti, HTTPS, salt okunur SQL kullanıcısı).
 - Mevcut GeraPOSWeb'e dokunmaz; aynı veritabanlarına ayrı servis olarak bağlanır.
 
 ## Çalıştırma (geliştirme)
@@ -14,7 +15,7 @@ dotnet run --launch-profile http
 ```
 
 - Adres: http://localhost:5080 → **web arayüzü** (önce `api/web` içinde `npm run build`). API belgesi: http://localhost:5080/scalar (OpenAPI: `/openapi/v1.json`).
-- Geliştirme ayarı (`appsettings.Development.json`) yerel SQL Server'a Windows kimliğiyle bağlanır (`VerimSQL`, `Verim_21`); parola yok.
+- Geliştirme ayarı (`appsettings.Development.json`) yerel SQL Server'a Windows kimliğiyle bağlanır (`VerimSQL`, firmalar otomatik); parola yok. `brango` (5081) ve `elitra` (5082) profilleri aynı sunucudaki önekli kopyalara bağlanır (`FirmaVeritabaniKalibi`).
 - `POST /gelistirme/token?kullaniciId=1`: **yalnız geliştirmede**, yalnız bu bilgisayardan, gerçek parola kullanmadan test token'ı. Üretimde bu uç tanımlanmaz.
 
 ## Web arayüzü (api/web)
@@ -58,18 +59,22 @@ Kurallar: grafik renkleri `uygulama/tema.tsx` → `renkler()`; tarih/sayı biçi
 | Ayar | Açıklama |
 |---|---|
 | `Verim:SistemBaglanti` | VerimSQL bağlantısı (kullanıcı, yetki) |
-| `Verim:Firmalar[]` | `Id`, `Yil`, `Baglanti`. Yeni yıl eklemek = buraya satır eklemek |
+| `Verim:FirmalariOtomatikBul` | `true` (varsayılan): firmalar `VerimSQL.FIRMA`'dan; arşivlenmemiş ve veritabanı bu sunucuda olanlar. 10 dakikada bir yenilenir |
+| `Verim:FirmaVeritabaniKalibi` | Firma veritabanı adı, `{0}` = Firma_ID. Müşteride `Verim_{0}` |
+| `Verim:GiristeFirmaListesi` | `true`: giriş ekranı firma/yıl listesini (yalnız ad ve yıl) girişten önce gösterir |
+| `Verim:Firmalar[]` | İsteğe bağlı elle tanım (`Id`, `Yil`, `Baglanti`); aynı ID'de otomatik bulunanın yerine geçer. Bağlantı boşsa sistem bağlantısından türetilir |
+| `Log:Klasor` | Log klasörü; verilmezse exe'nin yanında `logs` |
 | `Verim:KomutZamanAsimiSn`, `YavasSorguMs` | Sorgu zaman aşımı; bu süreyi aşan sorgu uyarı olarak loglanır |
 | `Jwt:Anahtar` | En az 32 karakter. **Üretimde zorunlu**, ortam değişkeniyle: `Jwt__Anahtar` |
 
-Parola içeren bağlantı dizeleri dosyaya yazılmaz; ortam değişkeniyle verilir: `Verim__SistemBaglanti`, `Verim__Firmalar__0__Baglanti`.
+Parola içeren bağlantı dizeleri depoya yazılmaz. Geliştirmede ortam değişkeni (`Verim__SistemBaglanti`), müşteride `C:\ProgramData\VerimRapor\ayarlar.json` (yalnız yöneticiler ve hizmet okur; `Kur.ps1` yazar).
 
-Üretimde SQL kullanıcısı **yalnız okuma** yetkili olmalı (`db_datareader`); `VerimSQL.FIRMA`'nın parola kolonlarına `DENY SELECT` ([yetki.md](../verim-wiki/docs/api/yetki.md)). SQL 2014 Express TLS 1.2 desteklemiyorsa bağlantı dizesinde `Encrypt=false`.
+Üretimde SQL kullanıcısı **yalnız okuma** yetkili: `CONNECT ANY DATABASE` + `SELECT ALL USER SECURABLES` (SQL 2014+, yeni yıl veritabanları da kendiliğinden okunur) ve `VerimSQL.FIRMA`'nın parola kolonlarına kolon düzeyinde `DENY SELECT` (sunucu iznini geçersiz kıldığı 2026-11-20'de denendi). Betik: [kurulum/salt-okur-kullanici.sql](kurulum/salt-okur-kullanici.sql). SQL 2014 Express TLS 1.2 desteklemiyorsa bağlantı dizesinde `Encrypt=false`.
 
 ## Hata takibi
 
 - Her yanıtta `X-Kayit-No` başlığı; hata yanıtında `kayitNo` alanı. Kullanıcı bu numarayı iletir.
-- Log: `bin/.../logs/api-YYYYMMDD.json` (günlük, 30 gün, satır başına JSON). Her satırda `KayitNo`, `Kullanici`, `Firma`.
+- Log: geliştirmede `bin/.../logs/`, müşteride `C:\ProgramData\VerimRapor\logs\` → `api-YYYYMMDD.json` (günlük, 30 gün, satır başına JSON). Her satırda `KayitNo`, `Kullanici`, `Firma`.
 - Bir hatayı bulmak: `grep <kayitNo> logs/*.json` → istek, kullanıcı, uç nokta, SQL hata numarası ve hangi sorgu (`Sorgu` = C# yöntem adı).
 - 4xx: uyarı (kullanıcı hatası, yetki yok). 5xx: hata + istisna ayrıntısı. 1 sn'yi (geliştirme) / 2 sn'yi aşan sorgu: "Yavaş sorgu" uyarısı.
 

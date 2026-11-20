@@ -90,9 +90,9 @@ export function AlisRaporu() {
       series: sadeceGider
         ? [{ name: 'Gider', type: 'bar', barMaxWidth: 28, itemStyle: { borderRadius: [5, 5, 0, 0], color: '#f59e0b' }, data: aylik.map(a => a.gider) }]
         : [
-          { name: 'Stok alışı', type: 'bar', stack: 'a', barMaxWidth: 28, data: aylik.map(a => a.stokAlisi) },
+          { name: 'Stok alışı', type: 'bar', stack: 'a', barMaxWidth: 28, itemStyle: { color: r.alis }, data: aylik.map(a => a.stokAlisi) },
           { name: 'Gider', type: 'bar', stack: 'a', barMaxWidth: 28, itemStyle: { color: '#f59e0b', borderRadius: [5, 5, 0, 0] }, data: aylik.map(a => a.gider) },
-          { name: 'İade', type: 'line', smooth: true, itemStyle: { color: '#ef4444' }, data: aylik.map(a => a.iade) },
+          { name: 'İade', type: 'line', smooth: true, itemStyle: { color: r.iade }, data: aylik.map(a => a.iade) },
         ],
     })} />
   )

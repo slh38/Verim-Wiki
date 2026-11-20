@@ -20,14 +20,28 @@ using VerimApi.Moduller.Panel;
 using VerimApi.Moduller.Stok;
 using VerimApi.Yetki;
 
-var builder = WebApplication.CreateBuilder(args);
+// Windows hizmeti olarak çalışırken çalışma klasörü System32 olur; ayar ve arayüz dosyaları exe'nin yanından okunsun.
+var builder = WebApplication.CreateBuilder(new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = Microsoft.Extensions.Hosting.WindowsServices.WindowsServiceHelpers.IsWindowsService() ? AppContext.BaseDirectory : null,
+});
+builder.Host.UseWindowsService(o => o.ServiceName = "VerimRapor");
+// Müşteri kurulumu: bağlantı, JWT anahtarı ve HTTPS ayarları C:\ProgramData\VerimRapor\ayarlar.json'da (yalnız yönetici ve hizmet okur).
+// Deneme için yol VERIMRAPOR_AYAR ortam değişkeniyle değiştirilebilir. Dosya yoksa (geliştirme) atlanır.
+builder.Configuration.AddJsonFile(
+    Environment.GetEnvironmentVariable("VERIMRAPOR_AYAR")
+        ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "VerimRapor", "ayarlar.json"),
+    optional: true, reloadOnChange: false);
+// Log klasörü: kurulumda C:\ProgramData\VerimRapor\logs (Log:Klasor); verilmezse exe'nin yanında.
+var logKlasoru = builder.Configuration["Log:Klasor"] is { Length: > 0 } lk ? lk : Path.Combine(AppContext.BaseDirectory, "logs");
 
 // ---- Log: konsol + günlük dönen JSON dosyası (logs/api-YYYYMMDD.json, 30 gün). Her satırda KayitNo, Kullanici, Firma.
 builder.Host.UseSerilog((ctx, lc) => lc
     .ReadFrom.Configuration(ctx.Configuration)
     .Enrich.FromLogContext()
     .WriteTo.Console()
-    .WriteTo.File(new CompactJsonFormatter(), Path.Combine(AppContext.BaseDirectory, "logs", "api-.json"),
+    .WriteTo.File(new CompactJsonFormatter(), Path.Combine(logKlasoru, "api-.json"),
         rollingInterval: RollingInterval.Day, retainedFileCountLimit: 30));
 
 // ---- Ayarlar
@@ -39,7 +53,11 @@ builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<Veritabani>();
 builder.Services.AddSingleton<YetkiServisi>();
 builder.Services.AddSingleton<AnahtarKaynagi>();
+builder.Services.AddSingleton<FirmaKesfi>();
+builder.Services.AddHostedService(sp => sp.GetRequiredService<FirmaKesfi>());
 builder.Services.AddSingleton<StokSorgulari>();
+builder.Services.AddSingleton<MaliyetSorgulari>();
+builder.Services.AddSingleton<BirimKontrolSorgulari>();
 builder.Services.AddSingleton<PanelSorgulari>();
 builder.Services.AddSingleton<CariSorgulari>();
 builder.Services.AddSingleton<FaturaSorgulari>();
@@ -85,8 +103,13 @@ var app = builder.Build();
 
 // Ayar kontrolü: eksik ayarla açılıp ilk istekte patlamasın.
 var ayar = app.Services.GetRequiredService<IOptions<VerimAyarlari>>().Value;
-if (string.IsNullOrWhiteSpace(ayar.SistemBaglanti) || ayar.Firmalar.Count == 0 || ayar.Firmalar.Any(f => string.IsNullOrWhiteSpace(f.Baglanti)))
-    throw new InvalidOperationException("Verim:SistemBaglanti ve Verim:Firmalar[].Baglanti ayarları gerekli.");
+if (string.IsNullOrWhiteSpace(ayar.SistemBaglanti))
+    throw new InvalidOperationException("Verim:SistemBaglanti ayarı gerekli (ortam değişkeni Verim__SistemBaglanti).");
+// Elle tanımlanıp bağlantısı verilmeyen firma, sistem bağlantısından türetilir.
+foreach (var f in ayar.Firmalar.Where(f => string.IsNullOrWhiteSpace(f.Baglanti))) f.Baglanti = ayar.Baglanti(f.Id);
+await app.Services.GetRequiredService<FirmaKesfi>().Yenile(CancellationToken.None);
+if (ayar.TumFirmalar.Count == 0)
+    throw new InvalidOperationException("Hiç firma bulunamadı: Verim:Firmalar ya da VerimSQL.FIRMA + Verim:FirmaVeritabaniKalibi ayarını kontrol edin.");
 _ = app.Services.GetRequiredService<AnahtarKaynagi>(); // üretimde anahtar yoksa açılışta dur
 
 // Her yanıtta kayıt numarası; log satırlarına kullanıcı ve firma.

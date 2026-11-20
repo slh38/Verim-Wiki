@@ -4,10 +4,10 @@ import { useEffect, useMemo } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import { useHesapEkstresi } from '../api/sorgular'
 import type { HesapSatiri } from '../api/tipler'
-import { dovizli, finansIslem, finansKategori, sayi, tarih } from '../bicim'
+import { dovizli, finansIslem, finansKategori, finansRengi, sayi, tarih } from '../bicim'
 import { apiDonem, DonemSecici, hazirDonem, type Donem } from '../bilesenler/DonemSecici'
-import { Gosterge, Hata, SayfaBasligi, Yukleniyor } from '../bilesenler/Ortak'
-import { sayiSutun, Tablo } from '../bilesenler/Tablo'
+import { Gosterge, Hata, SayfaBasligi, YazdirDugmesi, Yukleniyor } from '../bilesenler/Ortak'
+import { ikincil, sayiSutun, Tablo } from '../bilesenler/Tablo'
 import { useOturum } from '../uygulama/oturum'
 import { sonRaporEkle } from '../uygulama/sonRaporlar'
 
@@ -28,15 +28,15 @@ export function HesapEkstresi() {
 
   const sutun = useMemo<ColDef<HesapSatiri>[]>(() => [
     { field: 'tarih', headerName: 'Tarih', width: 105, pinned: 'left', valueFormatter: p => tarih(p.value) },
-    { field: 'islemKodu', headerName: 'İşlem', width: 165, valueFormatter: p => finansIslem[p.value] ?? p.value ?? '' },
-    { field: 'kategori', headerName: 'Kategori', width: 115, valueFormatter: p => finansKategori[p.value] ?? p.value ?? '' },
+    { field: 'islemKodu', headerName: 'İşlem', width: 190, valueFormatter: p => finansIslem[p.value] ?? p.value ?? '', cellRenderer: (p: { value: string | null; data?: { kategori: string } }) => <span className={'rozet ' + (finansRengi[p.data?.kategori ?? ''] ?? 'gri')}>{finansIslem[p.value ?? ''] ?? p.value}</span> },
+    { ...ikincil, field: 'kategori', headerName: 'Kategori', width: 115, valueFormatter: p => finansKategori[p.value] ?? p.value ?? '' },
     { field: 'cari', headerName: 'Cari', flex: 1, minWidth: 180 },
-    { field: 'aciklama', headerName: 'Açıklama', flex: 2, minWidth: 220 },
-    { field: 'belgeNo', headerName: 'Belge no', width: 140 },
+    { ...ikincil, field: 'aciklama', headerName: 'Açıklama', flex: 2, minWidth: 220 },
+    { ...ikincil, field: 'belgeNo', headerName: 'Belge no', width: 140 },
     sayiSutun<HesapSatiri>('giris', 'Giriş', n => (n ? sayi(n) : ''), { width: 125, cellClass: 'iyi-renk' }),
     sayiSutun<HesapSatiri>('cikis', 'Çıkış', n => (n ? sayi(n) : ''), { width: 125, cellClass: 'eksi-renk' }),
     sayiSutun<HesapSatiri>('bakiye', 'Bakiye', sayi, { width: 140, cellClass: 'kalin', valueFormatter: p => (p.value == null ? 'farklı döviz' : sayi(p.value)), cellClassRules: { 'eksi-renk': p => (p.value ?? 0) < -0.005 } }),
-    { field: 'doviz', headerName: 'Döviz', width: 75 },
+    { ...ikincil, field: 'doviz', headerName: 'Döviz', width: 75 },
   ], [])
 
   return (
@@ -44,7 +44,7 @@ export function HesapEkstresi() {
       <Link to="/finans?gorunum=hesap" className="geri"><ArrowLeft size={16} /> Hesaplar</Link>
       <SayfaBasligi baslik={h ? `${h.tur === 'kasa' ? 'Kasa' : 'Banka'}: ${h.banka && h.banka !== h.ad ? h.banka + ' · ' : ''}${h.ad ?? h.kod ?? ''}` : 'Hesap ekstresi'}
         aciklama={h ? `${h.kod ?? ''}${h.sube ? ' · ' + h.sube : ''} · ${h.doviz}${h.pos ? ' · POS' : ''} · ${h.durum ?? ''}` : undefined} />
-      <DonemSecici donem={donem} yil={yil} degisti={d => setUrl({ bas: d.bas, bit: d.bit }, { replace: true })} />
+      <div className="arac-satiri"><DonemSecici donem={donem} yil={yil} degisti={d => setUrl({ bas: d.bas, bit: d.bit }, { replace: true })} /><YazdirDugmesi /></div>
       {e.isPending ? <Yukleniyor /> : e.isError ? <Hata hata={e.error} /> : e.data && (
         <>
           <div className="gostergeler">

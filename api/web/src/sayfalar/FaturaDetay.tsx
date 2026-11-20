@@ -4,8 +4,8 @@ import { useMemo } from 'react'
 import { Link, useNavigate, useParams } from 'react-router'
 import { useFatura } from '../api/sorgular'
 import type { FaturaKalemi } from '../api/tipler'
-import { dovizli, islemAdi, para, sayi, tarih } from '../bicim'
-import { Gosterge, Hata, Kart, Yukleniyor } from '../bilesenler/Ortak'
+import { dovizli, para, sayi, tarih } from '../bicim'
+import { Gosterge, Hata, IslemRozeti, Kart, YazdirDugmesi, Yukleniyor } from '../bilesenler/Ortak'
 import { sayiSutun, Tablo } from '../bilesenler/Tablo'
 
 export function FaturaDetay() {
@@ -37,9 +37,9 @@ export function FaturaDetay() {
       <div className="sayfa-baslik">
         <div>
           <Link to="/fatura" className="geri"><ArrowLeft size={16} /> Fatura listesi</Link>
-          <h1>{f.no ?? `Fatura ${f.id}`}</h1>
+          <h1>{f.no ?? `Fatura ${f.id}`} <YazdirDugmesi /></h1>
           <div className="etiketler">
-            <span className="rozet">{islemAdi[f.tur ?? ''] ?? f.tur}</span>
+            <IslemRozeti kod={f.tur} />
             <span className="rozet gri">{tarih(f.tarih)}</span>
             {f.vade && f.vade !== f.tarih && <span className="rozet gri">Vade {tarih(f.vade)}</span>}
             {f.iptal && <span className="rozet kirmizi">İptal</span>}

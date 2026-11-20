@@ -25,7 +25,7 @@ public static class SaglikUclari
             }
 
             await Dene("VerimSQL", a.Value.SistemBaglanti);
-            foreach (var f in a.Value.Firmalar) await Dene($"firma {f.Id} ({f.Yil})", f.Baglanti);
+            foreach (var f in a.Value.TumFirmalar) await Dene($"firma {f.Id} ({f.Yil})", f.Baglanti);
 
             return Results.Json(new { durum = tamam ? "tamam" : "hata", veritabanlari = sonuc },
                 statusCode: tamam ? 200 : 503);

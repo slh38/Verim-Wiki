@@ -20,6 +20,8 @@ Verim'in çekirdek üretim tabloları (`URETIM`, `URETIMRCT`, `URETIMASAMA`…) 
 
 Zelmira'da (saf çekirdek) üretim tablosu hiç yok; db mobilya ve tipistipis üretim yapmıyor.
 
+Üretim kendi DevExpress Joker üretim yazılımından giriliyor; Joker `__` nesnelerini ve Verim'in verisini kullanıyor (proje sahibi, 2026-11-20). Aşağıdaki GeraPOSWeb yolu kaynak kodda olan yoldur.
+
 ## Akış
 
 ```mermaid
