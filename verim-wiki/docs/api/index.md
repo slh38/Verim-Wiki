@@ -1,5 +1,7 @@
 # Yeni API: kararlar ve yol haritası
 
+> **Kod ayrı repoda (2026-11-20):** API, web arayüzü ve kurulum paketi `Verim-Rapor` reposuna taşındı (yerelde `SQL-API/verim-rapor/`, geçmişiyle). Bu sayfalar planlar, kararlar ve SQL doğrulamalarıdır; müşteri verisine dayandıkları için ürün reposuna girmez.
+>
 > Başlangıç: 2026-11-18. Bu sayfa proje sahibinin verdiği kararları ve iş sırasını tutar. Her modül için ayrı bir sayfa açılır (`docs/api/<modul>.md`) ve adım adım ilerlenir.
 
 ## Öncelikler (proje sahibi)
@@ -21,7 +23,7 @@
 | K8 | Web arayüzü: React + TypeScript + Vite (Node yalnız geliştirmede); ECharts (grafik), AG Grid Community (tablo), TanStack Query, lucide simgeleri. Derlenen arayüz API ile aynı adresten sunulur. Açık/koyu tema. (2026-11-19) | Proje sahibinin örnek ekranı ve isteği: modern, görsel, ileride React Native'e taşınabilir; API istemcisi ve veri hook'ları React'ten ayrı. |
 | K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** |
 | K9 | Firma ve mali yıl giriş ekranında seçilir; oturum içinde menüden değiştirilir (yeni token). Firma listesi `VerimSQL.FIRMA`'dan otomatik (arşivlenmemiş + veritabanı sunucuda), 10 dakikada bir yenilenir; kullanıcı yalnız `FIRMAYETKISI`'nde açık firmaya girer. (2026-11-20) | Proje sahibi: "login olmadan bir yıl seçmem gerekebilir". Yeni yıl açılınca ayar değiştirmeye gerek kalmaz. |
-| K10 | İlk dağıtım müşteride yerel: tek paket, Windows hizmeti, HTTPS (kuruluma özel sertifika), sunucu düzeyinde salt okunur SQL kullanıcısı + `FIRMA` parola kolonlarına `DENY`. Multi-tenant ve mobil sonra. (2026-11-20) | Proje sahibi: "şimdilik localde yani müşteride kuracaz, ileride multi tenant". Ayrıntı: `api/kurulum/KURULUM.md`. |
+| K10 | İlk dağıtım müşteride yerel: tek paket, Windows hizmeti, HTTPS (kuruluma özel sertifika), sunucu düzeyinde salt okunur SQL kullanıcısı + `FIRMA` parola kolonlarına `DENY`. Multi-tenant ve mobil sonra. (2026-11-20) | Proje sahibi: "şimdilik localde yani müşteride kuracaz, ileride multi tenant". Ayrıntı: Verim-Rapor reposu `kurulum/KURULUM.md`. |
 
 ## İş sırası
 
@@ -32,9 +34,9 @@
 5. ✅ **Stok kontrolü** ([Stok](stok.md), 2026-11-19): `STOKKART`, `FIYAT`, `BARKOD`, birim, kategori, depo bazlı miktar tabloları ve onları yazan trigger/`__` nesneler bütün kaynaklarda yeniden incelenir. Çıktı: `docs/api/stok.md` → "Veri kontrolü" + toplu sorular.
 6. ✅ **Stok planı** (ana taslak, 2026-11-19; sorular varsayılanla) (`docs/api/stok.md`): ilk sürüm yalnız okuma: stok listesi, kart ayrıntısı, depo bazlı miktar, fiyat listesi, hareketler, değişenleri çekme (`SatirVerNo`). Her ucun tablosu, yetki kodu, örnek yanıtı.
 7. ✅ **Proje sahibinin onayı** (2026-11-19).
-8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [api/README.md](https://github.com/slh38/Verim-Wiki/blob/main/api/README.md).
+8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [Verim-Rapor README](https://github.com/slh38/Verim-Rapor/blob/main/README.md).
 9. 🟡 Stok rapor uçları **yazıldı ve yerel Verim_21'de denendi** (2026-11-19). Kalan: **doğrulama**, sayıların Verim masaüstü raporlarıyla karşılaştırılması (proje sahibiyle).
-10. ✅ Web arayüzü (2026-11-19): ilk sürüm sade HTML/JS idi; proje sahibinin örnek ekranıyla **React + Vite**'a geçildi (K8). Rapor paneli (satış, alış, stok değeri, satış yapılan cari, aylık trend, stok dağılımı, hızlı raporlar, en çok satanlar), stok listesi, stok kartı, satış raporu (ayrıntıya inen grafik). Açık/koyu tema, telefon görünümü denendi. Ayrıntı: `api/README.md`.
+10. ✅ Web arayüzü (2026-11-19): ilk sürüm sade HTML/JS idi; proje sahibinin örnek ekranıyla **React + Vite**'a geçildi (K8). Rapor paneli (satış, alış, stok değeri, satış yapılan cari, aylık trend, stok dağılımı, hızlı raporlar, en çok satanlar), stok listesi, stok kartı, satış raporu (ayrıntıya inen grafik). Açık/koyu tema, telefon görünümü denendi. Ayrıntı: Verim-Rapor reposu `README.md`.
 11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
 
 12. ✅ **Cari modülü** (2026-11-19): veri turu, rapor planı, API, ekranlar, Verim fonksiyonlarıyla doğrulama → [Cari](cari.md).

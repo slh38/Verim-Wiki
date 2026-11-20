@@ -1,6 +1,8 @@
 # SQL-API
 
-Verim ERP veritabanı dokümantasyonu (`verim-wiki/`) ve ileride yazılacak API.
+Verim ERP veritabanı bilgi tabanı (`verim-wiki/`): şema belgeleri, notlar, modül planları, SQL doğrulamaları ve karşılaştırma araçları.
+
+Rapor ürünü (API + web + kurulum) **ayrı repoda**: `Verim-Rapor`, yerelde bu klasörün içinde `verim-rapor/` (bu repoya girmez). İleride entegrasyon gibi başka ürünler de aynı wiki'yi kullanır.
 
 ## Wiki'yi açmak
 

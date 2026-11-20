@@ -1,6 +1,6 @@
 # Belgeleme durumu
 
-Son üretim: 2026-11-20 13:41
+Son üretim: 2026-11-20 15:30
 
 | DB türü | Tür | Toplam | ⬜ yok | ✏️ taslak | 🔍 incelendi | ✅ onaylandı | ⚠️ tanım değişti |
 |---|---|---:|---:|---:|---:|---:|---:|

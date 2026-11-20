@@ -4,10 +4,11 @@ Bu dosya, bu repoda çalışan **her yapay zeka ajanı** için ortak kurallardı
 
 ## Proje
 
-Verim ERP veritabanlarının (SQL Server) eksiksiz dokümantasyonu ve bunun üzerine kurulacak yeni API.
+Bu repo (**Verim-Wiki**) Verim ERP veritabanlarının (SQL Server) bilgi tabanıdır: nesne nesne, kolon kolon belgeler, modül planları (`verim-wiki/docs/api/`), kararlar, SQL doğrulamaları ve yedek karşılaştırma araçları.
 
-- **Aşama 1 (şu an):** `verim-wiki/` içinde veritabanının nesne nesne, kolon kolon belgelenmesi.
-- **Aşama 2 (sonra):** Rapor API'si, entegrasyon API'si, POS (Pavo/GeraPOS), pazar yeri ve e-Fatura altyapısı. API tasarımı henüz konuşulmadı; **wiki'deki bilgiye dayanmadan API kodu yazma.**
+- **Ürünler ayrı repolarda** ve bu wiki'yi kaynak olarak kullanır. Rapor ürünü (API + web + kurulum): **Verim-Rapor**, yerelde `verim-rapor/` (bu repoya girmez, `.gitignore`'da). İleride entegrasyon, POS (Pavo/GeraPOS), pazar yeri ve e-Fatura ürünleri de aynı düzende.
+- **Wiki'deki bilgiye dayanmadan ürün kodu yazma.** Modül döngüsü: veri kontrolü ve plan wiki'de (`docs/api/<modul>.md`), kod ürün reposunda, SQL karşılaştırması tekrar wiki'de.
+- Müşteri verisinden türeyen her şey (şema dökümü, profil, katalog, karşılaştırma raporları) yalnız bu repoda kalır; ürün reposuna kopyalanmaz.
 
 ## Klasörler
 
@@ -23,6 +24,8 @@ Verim ERP veritabanlarının (SQL Server) eksiksiz dokümantasyonu ve bunun üze
 | `verim-wiki/docs/ref/` | Üretilmiş wiki sayfaları | **Asla** (her üretimde silinir) |
 | `verim-wiki/docs/` (ref dışı) | Rehber, iş akışları, inceleme raporları | Evet |
 | `_ref/` | Mevcut GeraPOSWeb API kaynak kodu (salt okunur referans) | **Hayır.** Git dışı, canlı parolalar içerir |
+| `verim-rapor/` | **Ayrı repo** (Verim-Rapor): rapor API'si, web arayüzü, kurulum paketi. Kendi `AGENTS.md`'si var | Evet, ama orada commit'lenir |
+| `scriptler/` | Müşteri destek betikleri (ör. e-fatura birim düzeltme) | Evet |
 
 ## Bir nesne hakkında bilgi ararken
 

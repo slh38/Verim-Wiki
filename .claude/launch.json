@@ -22,7 +22,7 @@
         "--launch-profile",
         "http",
         "--project",
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\src\\VerimApi\\VerimApi.csproj"
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\src\\VerimApi\\VerimApi.csproj"
       ],
       "port": 5080
     },
@@ -35,7 +35,7 @@
         "--launch-profile",
         "elitra",
         "--project",
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\src\\VerimApi\\VerimApi.csproj"
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\src\\VerimApi\\VerimApi.csproj"
       ],
       "port": 5082
     },
@@ -48,7 +48,7 @@
         "--launch-profile",
         "brango",
         "--project",
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\src\\VerimApi\\VerimApi.csproj"
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\src\\VerimApi\\VerimApi.csproj"
       ],
       "port": 5081
     },
@@ -56,10 +56,10 @@
       "name": "verim-web",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": [
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\web\\node_modules\\vite\\bin\\vite.js",
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\web\\node_modules\\vite\\bin\\vite.js",
         "--config",
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\web\\vite.config.ts",
-        "C:\\Users\\USER\\Desktop\\SQL-API\\api\\web"
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\web\\vite.config.ts",
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\web"
       ],
       "port": 5173
     }
