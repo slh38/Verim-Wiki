@@ -22,3 +22,7 @@ $env:VERIM_TEST_SQL_PASSWORD = '...'   # test sunucusu parolası (dosyaya yazıl
 ```
 
 Ayrıntılar: `verim-wiki/docs/rehber/kullanim.md`. Yapay zeka ajanları için kurallar: `AGENTS.md`.
+
+## Yapay zeka ajanları
+
+Bütün kurallar **`AGENTS.md`** dosyasında (tek kaynak). Araca özel dosyalar yalnız oraya yönlendirir: `CLAUDE.md` (Claude Code), `GEMINI.md` (Gemini CLI), `.github/copilot-instructions.md` (GitHub Copilot), `.cursor/rules/proje.mdc` (Cursor). Codex ve diğerleri `AGENTS.md`'yi doğrudan okur. Yeni kural `AGENTS.md`'ye eklenir.
