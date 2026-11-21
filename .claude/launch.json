@@ -53,6 +53,19 @@
       "port": 5081
     },
     {
+      "name": "verim-api-mezbaha",
+      "runtimeExecutable": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "runtimeArgs": [
+        "run",
+        "--no-build",
+        "--launch-profile",
+        "mezbaha",
+        "--project",
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\src\\VerimApi\\VerimApi.csproj"
+      ],
+      "port": 5083
+    },
+    {
       "name": "verim-web",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": [

@@ -57,6 +57,8 @@
 
 20. ✅ **Stok maliyet ve kâr** (2026-11-20): stok kartında ortalama, FIFO, LIFO, son alış/üretim maliyeti; fiyat listelerine ve gerçekleşen satışa göre birim kâr; dönem brüt kârı. Bağımsız hesapla 3 firmada 40/40 → [Stok](stok.md) "Maliyet ve kâr". **Birim kontrolü**: alış fiyatı sapması ve çarpanı eksik satırlar (`/stok/kontrol`). Tablolar artık yan yana sıkışmıyor (tablolu ızgaralar tek sütun).
 
+21. ✅ **Mezbaha modülü** (2026-11-21): emin helal tam yedekleri (`eminhelal_*`, 2024 + 2026). Özet (hayvan, karkas, randıman, tür, günlük kesim, kesim ürünleri), hayvan listesi/kartı, getiren cari, kontroller. Yetki `FT_MustahsilIzleme`. SQL karşılaştırması 4 dönemde 15/15. Test kurulumu 8445. Kararlar onaylandı → [Mezbaha](mezbaha.md).
+
 Sonraki modüller aynı döngüyle (istek sırasına göre): henüz belirlenmedi.
 
 ## Her modülün döngüsü

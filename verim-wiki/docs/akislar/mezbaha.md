@@ -1,7 +1,7 @@
 # Mezbaha: hayvan alımı, müstahsil makbuzu, kesim
 
 !!! warning "Durum: taslak"
-    SQL tanımlarına (18 🟧 `__Hayvan_*` prosedürü), V3 test verisinin profiline ve GeraPOSWeb kaynak koduna (`HayvanController`, `HayvanTumIslemlerRepository`) dayanır. V3'te yalnız 14 fatura, 28 fatura satırı ve 53 stok fişi satırı var. Gerçek mezbaha müşterisinin (emin helal) elimizde yalnız fark yedeği olduğu için hacim ve doluluk doğrulanamadı. Proje sahibi onayı bekliyor.
+    SQL tanımlarına (18 🟧 `__Hayvan_*` prosedürü), GeraPOSWeb kaynak koduna ve gerçek mezbaha müşterisinin (emin helal) tam yedeklerine dayanır. 2024'te 30.923, 2026'da 49.321 kesilen hayvan var. Kolon anlamları gerçek veriyle doğrulandı; ayrıntı [Mezbaha modülü](../api/mezbaha.md). Proje sahibi onayı bekliyor.
 
 ## Kimlik: kulak numarası
 

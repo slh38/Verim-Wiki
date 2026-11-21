@@ -106,4 +106,5 @@ Verim şeması ve uygulamaları zamanla "günü kurtaracak" biçimde büyümüş
 - Çok firmalı yapı: bir `Verim_<Firma_ID>` = şirket × mali yıl; aynı yılda birden çok firma olabilir (`VerimSQL.FIRMA`).
 - Test sunucusu `192.168.1.171,555` (SQL 2014 Express, `sa`): `VerimSQL`, `Verim_1`, `Verim_2`, `Verim_3`, `Verim_8`.
 - Wiki sitesi: `cd verim-wiki; .venv\Scripts\mkdocs.exe serve` → http://127.0.0.1:8000
-- Ürünü geliştirme sunucuları (ayrıntı `verim-rapor/AGENTS.md`): tıpış 5080, Brango 5081, Elitra 5082.
+- Ürünü geliştirme sunucuları (ayrıntı `verim-rapor/AGENTS.md`): tıpış 5080, Brango 5081, Elitra 5082, Mezbaha (emin helal, `eminhelal_*`) 5083.
+- Bu bilgisayardaki test kurulumları (Windows hizmeti, ağdan erişilir): tıpış 8443, Elitra 8444, Mezbaha 8445.
