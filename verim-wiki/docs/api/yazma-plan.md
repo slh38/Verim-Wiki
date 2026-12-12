@@ -1,0 +1,125 @@
+# Yazma API'si: faz planı ve ERP eşitlik testi
+
+Amaç: yazma API'si her işlemde **ERP programıyla birebir aynı** veriyi yazsın; bu, her işlem için **kanıtlanıp işaretlensin**. Testi ve denetimi Claude ile Codex yapar; proje sahibinin müdahalesi gerekmez (gerektiği yerler aşağıda ayrıca yazılı).
+
+İşlem reçeteleri ve izleme durumu: [Yazma süreci](yazma-sureci.md). Bu sayfa **kod + kanıt** aşamasını izler.
+
+## Eşitlik testi (her işlem için aynı yöntem)
+
+Bir işlem "bitti" sayılmadan önce şu adımların hepsi ✅ olur:
+
+| Adım | Ne | Kim | Kanıt |
+|---|---|---|---|
+| T1 | **Aynı başlangıç:** demo `Verim_1` (+ `VerimSQL`) yedeklenir, `test_Verim_1` olarak geri yüklenir. İki veritabanı aynı noktadan başlar. | Claude (betik) | yedek adı, saat |
+| T2 | **ERP:** işlem programda demo `Verim_1` üzerinde yapılır; SQL izleme + önce/sonra anlık görüntü. | Claude (ekran) | `demo_anlik` farkı, iz dosyası |
+| T3 | **API:** aynı işlemin benzeri API ile `test_Verim_1` üzerinde yapılır; önce/sonra anlık görüntü. | Claude (betik) | `yazma_test` farkı |
+| T4 | **Karşılaştırma:** iki fark tablo tablo, kolon kolon karşılaştırılır. Kimlik, UUID, `SatirVerNo`, saat, sıra/belge no gibi doğal olarak farklı kolonlar **kural listesiyle** dışlanır; geri kalan her fark ya düzeltilir ya da "bilinçli fark" olarak gerekçesiyle yazılır. | Claude (betik) | karşılaştırma raporu |
+| T5 | **Ret testleri:** yetkisiz, hatalı, çakışan (eşzamanlı), fazla miktarlı istekler doğru kodla reddedilir; ERP verisinde ve işlem günlüğünde **iz bırakmaz**, hata günlüğünde doğru sonuçla bulunur. | Claude (betik) | test çıktısı |
+| T6 | **Codex denetimi:** kod + T4 raporu + reçete Codex'e verilir; bulgular tanımlarla doğrulanır, düzeltilir. | Codex, Claude | `data/denetim/<ad>.md` |
+| T7 | **Tekrar:** T1–T5 düzeltmeden sonra yeniden koşar; sonuç sayfaya yazılır ("ERP = API, 0 fark"). | Claude | tarih + sonuç |
+
+Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
+
+## Fazlar
+
+### Faz 0: Altyapı
+
+| # | İş | Durum |
+|---|---|---|
+| 0.1 | Yazma çekirdeği (`YazmaVeritabani`: tek transaction, `XACT_ABORT`, kilit, hata eşleme, izin listesi) | ✅ günlükle birlikte; commit'lenmedi |
+| 0.2 | T1 betiği: demo → test kopyası aynı noktadan | ✅ `tools/esitlik.py hazirla` (COPY_ONLY yedek → `test_` kopyası, iki başlangıç görüntüsü eşit mi) |
+| 0.3 | T4 betiği: ERP farkı ↔ API farkı karşılaştırması, dışlama kuralları, rapor | ✅ `tools/esitlik.py karsilastir` + `config/esitlik_kurallari.yaml` → `data/esitlik/<ad>.md`; ilk kanıt `stokkart-1` |
+| 0.4 | Codex denetim adımının betiğe bağlanması (kod + rapor) | 🟨 `codex_denetim.py` var |
+| 0.6 | Transaction sonucu (`Basarili`/`Reddedildi`/`GeriAlindi`/`SonucBelirsiz`) ve tekrar anahtarı (`Idempotency-Key`) | ✅ (belirsiz commit testi yapay üretilemedi) |
+| 0.7 | İşlem günlüğü aynı transaction'da; günlük yazılamazsa 503 ([tasarım](yazma-gunluk.md)) | ✅ |
+| 0.8 | Maskeleme: kolon izin listesi, güvenli istek özeti, SQL mesajı temizliği (Serilog dahil) | ✅ stok tabloları için |
+| 0.9 | Adım izi (adlandırılmış komutlar), bütün `SqlError`'lar, kalıcı hata dosyası + SQL aktarıcısı, ara katman | ✅ |
+| 0.10 | Şema bekçisi: imza, sınıflandırma, işlem bazında durdurma, açılış kapısı | ✅ |
+| 0.11 | `VerimApi` kurulum/güncelleme betikleri, sürüm denetimi, SQL hesap ayrımı | 🟨 betik + roller hazır; müşteri kurulumuna bağlanmadı |
+| 0.12 | Saklama/temizlik, kapasite ve sağlık denetimi | 🟨 kod var; uzun süreli denenmedi |
+| 0.13 | Günlük altyapısı kabul testleri ([liste](yazma-gunluk.md#kabul-testleri-faz-013-yalniz-test-kopyalarinda)) | 🟨 11/14; Codex kod denetimi 26 bulgu işlendi ([sonuçlar](yazma-gunluk.md#uygulama-durumu-2026-12-12)) |
+| 0.5 | Performans ölçümü: uç başına süre, SQL komut sayısı; ERP'nin aynı işlemdeki komut sayısıyla kıyas | ⬜ |
+
+### Faz 1: Giriş ve yetki
+
+| # | İş | Durum |
+|---|---|---|
+| 1.1 | Giriş (kullanıcı, firma/yıl seçimi), oturum | ✅ rapor ürününde var; yazma için gözden geçirilecek |
+| 1.2 | Yazma yetkisi K14 (satır yoksa izinli, `Yetki=0` → 403, çift satırdan biri kapalıysa kapalı) | ⬜ |
+| 1.3 | Belge serisi kullanıcıya göre (`BELGESERISI`), depo/şube yetkisi | ⬜ |
+| 1.4 | T5: yetkisiz kullanıcıyla her yazma ucu 403 ve iz yok | ⬜ |
+
+### Faz 2: Stok
+
+| # | İşlem (reçete) | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 2.1 | Kart ekle / düzenle / sil (S1–S4) | 🟨 | 🟨 ekleme ✅ (`stokkart-1`, 2026-12-12) | ⬜ |
+| 2.2 | Birim, liste değeri (S4) | 🟨 | ⬜ | ⬜ |
+| 2.3 | Fiyat (S5), barkod (S6) | ⬜ | ⬜ | ⬜ |
+| 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ⬜ | ⬜ | ⬜ |
+| 2.5 | Fiş düzenleme, silme (S9–S10) | ⬜ | ⬜ | ⬜ |
+| 2.6 | Sayım, aktarma, silme (S11–S13); depo transferi (S15) | ⬜ | ⬜ | ⬜ |
+
+### Faz 3: Cari
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 3.1 | Kart ekle / düzenle / sil (C1, C4, C5) | ⬜ | ⬜ | ⬜ |
+| 3.2 | Açılış kartı (C3) | ⬜ | ⬜ | ⬜ |
+
+### Faz 4: Kasa
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 4.1 | Açılış, tahsil, ödeme (K1, K3, K4) | ⬜ | ⬜ | ⬜ |
+| 4.2 | Toplu tahsil/ödeme, gider kartı (K5, K5b, K10) | ⬜ | ⬜ | ⬜ |
+| 4.3 | Virman, banka, döviz alış (K6–K8) | ⬜ | ⬜ | ⬜ |
+
+### Faz 5: Sipariş ve teklif
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 5.1 | Alınan/verilen sipariş ekle, düzenle, sil (SP1–SP3, SP8) | ⬜ | ⬜ | ⬜ |
+| 5.2 | Teklif, teklifi siparişe dönüştürme (SP4–SP5) | ⬜ | ⬜ | ⬜ |
+| 5.3 | İptal (SP11) | ⬜ | ⬜ | ⬜ |
+
+### Faz 6: Fatura
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 6.1 | Alış faturası (F1–F3) | ⬜ | ⬜ | ⬜ |
+| 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ⬜ | ⬜ | ⬜ |
+| 6.3 | Siparişten fatura: tam, kısmi, farklı birim, fazla red (SP6, SP9, SP10, SP12, SP13) | ⬜ | ⬜ | ⬜ |
+| 6.4 | Fatura düzenleme, silme (F-dz, F-sl, SP7) | ⬜ | ⬜ | ⬜ |
+
+### Faz 7: Uçtan uca senaryo
+
+Aynı senaryo bir kez ERP'de, bir kez API'de baştan sona çalıştırılır ve son durum karşılaştırılır: **stok kartı → cari → alınan sipariş → alış faturası → siparişten satış faturası (nakit) → kasa**. Stok miktarı, maliyet, cari bakiye, kasa bakiyesi, sipariş durumu, rezerv birebir aynı olmalı.
+
+| # | İş | Durum |
+|---|---|---|
+| 7.1 | Senaryo betiği (API) | ⬜ |
+| 7.2 | Aynı senaryo ERP'de, iz + fark | ⬜ |
+| 7.3 | Son durum karşılaştırması, Codex denetimi | ⬜ |
+
+### Faz 8: Performans ve dayanıklılık
+
+| # | İş | Durum |
+|---|---|---|
+| 8.1 | Uç başına süre hedefi (tek belge < 200 ms yerelde), SQL komut sayısı en az | ⬜ |
+| 8.2 | Eşzamanlı istek: aynı numara, aynı sipariş kalanı, aynı kart (kilit, 409) | ⬜ |
+| 8.3 | Büyük belge (100+ satır), çok kullanıcı | ⬜ |
+
+## Performans ilkeleri
+
+- Tek bağlantı, tek transaction; gidiş-dönüş sayısı en az (Dapper, parametreli komut, aynı batch'te birden çok komut).
+- Programın yaptığı **gereksiz** yazımlar (aynı değerle ikinci `UPDATE` gibi) eşitliği bozmuyorsa atlanır; bozuyorsa yazılır. Karar her işlemde T4 raporuna göre verilir.
+- Trigger'lar değiştirilmez (K13); API onların zincirini hesaba katar.
+- Önce doğruluk, sonra hız: her hızlandırma T4/T7 yeniden koşturularak doğrulanır.
+
+## Proje sahibine bağlı noktalar
+
+- **Demo lisansı 26.12.2026'da bitiyor.** ERP tarafı (T2) bu tarihe kadar yapılmalı ya da lisanslı/uzatılmış program gerekir.
+- ERP'de oturum düşerse giriş (parola) proje sahibince yapılır.
+- ERP seçenek/yetki değişikliği gereken testler (ör. yetkisiz kullanıcı) proje sahibinin onayıyla.
+- Lisanslı programda yeniden denenecek: "Yeni Kasa Ekle" formunun kart yazması.

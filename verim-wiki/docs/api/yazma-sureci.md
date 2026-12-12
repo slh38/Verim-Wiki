@@ -117,7 +117,9 @@ Proje sahibinin kapsamı (2026-12-12): stok ekleme, güncelleme, silme, değişt
 | SP9 | Verilen siparişi kısmen faturalandırma | ✅ | 🟨 Codex | `KARSILANAN` sipariş biriminde; durum `SP_Bekliyor` kalır |
 | SP10 | Siparişin kalanını faturalandırma | ✅ | 🟨 Codex | satır ve başlık `SP_Karsilandi`; `BEKLENENSIPARIS` NULL |
 | SP11 | Siparişi iptal etme | ✅ | 🟨 Codex | tutarlar 0; başlık trigger'la `SP_Karsilandi` (iptal satırdan okunur) |
-| SP-diğer | Alınan teklif, fazla fatura, sevk (irsaliye), iptal, satır silme, dövizli | ⬜ | ⬜ | sıradaki |
+| SP12 | Siparişi farklı birimle faturalandırma (5 Adet + 1,5 KUTU) | ✅ | ⬜ | karşılama ana birimde; kalan sipariş biriminde kesirli |
+| SP13 | Fazla faturalandırma (1 KUTU sipariş, 2 KUTU fatura) | ✅ | ⬜ | program engellemiyor; `KALAN −1`, `BEKLENENSIPARIS −10` (SP-1) |
+| SP-diğer | Alınan teklif, sevk (irsaliye), iptal, satır silme, dövizli | ⬜ | ⬜ | sıradaki |
 
 ## Hızlandırma (2026-12-12)
 

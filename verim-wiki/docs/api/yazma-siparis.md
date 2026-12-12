@@ -136,7 +136,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 - Sipariş satırı: `KARSILANAN` NULL → **1** (= fatura `GIRENMIKTAR 10 / REFCARP 10`, girilen birimde), `KALAN` 2 → 1, `BEKLEYENMIKTAR` 2 → 1; satır ve başlık **`SP_Bekliyor` kalır** (kısmi karşılamada ayrı durum kodu yok; ama `HAZIRMIKTAR` dolu satırda `BEKLEYENMIKTAR` 0'a inerse trigger satırı `SP_Hazir` yapar, izlenmedi).
 - Stok kartı: `BEKLENENSIPARIS` 20 → 10.
 
-**Kural:** sipariş satırında miktarlar iki birimde tutulur: `MIKTARI`, `KARSILANAN`, `KALAN` girilen birimde (KUTU); `GIRENMIKTAR`/`CIKANMIKTAR` ve stok kartı toplamları ana birimde (Adet). SP, fatura satırlarının ana birim miktarlarını (`GIRENMIKTAR + CIKANMIKTAR`) toplayıp **sipariş satırının** `REFCARP`'ına böler; faturanın kendi birimi kullanılmaz. Fatura farklı birimle girilirse (ör. 5 Adet) `KARSILANAN` kesirli olur (0,5 KUTU; izlenmedi). Sipariş satırının `REFCARP`'ı sonradan değişirse `KARSILANAN` **yeniden hesaplanmaz** (trigger yalnız `Miktar2/Miktar3` değişiminde SP'yi çağırır).
+**Kural:** sipariş satırında miktarlar iki birimde tutulur: `MIKTARI`, `KARSILANAN`, `KALAN` girilen birimde (KUTU); `GIRENMIKTAR`/`CIKANMIKTAR` ve stok kartı toplamları ana birimde (Adet). SP, fatura satırlarının ana birim miktarlarını (`GIRENMIKTAR + CIKANMIKTAR`) toplayıp **sipariş satırının** `REFCARP`'ına böler; faturanın kendi birimi kullanılmaz. Fatura farklı birimle girilirse (ör. 5 Adet) `KARSILANAN` kesirli olur (0,5 KUTU; SP12). Sipariş satırının `REFCARP`'ı sonradan değişirse `KARSILANAN` **yeniden hesaplanmaz** (trigger yalnız `Miktar2/Miktar3` değişiminde SP'yi çağırır).
 
 ## SP10. Siparişin kalanını faturalandırma (kapanış)
 
@@ -168,6 +168,48 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 
 **Kural:** iptal edilmiş sipariş başlıktan anlaşılmaz; **satır durumundan** (`SIPARISDT.DURUMKODU = 'SP_IptalEdildi'`) okunur. Bu da her koşulda güvenilir değil: `KALAN` 0 olan satırda trigger'ın iki `SP_Karsilandi` ataması iptali korumuyor (iptalden sonra fatura bağlanırsa ya da faturalanmış satır iptal edilirse ezilir). Bekleyen sipariş raporu `KALAN`'a bakarken iptal satırlarını ayrıca dışlamalı. İptalden geri dönüş izlenmedi (tutarlar sıfırlandığı için fiyatlar yeniden hesaplanmalı).
 
+## SP12. Siparişi farklı birimle faturalandırma
+
+**Yapılan (22:43–22:44):** verilen sipariş `FİS0000000/00003` (1029): stok `00003`, 2 KUTU (= 20 Adet). İki alış faturası:
+
+1. Faturalandır → satırda birim **KUTU → Adet** yapıldı (hücreye yazarak) → miktar 5 → Kaydet.
+2. Faturalandır → program kalanı sipariş biriminde, **kesirli** önerdi (**1,5 KUTU**) → olduğu gibi Kaydet.
+
+**Programın formu:** birim değişince birim fiyatı çevirdi (1.000/KUTU → 100/Adet), **miktarı çevirmedi** (2 kaldı; elle 5 yapıldı).
+
+**Sonuç (fark `birim-3` → `birim-4` → `birim-5`):**
+
+| | 1. fatura (5 Adet) | 2. fatura (1,5 KUTU) |
+|---|---|---|
+| `FATURADT` | `MIKTARI 5`, `BIRIMI 'Adet'`, `REFCARP 1`, `GIRENMIKTAR 5`, `BIRIMFIYAT 100` | `MIKTARI 1,5`, `BIRIMI 'KUTU'`, `REFCARP 10`, `GIRENMIKTAR 15`, `BIRIMFIYAT 1000` |
+| `SIPARISDT.KARSILANAN` | NULL → **0,5** (= 5 / sipariş `REFCARP` 10) | 0,5 → 2 |
+| `SIPARISDT.KALAN` | 2 → **1,5** | 1,5 → 0 |
+| Durum (satır, başlık) | `SP_Bekliyor` | `SP_Karsilandi` |
+| `STOKKART.BEKLENENSIPARIS` | 20 → 15 | 15 → NULL |
+| `STOKKART.GIREN` | +5 | +15 |
+
+**Kural (Codex `siparis-2` #5 doğrulandı):** karşılama ana birim toplamı üzerinden hesaplanır (`Σ FATURADT.GIRENMIKTAR+CIKANMIKTAR / SIPARISDT.REFCARP`); fatura satırının birimi serbesttir. Kalan miktar sipariş biriminde kesirli olabilir (1,5 KUTU) ve program sonraki faturaya onu önerir. API karşılaştırmayı ana birimde yapar; kesirli kalan sorun değildir (`DECIMAL(18,6)`; 1 KUTU = 3 gibi devirli çarpan izlenmedi).
+
+**Kaza notu:** faturalandırma formunda **F2 kaydet kısayoludur**; hücre düzenlemek için basılınca fatura (`FİS0000000/00004`, 2 KUTU) kaydedildi ve sipariş 1028 tam kapandı (SP10 ile aynı sonuç; demoda test verisi olarak kaldı).
+
+## SP13. Fazla faturalandırma
+
+**Yapılan (22:49–22:50):** verilen sipariş `FİS0000000/00004` (1030): stok `00003`, **1 KUTU**. Faturalandır → miktar **2 KUTU** yapıldı → Kaydet. **Program uyarı vermedi, engellemedi.**
+
+**Sonuç (fark `fazla-0` → `fazla-1`):**
+
+| Alan | Değer |
+|---|---|
+| `SIPARISDT.KARSILANAN` | NULL → 2 |
+| `SIPARISDT.KALAN`, `BEKLEYENMIKTAR` | 1 → **−1** |
+| Satır ve başlık durumu | `SP_Karsilandi` |
+| `STOKKART.GIREN` | +20 Adet (faturanın tamamı) |
+| `STOKKART.BEKLENENSIPARIS` | 10 → **−10** |
+
+**Neden −10:** bu stokta açık sipariş kalmadı; ama `TGR_SiparisDT_After_Update` toplamı `KALAN <> 0` ile alıyor ve satır `SP_Karsilandi` durumunu dışlamıyor → kapanmış siparişin negatif kalanı (−1 KUTU × 10) stok kartına "beklenen sipariş" olarak yazıldı ([ERP raporu SP-1](../inceleme/07-erp-trigger-raporu.md); INSERT/DELETE trigger'ları `KALAN > 0` ile bunu dışlar). Stoğun bir sonraki sipariş hareketinde değer aynı yanlış formülle yeniden hesaplanır; kendiliğinden düzelmez.
+
+**API:** kararı değişmez: kalan miktarı aşan faturalandırma ilk sürümde **reddedilir** (409, ana birimde karşılaştırma). Program buna izin verdiği için mevcut veride `KALAN < 0` satırlar ve negatif `BEKLENENSIPARIS`/`REZERVMIKAR` olabilir; raporlar bunları sıfıra kırpmalı ya da ayrıca göstermeli.
+
 ## Yan bulgu: "Yeni Kasa Ekle" formu açılır açılmaz kart yazar
 
 İzleme sırasında Kasalar → "Yeni Kasa Ekle" yanlışlıkla açıldı ve **Vazgeç** ile kapatıldı. Program form açılır açılmaz `INSERT KASAKART (KASAKODU '00004', PARABIRIMI 'TL')` yazmıştı (iz37, 18:06:42); Vazgeç silmedi. Demoda adsız `00004` kasası kaldı (eski adsız `00002` kasası da muhtemelen aynı yoldan). API'de kart ekleme tek `INSERT` olarak, ad zorunlu yapılmalı. **Proje sahibi (2026-12-12):** bu davranış programın demo sürümünden kaynaklanıyor olabilir; lisanslı programda yeniden denenecek. O zamana kadar ERP raporuna bulgu olarak girmez.
@@ -182,7 +224,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 - **Silme:** trigger yalnız `SUM(KARSILANAN) = 0` ise siler; değilse sessizce hiçbir şey yapmaz (`DevirKarsilanan` bakılmıyor). API aynı transaction'da satırları kilitleyerek (`UPDLOCK`) bağlı `FATURADT`/`KARSILANAN`/`DevirKarsilanan` denetler, varsa **409**; `DELETE`'ten sonra başlığın gerçekten silindiğini doğrular, sonra `SILINEN` yazar.
 - **Satır silme** (düzenlemede satır çıkarma): `TGR_SiparisDT_InsteadOf_Delete`'te karşılanma denetimi yok → API faturalanmış satırın silinmesini reddeder; istemcinin göndermediği satırları otomatik silmez.
 - **İptal:** program gibi başlık + satır `DURUMKODU 'SP_IptalEdildi'`; alınan siparişte `TOPLAM`, `ARATOPLAM`, `KDV`, satır tutarları **0**, `NETBORC`, `TLBORC`, `DOVIZBORC`, `Borc` **NULL**, `MIKTARI` korunur (SP11; verilen siparişin alacak kolonları izlenmedi). Trigger başlığı `SP_Karsilandi` yapar (K13: düzeltilmez). İlk sürümde yalnız **faturası olmayan** sipariş iptal edilir (bağlı `FATURADT` varsa 409); iptal edilmiş satıra fatura bağlanmaz. Sonuç durumları trigger'lardan sonra yeniden okunur.
-- **Faturalandırma:** fatura ucuna `siparisSatirId` (`FATURADT.SiparisDT_FID`); her satırdan sonra `SP$FaturaAfterInsertTriggerYerine` aynı transaction'da çağrılır. API bağı doğrular: aynı stok kartı, aynı cari, yön (alınan sipariş → satış, verilen → alış), satır iptal değil. Miktar denetimi **ana birimde**: `fatura MIKTARI × fatura REFCARP ≤ sipariş KALAN × sipariş REFCARP`; aynı istekte aynı satır birden çok geçerse toplamı. Sipariş satırları `UPDLOCK, HOLDLOCK` ile kilitlenip denetim kilitten sonra yapılır (iptal ucu da aynı sırayla kilitler). Fazla faturalandırma ilk sürümde reddedilir (programın davranışı izlenmedi). Faturası olan sipariş satırında birim/`REFCARP` değişikliği reddedilir.
+- **Faturalandırma:** fatura ucuna `siparisSatirId` (`FATURADT.SiparisDT_FID`); her satırdan sonra `SP$FaturaAfterInsertTriggerYerine` aynı transaction'da çağrılır. API bağı doğrular: aynı stok kartı, aynı cari, yön (alınan sipariş → satış, verilen → alış), satır iptal değil. Miktar denetimi **ana birimde**: `fatura MIKTARI × fatura REFCARP ≤ sipariş KALAN × sipariş REFCARP`; aynı istekte aynı satır birden çok geçerse toplamı. Sipariş satırları `UPDLOCK, HOLDLOCK` ile kilitlenip denetim kilitten sonra yapılır (iptal ucu da aynı sırayla kilitler). Fazla faturalandırma ilk sürümde reddedilir (program engellemiyor, SP13). Faturası olan sipariş satırında birim/`REFCARP` değişikliği reddedilir.
 - **Yetki kodları:** `SP_AlinanSiparis{Izleme,Ekleme,Degistirme,Silme}`, `SP_VerilenTeklif…`; dönüştürme ve faturalandırma için ayrı kod (`SP_*Faturala`) kullanıcılarda satır olarak yok → [K14](index.md) gereği izinli.
 
 ## Denetim (G2, Codex, 2026-12-12)
@@ -218,4 +260,4 @@ Codex 20 bulgu verdi (`data/denetim/siparis-1.md`); başlıcaları tanımla doğ
 
 ## Henüz izlenmeyenler
 
-Alınan teklif, fazla faturalandırma, fatura ile siparişte farklı birim (5 Adet / 1 KUTU), kesirli çarpan (1 KUTU = 3), iki satırlı siparişte kısmi iptal, aynı stokta iki açık siparişten birinin iptali, verilen sipariş iptali, `HAZIRMIKTAR` dolu siparişin faturası, iptalden geri dönüş, kısmen faturalanmış siparişi iptal, sipariş ile faturada farklı birim, iade faturası, birim çevrimli satır (`REFCARP ≠ 1`), satırın stok kartını değiştirme, iki kullanıcının aynı anda numara alması, siparişten irsaliye ("Sevk Et"), sipariş iptali (`SP_IptalEdildi`), satır silme, dövizli sipariş, sipariş onayı, tahsilat işlemleri (form üstü menü), "Karşı Sipariş", "Teklif Oluştur".
+Alınan teklif, kesirli çarpan (1 KUTU = 3), iki satırlı siparişte kısmi iptal, aynı stokta iki açık siparişten birinin iptali, verilen sipariş iptali, `HAZIRMIKTAR` dolu siparişin faturası, iptalden geri dönüş, kısmen faturalanmış siparişi iptal, sipariş ile faturada farklı birim, iade faturası, birim çevrimli satır (`REFCARP ≠ 1`), satırın stok kartını değiştirme, iki kullanıcının aynı anda numara alması, siparişten irsaliye ("Sevk Et"), sipariş iptali (`SP_IptalEdildi`), satır silme, dövizli sipariş, sipariş onayı, tahsilat işlemleri (form üstü menü), "Karşı Sipariş", "Teklif Oluştur".

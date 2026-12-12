@@ -136,5 +136,7 @@ nav:
       - Kasa yazma reçeteleri: api/yazma-kasa.md
       - Fatura yazma reçeteleri: api/yazma-fatura.md
       - Sipariş ve teklif yazma reçeteleri: api/yazma-siparis.md
+      - "Yazma API faz planı ve ERP eşitlik testi": api/yazma-plan.md
+      - "Yazma API işlem ve hata günlüğü": api/yazma-gunluk.md
       - Firma seçenekleri: api/yazma-secenekler.md
   - Durum: ref/durum.md

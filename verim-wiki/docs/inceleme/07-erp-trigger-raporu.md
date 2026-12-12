@@ -50,7 +50,7 @@
 | G-3 | ℹ️ | Kasa | `KASAKART` | Dövizli işlemde kasa kartı toplamı yalnız kasa para birimini tutuyor |
 | G-4 | ℹ️ | Hepsi | `TABLODEGKISI` | `DOSYAADI` bazen sonda boşlukla (`'KASAISLEM '`), bazen boşluksuz yazılıyor |
 | G-5 | ℹ️ | Program açılışı | `StokFisiDTAfterUpdate/Delete` | Program yeni trigger'ı adla ararken Türkçe harmanlamada `i`/`I` farkı yüzünden bulamıyor; eski stok fişi trigger'larını açık bırakıyor |
-| SP-1 | 🟧 | Sipariş ekleme/düzenleme/silme | `TGR_SiparisDT_After_Insert/Update/Delete` | Stok kartı rezerv (`REZERVMIKAR`) ve beklenen sipariş hesabı üç trigger'da farklı koşullarla yapılıyor |
+| SP-1 | 🟧 | Sipariş ekleme/düzenleme/silme, fazla faturalandırma | `TGR_SiparisDT_After_Insert/Update/Delete` | Stok kartı rezerv (`REZERVMIKAR`) ve beklenen sipariş hesabı üç trigger'da farklı koşullarla yapılıyor |
 | SP-2 | 🟨 | Sipariş satırında stok kartı değiştirme | `TGR_SiparisDT_After_Update` | Eski kartın `BEKLENENSIPARIS`'i düzeltilmiyor; `REZERVMIKAR` farklı filtreyle |
 | SP-3 | 🟨 | Faturası silinen siparişin yeniden açılması | `TGR_SiparisDT_After_Update` | Satır durumu, başlık güncellenmeden **önce** okunan eski başlık durumuyla yazılıyor |
 | SP-4 | 🟨 | Sipariş durum hesabı | `SP$SiparisDurumuAyarla_SiparisSatirinaGore`, `SP$TedarikMiktarlariniAyarla_SiparisSatirinaGore` | Başlangıç atamaları atanmamış değişkenle `if` içinde; hiç çalışmıyor, `KARSILANAN` NULL kalabiliyor |
@@ -409,6 +409,8 @@ WHERE (StokKart_FID = @insertedStokKart_FID) AND (ISLEMKODU = 'SP_AlinanSiparis'
 | `BEKLENENSIPARIS`'te satır `SP_Karsilandi` | hariç | bakılmıyor |
 
 Aynı stok kartının rezerv toplamı, en son hangi trigger çalıştığına göre farklı çıkabilir. Öneri: üç trigger tek bir hesap SP'sini çağırsın.
+
+Demoda görüldü (2026-12-12): 1 KUTU (10 Adet) verilen sipariş 2 KUTU ile faturalandı; program uyarı vermedi. Sipariş kapandı (`SP_Karsilandi`, `KALAN −1`), ama UPDATE trigger'ı negatif kalanı ve kapanmış satırı toplama kattığı için stok kartında `BEKLENENSIPARIS = −10` kaldı; açık sipariş yokken INSERT/DELETE formülü 0 (NULL) verirdi.
 
 **🟨 SP-2. Satırda stok kartı değişince eski kart**
 

@@ -1,0 +1,22 @@
+# ERP = API eşitlik testi kuralları (tools/esitlik.py, docs/api/yazma-plan.md T4).
+# Burada olmayan her fark "açıklanmamış" sayılır ve test başarısız olur.
+
+# Doğal olarak her yazımda farklı olan kolonlar (desen: fnmatch, büyük/küçük harf duyarlı).
+her_zaman_dislanan_kolonlar:
+  - SatirVerNo          # rowversion
+  - "*_UUID"            # her kayıtta yeni GUID
+  - EKLEMESAATI         # TABLODEGKISI saat
+  - DEGISTIRMESAATI
+  - SAAT                # belge saati (form açılış saati)
+  - Saat                # SILINEN saati
+
+# Her iki tarafta da işlemle ilgisiz değişen tablolar.
+gurultu_tablolar:
+  - VerimSQL.KULLANICIZAMANI   # programın oturum zaman damgası
+
+# İşleme özgü bilinçli farklar: <ad öneki>: { "TABLO.KOLON": "gerekçe (wiki reçetesi / karar)" }
+# Ad öneki: esitlik.py'ye verilen adın ilk "-"den önceki kısmı (ör. "stokkart-1" → "stokkart").
+islemler:
+  stokkart:
+    rpr_DELETEDRECORDS.*: "program her kayıtta boş etiket temizliği DELETE'i çalıştırıyor (0 satır), trigger yine iz satırı yazıyor; API bu DELETE'i yapmıyor (yazma-stok.md reçete 1 adım 7)"
+    STOKKART.ENVANTEREDERI: "program her kayıtta yeniden yazıyor; API dokunmuyor (yazma-stok.md, varsayılan karar)"
