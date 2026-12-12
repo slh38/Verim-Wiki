@@ -1,0 +1,180 @@
+# Yazma: kasa reçeteleri
+
+Yöntem stok reçeteleriyle aynı ([Yazma: stok](yazma-stok.md) → Yöntem): Fornext Master demo (`Verim_1`), işlemleri **Claude ERP'yi kendisi kullanarak** yaptı (2026-12-12, 16:14–16:16), SQL izlemesi (`demo_iz.py`) + anlık görüntü farkı (`demo_anlik.py`, `oturum2-ara3` → `oturum2-ara5`). İşlem listesi: [Fornext tanıtım videoları](../inceleme/06-fornext-videolar.md) (K1, K3, K4).
+
+Başlangıç: tek kasa (`KasaKart_ID = 1`, "NAKİT", TL, bakiye 0); cari "Deneme Tedarikci AS" (`CariKart_ID = 4`, satıcı, alacak bakiyesi 12000; uydurma ad).
+
+## Ortak yapı: `KASAISLEM` tek satır
+
+Kasa açılış, tahsil ve ödeme **başlıksız tek satırdır**: `KASAISLEM`, `KasaFisi_FID = 0`. **Ayrı bir cari hareket tablosu yok**: cari ekstresi bu satırı `CariKart_FID` ile okur. Kasa ve cari toplamlarını trigger'lar yazar.
+
+| İşlem | Ekrandaki yol | `ISLEMTIPI` | `IslemKodu` | Kasa kolonu | Cari etkisi (trigger) |
+|---|---|---|---|---|---|
+| Kasa açılış | Kasalar → Kasa Açılış Fişi | `Açılış Kartı` | `KS_AcilisKarti` | `BORC` (giriş) | yok (cari yok) |
+| Tahsil | Kasalar → Tahsil, ya da Cari → Yeni Cari Hareket → Tahsil | `Tahsil` | `KS_Tahsil` | `BORC` (giriş) | carinin `ALACAK`'ı artar |
+| Ödeme | Kasalar → Ödeme, ya da Cari → Yeni Cari Hareket → Ödeme | `Ödeme` | `KS_Odeme` | `ALACAK` (çıkış) | carinin `BORC`'u artar |
+
+Kasa tarafında `BORC` = kasaya giren, `ALACAK` = kasadan çıkan; cari tarafında ters (trigger `@insertedDovizAlacak` → cari `BORC`).
+
+**Seri no** (`SERINO`, `FİS0000000/0000n`) her işlem türünün kendi sayacı: ilk tahsil ve ilk ödeme ikisi de `…/00001`; ikinci ödeme `…/00002`. Açılış kartı da `…/00001`.
+
+Cari kartından açılan ödeme formu kasadan açılanla **aynı form** (kasa NAKİT varsayılan, "Kasa Seç" ile değişir). Yazılan satır da aynı.
+
+## K1. Kasa açılış fişi
+
+**Yapılan:** Kasalar → Kasa Açılış Fişi (şeritte çift tık), açıklama, tutar 7500. Formda "Kasa Açığı" alanı da var (boş bırakıldı; anlamı izlenmedi).
+
+**Sıra:** `INSERT KASAISLEM (KasaKart_FID, TARIH, ISLEMTIPI = 'Açılış Kartı', BORC = 7500, Plasiyer_FID = -1, SAAT, ACIKLAMA, TLBORC, DOVIZBORC, PARABIRIMI = 'TL', ISLEMKURU, SERINO, KasaFisi_FID = 0, IslemKodu = 'KS_AcilisKarti', DONEMNO, Sube_FID, Upt_Flg = 1)` → `TGR_KASAISLEM_After_Insert`: `KASAKART.GIREN/CIKAN` (+ `TGR_KASAKART_InsteadOf_Update` `BAKIYE`'yi yeniden yazar) → ayrı oturumdan `INSERT TABLODEGKISI ('KASAISLEM', …)`.
+
+## K3. Tahsil
+
+**Yapılan:** Kasalar → Tahsil, hesap no `00002` + Enter (ünvan gelir, "Cari Bakiyesi" önce/sonra gösterilir), açıklama, tahsil edilen 1000.
+
+**Sıra:**
+
+1. Cari seçilince program `UPDATE CARIKART SET DurumKodu = 'Aktif' WHERE CariKart_ID = 4` gönderiyor (açılış kartında da görülen yan yazma; `SatirVerNo` artar).
+2. `INSERT KASAISLEM (KasaKart_FID, HESAPKODU, HESAPADI, CariKart_FID, TARIH, ISLEMTIPI = 'Tahsil', BORC = 1000, TLBORC, DOVIZBORC, PARABIRIMI, ISLEMKURU, CARIKURU, CARIDOVIZI, SERINO, KasaFisi_FID = 0, IslemKodu = 'KS_Tahsil', DONEMNO, Plasiyer_FID, Sube_FID, VadeUygula, Upt_Flg = 1)`.
+3. `TGR_KASAISLEM_After_Insert`: kasa `GIREN`; cari `ALACAK`, `TLALACAK`, `BAKIYEALACAK/BORC`, `SONISLEMTRH`.
+4. Ayrı oturumdan `TABLODEGKISI`.
+
+## K4. Ödeme
+
+**Yapılan:** (a) Kasalar → Ödeme, aynı cari, 3000. (b) Cari Kartlar → Yeni Cari Hareket → Ödeme, 2000.
+
+**Sıra:** tahsil ile aynı; `ISLEMTIPI = 'Ödeme'`, `ALACAK = tutar`, `IslemKodu = 'KS_Odeme'`. Kasa `CIKAN`, cari `BORC` artar. Videoda görüldüğü gibi kasa eksiye düşebilir (bu denemede düşmedi; uyarı izlenmedi).
+
+## Düzenleme (tahsil 1000 → 1500)
+
+**Yapılan:** cari hareket listesinde satır seçili + Enter → aynı form; tutar değiştirildi, Kaydet. (Tutar alanında üç tık metni seçmedi; "1.000,001500" yazıldı ve program kayıttan önce "not a valid floating point value" hatasıyla reddetti; Ctrl+A ile düzeltildi.)
+
+**Sıra:** `UPDATE KASAISLEM SET BORC, ALACAK, TLBORC, TLALACAK, DOVIZBORC, DOVIZALACAK, DONEMNO WHERE KasaIslem_ID = 124` (iyimser kilit **yok**) → `TGR_KASAISLEM_After_Update`: kasa `GIREN` ve cari toplamları **farkla** düzeltilir, `SONISLEMTRH` yeniden hesaplanır → `UPDATE TABLODEGKISI` (değiştiren).
+
+**🟧 Bulgu:** düzenleme `TABLODEGKISI.DOSYAADI`'yi `'KASAISLEM'` → **`'KASAISLEM '`** (sonda boşluk) yazıyor; tekil tahsil/ödeme formundan ekleme boşluksuz yazıyor; toplu fiş, virman, bankaya yatan ve fatura kapatma eklemede de boşluklu yazıyor. `DOSYAADI` ile arama yapan her okuma (ör. "son değiştiren") ikisini de denemeli (`RTRIM`).
+
+## Silme (cari kartından ödeme)
+
+**Yapılan:** hareket listesinde Ctrl+Del → "Seçili KASA İŞLEMİNİ silmek istediğinizden emin misiniz?" → Evet.
+
+**Sıra:**
+
+1. Program: `DELETE FROM KASAISLEM WHERE KasaIslem_ID = 126` (metin SQL).
+2. `TGR_KASAISLEM_InsteadOf_Delete` satırı siliyor → `TGR_KASAISLEM_After_Delete`: kasa ve cari toplamlarından düşer, `SONISLEMTRH`, `INSERT KASAISLEM_DEL` (kopya), `DELETE BAGLIPROJEDT WHERE Belge_FID = @id AND IslemKodu LIKE 'KS_%'`, **`DELETE DEKONTISL WHERE MasrafKasaIslem_FID = @id`** (masraf bağı), `INSERT rpr_DELETEDRECORDS ('KASAISLEM')`.
+3. Ayrı: `INSERT SILINEN ('KASAISLEM', 126, IslemKodu = 'KS_Odeme')`, ardından **`UPDATE BAKIMONARIM SET ODEMESEKLI = 'Açık Hesap' WHERE KasaIslem_FID = 126`** (programın kendisi; bakım-onarım modülünün kasa bağı).
+
+**🟧 Bulgu:** `DEKONTISL` silme trigger'ı, silinecek satır yokken de çalışıp `rpr_DELETEDRECORDS`'a **`DeletedRecord_ID = NULL`** satırı yazıyor (tek satırlık değişkenle çalışan trigger). Her kasa işlemi silmede bir boş "silinen dekont" kaydı oluşur. Düzeltme önerisi olarak kalır; API okuma tarafında `DeletedRecord_ID IS NOT NULL` süzülmeli.
+
+## K5. Toplu tahsil (tahsil fişi)
+
+**Yapılan (16:34):** Kasalar → Toplu Tahsil → "Tahsil Fişi": satır 1 cari `00001` 550, satır 2 cari `00002` 100, açıklama. Fişte ayrıca "Masraf Carisi Kodu/Adı" alanları var (boş bırakıldı).
+
+**Sıra:** `INSERT KASAFISI (KasaKart_FID, SERINO, TARIHI, ACIKLAMA, BORC = 650, ALACAK = 0, SAAT, PARABIRIMI, ISLEMKODU = 'KS_TahsilFisi')` → her satır için `INSERT KASAISLEM (… BORC, CariKart_FID, KasaFisi_FID = 8, SERINO = fişin serisi, IslemKodu = 'KS_Tahsil', MASRAFCARIKODU = '', MASRAFCARIADI = '', ISLEMKURU = 0 …)` → trigger'lar kasa ve cari toplamları (tekil tahsille aynı) → `TABLODEGKISI` satır başına (`KASAFISI` için yok).
+
+- Tekil tahsilden farkı: başlık `KASAFISI` ve `KasaFisi_FID`; satırlarda **`ISLEMTIPI` boş** (liste ekranı türü `IslemKodu`'ndan gösteriyor). Okuma tarafında tür için `IslemKodu` kullanılmalı.
+- Fiş serisi tahsil sayacından (`…/00002`; tekil tahsil `…/00001` idi): fiş ve tekil tahsil aynı sayacı paylaşıyor.
+- Toplu ödeme aşağıda (K5b).
+
+## K7. Virman (kasalar arası)
+
+**Önce kasa kartı:** Kasalar → Yeni Kasa Ekle. **🟧 Bulgu:** ad yazılıp alan terk edilmeden Kaydet'e basılınca program önce `INSERT KASAKART (KASAKODU = '00002', PARABIRIMI)` **adsız** yazdı, sonra "Kasa adı girilmelidir." uyarısı verdi. Adsız kasa kartı kaldı (`KasaKart_ID = 2`). Doğrulama kayıttan sonra. İkinci denemede `INSERT KASAKART (KASAKODU '00003', KASAADI 'MERKEZ KASA', PARABIRIMI)`. Kasa kodu kart sayısından (00002 → 00003).
+
+**Yapılan:** NAKİT seçili → Diğer Kasa İşlemleri → **Virman Borç**; Kasa No `00003` (MERKEZ KASA), 1000. Formda "Gider Kartı" alanı da var (boş).
+
+**Sıra:** program **tek satır** yazar: `INSERT KASAISLEM (KasaKart_FID = 1, KarsiKasaKart_FID = 3, HESAPKODU/HESAPADI = karşı kasa, ISLEMTIPI 'Virman Borç', BORC = 1000, IslemKodu 'KS_VirmanBorc', TMP_Virman, …)`. `TGR_KASAISLEM_After_Insert` karşı kasaya **ayna satırı** açar (`KasaKart_FID = 3`, `ALACAK = 1000`, `IslemKodu 'KS_VirmanAlacak'`, `HESAPKODU` = NAKİT), iki satırı `KarsiKasaIslem_FID` ile birbirine bağlar, `TMP_Virman` bayrağı ile kendi güncellemesinin döngüye girmesini engeller. Stok depo transferindeki desenin aynısı ([Stok reçeteleri](yazma-stok.md)).
+
+- "Virman Borç" = seçili kasaya giriş, karşı kasadan çıkış; "Virman Alacak" tersi.
+- **Karşı kasa uyarısız eksiye düştü** (MERKEZ −1000).
+- Ayna satırında `ISLEMTIPI` boş.
+
+**Silme:** listede virman satırı → Ctrl+Del → Evet. Program yalnız `DELETE KASAISLEM WHERE KasaIslem_ID = 130`; `TGR_KASAISLEM_After_Delete` ayna satırını da siler (`DELETE KASAISLEM WHERE KasaIslem_ID = @KarsiKasaIslem_FID AND KarsiKasaIslem_FID = @id`), iki kasa toplamı geri alınır, iki `KASAISLEM_DEL`. `SILINEN` yalnız silinen satır için (`KS_VirmanBorc`). `rpr_DELETEDRECORDS`'a iki gerçek `KASAISLEM` satırına ek olarak üç boş `DEKONTISL` satırı düştü (yukarıdaki boş kayıt bulgusu, özyinelemeli silmede katlanıyor).
+
+## K8. Bankaya yatan
+
+**Yapılan:** Diğer Kasa İşlemleri → Bankaya Yatan; Hesap No `01` (banka kartı seçim listesinde "Seç" düğmesi çalışmadı, satırda Enter çalıştı), 2000.
+
+**Sıra:** program yalnız `INSERT KASAISLEM (KasaKart_FID, HESAPKODU = banka hesap no, HESAPADI, BankaKart_FID, ISLEMTIPI 'Bankaya Yatan', ALACAK = 2000, IslemKodu 'KS_BankayaYatan', …)`. `TGR_KASAISLEM_After_Insert`:
+
+- kasa `CIKAN += 2000`;
+- **`INSERT BANKAISLEM (BankaKart_FID, KasaKart_FID, KasaIslem_FID, BANKAHESAPNO, BORC = 2000, IslemKodu 'BN_KasadanYatan', …)`** → `TGR_BANKAISLEM_After_Insert`: `BANKAKART.BORC/BAKIYE/KullanilabilirBakiye`;
+- `UPDATE KASAISLEM SET BankaIslem_FID` (karşılıklı bağ), `TMP_Virman` bayrağı burada da kullanılıyor.
+
+**Bankadan çekilen** (16:49) aynı desenin tersi: `KASAISLEM` `ISLEMTIPI 'Bankadan Çekilen'`, `BORC = 500`, `IslemKodu 'KS_BankadanCekilen'` → trigger `BANKAISLEM` `ALACAK = 500`, `IslemKodu 'BN_KasayaAktarilan'`, `BANKAKART.ALACAK/BAKIYE`.
+
+Banka tarafını trigger yazdığı için API yalnız `KASAISLEM` yazmalı; `BANKAISLEM`'e ayrıca yazarsa çift kayıt olur.
+
+## K10. Gider kartıyla ödeme (masraf)
+
+**Gider kartı:** Diğer Kartlar → Gider Kartları → Yeni Gider: `INSERT INDMASHIZ (KODU 'G00001', ACIKLAMA, KDV 20, TURU 'Gider', TEVKIFAT, DOVIZTURU)` + `TABLODEGKISI ('INDMASHIZ ')`. `INDMASHIZ` aynı zamanda Masraf, Hizmet, Muhtelif, İskonto, Maliyet kartlarının tablosu (`TURU` ile ayrılır); fatura satır türleriyle aynı kartlar.
+
+**Yapılan (16:58):** Kasalar → Ödeme; Gider Kartı alanında yazarak arama ("Kargo") ile `G00001`; açılır liste boş görünüyor, yazınca doluyor. Cari boşken Kaydet: **"Cari hesap belirtilmedi."** (cari zorunlu). Cari `00002` ile 300 kaydedildi.
+
+**Sıra:** normal ödeme satırı (`KS_Odeme`, `ALACAK 300`, `CariKart_FID 4`) + **`IndMasHiz_FID = 1`**. `TGR_KASAISLEM_After_Insert` ek olarak `UPDATE INDMASHIZ SET BORC += TLALACAK` (gider kartı toplamı). Cari de normal ödeme gibi borçlanır. Yani "masraf", cari ödemesinin gider türüne etiketlenmesi; ayrı masraf belgesi yok.
+
+## K5b. Toplu ödeme ve masraf carisi
+
+**Yapılan (16:59):** Kasalar → Toplu Ödeme → "Ödeme Fişi": satır cari `00002` 200; altta **Masraf Carisi** `00001`.
+
+**Sıra (XE izi, 16:59:46):**
+
+1. Program: `INSERT KASAFISI (… ALACAK 200, ISLEMKODU 'KS_OdemeFisi', MasrafCariKart_FID, MASRAFCARIKODU, MASRAFCARIADI, MASRAFCARIDOVIZI)`.
+2. Program: `INSERT KASAISLEM (KS_Odeme, KasaFisi_FID, MasrafCariKart_FID, MASRAFCARIKODU/ADI …)` → trigger kasa ve ödenen cari (00002) toplamlarını normal ödeme gibi günceller.
+3. **Program** (trigger değil): `INSERT DEKONTISL (HESAPKODU '00001', BORC 200, ACIKLAMA '<ödenen cari> - MASRAFI', ISLEMKODU 'CR_BorcDekontu', DekontFisi_FID 0, MasrafKasaIslem_FID = 137, …)` → `TGR_DekontIsl_After_Insert` masraf carisinin toplamını artırır.
+4. **Program:** `UPDATE KASAISLEM SET … MasrafDekontIsl_FID = 1026 … WHERE KasaIslem_ID = 137` (tutarlar ve `DONEMNO` yeniden yazılır).
+
+Yani masraf carisine yansıtma dekontunu **API kendisi yazmalı**; trigger yalnız silmede `DELETE DEKONTISL WHERE MasrafKasaIslem_FID = @id` ile temizler. (İlk sürümde "trigger açar" yazılmıştı; Codex denetimi kodda bunu bulamadı, iz programı gösterdi.) İş anlamı (ör. kargo bedelinin müşteriye yansıtılması) proje sahibine sorulacak.
+
+Seri: ödeme fişi `…/00004`, tekil ödemenin sayacıyla ortak (tahsilde olduğu gibi). Satırda `ISLEMTIPI` yine boş.
+
+## K6. Döviz alış
+
+**Yapılan (17:00):** NAKİT (TL kasa) → Diğer Kasa İşlemleri → Döviz Alış (+); döviz tutarı 100, para birimi `$` (listede $, €, £, TL), İşlem Döviz Kuru 35.
+
+**Sıra:** program tek satır: `INSERT KASAISLEM (KasaKart_FID 1, KarsiKasaKart_FID 1, ISLEMTIPI 'Döviz Alış (+)', BORC = 100, PARABIRIMI '$', ISLEMKURU 35, TLBORC = 3500, DOVIZBORC = 3500, IslemKodu 'KS_DovizAlis', …)`. `TGR_KASAISLEM_After_Insert` **aynı kasaya** ayna satırı açar: `ALACAK = 3500`, `PARABIRIMI 'TL'`, `IslemKodu 'KS_DovizAlisE'`, `ACIKLAMA = 'KS_DovizAlisA  (100.00$ Kur =35.000000)'`, `ISLEMTIPI` boş; iki satır `KarsiKasaIslem_FID` ile bağlı (virman deseni).
+
+**🟧 Bulgular:**
+
+- `KASAKART` yalnız TL çıkışını aldı (`CIKAN += 3500`); 100 $ girişi `GIREN`'e yansımadı. Kasa kartındaki toplamlar **kasanın kendi para biriminde**; kasadaki döviz bakiyesi yalnız `KASAISLEM`'den `PARABIRIMI`'ne göre toplanarak bulunur (kasa kartı ekranındaki "Dovizi / Toplam Giren / Bakiye" ızgarası). Rapor tarafı `KASAKART.BAKIYE`'yi dövizli kasada tek başına kullanmamalı.
+- Ayna satırının açıklaması `KS_DovizAlisA` diyor, kodu `KS_DovizAlisE`: açıklamadaki kod güvenilmez.
+- Döviz satış (`KS_DovizSatis` beklenir) simetrik; izlenmedi.
+
+## Tarih ve seri notları (16:48–16:49)
+
+- `SECENEK.KASATARIH = 1` iken geçmiş tarihli ödeme kaydedilmedi ("Geriye dönük kasa işlemi yapılamaz..."); ileri tarihli (13.12) tahsil kaydedildi ve carinin `SONISLEMTRH`'ini **ileri tarihe** taşıdı. Bkz. [Firma seçenekleri](yazma-secenekler.md).
+- Seri sayaçları: tekil tahsil `…/00003` aldı (önce tekil `…/00001`, toplu fiş `…/00002`): tekil ve toplu tahsil **aynı sayaç**. Ödeme `…/00002` aldı; `…/00002` daha önce silinen ödemenindi: fatura numarasındaki gibi **silinen son numara tekrar veriliyor** (`SP$GetLastSeriNo`, en büyük mevcut + 1).
+
+## Denetim (G2, Codex, 2026-12-12)
+
+Codex 20 bulgu verdi (`data/denetim/kasa-1.md`). Aşağıdakiler trigger tanımlarından ya da izden **doğrulandı**; doğrulanmayanlar "açık".
+
+| # | Bulgu | Durum | API kararı |
+|---|---|---|---|
+| 1 | `KASAISLEM` trigger'ları `inserted`'ı tek satır sayıyor | doğrulandı | Her satır ayrı `INSERT`/`UPDATE`; çok satırlı DML yok |
+| 2 | Masraf dekontunu trigger açmıyor | doğrulandı (iz: program yazıyor) | K5b düzeltildi; API dekontu kendisi yazar |
+| 3 | Cari değişince `After_Update` eski/yeni kartta yalnız `BORC/ALACAK` taşıyor, `TLBORC/TLALACAK` taşımıyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 4 | `@insertedCariKart_FID <> @deletedCariKart_FID`: NULL geçişinde dal çalışmıyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 5 | TL karşılığı/kur tek başına değişirse cari TL toplamı güncellenmiyor (dal `DOVIZ…` farkına bağlı) | doğrulandı | Tutar düzenlemesinde `DOVIZ…` de değişmeli; yalnız kur düzenleme yok |
+| 7 | `Fatura_FID`'li satır silinince `FATURA.KAPATMA = NULL` | doğrulandı (fatura sayfasında da) | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 8 | Aynı satırda `BORC` ve `ALACAK` birlikte değişirse yalnız `GIREN` düzeltilir (`ELSE IF`) | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 15 | Ayna satırları yalnız `KarsiKasaIslem_FID IS NULL` / `BankaIslem_FID IS NULL` iken açılır; `TaksitPlani_FID IS NULL` değilse cari dalı atlanır | doğrulandı | Bu `_FID`'ler 0 değil **NULL** gönderilir |
+| 16 | Silme trigger'ında `KS_SenetOdeme` iki kez yazılmış (muhtemelen `KS_CekOdeme` eksik) | doğrulandı (düzeltme önerisi) | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 17 | `KS_TaksitOdeme` dalında `BEGIN/END` yok; ikinci `IF` koşulsuz çalışıyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 6, 10, 14 | Virman/banka/döviz düzenlemesi `TMP_Virman`'a bağlı; ayna satırının `SERINO`'su ezilebilir; döviz aynası INSERT ve UPDATE'te farklı hesaplanıyor | açık | Şimdilik program gibi (K13); düzenleme izlenecek |
+| 9, 11, 12, 13, 18–20 | Seri SP'leri, toplu fiş başlığının düzenleme/silmesi, `CONTEXT_INFO`, proje/gider düzenleme, `KASAISLEM_DEL` eksik kolonlar | açık | G5 testlerinde ve sonraki izlemelerde |
+
+## API için
+
+- **Tahsil/ödeme ucu:** `POST /entegrasyon/kasa/islem` (`tur: tahsil | odeme`, `kasaId`, `cariId`, `tutar`, `tarih`, `aciklama`) → tek transaction: `KASAISLEM` (başlıksız, `KasaFisi_FID = 0`, seri türün kendi sayacından, kilit altında) + `TABLODEGKISI ('KASAISLEM')`. Toplamları trigger yazar; API `KASAKART`/`CARIKART` toplamlarına dokunmaz. `HESAPKODU`/`HESAPADI` karttan kopyalanır.
+- **Açılış:** aynı uç, `tur: acilis`, cari yok.
+- **Düzenleme:** `PATCH` → `SatirVerNo` yoksa `KASAISLEM`'de iyimser kilit için ne kullanılacağı kodlamada (kolon listesi) belirlenecek; tutar değişikliği trigger farkıyla doğru düzeltiliyor.
+- **Silme:** `DELETE KASAISLEM` + `SILINEN (IslemKodu)`; `BAKIMONARIM` bağı varsa programın yaptığı `ODEMESEKLI = 'Açık Hesap'` güncellemesi de yapılmalı ya da bağlı kayıt varsa 409 (karar: proje sahibine).
+- Kasa eksiye düşme: programda engel görülmedi; API'de depo eksisi gibi ayarla yönetilmesi önerilir (proje sahibine).
+- **Toplu fiş:** `KASAFISI` + satırlar tek transaction; satırlara `ISLEMTIPI` de yazılmalı (programın boş bırakması okuma tarafını bozuyor).
+- **Masraf:** gider kartı `IndMasHiz_FID` ile; cari zorunlu. Masraf carisi verilirse `DEKONTISL` satırını ve `KASAISLEM.MasrafDekontIsl_FID` bağını **API yazar** (program gibi).
+- **Döviz alış/satış:** API tek satır (`KS_DovizAlis`) yazar, TL ayna satırını trigger açar; döviz bakiyesi `KASAISLEM`'den hesaplanır.
+- **Virman ve bankaya yatan:** API **tek satır** yazar, ayna/banka satırını trigger açar; silmede de yalnız ana satır silinir.
+- Döviz (`ISLEMKURU`, `CARIKURU`, `DOVIZBORC`) TL dışı kasada izlenmedi (K2, K6).
+
+## Açık sorular (proje sahibine)
+
+- Kasa eksiye düşebilsin mi (kasa bazında ayar)?
+- Formdaki "Kasa Açığı" alanı ne işe yarıyor (açılışta)?
+- Bakım-onarım (`BAKIMONARIM.KasaIslem_FID`) kullanılıyor mu; bağlı kasa işlemi API'den silinebilsin mi?

@@ -1,0 +1,92 @@
+# Yazma: cari reçeteleri
+
+Yöntem stok reçeteleriyle aynı ([Yazma: stok](yazma-stok.md) → Yöntem): Fornext Master demo (`Verim_1`), işlemleri **Claude ERP'yi kendisi kullanarak** yaptı (2026-12-12, 16:03–16:06), SQL izlemesi (`demo_iz.py`) + anlık görüntü farkı (`demo_anlik.py`, `oturum1-ara10` → `oturum2-ara3`). İşlem listesi: [Fornext tanıtım videoları](../inceleme/06-fornext-videolar.md) (Master Tanıtım videosu, C1 ve C3).
+
+Kullanılan adlar uydurmadır ("Deneme Tedarikci AS", "Deneme Musteri Ltd").
+
+## C1. Cari kart ekleme (satıcı, alıcı)
+
+**Yapılan:** Cari İşlemleri → Yeni Cari Ekle. (1) Hesap tipi **Satıcı**, ünvan, vergi dairesi, vergi no, vade günü 30. (2) Hesap tipi **Alıcı**, ünvan, risk limiti 10000. Kaydet.
+
+**Ekran:** Hesap tipi seçenekleri: Alıcı/Satıcı, Alıcı, Satıcı, Personel, Ortak, Masraf, Özel, Perakende. Sekmeler: Genel Bilgiler, Fiyat Ayarlama, Adres ve Birimler, Diğer Bilgiler, Bağlı Belgeler, Banka Bilgileri. Alt bilgi: Bakiye Borç/Alacak, Durumu (Aktif).
+
+**Sıra:**
+
+1. Pencere açılınca hesap kodu önerisi: `SP$GetLastSeriNo 'CARIKART', 'HESAPKODU', <son kod>` (stok kartıyla aynı yol; `web%` ile başlayan kodlar hariç). Öneri `00002`, `00003`.
+2. Vergi no yazılınca: `SELECT CariKart_ID, HESAPADI FROM CARIKART WHERE VNO = @vno` (aynı VKN uyarısı için; bu denemede kayıt yoktu, uyarı görülmedi).
+3. `INSERT CARIKART` yalnız doldurulan kolonlarla: `HESAPKODU, HESAPADI, CARIDOVIZI = 'TL', IslemKodu, DurumKodu = 'Aktif'` + `VDAIRESI, VNO, VADEGUNU` / `RISKLIMITI`. Varsayılanlardan gelen: `Upt_Flg = 1`, `WebCarisi = 0`, `SatirVerNo`.
+4. Ayrı oturumdan `INSERT TABLODEGKISI ('CARIKART ', ekleme tarihi/saati, kullanıcı, Tablo_FID)`.
+
+**Hesap tipi → `IslemKodu`:** Satıcı = `CRK_Satici`, Alıcı = `CRK_Alici` (görülen). Diğerleri (Personel, Masraf, Ortak, Özel, Perakende, Alıcı/Satıcı) veriyle doğrulanacak: `SELECT IslemKodu, COUNT(*) FROM CARIKART GROUP BY IslemKodu` müşteri veritabanlarında.
+
+**Trigger:** ekleme sırasında `CARIKART` üzerinde insert trigger'ı çalışmadı (yalnız `After_Update` ve `After_Delete` var).
+
+**API için:** `POST /entegrasyon/cari/kart`: hesap kodu sunucuda, kilit altında üretilir ya da istemciden gelir ve benzersizliği denetlenir (stok kartıyla aynı kural); VKN çakışması 409 değil **uyarı** (program yalnız soruyor; karar: proje sahibine). `IslemKodu` izin listesinden.
+
+## C3. Cari açılış kartı (borç ve alacak)
+
+**Yapılan:** carinin satırı seçili, şeritte **Açılış Kartı** (çift tık). Satıcıya **alacak** 12000, alıcıya **borç** 6500, açıklama "Devreden bakiye". Kaydet.
+
+**Ekran:** Hesap no/ünvan, seri no (`FİS0000000/00001`, kendiliğinden), makbuz no, vade, özel kod, tarih, saat, açıklama, stok bilgisi + miktar + birim fiyat (isteğe bağlı), borç bakiyesi / alacak bakiyesi + para birimi, işlem muhasebe kodu, plasiyer, şube, işlem ve cari döviz kuru, gider kartı.
+
+**Sıra:**
+
+1. **Pencere açılırken** program `UPDATE CARIKART SET DurumKodu = 'Aktif' WHERE CariKart_ID = @id` gönderiyor (metin SQL). Değer değişmese de `TGR_CARIKART_After_Update` çalışıyor ve `SatirVerNo` artıyor. API için anlamı: programda açılış kartı penceresinin açılması, API'nin tuttuğu `SatirVerNo`'yu eskitir (yanlış 409 olabilir; sorun değil, istemci yeniden okur).
+2. `INSERT DEKONTISL (HESAPKODU, HESAPADI, CariKart_FID, TARIH, SAAT, ACIKLAMA, BORC | ALACAK, TLBORC | TLALACAK, DOVIZBORC | DOVIZALACAK, PARABIRIMI = 'TL', CARIDOVIZI = 'TL', ISLEMKURU, CARIKURU, DekontFisi_FID = 0, SERINO, ISLEMKODU = 'CR_AcilisKarti', DONEMNO = '2026_12', Plasiyer_FID, Sube_FID, VadeUygula, Upt_Flg = 1)`.
+3. `TGR_DekontIsl_After_Insert` (çekirdek): kart toplamlarını günceller: `BORC/ALACAK`, `TLBORC/TLALACAK`, `BAKIYEBORC/BAKIYEALACAK`, `TLBAKIYEBORC/TLBAKIYEALACAK` (net bakiye tek tarafa yazılır).
+4. Ayrı oturumdan `INSERT TABLODEGKISI ('DEKONTISL', …, Tablo_FID = DekontIsl_ID)`.
+
+**Bulgular:**
+
+- Açılış kartı ayrı bir belge değil: `DEKONTISL`'de başlıksız satır (`DekontFisi_FID = 0`), işlem kodu `CR_AcilisKarti`. Seri no (`FİS0000000/0000n`) açılış kartları arasında ortak sayaç.
+- Cari bakiyesi kartta **tutuluyor** (trigger'la), ama raporlar hareketten hesaplamalı (kart toplamlarına güvenme kuralı, bkz. AGENTS.md).
+- `HESAPKODU`/`HESAPADI` harekete **kopyalanıyor** (bkz. C4).
+
+**API için:** `POST /entegrasyon/cari/kart/{id}/acilis` → tek transaction: `DEKONTISL` (`CR_AcilisKarti`, `DekontFisi_FID = 0`, seri sunucuda kilit altında) + `TABLODEGKISI`. Kart toplamlarını trigger yapar, API dokunmaz. Döviz açılışı izlenmedi (kur alanları).
+
+## C4. Cari düzenleme (ünvan, telefon)
+
+**Yapılan:** alıcı kartı açıldı (satır seçili + Enter), ünvana " Sti" eklendi, telefon 1 yazıldı, Kaydet. Hareketi olan kartta **Cari Dövizi alanı kilitli**.
+
+**Sıra:**
+
+1. `UPDATE CARIKART SET TELEFON_1 = @p1, HESAPADI = @p2 WHERE CariKart_ID = @id` (yalnız değişen kolonlar; `SatirVerNo` koşulu **yok**: son yazan kazanır).
+2. **Program** (ayrı oturumdan, `UPDATE CARIKART`'tan sonra; trigger değil): kod ya da ad değiştiyse `SP$CariKoduVeyaAdiDegistir @id` çağrılıyor. API de aynı transaction'da çağırmalı. SP, kopyaları güncelliyor: `BANKAISLEM (CARIHESAPNO, CARIHESAPADI)`, `PERFATURA`, `KASAISLEM`, `SIPARIS`, `FATURA`, `IRSALIYE`, `DEKONTISL`, `CEKBORDRO`, `CEKBORDRODT (DVR…, DevirCariKart_FID)`, `CEKKART`, `TAKSITPLANI`, `TAKSITPLANIDT` (… `WHERE CariKart_FID = @id`). Bu güncellemeler o tabloların kendi update trigger'larını da çalıştırıyor (ör. `TGR_DEKONTISL_After_Update` kart toplamını fark ile yeniden yazıyor, `TGR_BANKAISLEM_After_Update` `SONISLEMTRH`).
+3. Ayrı oturumdan `UPDATE TABLODEGKISI` (değiştiren kullanıcı/tarih/saat) `WHERE TabloDegKisi_ID` = kartın ekleme satırı.
+
+**Not:** izleme aracının iç komutlar için gösterdiği satır sayısı (`r=`) güvenilir değil; boş tablolarda da sayı gösterdi. Farkta yalnız `DEKONTISL.HESAPADI` değişti (kartın tek hareketi).
+
+**API için:** `PATCH /entegrasyon/cari/kart/{id}` → `SatirVerNo` ile iyimser kilit (programdan bilinçli fark); kod/ad değişikliği büyük müşteride çok satır günceller (bütün hareketler), zaman aşımı ve kilit süresi hesaba katılmalı. Hesap kodu değişikliği şimdilik API'de kapalı (öneri).
+
+## C5. Cari silme
+
+**Yapılan:** (1) hareketi olan alıcı → Ctrl+Del → program **"Hareket gören hesap kartı silinemez."** uyarısıyla reddetti. (2) Alıcının açılış kartı (hareket listesinde Ctrl+Del → "Seçili DEKONTU silmek istediğinizden emin misiniz?" → Evet). (3) Alıcı yeniden Ctrl+Del → "Seçili CARİ HESAP kartını silmek istediğinizden emin misiniz?" → Evet. (Listede sağ tık menüsü açılmadı; Ctrl+Del çalıştı.)
+
+**Programın silme denetimi** (salt okuma, kilitsiz): `SELECT CekKart_ID FROM CEKKART WHERE CariKart_FID`, `SELECT COUNT(Siparis_ID) FROM SIPARIS …`, `SELECT COUNT(Irsaliye_ID) FROM IRSALIYE …` ve `FN$CariHesapExtresi(@id)` (ekstrede satır varsa "hareket gören").
+
+**Açılış kartı silme:** `DELETE FROM DEKONTISL WHERE DekontIsl_ID = 1025` (metin SQL) → `TGR_DEKONTISL_After_Delete`: kart toplamlarından düşer, `INSERT DEKONTISL_DEL` (kopya), `INSERT rpr_DELETEDRECORDS (…, 'DEKONTISL')` → ayrı `INSERT SILINEN ('DEKONTISL', id, IslemKodu = '')`.
+
+**Kart silme:** `DELETE FROM CARIKART WHERE CariKart_ID = 5` → `TGR_CARIKART_After_Delete`: `INSERT rpr_DELETEDRECORDS (…, 'CARIKART')` → `INSERT SILINEN ('CARIKART', id, IslemKodu = 'CRK_Alici')`. `SEVKADRES` FK ile **cascade** siliniyor. Trigger ayrıca **`DELETE FIYAT` ve `DELETE ADRES WHERE CariKart_FID = @id`** yapıyor (cariye özel fiyatlar ve adresler kaybolur).
+
+**FK'ler (`CARIKART`'a):** `BANKAISLEM`, `DEKONTISL`, `FATURA`, `IRSALIYE`, `KASAISLEM` (`CariKart_FID`, `KrediCariKart_FID`, `MasrafCariKart_FID`), `SIPARIS` → NO ACTION (hareketli kart DB'de de silinemez); `SEVKADRES` → CASCADE. `CariKart_FID` kolonu olan 82 tablo var; FK'siz olanlar (ör. `CEKKART`, `TAKSITPLANI`, `STOKFISIDT`) yetim kalabilir.
+
+**API için:** `DELETE /entegrasyon/cari/kart/{id}?satirVerNo=` → kilit altında `EXISTS` denetimi: FK'li tablolar + `CEKKART`, `TAKSITPLANI`, `STOKFISIDT`, `PERFATURA`, `CEKBORDRODT.DevirCariKart_FID` (liste kodlamada `CariKart_FID` taramasıyla kesinleşecek); bağ varsa 409 ("hareket gören hesap kartı silinemez"). Sonra `DELETE` + `SILINEN (IslemKodu = kartın IslemKodu)`. `rpr_DELETEDRECORDS`'ı trigger yazar.
+
+## Denetim (G2, Codex, 2026-12-12)
+
+Codex 20 bulgu verdi (`data/denetim/cari-1.md`). Doğrulananlar:
+
+| # | Bulgu | Durum | API kararı |
+|---|---|---|---|
+| 1 | `SP$CariKoduVeyaAdiDegistir`'i trigger değil program çağırıyor | doğrulandı (iz15, ayrı oturum) | C4 düzeltildi; kod/ad değişince API SP'yi aynı transaction'da çağırır |
+| 2 | Cari silinince `FIYAT` ve `ADRES` satırları siliniyor | doğrulandı | **Karar (proje sahibi, 2026-12-12):** program gibi silinir; API ek kontrol yapmaz, trigger `FIYAT` ve `ADRES`'i siler. Yanıtta silinen fiyat/adres sayısı bildirilir. |
+| 9 | `CRK_Masraf`'tan başka tipe geçişte `SP$BakimCariKartToplamlariTEK` çalışıyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 11 | `WebCarisi` 1 → 0 geçişi `WEBAKTIFPASIF`'e satır ekliyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 4, 10 | `SECENEK.MASRAFCARILERI = 0` iken masraf carisinin `BORC/ALACAK`'ı NULL'lanabiliyor | açık (kod var, izlenmedi) | Masraf carisinde açılış G5'te denenir |
+| 3, 5–8, 12–20 | Boş DELETE kaydı, çok satırlı DML, eksik bağımlılıklar, `CONTEXT_INFO`, seri sayacı, tekrar gönderim | açık | G5 testleri |
+
+## Açık sorular (proje sahibine)
+
+- Aynı vergi numarasıyla ikinci cari: API reddetsin mi, uyarıyla mı geçsin?
+- Hesap kodu: API mi üretsin (programla aynı sayaç), istemci mi versin?
+- Hesap tipi değişikliği (ör. alıcı → alıcı/satıcı) API'de serbest mi?

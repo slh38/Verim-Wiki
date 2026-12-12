@@ -41,6 +41,40 @@ Stok modülünü ilgilendiren yetki kodları:
 6. **`FILTREYETKI`:** İfadeler masaüstündeki view'lar için yazılmış serbest SQL parçaları; olduğu gibi çalıştırmak güvenli değil. İlk sürümde uygulanmaz; stok listelerinde 'Yetki' türünde kayıt yok. Fatura/cari modülünde bilinen kalıplar (`Sube_FID`, `CARITURU`) parametreli süzgece çevrilir.
 7. **Hata takibi:** Her istek bir kayıt numarası (`traceId`) alır; yetki reddi dahil her hata kullanıcı, uç nokta ve SQL hatasıyla birlikte merkezi loga yazılır. Kullanıcıya yalnız kısa mesaj ve kayıt numarası döner.
 
+## Yazma yetkisi: programın davranışı (demo denemesi, 2026-12-12)
+
+> Kaynak: Fornext Master demo (`PC\MASTER`, VerimSQL), XE izleme + iki oturumla deneme (master ve kısıtlı "Hızlı Satış" kullanıcısı). Denemedeki yetki değişiklikleri geri alındı.
+
+### Kod düzeni
+
+- Her işlem kodunun alt kodları: `<IslemKodu>{Izleme, Ekleme, Degistirme, Silme, Onay, OnayKaldir}`. Fatura ek olarak `BirimFiyat`, `Notu`, `FaturaNo`, `Iptal`; irsaliye `Notu`, `IrsaliyeNo`; sipariş `Faturala`, `SevkEt`.
+- Gruplar `YETKISABLONU.YetkiGrubu` ile: `00 GENEL` … `05 FATURA` (`05.02` = `FT_Satis`) … `09 SIPARIS`, `99 GeraPOS`.
+
+### Gözlenen davranış
+
+| Konu | Program | Kanıt |
+|---|---|---|
+| Ne zaman okunur | `Select YetkiKodu,Yetki From KULLANICIYETKI Where Kullanici_FID, Firma_FID` **yalnız girişte**. Yetki penceresinde kayıttan sonra yalnız oturumdaki kullanıcının yetkisi yeniden okunur; başka kullanıcının açık oturumu değişikliği **yeniden girişe kadar görmez** | iz35/iz36; "Sil" yeniden girişten sonra etkinleşti |
+| Kapalı yetki | Düğme ve menü pasif: `FT_SatisSilme=0` → "Sil (Ctrl+Del)" gri; `FT_SatisDegistirme=0` → fatura açılır ama Kaydet pasif, satırlar salt okunur. Uyarı mesajı yok | Ekran |
+| **Kullanıcıda satırı olmayan kod** | **İzinli sayılır.** `FT_SatisIptal` hiçbir kullanıcıda yok; Hızlı Satış (değiştirme yetkisi kapalıyken bile) "Fatura İptal"i açabildi, "emin misiniz?" sorusu geldi (Hayır denildi) | Ekran + `KULLANICIYETKI` |
+| Ağaç ve eksik kodlar | Yetki ağacı `YETKISABLONU`'ndan değil, **kullanıcının kendi satırlarından** kurulur. Şablonda olup kullanıcıda olmayan ~250 kod (ör. bütün `KS_*` tür kodları, `FT_*Iptal`, `FT_*FaturaNo`, `SP_*Faturala/SevkEt`) ekranda görünmez, kapatılamaz → fiilen hep açık | Yetki penceresi yalnız `KULLANICIYETKI` + `YETKISABLONU` okur |
+| Kayıt | Değişen her satır için `UPDATE KULLANICIYETKI SET Yetki=@ WHERE <bütün kolonlar, eski Yetki dahil>` (iyimser kilit). Ağaçta yalnız seçilen/açılan üst düğümler de değişmeden (1→1) yazılır. Üst düğüm kapatılınca alt düğümleri de kapanır | iz34, iz36 |
+| Bayat grup | 29 satırın `YetkiGrubu`'su şablondan farklı (ör. `FT_SatisBirimFiyat` ekranda `FT_SatisDegistirme` altında değil `FT_Satis` altında); üst düğüm kapatılınca bunlar da beraber kapanabiliyor | Ekran + şablon karşılaştırması |
+| Çift satır | Şablonda 8 kod çift; kullanıcıda `Siparis Iptal`, `StokFiyatIsleme` çift | Sorgu |
+| Depo | Form açılışında `DEPOLAR Where Depolar_ID in (Select Depolar_FID From VerimSQL.dbo.DEPOYETKISI Where Yetkisi=1 and Kullanici_FID and Firma_FID)`; şube için aynısı `SUBEYETKI` ile. Yeni depo açılınca bütün kullanıcılara `DEPOYETKISI(Yetkisi=1)` eklenir | İz |
+| Belge serisi | Form açılışında `BELGESERISI Where Kullanici_FID, Firma_FID, IslemKodu` → `SeriTipi`. **Seri kullanıcıya göre:** demoda master'ın 122 işleminde "FİS0000000/" var, Hızlı Satış'ta fatura serisi boş (yalnız cari kod önekleri `AS`, `PR`) | İz + sorgu |
+| Varsayılanlar | `KULLANICIVARSAYILAN` (kasa, depo, plasiyer, şube, perakende cari, en çok iskonto oranı/tutarı, e-belge serileri) girişte okunur | İz |
+| Liste süzgeci | `FILTREYETKI Turu='Yetki'/'Varsayilan'` her liste açılışında okunur (demoda boş) | İz |
+
+### Yazma API'si için öneri (1. madde karar: K14; diğerleri öneri)
+
+1. **Satır yoksa (K14, proje sahibi 2026-12-12):** program gibi **izinli**. Bu, rapor API'sindeki "satır yoksa kapalı" kuralının tersi; yazma uçlarında ayrı kural olur.
+2. **Ne zaman okunur:** API yetkiyi her istekte (ya da kısa önbellekle) okur; değişiklik programdan **daha erken** geçerli olur. Bilinçli fark: güvenlik açısından daha sıkı.
+3. **Ret:** 403 + kapanan yetki kodu (`FT_SatisSilme` gibi). Program mesaj göstermediği için metin API'de yazılır.
+4. **Belge numarası:** Seri, isteği yapan kullanıcının `BELGESERISI` kaydından alınır; seri boşsa program ne yapıyorsa o (henüz denenmedi: Hızlı Satış ile yeni fatura).
+5. **Depo:** `DEPOYETKISI.Yetkisi=1` olmayan depoya yazma reddedilir.
+6. **Çift satır:** Herhangi biri kapalıysa kapalı (rapor API'siyle aynı).
+
 ## Güvenlik notları
 
 - `VerimSQL.FIRMA`'da veritabanı ve e-Fatura/SMTP parolaları açık duruyor (`Password`, `EFaturaPassword`, `EArsivSMTPParola`). API'nin SQL kullanıcısı bu kolonları okuyamamalı (kolon bazında `DENY SELECT`) ya da yalnız gereken kolonlara izinli bir view'dan okumalı.
@@ -49,6 +83,7 @@ Stok modülünü ilgilendiren yetki kodları:
 ## Açık sorular
 
 1. **Çift yetki satırları:** `StokFiyatIsleme` firma 21'de 10 kullanıcı için 20 satır (çift kayıt, bkz. `__COKLAMISYETKITEMIZLE`). Çiftlerden biri izinli biri kapalıysa masaüstü hangisine bakıyor? **API'de uygulanan varsayılan (2026-11-19):** herhangi biri kapalıysa kapalı; satır yoksa kapalı.
+    **Kaynak bulundu (2026-11-26, demo izlemesi):** Fornext Master stok kartının fiyat sekmesi açılınca `UPDATE KULLANICIYETKI SET YetkiKodu = 'StokFiyatIsleme' WHERE YetkiKodu = 'StokMaliyetiIzleme'` çalıştırıyor; eski `StokMaliyetiIzleme` satırları mevcut `StokFiyatIsleme` satırlarının yanına çift olarak düşüyor. Ayrıntı: [Stok yazma reçeteleri](yazma-stok.md). Çiftlerde hangisinin geçerli olduğu hâlâ açık.
 2. `KULLANICI.PAROLA2` ne için kullanılıyor (onay parolası mı)?
 3. Rapor ekranları için Verim'deki `GenelRaporlar` yeterli mi, yoksa rapor bazlı yetki mi istenir (`RAPORYETKI` boş)?
 4. Canlı VerimSQL'e API hangi sunucudan erişecek? (Yerel kopya Nisan 2026 tarihli.)

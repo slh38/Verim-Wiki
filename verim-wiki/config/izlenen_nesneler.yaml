@@ -1,0 +1,57 @@
+# Yazma API'sinin dayandığı tablolar ve nesneler. tools/nesne_surum.py bu listeyi kullanır:
+# - bu tabloların trigger'ları ve aşağıdaki SP/fonksiyonlar değişirse "İZLENEN" diye işaretlenir;
+# - tanımında bu tablolara yazan YENİ bir SP çıkarsa (trigger'ın yerine prosedür geçmesi) ayrıca bildirilir.
+# Rapor: docs/inceleme/07-erp-trigger-raporu.md
+tablolar:
+  # stok
+  - STOKKART
+  - STOKFISI
+  - STOKFISIDT
+  - ALTSTOK
+  - DEPOSAY
+  - DEPOSAYDT
+  - FIYAT
+  - BARKOD
+  # cari
+  - CARIKART
+  - DEKONTISL
+  - DEKONTFISI
+  - ADRES
+  - SEVKADRES
+  # kasa
+  - KASAKART
+  - KASAISLEM
+  - KASAFISI
+  - BANKAISLEM
+  - BANKAKART
+  - INDMASHIZ
+  # fatura / irsaliye
+  - FATURA
+  - FATURADT
+  - IRSALIYE
+  - IRSALIYEDT
+  - LOTHAREKET
+  - SERIHRKT
+  # sipariş / teklif (sıradaki modüller)
+  - SIPARIS
+  - SIPARISDT
+  # ortak
+  - SECENEK
+  - TABLODEGKISI
+  - SILINEN
+nesneler:
+  - SP$GetLastSeriNo
+  - SP$CheckSeriNo
+  - SP$SeriNoArttir
+  - SP$FindnonNumericPartOfSeriNo
+  - SP$CariKoduVeyaAdiDegistir
+  - SP$BakimCariKartToplamlariTEK
+  - SP$BakimTaksitToplamlariWithID
+  - SP$DegisenStokFisiStokToplamlari
+  - SP$FaturaAfterInsertTriggerYer
+  - FN$StokSonHareket
+  - FN$SonAlisMaliyeti
+  - FN$FiyatGetir
+  - FN$CariHesapExtresi
+  - SP$SiparisDurumuAyarla_SiparisSatirinaGore
+  - SP$TedarikMiktarlariniAyarla_SiparisSatirinaGore

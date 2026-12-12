@@ -1,0 +1,153 @@
+# Yazma: fatura reçeteleri
+
+Yöntem stok/cari/kasa reçeteleriyle aynı ([Yazma: stok](yazma-stok.md) → Yöntem): Fornext Master demo (`Verim_1`), işlemleri **Claude ERP'yi kendisi kullanarak** yaptı (2026-12-12, 16:18–16:22), SQL izlemesi + anlık görüntü farkı (`oturum2-ara5` → `oturum2-ara10`). İşlem listesi: [Fornext tanıtım videoları](../inceleme/06-fornext-videolar.md) (F1–F3, F9). Fatura okuma tarafı: [Fatura iş akışı](../akislar/fatura.md).
+
+Başlangıç: cari 4 "Deneme Tedarikci AS" (satıcı, uydurma ad), cari 1 "PERAKENDE SATIŞ", stok 4 (KURŞUN KALEM, ana birim Adet, KUTU = 10 Adet), stok 1 (Deneme Ürün, Adet), kasa 1 NAKİT.
+
+## Genel yapı
+
+Bir fatura üç tabloya yazılır; **program yalnız ilk ikisini yazar**, gerisini trigger'lar yapar:
+
+| Tablo | Kim yazar | Not |
+|---|---|---|
+| `FATURA` (başlık) | program | `INSERT` + hemen ardından ikinci bir `UPDATE` (`DONEM`, `NETBORC/NETALACAK`, `TL…`, `DOVIZ…`, `DONEMNO`) |
+| `FATURADT` (satırlar) | program | satır türleri: `Stok`, `Hizmet`, `Masraf`, `Iskonto`, `Muhtelif` |
+| `IRSALIYE` (başlık) | `TGR_FaturaDT_After_Insert` | faturanın **otomatik irsaliyesi**: `ISLEMKODU 'IR_Alis'/'IR_Satis'`, `DRM = 'F'`, `Fatura_FID`; satırların `Irsaliye_FID`'i buna bağlanır |
+| `STOKKART` toplamları | `TGR_FaturaDT_After_Insert`; programın çağırdığı `SP$FaturaAfterInsertTriggerYerine` | `GIREN/CIKAN/MEVCUT`, `ALISFIYATI`, `ORTMALIYET`, satışta `SATISFIYATI`, `SonHareketTarihi` |
+| `CARIKART` toplamları | `TGR_FATURA_After_Insert` | alış → `ALACAK`, satış → `BORC`; `SONISLEMTRH` |
+| `KASAISLEM` | program (kapatma varsa) | bkz. F9 |
+| `TABLODEGKISI` | ayrı oturum | `DOSYAADI = 'FATURA '` (**sonda boşluk**, eklemede de) |
+| `LOTHAREKET` | program | `UPDATE LOTHAREKET SET Fatura_FID = @id WHERE FaturaDT_FID IN (…) AND Fatura_FID IS NULL` (lot yoksa etkisiz) |
+
+| Fatura | `ISLEMTIPI` | `ISLEMKODU` | `GC_Tipi` | Satır miktar kolonu | Varsayılan KDV durumu |
+|---|---|---|---|---|---|
+| Alış | `Alış Faturası` | `FT_Alis` | 1 | `GIRENMIKTAR` | `Kdv_Haric` |
+| Satış | `Satış Faturası` | `FT_Satis` | 2 | `CIKANMIKTAR` | `Kdv_Dahil` |
+
+**Fatura numarası** (`FATURANO`, `FİS0000000/0000n`) türe göre ayrı sayılır: ilk alış ve ilk satış ikisi de `…/00001`. Tedarikçinin belge no'su ayrı: `BELGESERI` + `BELGENO` (ör. `A` / `1001`). İrsaliye no `YeniIrsaliyeNO` aynı değeri alır.
+
+**Birim:** `MIKTARI` girilen birimde (5 KUTU), `GIRENMIKTAR/CIKANMIKTAR` **ana birimde** (50 Adet); `BIRIMI = 'KUTU'`, `REFBIRIMI = 'Adet'`, `REFCARP = 10`, `ANABIRIMFIYAT = 15`. Stok kartı ana birimle güncellenir. Form birimi stok kartındaki varsayılandan (KUTU) getiriyor; stok reçetesindeki sayım tuzağı burada da geçerli.
+
+**Fiyat** satıra `FN$FiyatGetir` ile gelir (fiyat listesi; alışta 1000, satışta 1800 geldi), elle değiştirildi.
+
+**Vade:** cari seçilince `VADESI = TARIH + CARIKART.VADEGUNU` (30 gün) kendiliğinden doldu.
+
+## F1–F3. Alış faturası (açık hesap, satır ve dip indirimi)
+
+**Yapılan:** Faturalar → Alış Faturası; cari `00002`, belge `A 1001`; satır 1: stok 00003, 5 KUTU × 150, İND %10, İND2 %5, KDV %20; satır 2: stok 00001, 10 Adet × 20, KDV %10; satır 3: satır türü **İskonto**, birim `Yüzde`, İND 5 (dip iskonto %5); Fatura Kapatma boş (açık hesap).
+
+**Hesap (ekran = veri):**
+
+| | Tutar |
+|---|---|
+| Satır 1: 750 → %10 → 675 → %5 → 641,25 | `INDTL = 108,75` |
+| Satır 2: 200 | |
+| Ara toplam (dip iskonto öncesi) | 841,25 (`FATURAMALIYETI`) |
+| Dip iskonto %5 | 42,06 |
+| `ARATOPLAM` | 799,19 |
+| `INDIRIM` (satır + dip) | 150,81 |
+| KDV (dip iskonto satırlara dağıtılarak: 641,25×0,95×%20 + 200×0,95×%10) | 121,84 + 19 = 140,84 |
+| `NETALACAK` (cari alacak) | 940,03 |
+
+- Zincirleme indirim: `IND`, `IND2`, `IND3`, `IND4` sırayla uygulanır.
+- **Dip iskonto ayrı bir `FATURADT` satırı:** `TURU = 'Iskonto'`, `BIRIMI = 'Yüzde'`, `IND = 5`, `SATIR = '9-0000n'` (stok satırları `0-0000n`), stok/fiyat yok. Etkisi satırlara `ALTIND` (satır başına dağıtılan dip indirim: 32,06 ve 10) ve `KDVTL`/`SATIRTUTARI`/`BIRIMMALIYET` olarak yansır.
+- `BIRIMMALIYET` dip iskonto **dahil** net birim maliyet (12,1838 = 609,19 / 50); stok `ALISFIYATI` ve `ORTMALIYET` buradan.
+
+**Sıra:**
+
+1. `INSERT FATURA (… ISLEMTIPI, ISLEMKODU 'FT_Alis', HESAPKODU, HESAPADI, BELGESERI, BELGENO, KDV, INDIRIM, TOPLAM, ARATOPLAM, FATURAMALIYETI, NETALACAK, VADESI, KdvDurumKodu, GC_Tipi 1, ToplamMiktar, ToplamReferansMiktar, FaturaDT_Sayisi, Fatura_UUID, Depolar_FID, Upt_Flg 1 …)` → `TGR_FATURA_After_Insert` cariye `DOVIZALACAK/TLALACAK` ekler; bu kolonlar INSERT'te boş olduğundan burada cari değişmez.
+2. `UPDATE FATURA SET DONEM, NETBORC, TLBORC, TLALACAK, DOVIZBORC, DOVIZALACAK, DONEMNO WHERE Fatura_ID` (programın ikinci yazımı) → `TGR_Fatura_After_Update` (`DOVIZALACAK` 0 → 940,03 farkı): **`CARIKART.ALACAK += 940,03`** burada olur. Cari toplamı `NETALACAK`'tan değil `DOVIZ…/TL…` kolonlarından gelir; API bunları dolu yazmalı.
+3. Her satır için `INSERT FATURADT` → `TGR_FaturaDT_After_Insert`: ilk satırda `INSERT IRSALIYE` (otomatik irsaliye), her satırda `UPDATE FATURADT SET Irsaliye_FID, InsertTriggerProcCalisti = 2` ve `UPDATE STOKKART` (giren, alış fiyatı, maliyet).
+4. **Program, satırlar yazıldıktan sonra her satır için `exec SP$FaturaAfterInsertTriggerYerine <FaturaDT_ID>` çağırır** (trigger değil; iz44'te satır s61 oturumunda yazıldı, SP s75 oturumundan çağrıldı, yani programda **aynı transaction'da değil**). SP: stok kartı son hareket/fiyat alanları, `SiparisDT_FID` doluysa `SP$SiparisDurumuAyarla_SiparisSatirinaGore` (siparişin karşılanan miktarı), `SiparisDT_FID2` doluysa tedarik miktarları, alt stok toplamları. **API bu çağrıyı her `FATURADT` satırı için aynı transaction içinde yapmalı**; yapılmazsa stok/cari doğru, sipariş açık kalır (Codex `siparis-2` #1).
+5. Ayrı oturum: `INSERT TABLODEGKISI ('FATURA ')`; ardından `UPDATE LOTHAREKET`.
+
+## F9. Satış faturası, nakit kapatma
+
+**Yapılan:** Faturalar → Satış Faturası; cari `00001`; stok 00003, 2 KUTU × 300, KDV %20 dahil; **Fatura Kapatma = Nakit** (seçenekler: boş, Nakit, Banka Havalesi, Pos Kart, Taksit); Nakit seçilince "Kasa Seçin" (NAKİT) açıldı.
+
+**Sonuç:** `FATURA.KAPATMA = 'Nakit'`, `NETBORC = 600` (KDV dahil: matrah 500, KDV 100). Faturayla **aynı oturumda**:
+
+- `INSERT KASAISLEM (KasaKart_FID, HESAPKODU, HESAPADI, CariKart_FID, BORC = 600, Fatura_FID = 5, Fatura_UUID, ACIKLAMA = 'FİS0000000/00001 nolu fatura kapatma işlemi', IslemKodu = 'KS_Tahsil', SERINO (tahsil sayacı), KasaFisi_FID = 0, …)`; `ISLEMTIPI` boş.
+- Kasa trigger'ı kasayı (+600) ve cariyi (`ALACAK += 600`) yazar → cari: fatura `BORC 600` + kapatma `ALACAK 600` = bakiye 0.
+- `TABLODEGKISI ('KASAISLEM ')` (bu yolda da sonda boşluk), sonra `TABLODEGKISI ('FATURA ')`.
+- Stok: `CIKAN += 20` (ana birim), `SATISFIYATI = 300`, `SonHareketTarihi`.
+
+Yani nakit satış = **açık hesap fatura + aynı cari için bağlı kasa tahsili** (`KASAISLEM.Fatura_FID`). Ayrı bir "kapalı fatura" yapısı yok.
+
+## Kapatma hareketini silme
+
+**Yapılan:** Kasalar → hareket listesinde kapatma satırı (Tahsil 600) → Ctrl+Del → Evet. Program **uyarmadan** sildi.
+
+**Sıra:** kasa silme reçetesinin aynısı ([Kasa reçeteleri](yazma-kasa.md) → Silme), artı `TGR_KASAISLEM_After_Delete` içinde **`UPDATE FATURA SET KAPATMA = NULL WHERE Fatura_ID = @deletedFatura_FID`**. Fatura açık hesaba döner; cari bakiyesi 600 borç kalır. Bu `FATURA` güncellemesi `TGR_Fatura_After_Update`'i tetikler; o da otomatik irsaliyeyi faturayla eşitler (yan etki: `IRSALIYE.KdvDurumKodu` NULL → `Kdv_Dahil`).
+
+## Fatura düzenleme (alış, satır 2 miktarı 10 → 12)
+
+**Yapılan:** faturalar listesinde satır + Enter → aynı form; miktar değiştirildi, Kaydet.
+
+**Sıra:**
+
+1. `UPDATE FATURA SET` bütün tutar kolonları (`KDV, INDIRIM, TOPLAM, NET…, FATURAMALIYETI, ARATOPLAM, ToplamMiktar, DipIsktOrani …`) `WHERE Fatura_ID` (**iyimser kilit yok**) → `TGR_Fatura_After_Update`: cari `ALACAK` **farkla** düzeltilir, otomatik irsaliye başlığı yeniden eşitlenir.
+2. Değişen **her** satır için `UPDATE FATURADT` (`TGR_FaturaDT_InsteadOf_Update` → `TGR_FaturaDT_After_Update`: stok `GIREN` farkla). Dip iskonto oranı bütün satırlara dağıldığı için iskonto satırı da güncellendi.
+3. `UPDATE TABLODEGKISI` (değiştiren), `UPDATE LOTHAREKET`.
+
+**🟧 Bulgular (düzenleme):**
+
+- **İskonto satırının tutarı bir kayıt geride:** eklemede iskonto satırı `TOPLAM = NULL`, `INDTL = 0` yazıldı; düzenlemede `INDTL = 42,06` yazıldı, ama yeni doğru değer 44,06 (881,25 × %5). Başlık `INDIRIM` (152,81) doğru. Dip iskonto tutarı **satırdan okunmamalı**; başlıktan ya da `ALTIND` toplamından alınmalı.
+- **`FATURAMALIYETI` anlamı değişiyor:** eklemede dip iskonto **öncesi** (841,25), düzenlemeden sonra dip iskonto **sonrası** (837,19 = `ARATOPLAM`). Raporda kullanılmamalı.
+- `DipIsktOrani` eklemede NULL, düzenlemede 5.
+
+## Fatura silme (satış)
+
+**Yapılan:** faturalar listesi → Ctrl+Del → "Seçili FATURAYI silmek istediğinizden emin misiniz?" → Evet.
+
+**Sıra:**
+
+1. Program: `DELETE FROM FATURA WHERE Fatura_ID = 5`.
+2. `TGR_Fatura_InsteadOf_Delete`: `DELETE FATURADT WHERE Fatura_FID = @id AND IS_IRSALIYEDEN != 1` → her satırda `TGR_FaturaDT_After_Delete` (stok toplamları geri, `FATURADT_DEL`, `rpr_DELETEDRECORDS 'FATURADT'`) ve **yerel `__J_FATURADT_DELETE`** (fatura türüne göre `STOKFISIDT`, `__FATURATAKIMDT`, `SEVKIYATBARKOD`, sipariş paket adedi temizliği; Joker eklentisi, bkz. [İki köken](../rehber/mimari.md)); `UPDATE STOKFISIDT SET Fatura_FID = NULL`.
+3. `TGR_Fatura_After_Delete`: **`DELETE FROM IRSALIYE WHERE NOT EXISTS (SELECT 1 FROM FATURADT WHERE FATURADT.Irsaliye_FID = IRSALIYE.Irsaliye_ID)`** (→ `IRSALIYE_DEL`), cari `BORC` geri, `SONISLEMTRH`, `FATURA_DEL`, `DELETE BAGLIPROJEDT … 'FT_%'`, `rpr_DELETEDRECORDS 'FATURA'`.
+4. Program: `INSERT SILINEN ('FATURA', 5, 'FT_Satis')`, ardından `UPDATE SERIHRKT / LOTHAREKET / FATURADT SET Fatura_FID = NULL WHERE Fatura_FID = 5` ve `UPDATE IRSALIYE SET Fatura_FID = NULL, DRM = '' WHERE Fatura_FID = 5` (irsaliyeden faturalanmış bir faturada irsaliyeyi serbest bırakır).
+
+Stok kartı: `CIKAN` geri, `SATISFIYATI` → NULL, `SonHareketTarihi` → NULL (stokta H4 ile aynı desen: son hareket geri hesaplanmıyor, siliniyor).
+
+**🟥 Bulgu (çekirdek, bütün müşterilerde aynı sürüm):** `TGR_Fatura_After_Delete` içindeki `DELETE IRSALIYE` **silinen faturayla sınırlı değil**: veritabanında satırı olmayan **her** irsaliye başlığını siler. Elle açılıp henüz satırı girilmemiş (ya da satırları başka yoldan silinmiş) bir irsaliye, ilgisiz bir fatura silindiğinde kaybolur. Düzeltme önerisi: `AND IRSALIYE.Fatura_FID IN (SELECT Fatura_ID FROM deleted)`. API kendi silme işleminde bu davranışı bilmeli; müşterilerde satırsız irsaliye sayısı [veri karşılaştırması] ile kontrol edilmeli.
+
+**Not:** kapatma kasa hareketi (fatura 5'inki) bu denemede faturadan önce silinmişti. Kapatması duran bir faturanın silinmesinde `KASAISLEM`'in ne olduğu izlenmedi (sıradaki adımlarda).
+
+## Ayarlara göre satış faturası (KDV hariç, stok kontrolü)
+
+Proje sahibinin gösterdiği **Seçenekler** penceresinde (bkz. [Firma seçenekleri](yazma-secenekler.md)) "Satış Faturasında KDV" Hariç, "Stok Mevcudu Uyarısı" İşlemi Durdur yapıldı (16:32), sonra satış faturası girildi:
+
+- Form KDV durumunu **Hariç** getirdi; fiyat listesindeki 10 TL (KDV dahil) satıra 9,09 olarak çevrildi.
+- Mevcut 12 iken 20 Adet: Kaydet'te "Stok mevcudu yeterli değil." ve **kayıt yapılmadı** (veritabanına hiçbir şey yazılmadı; kontrol programda).
+- 5 Adet × 100 (hariç), açık hesap: `FATURA.KdvDurumKodu = 'Kdv_Haric'`, `TOPLAM = ARATOPLAM = 500`, `KDV = 50`, `NETBORC = 550`; cari `BORC += 550`. Yazma sırası yukarıdaki alış/satış ile aynı.
+- **🟧 Bulgu: numara tekrar kullanımı.** Yeni faturaya **`FİS0000000/00001`** verildi; bu numara az önce silinen fatura 5'indi. Numara form açılırken `SP$GetLastSeriNo` ile mevcut kayıtların en büyüğünden hesaplanıyor; son fatura silinince numarası boşa çıkıp tekrar veriliyor. `SILINEN`/`FATURA_DEL`'deki eski kayıtla aynı `FATURANO` taşıyan iki belge olur; e-Fatura ya da dışa aktarımda numara benzersizliği varsayılmamalı. Aynı form açıkken ikinci bir kullanıcı da aynı numarayı alabilir (numara kayıtta değil açılışta üretiliyor).
+
+## Denetim (G2, Codex, 2026-12-12)
+
+Codex 20 bulgu verdi (`data/denetim/fatura-1.md`). Doğrulananlar:
+
+| # | Bulgu | Durum | API kararı |
+|---|---|---|---|
+| 1 | Fatura silmede global `DELETE IRSALIYE` | doğrulandı (yukarıda 🟥) | Silme ucu açılmadan önce karar |
+| 3 | Cari bakiye `NETALACAK`'tan değil `DOVIZALACAK/TLALACAK`'tan; ikinci `UPDATE`'te oluşuyor | doğrulandı (iz + tanım) | F1–F3 sırası düzeltildi; API tek INSERT'te `DOVIZ…/TL…` dolu yazarsa `After_Insert` aynı işi yapar, bu G5'te karşılaştırılır |
+| 4 | `After_Update` cari dalı yalnız `DOVIZBORC/DOVIZALACAK` farkında çalışır; TL ya da tarih tek başına değişirse cari güncellenmez | doğrulandı | Tutar düzenlemesi `DOVIZ…` ile birlikte |
+| 5 | `TGR_FaturaDT_After_Update`, satırın stok kartı değişince eski karta yeni kartın `FN$SonAlisMaliyeti`'ni, yeni karta eski satırın miktarını (`GirenMiktarToplam += @deletedGirenMiktar`) yazıyor | doğrulandı | Şimdilik program gibi (K13); hata kayıtlı, [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md) |
+| 6 | Satır silme `ALTSTOK`, `SERIHRKT`, `FATURASTOKDETAY`, `LOTHAREKET`, `EFATURAVERGI`, `IHRACATSTOK`, takım ürünse `STOKFISI`, `MUHHAREKET` siliyor | doğrulandı | Program gibi: düzenlemede programın yaptığı satır işlemleri izlendiği gibi; silinen bağlı kayıtlar ERP raporunda |
+| 11 | `Iptal = 1` olan faturada her UPDATE'te `LOTHAREKET` ve `SERIHRKT` siliniyor (eski değere bakılmıyor) | doğrulandı | İptal ayrı reçete; izlenmeden açılmaz |
+| 12 | `FaturaDT_After_Insert`'te `@yeniIrsaliye_IslemKodu = 'IR_AlisIK'` atanmadan karşılaştırılıyor; otomatik irsaliye `IS_IRSALIYEDEN = 0` şartına bağlı | doğrulandı | API `IS_IRSALIYEDEN = 0` açıkça yazar; ilk sürümde yalnız `FT_Alis` / `FT_Satis` |
+| 2, 7–10, 13–20 | Çok satırlı DML, muhasebe/puan zinciri, Joker trigger döngüsü, maliyet mekanizması, eşzamanlı stok kontrolü, hizmet/masraf satırları, sipariş rezervi | açık | Her satır ayrı DML; geri kalanı G5 ve sonraki izlemelerde |
+
+## API için
+
+- **Fatura ekleme:** `POST /entegrasyon/fatura` tek transaction: `FATURA` (+ programın ikinci `UPDATE`'inde yazdığı kolonlar doğrudan ilk `INSERT`'te) → satırlar `FATURADT` → `TABLODEGKISI ('FATURA ')`. İrsaliye, stok ve cari toplamları trigger'a bırakılır; API bunlara dokunmaz.
+- **Hesap API'de yapılır ve programla aynı olmalı:** zincirleme indirim, dip iskontonun satırlara dağıtımı (`ALTIND`), KDV dahil/hariç, ana birim çevrimi (`REFCARP`), `BIRIMMALIYET`. Doğrulama: aynı faturayı ERP'de ve API'de girip kolon kolon karşılaştırmak (G5).
+- **Kapatma:** `kapatma: { tur: 'nakit', kasaId }` → aynı transaction'da kasa reçetesindeki `KASAISLEM` (`KS_Tahsil` satışta, alışta muhtemelen `KS_Odeme`; izlenmedi), `Fatura_FID` + `Fatura_UUID` + `FATURA.KAPATMA`.
+- **Numara:** API numarayı kayıt anında, kilit altında üretmeli (`sp_getapplock`), açılışta değil.
+- **KDV durumu ve stok denetimi:** [Firma seçenekleri](yazma-secenekler.md) → API için kural.
+- **Düzenleme/silme:** `FATURA.SatirVerNo` ile iyimser kilit (program yapmıyor). Silmede bağlı kapatma ve irsaliye davranışı netleşmeden API silmeyi açmamak önerilir.
+
+## Açık sorular (proje sahibine)
+
+- Kapatmalı (nakit) bir faturanın kasa hareketi tek başına silinebiliyor (fatura açık hesaba dönüyor). API'de buna izin verilsin mi, yoksa 409 mu?
+- `__J_FATURADT_DELETE` (Joker) fatura silmede stok fişi ve sevkiyat barkodu siliyor; API'nin fatura silmesi bu yan etkileri istiyor mu?
+- Satırsız irsaliye silinmesi (yukarıdaki 🟥 bulgu) müşterilerde sorun olarak bilindi mi?

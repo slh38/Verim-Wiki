@@ -66,6 +66,18 @@
       "port": 5083
     },
     {
+      "name": "verim-api-yazma-test",
+      "runtimeExecutable": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "runtimeArgs": [
+        "run",
+        "--launch-profile",
+        "yazma-test",
+        "--project",
+        "C:\\Users\\USER\\Desktop\\SQL-API\\verim-rapor\\src\\VerimApi\\VerimApi.csproj"
+      ],
+      "port": 5090
+    },
+    {
       "name": "verim-web",
       "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
       "runtimeArgs": [

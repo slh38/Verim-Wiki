@@ -115,6 +115,9 @@ nav:
       - Test sunucusu: inceleme/02-test-sunucusu-inceleme.md
       - Zaman karşılaştırması (Altın, 12→13 Kasım): inceleme/03-zaman-karsilastirmasi.md
       - Genel kontrol (API öncesi): inceleme/04-genel-kontrol.md
+      - Fornext Master demo: inceleme/05-fornext-demo.md
+      - Fornext tanıtım videoları: inceleme/06-fornext-videolar.md
+      - ERP trigger raporu (ERP ekibine): inceleme/07-erp-trigger-raporu.md
   - Yeni API:
       - Kararlar ve yol haritası: api/index.md
       - Giriş ve yetki: api/yetki.md
@@ -127,4 +130,11 @@ nav:
       - Üretim modülü: api/uretim.md
       - Mezbaha modülü: api/mezbaha.md
       - 'Üretim v2: ek veritabanı': api/uretim-ek-db.md
+      - Yazma süreci (izleme, çift denetim): api/yazma-sureci.md
+      - Stok yazma reçeteleri: api/yazma-stok.md
+      - Cari yazma reçeteleri: api/yazma-cari.md
+      - Kasa yazma reçeteleri: api/yazma-kasa.md
+      - Fatura yazma reçeteleri: api/yazma-fatura.md
+      - Sipariş ve teklif yazma reçeteleri: api/yazma-siparis.md
+      - Firma seçenekleri: api/yazma-secenekler.md
   - Durum: ref/durum.md

@@ -20,3 +20,9 @@ verim-wiki/site/
 
 # Ürün reposu (Verim-Rapor) bu klasörün içinde ayrı bir git reposu olarak durur
 verim-rapor/
+
+# Codex denetimi: gönderilen istem ve log yeniden üretilir; yanıtlar (.md) saklanır
+verim-wiki/data/denetim/_bos/
+verim-wiki/data/denetim/*.log
+verim-wiki/data/denetim/*.istem.txt
+verim-wiki/data/demo-anlik/
