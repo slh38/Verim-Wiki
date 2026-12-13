@@ -1,0 +1,92 @@
+# Eşitlik vakası: cari kartın yaşam döngüsü (ekle → düzenle → sil) ve ret yolları. Standart: docs/api/yazma-dogrulama.md
+# Reçeteler: docs/api/yazma-cari.md C1 (ekleme), C4 (düzenleme), C5 (silme). Adlar ve numaralar uydurmadır.
+islem: Cari kart yaşam döngüsü
+kullanici: 1
+firma: 1
+degiskenler:
+  KOD: "00003"             # ERP'nin önerdiği kod; farklıysa koşudan önce burada düzeltilir
+  AD: "ESITLIK CARI"
+  AD2: "ESITLIK CARI 2"
+  VD: "TEST VD"
+  VNO: "9990001112"
+  TEL: "5550000000"
+
+# ERP'de (demo Verim_1) sırayla; her adımdan sonra: esitlik.py erp <ad> <adım no>
+erp: |
+  1. Cari İşlemleri > Yeni Cari Ekle: Hesap tipi Alıcı/Satıcı (varsayılan), Hesap kodu {KOD} (program önerir), Ünvan {AD}, Vergi dairesi {VD}, Vergi no {VNO}, Vade günü 30. Kaydet.
+  2. Listede karta çift tık: Ünvan {AD2}, Telefon 1 {TEL}. Kaydet.
+  3. Cari listesinde kartın satırı seçili, Ctrl+Del > Evet.
+
+api:
+  - ad: ekle
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "{KOD}", ad: "{AD}", tur: alicisatici, vergiDairesi: "{VD}", vergiNo: "{VNO}", vadeGunu: 30}
+    beklenen: 201
+    erp: 1
+    kaydet: {ID: id, SV: satirVerNo}
+    gunluk: {islem: CariKartEkle, tablolar: [CARIKART]}
+  # Yetkisiz kullanıcı: demoda Adisyon (3) için CariEkleme/CariDegistirme/CariSilme ERP yetki ekranından kapatıldı.
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "00009", ad: "YETKISIZ", tur: alici}
+    beklenen: 403
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 3
+    yontem: PATCH
+    yol: /entegrasyon/cari/kart/{ID}
+    govde: {satirVerNo: "{SV}", ad: "YETKISIZ"}
+    beklenen: 403
+  - ad: yetkisiz silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/cari/kart/{ID}?satirVerNo={SV}
+    beklenen: 403
+  - ad: mükerrer kod (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "{KOD}", ad: "BASKA", tur: alici}
+    beklenen: 409
+  - ad: aynı vergi no, onaysız (ret, K12 uyarısı)
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "00008", ad: "BASKA", tur: alici, vergiNo: "{VNO}"}
+    beklenen: 409
+  - ad: geçersiz hesap tipi (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "00008", ad: "BASKA", tur: bilinmez}
+    beklenen: 400
+  - ad: eski sürümle düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/cari/kart/{ID}
+    govde: {satirVerNo: "0x0000000000000001", ad: "YANLIS"}
+    beklenen: 409
+  - ad: düzenle
+    yontem: PATCH
+    yol: /entegrasyon/cari/kart/{ID}
+    govde: {satirVerNo: "{SV}", ad: "{AD2}", telefon: "{TEL}"}
+    beklenen: 200
+    erp: 2
+    kaydet: {SV: satirVerNo}
+    gunluk: {islem: CariKartDuzenle, tablolar: [CARIKART]}
+  - ad: hareket gören kartı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/kart/1
+    beklenen: 409
+  - ad: eski sürümle silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/kart/{ID}?satirVerNo=0x0000000000000001
+    beklenen: 409
+  - ad: sil
+    yontem: DELETE
+    yol: /entegrasyon/cari/kart/{ID}?satirVerNo={SV}
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: CariKartSil, tablolar: [CARIKART]}
+  - ad: olmayan kartı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/kart/{ID}
+    beklenen: 404

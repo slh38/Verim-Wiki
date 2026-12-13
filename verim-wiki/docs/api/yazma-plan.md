@@ -64,7 +64,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 3.1 | Kart ekle / düzenle / sil (C1, C4, C5) | ⬜ | ⬜ | ⬜ |
+| 3.1 | Kart ekle / düzenle / sil (C1, C4, C5) | ✅ | ✅ ekle→düzenle→sil + 3 × 403 + 7 ret yolu, ERP = API = Günlük (`cariyasam-3`, 2026-12-13, denetim düzeltmelerinden sonra) | ✅ `cari-yazma-1` (Y4, Y5, O1–O3 kapandı) |
 | 3.2 | Açılış kartı (C3) | ⬜ | ⬜ | ⬜ |
 
 ### Faz 4: Kasa

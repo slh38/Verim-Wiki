@@ -1,0 +1,328 @@
+{
+ "kosu": "20261213184059",
+ "baslangicUtc": "2026-12-13T15:40:59",
+ "bitisUtc": "2026-12-13T15:41:44",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "ekle",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP5M70ODJO:00000001",
+   "yanit": {
+    "id": 8,
+    "kod": "00003",
+    "satirVerNo": "0x0000000000020789"
+   },
+   "gunluk": {
+    "islem": "CariKartEkle",
+    "tablolar": [
+     "CARIKART"
+    ]
+   },
+   "once": "cariyasam-3-api-0",
+   "sonra": "cariyasam-3-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP5M70ODJP:00000001",
+    "sonra": "cariyasam-3-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODJR:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariEkleme' yetkisi gerekiyor.",
+    "traceId": "00-0209fcffa24ef63ba7de8a530ce451a1-71530fe2595452c9-02",
+    "kayitNo": "0HNQP5M70ODJR:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-1t",
+   "sonra": "cariyasam-3-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/kart/8",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODJS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-82574ae2cc20485e3b3d8eb096dfa2db-b30c26912c9bba48-02",
+    "kayitNo": "0HNQP5M70ODJS:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-2",
+   "sonra": "cariyasam-3-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/kart/8?satirVerNo=0x0000000000020789",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-4",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODJT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariSilme' yetkisi gerekiyor.",
+    "traceId": "00-1e4f11c9ec184d09800679af5f0a9fef-75b8a9d1766f3d7b-02",
+    "kayitNo": "0HNQP5M70ODJT:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-3",
+   "sonra": "cariyasam-3-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "mükerrer kod (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-5",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODJU:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'00003' kodu başka cari kartta kullanılıyor (CariKart_ID 8).",
+    "traceId": "00-1bd4b23d60190885e5a5b5bd573692bf-390cf66a1ce27590-02",
+    "kayitNo": "0HNQP5M70ODJU:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-4",
+   "sonra": "cariyasam-3-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "aynı vergi no, onaysız (ret, K12 uyarısı)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-6",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODJV:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Onay gerekiyor",
+    "status": 409,
+    "detail": "Onay gerekiyor: [AYNI_VERGI_NO] Bu vergi numarası başka bir cari kartta kayıtlı (CariKart_ID 8).",
+    "uyarilar": [
+     {
+      "kod": "AYNI_VERGI_NO",
+      "mesaj": "Bu vergi numarası başka bir cari kartta kayıtlı (CariKart_ID 8)."
+     }
+    ],
+    "traceId": "00-f4eb632945971c5656171dfdfd033abb-b61a00ebd1b4817b-02",
+    "kayitNo": "0HNQP5M70ODJV:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-5",
+   "sonra": "cariyasam-3-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "geçersiz hesap tipi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-7",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODK0:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür şunlardan biri olmalı: alici, satici, alicisatici, personel, ortak, masraf, ozel, perakende.",
+    "traceId": "00-60c77c8a37bc1eb5e44322c518633d6c-8cb88c2a8742caee-02",
+    "kayitNo": "0HNQP5M70ODK0:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-6",
+   "sonra": "cariyasam-3-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "eski sürümle düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/kart/8",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-8",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODK1:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart siz açtıktan sonra değiştirilmiş; yeniden okuyup tekrar deneyin.",
+    "traceId": "00-14ffc5d1a3eab728fed06bb6d2cda247-da238dd91c25fcf7-02",
+    "kayitNo": "0HNQP5M70ODK1:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-7",
+   "sonra": "cariyasam-3-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "düzenle",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/kart/8",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-9",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP5M70ODK2:00000001",
+   "yanit": {
+    "id": 8,
+    "kod": "00003",
+    "satirVerNo": "0x000000000002078A"
+   },
+   "gunluk": {
+    "islem": "CariKartDuzenle",
+    "tablolar": [
+     "CARIKART"
+    ]
+   },
+   "once": "cariyasam-3-api-8",
+   "sonra": "cariyasam-3-api-9",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP5M70ODK3:00000001",
+    "sonra": "cariyasam-3-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "hareket gören kartı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/kart/1",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-10",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODK4:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Hareket gören hesap kartı silinemez (fatura, irsaliye, dekont / açılış, kasa, kasa (masraf)).",
+    "traceId": "00-c59ea7fffebed5b1d4ed1d34ba41988d-0d5c14cab958dd1b-02",
+    "kayitNo": "0HNQP5M70ODK4:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-9t",
+   "sonra": "cariyasam-3-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "eski sürümle silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/kart/8?satirVerNo=0x0000000000000001",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-11",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODK5:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart siz açtıktan sonra değiştirilmiş; yeniden okuyup tekrar deneyin.",
+    "traceId": "00-3722195220c7574a5ac49329d373224c-43e2efa0985e2706-02",
+    "kayitNo": "0HNQP5M70ODK5:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-10",
+   "sonra": "cariyasam-3-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/kart/8?satirVerNo=0x000000000002078A",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-12",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQP5M70ODK6:00000001",
+   "yanit": {
+    "id": 8,
+    "kod": "00003",
+    "silinenFiyat": 0,
+    "silinenAdres": 0,
+    "silinenSevkAdresi": 0
+   },
+   "gunluk": {
+    "islem": "CariKartSil",
+    "tablolar": [
+     "CARIKART"
+    ]
+   },
+   "once": "cariyasam-3-api-11",
+   "sonra": "cariyasam-3-api-12",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP5M70ODK7:00000001",
+    "sonra": "cariyasam-3-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "olmayan kartı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/kart/8",
+   "anahtar": "esitlik-cariyasam-3-20261213184059-13",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP5M70ODK8:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 8 yok.",
+    "traceId": "00-c87bbdbed3ff45a19728dfe897c30a6d-7100113697889896-02",
+    "kayitNo": "0HNQP5M70ODK8:00000001"
+   },
+   "gunluk": {},
+   "once": "cariyasam-3-api-12t",
+   "sonra": "cariyasam-3-api-13"
+  }
+ ]
+}

@@ -26,6 +26,7 @@ from __future__ import annotations
 import datetime as dt
 import decimal
 import fnmatch
+import hashlib
 import json
 import re
 import sys
@@ -105,6 +106,19 @@ def _dislanan(kolon: str, tablo: str, her_zaman: list[str], bilincli: dict) -> s
 def _bit(x):
     return {True: 1, False: 0, 1: 1, 0: 0, "true": 1, "false": 0, "1": 1, "0": 0}.get(
         x.lower() if isinstance(x, str) else x)
+
+
+OZET = re.compile(r"^#[0-9a-f]{12}$")
+# API GunlukVeriPolitikasi'ndaki Gizli kolonlar (günlükte değer yerine özet). Yeni gizli kolon orada eklenince burada da eklenir.
+GIZLI = {"CARIKART": ("HESAPADI", "VDAIRESI", "VNO", "TELEFON_1")}
+
+
+def _gesit(db, gunluk) -> bool:
+    """Günlük değeri ile veritabanı değeri. Gizli kolonlar (ünvan, vergi no, telefon) günlükte özet tutulur
+    (API GunlukVeriPolitikasi.Ozet: '#' + SHA-256(UTF-8, sondaki boşluklar atılmış) ilk 12 hane); aynı özet hesaplanır."""
+    if isinstance(gunluk, str) and OZET.match(gunluk):
+        return db is not None and "#" + hashlib.sha256(str(db).rstrip().encode("utf-8")).hexdigest()[:12] == gunluk
+    return _esit(db, gunluk)
 
 
 def _esit(a, b) -> bool:
@@ -327,6 +341,10 @@ def gunluk_istek(cur, ist: dict, fark: dict, once: dict, her_zaman: list[str], g
         t, k = f"Verim_1.{d['tablo']}", json.dumps(d["id"])
         gorulen[(t, k)] += 1
         alanlar, fv = d.get("alanlar") or {}, fark.get(t, {})
+        for c in GIZLI.get(d["tablo"], ()):   # kişisel veri günlükte yalnız özet olabilir (açık değer testi düşürür)
+            for v in alanlar.get(c, ()) or ():
+                if v is not None and not (isinstance(v, str) and OZET.match(v)):
+                    sorunlar.append(f"{d['tablo']} {d['id']}.{c}: gizli kolon günlükte açık yazılmış")
         if d["tur"] not in TURLER:
             sorunlar.append(f"{d['tablo']} {d['id']}: bilinmeyen tür {d['tur']}")
         elif d["tur"] == "eklendi":
@@ -339,7 +357,7 @@ def gunluk_istek(cur, ist: dict, fark: dict, once: dict, her_zaman: list[str], g
                 sorunlar.append(f"{d['tablo']} {d['id']} eklendi ama eski değer dolu")
             else:
                 sorunlar += [f"{d['tablo']} {d['id']}.{c}: günlük {y!r} ≠ veritabanı {satir.get(c)!r}"
-                             for c, (_, y) in alanlar.items() if c not in satir or not _esit(satir[c], y)]
+                             for c, (_, y) in alanlar.items() if c not in satir or not _gesit(satir[c], y)]
         elif d["tur"] == "silindi":
             eski = _satir(once, t, k)
             if d["id"] not in fv.get("silinen", []):
@@ -350,7 +368,7 @@ def gunluk_istek(cur, ist: dict, fark: dict, once: dict, her_zaman: list[str], g
                 sorunlar.append(f"{d['tablo']} {d['id']} silindi ama yeni değer dolu")
             elif eski:
                 sorunlar += [f"{d['tablo']} {d['id']}.{c}: günlük eski {e!r} ≠ veritabanı {eski.get(c)!r}"
-                             for c, (e, _) in alanlar.items() if c not in eski or not _esit(eski[c], e)]
+                             for c, (e, _) in alanlar.items() if c not in eski or not _gesit(eski[c], e)]
         elif d["tur"] == "degisti":
             dv = {json.dumps(x): y for x, y in fv.get("degisen", {}).items()}.get(k)
             if not dv:
@@ -359,7 +377,7 @@ def gunluk_istek(cur, ist: dict, fark: dict, once: dict, her_zaman: list[str], g
                 sorunlar.append(f"{d['tablo']} {d['id']} değişti ama alan yok")
             else:
                 for c, (e, y) in alanlar.items():
-                    if c not in dv or not (_esit(dv[c][0], e) and _esit(dv[c][1], y)):
+                    if c not in dv or not (_gesit(dv[c][0], e) and _gesit(dv[c][1], y)):
                         sorunlar.append(f"{d['tablo']} {d['id']}.{c}: günlük {e!r}→{y!r} ≠ veritabanı {dv.get(c)}")
         else:   # eklendi-sonra-silindi: görüntüyle doğrulanamaz; vaka açıkça izin vermeli
             if "eklendi-sonra-silindi" not in bek.get("izinli_turler", []):

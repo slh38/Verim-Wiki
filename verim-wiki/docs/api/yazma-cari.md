@@ -13,11 +13,13 @@ Kullanılan adlar uydurmadır ("Deneme Tedarikci AS", "Deneme Musteri Ltd").
 **Sıra:**
 
 1. Pencere açılınca hesap kodu önerisi: `SP$GetLastSeriNo 'CARIKART', 'HESAPKODU', <son kod>` (stok kartıyla aynı yol; `web%` ile başlayan kodlar hariç). Öneri `00002`, `00003`.
-2. Vergi no yazılınca: `SELECT CariKart_ID, HESAPADI FROM CARIKART WHERE VNO = @vno` (aynı VKN uyarısı için; bu denemede kayıt yoktu, uyarı görülmedi).
+2. Vergi no yazılınca: `SELECT CariKart_ID, HESAPADI FROM CARIKART WHERE VNO = @vno`. Aynı VKN varsa (2026-12-13 görüldü) yalnız **Tamam** düğmeli bilgi kutusu: "Belirtilen vergi numarası başka cari içinde kullanılmış" + diğer carinin ünvanı ve VKN'si. Kayıt engellenmez.
 3. `INSERT CARIKART` yalnız doldurulan kolonlarla: `HESAPKODU, HESAPADI, CARIDOVIZI = 'TL', IslemKodu, DurumKodu = 'Aktif'` + `VDAIRESI, VNO, VADEGUNU` / `RISKLIMITI`. Varsayılanlardan gelen: `Upt_Flg = 1`, `WebCarisi = 0`, `SatirVerNo`.
 4. Ayrı oturumdan `INSERT TABLODEGKISI ('CARIKART ', ekleme tarihi/saati, kullanıcı, Tablo_FID)`.
 
-**Hesap tipi → `IslemKodu`:** Satıcı = `CRK_Satici`, Alıcı = `CRK_Alici` (görülen). Diğerleri (Personel, Masraf, Ortak, Özel, Perakende, Alıcı/Satıcı) veriyle doğrulanacak: `SELECT IslemKodu, COUNT(*) FROM CARIKART GROUP BY IslemKodu` müşteri veritabanlarında.
+**Hesap tipi → `IslemKodu`:** Alıcı `CRK_Alici`, Satıcı `CRK_Satici`, Alıcı/Satıcı `CRK_AliciSatici`, Personel `CRK_Personel`, Ortak `CRK_Ortak`, Masraf `CRK_Masraf`, Özel `CRK_Ozel`, Perakende `CRK_Perakende`. 21 yerel veritabanında yalnız bu 8 değer var (ekrandaki 8 seçenek). `CARITURU` kolonu tutarsız metin taşıyor; program INSERT'te yazmıyor, API de yazmaz.
+
+**Escape ile kapatma (2026-12-13, `cariyasam-1`):** yeni kart formu Escape → "Yapılan değişiklikler kaydedilsin mi?" → Evet yolundan kaydedilince `CARIKART` yazılıyor ama **`TABLODEGKISI` satırı yazılmıyor**. İlk düzenlemede program satırı bulamayınca `INSERT TABLODEGKISI` yapıyor (değiştiren alanları boş). Normal **Kaydet** düğmesi satırı hemen yazıyor. API normal Kaydet yolunu izler. (Program hatası; ERP raporuna eklenebilir.)
 
 **Trigger:** ekleme sırasında `CARIKART` üzerinde insert trigger'ı çalışmadı (yalnız `After_Update` ve `After_Delete` var).
 
@@ -85,8 +87,45 @@ Codex 20 bulgu verdi (`data/denetim/cari-1.md`). Doğrulananlar:
 | 4, 10 | `SECENEK.MASRAFCARILERI = 0` iken masraf carisinin `BORC/ALACAK`'ı NULL'lanabiliyor | açık (kod var, izlenmedi) | Masraf carisinde açılış G5'te denenir |
 | 3, 5–8, 12–20 | Boş DELETE kaydı, çok satırlı DML, eksik bağımlılıklar, `CONTEXT_INFO`, seri sayacı, tekrar gönderim | açık | G5 testleri |
 
+## Uygulama (API, 2026-12-13)
+
+Kod: `verim-rapor/src/VerimApi/Moduller/CariYazma/`. Yetki kodları Verim'inkiler: `CariEkleme`, `CariDegistirme`, `CariSilme`.
+
+| Uç | Ne yapar |
+|---|---|
+| `POST /entegrasyon/cari/kart` | `{kod, ad, tur, vergiDairesi?, vergiNo?, telefon?, vadeGunu?, riskLimiti?, uyarilariKabulEt?}` → 201 `{id, kod, satirVerNo}`. `tur`: alici, satici, alicisatici, personel, ortak, masraf, ozel, perakende. `CARIDOVIZI = 'TL'`, `DurumKodu = 'Aktif'`. `INSERT CARIKART` + `TABLODEGKISI ('CARIKART ')`. |
+| `PATCH /entegrasyon/cari/kart/{id}` | `{satirVerNo, ad?, vergiDairesi?, vergiNo?, telefon?, vadeGunu?, riskLimiti?, durum?}` → 200. Yalnız gelen kolonlar; ünvan değiştiyse aynı transaction'da `SP$CariKoduVeyaAdiDegistir`. `TABLODEGKISI` güncellenir. |
+| `DELETE /entegrasyon/cari/kart/{id}?satirVerNo=` | Hareket varsa 409 "Hareket gören hesap kartı silinemez (fatura, kasa…)". Yoksa `DELETE` (trigger `FIYAT`/`ADRES` siler, `rpr_DELETEDRECORDS` yazar; `SEVKADRES` cascade) + `SILINEN ('CARIKART', id, IslemKodu)`. 200 `{id, kod, silinenFiyat, silinenAdres, silinenSevkAdresi}`. |
+
+**Varsayılan kararlar** (proje sahibi aksini söyleyene kadar; basit tutuldu):
+
+- **Aynı vergi no** → K12 uyarısı: 409, `uyarilar: [{kod: "AYNI_VERGI_NO", mesaj}]`. İstemci kullanıcıya sorup aynı isteği `uyarilariKabulEt: ["AYNI_VERGI_NO"]` ile gönderir. Program bilgi verip geçiyor; API'de bilgi kutusu karşılığı bu onay. Mesajda diğer carinin ünvanı ve VKN'si yok (yalnız id).
+- **Hesap kodu istemciden** zorunlu (stok kartıyla aynı): müşterilerin kod düzeni farklı, API kod uydurmaz. `web` ile başlayan kodlar reddedilir (web carileri). Mükerrer kod 409 (kilit + `UPDLOCK, HOLDLOCK`).
+- **Hesap kodu ve hesap tipi değişikliği** düzenleme ucunda yok. Tip değişikliği masraf tipinde trigger yan etkisi taşıyor (Denetim #9, #4); gerekince ayrı uç.
+- **Silme engelleri:** programın denetimi (`CEKKART`, `SIPARIS`, `IRSALIYE` + `FN$CariHesapExtresi`: `FATURA`, `DEKONTISL`, `KASAISLEM`, `CEKBORDRO`, `BANKAISLEM`, `TAKSITPLANI`, `POSTAHSIL`) aynı tablolara doğrudan bakılarak yapılır; ek olarak FK'siz `STOKFISIDT`, `PERFATURA`, `CEKBORDRODT.DevirCariKart_FID`, `TAKSITPLANIDT` ve `KASAISLEM`'in kredi/masraf carisi de engel (yetim kayıt kalmasın; programdan bilinçli olarak daha katı).
+- **SatirVerNo** ile iyimser kilit (program son yazan kazanır; bilinçli fark, stokla aynı).
+- **Günlükte kişisel veri yok:** `HESAPADI`, `VDAIRESI`, `VNO`, `TELEFON_1` değeri yerine özeti yazılır (`#` + SHA-256 ilk 12 hane; değiştiği görülür, değer okunmaz). `esitlik.py` aynı özeti hesaplayıp veritabanıyla karşılaştırır.
+
+**Kanıt:** [`cariyasam-3`](../../data/esitlik/cariyasam-3.md) (2026-12-13, Codex düzeltmelerinden sonraki kod; ilk geçen koşu `cariyasam-2`): ERP'de ekle → düzenle (ünvan + telefon) → sil; API'de aynısı + 3 yetkisiz (403, demoda Adisyon kullanıcısının cari yetkileri kapatıldı), mükerrer kod 409, aynı vergi no 409, geçersiz tip 400, eski sürümle düzenleme/silme 409, hareketli kart silme 409, olmayan kart 404. **ERP = API = Günlük**, yalnız 6 doğal fark (saat ve `SatirVerNo` kolonları); cariye özel istisna kuralı gerekmedi.
+
+### Kod denetimi (Codex, 2026-12-13, `data/denetim/cari-yazma-1.md`)
+
+0 kritik, 6 yüksek, 8 orta. Temel akış (C1, C4 SP çağrısı, C5 engel listesi ve trigger yan etkileri, K12 yapısı, özet algoritması) reçeteyle uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y4 | Aynı VNO denetimi POST/PATCH arasında yarışa açık | Kapandı: ikisi de `CARIKART:VNO` uygulama kilidini alıyor |
+| Y5 | Gizli kolon günlüğe açık yazılsa test düşmüyor | Kapandı: `esitlik.py` gizli kolonda özet biçimi zorunlu (`GIZLI`) |
+| O1 | `FN$CariHesapExtresi` "ek süzgeç" yorumu yanlış | Kapandı (yorum düzeltildi) |
+| O2 | Silinen fiyat/adres sayısı ile silme arası değişebilir | Kapandı: sayımlar `UPDLOCK, HOLDLOCK` |
+| O3 | PATCH'te sürüm boş gelirse karşılaştırma atlanıyor | Kapandı: boş `satirVerNo` 400 |
+| Y1 | Kilitsiz engel denetimi: arada FK'siz tabloya eklenen hareket yetim kalabilir | Bilinen sınır (canlı programı kilitlememek için, stokla aynı); FK'li tablolarda DB reddeder |
+| Y2 | 82 `CariKart_FID` tablosunun hepsi sınıflandırılmadı | Bilinen sınır: hareket tabloları kapsandı; kalanlar G5'te |
+| Y3 | Masraf carisinde düzenleme `BORC/ALACAK`'ı NULL'layabilir (çekirdek trigger) | K13 gereği program gibi; `carimasraf` vakası G5 |
+| Y6, O7, O8 | Eşitlik aracı: kolon bazlı ters kontrol, başarısız raporda maskeleme, 409 nedeninin doğrulanması | Açık (araç iyileştirmesi) |
+| O4 | Değişmeyen alan da UPDATE'e giriyor | Açık (düşük) |
+| O5, O6 | Uyarı onayı bağlamı; anahtarsız özet tahmine açık | Bilinen sınır; gerekirse HMAC |
+
 ## Açık sorular (proje sahibine)
 
-- Aynı vergi numarasıyla ikinci cari: API reddetsin mi, uyarıyla mı geçsin?
-- Hesap kodu: API mi üretsin (programla aynı sayaç), istemci mi versin?
-- Hesap tipi değişikliği (ör. alıcı → alıcı/satıcı) API'de serbest mi?
+- Yukarıdaki varsayılan kararlar (aynı vergi no uyarısı, kodun istemciden gelmesi, tip değişikliğinin kapalı olması) uygun mu?

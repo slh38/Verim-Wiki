@@ -136,3 +136,6 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | stokyasam-1 | 2026-12-12 | Ekle→düzenle→sil, yalnız baş/son görüntü | Kısmi (Codex `dogrulama-1`: ara değerler kanıtlanmadı) | — (eski araçla, silindi) |
 | stokyasam-2 | 2026-12-13 | Ekle→düzenle→sil adım adım + 4 ret yolu + 3 tekrar | ✅ ERP = API = Günlük | `stokyasam-2.md` |
 | stokyasam-3 | 2026-12-13 | stokyasam-2 + yetkisiz kullanıcıyla ekle/düzenle/sil (3 × 403) | ✅ ERP = API = Günlük | `stokyasam-3.md` |
+| cariyasam-1 | 2026-12-13 | cari ekle/düzenle/sil | ❌ ERP 1. adım Escape yolundan kaydedildi (`TABLODEGKISI` yazılmadı); silindi, program bulgusu `yazma-cari.md`'de | — |
+| cariyasam-2 | 2026-12-13 | cari ekle/düzenle/sil + 3 × 403 + 7 ret yolu | ✅ ERP = API = Günlük | `cariyasam-2.md` |
+| cariyasam-3 | 2026-12-13 | cariyasam-2, Codex `cari-yazma-1` düzeltmelerinden sonra (VNO kilidi, gizli kolon özet zorunluluğu) | ✅ ERP = API = Günlük | `cariyasam-3.md` |
