@@ -1,0 +1,50 @@
+# Eşitlik vakası: alış faturası, açık hesap, satır indirimi + dip iskonto (F1–F3). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-fatura.md.
+islem: Alış faturası
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar > Alış Faturası; cari 00002, belge seri A, no 1002.
+     Satır 1: stok 00003, 5 KUTU × 150, İND 10, İND2 5, KDV 20. Satır 2: stok 00001, 10 Adet × 20, KDV 10.
+     Satır 3: türü İskonto, birim Yüzde, İND 5 (dip iskonto). Kapatma boş (açık hesap). Kaydet.
+
+api:
+  # Yetkisiz: demoda kullanıcı 4'ün fatura yetki satırı yok.
+  - ad: yetkisiz alış faturası (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 403
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 99999, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 404
+  - ad: tanımsız birim (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birim: KOLI, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: geçersiz indirim oranı (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20, ind: 120}]}
+    beklenen: 400
+  - ad: alış faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-13"
+      belgeSeri: A
+      belgeNo: "1002"
+      dipIskonto: 5
+      satirlar:
+        - {stokId: 4, miktar: 5, birim: KUTU, birimFiyat: 150, kdv: 20, ind: 10, ind2: 5}
+        - {stokId: 1, miktar: 10, birimFiyat: 20, kdv: 10}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}

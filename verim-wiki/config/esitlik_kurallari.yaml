@@ -10,6 +10,7 @@ her_zaman_dislanan_kolonlar:
   - SAAT                # belge saati (form açılış saati)
   - Saat                # SILINEN saati
   - DeletedDatetime     # rpr_DELETEDRECORDS silme zamanı
+  - DeleteDateTime      # FATURADT varsayılanı getdate() (kayıt anı)
 
 # Her iki tarafta da işlemle ilgisiz değişen tablolar.
 gurultu_tablolar:
@@ -27,3 +28,5 @@ islemler:
     STOKKART.ENVANTEREDERI: "program her kayıtta yeniden yazıyor; API dokunmuyor (yazma-stok.md, varsayılan karar)"
   stokyasam:
     <<: *stokkart
+  fatura:
+    FATURADT.KimlikTmp: "formun satır başına verdiği geçici negatif sayaç (oturumda artar: izde -1…-3, fatura-1'de -15…-17); API satır sırasına göre -1, -2… yazar, okunmaz (yazma-fatura.md 6.1)"

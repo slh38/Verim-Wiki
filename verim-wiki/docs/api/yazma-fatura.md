@@ -146,6 +146,40 @@ Codex 20 bulgu verdi (`data/denetim/fatura-1.md`). Doğrulananlar:
 - **KDV durumu ve stok denetimi:** [Firma seçenekleri](yazma-secenekler.md) → API için kural.
 - **Düzenleme/silme:** `FATURA.SatirVerNo` ile iyimser kilit (program yapmıyor). Silmede bağlı kapatma ve irsaliye davranışı netleşmeden API silmeyi açmamak önerilir.
 
+## Uygulama (API, 2026-12-13): alış faturası, açık hesap (6.1)
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/fatura` (`tur: alis`) | `FT_AlisEkleme` | Başlık + stok satırları (+ dip iskonto satırı) → her satır için `SP$FaturaAfterInsertTriggerYerine` → `TABLODEGKISI ('FATURA ')` → `UPDATE LOTHAREKET`. Otomatik irsaliye, stok kartı toplamları, alış fiyatı/maliyet ve cari bakiyesi trigger'larla oluşur |
+
+İstek: `cariId`, `depoId`, `tarih`, `belgeSeri`, `belgeNo`, `aciklama`, `dipIskonto` (yüzde), satırlar `{stokId, miktar, birim?, birimFiyat, kdv?, ind?, ind2?, ind3?, ind4?}`.
+
+**Hesap (F1–F3 ile aynı, `fatura-1`'de birebir):** satır brüt = miktar × fiyat (2 hane); indirimler zincirleme, sonuç 2 haneye yuvarlanır (`INDTL` = brüt − net); dip iskonto satırın net tutarına dağıtılır (`ALTIND`, 2 hane); `SATIRTUTARI` = net − `ALTIND`; `KDVTL` = `SATIRTUTARI` × oran (2 hane); `BIRIMMALIYET` = `SATIRTUTARI` / ana birim miktarı. Başlık: `TOPLAM` = Σ brüt, `FATURAMALIYETI` = Σ net, `INDIRIM` = Σ `INDTL` + dip tutarı (**yuvarlanmadan**, izde 150,8125), `ARATOPLAM` = Σ `SATIRTUTARI`, `KDV` = Σ `KDVTL`, `NETALACAK/TLALACAK/DOVIZALACAK` = `ARATOPLAM` + `KDV`, `Alacak` = `FATURAMALIYETI` − dip + `KDV` (yuvarlanmadan).
+
+**Programdan farklar ve varsayılan kararlar:**
+
+- Program `INSERT FATURA`'dan sonra `DONEM`/`TL…`/`DOVIZ…`/`DONEMNO` için ikinci bir `UPDATE` gönderiyor (cari bakiyesi `TGR_Fatura_After_Update`'te oluşuyor). API bunları ilk `INSERT`'te yazar; bakiye `TGR_FATURA_After_Insert`'te oluşur, sonuç aynı (Codex fatura-1 #3, `fatura-1` ile kanıtlandı).
+- Program SP'yi ayrı oturumdan, transaction dışında çağırıyor; API aynı transaction'da çağırır (K13, yarım kayıt olmasın).
+- Program cari seçilince `UPDATE CARIKART SET DurumKodu = 'Aktif'` gönderiyor; API göndermez (cari ve sipariş kararı).
+- Satırda `OncekiAlis` = stok kartının kayıttan önceki `ALISFIYATI` (form yazıyor; F1 izinde kart boş olduğu için görülmemişti). `KimlikTmp` formun oturumda artan geçici sayacı; API satır sırasına göre −1, −2… yazar ([eşitlik kuralı](../../config/esitlik_kurallari.yaml)). `EKACIKLAMA` = stok kartının `Olcu` ve `Renk`'i (" - " ile).
+- Yalnız alış, açık hesap; TL cari ve stok; KDV hariç (`SECENEK.ALISFTRKDV` hariç değilse 400, K11). Fiyat istekten gelir (fiyat listesinden getirme yok). Depo zorunlu ([hızlı işlem notu](yazma-plan.md): ileride kullanıcı varsayılanı). Hizmet/masraf satırı, kapatma (6.2), siparişten fatura (6.3) bu uçta yok.
+- Numara `BelgeSerisi` ile kayıt anında, kilit altında (programdaki açılışta numara alma ve silinen numaranın tekrar kullanımı yok).
+
+**Kanıt:** [`fatura-1`](../../data/esitlik/fatura-1.md) (2026-12-13): ERP'de F1–F3 ile aynı fatura (5 KUTU × 150, %10 + %5; 10 Adet × 20; dip %5; belge A 1002); API'de aynısı + yetkisiz 403, olmayan cari 404, tanımsız birim 400, geçersiz indirim 400. İlk koşuda `OncekiAlis` farkı vardı; düzeltmeden sonra ve Codex düzeltmelerinden sonra **ERP = API = Günlük** (5 istek): `FATURA`, `FATURADT`, otomatik `IRSALIYE`, `STOKKART` (`GIREN`, `MEVCUT`, `ALISFIYATI` 12,1838, `ORTMALIYET`), `CARIKART` bakiyesi (+940,03) birebir.
+
+**Codex denetimi** ([`fatura-yazma-1`](../../data/denetim/fatura-yazma-1.md), 0 K, 3 Y, 3 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Dip iskonto satırlara yuvarlanarak dağıtılınca kuruş farkı birikebilir (Σ `ALTIND` ≠ başlıktaki dip tutarı) | Değişiklik yok: API izdeki hesabı uygular; programın kalan kuruşu nasıl dağıttığı izlenmedi, çok satırlı dip iskonto vakası açık |
+| Y2 | Ana birim miktarı 6 haneyi aşarsa trigger'da sıfıra düşer | Düzeltildi: 400 |
+| Y3 | Tutar taşması (`DECIMAL(18,6)`) denetlenmiyor | Düzeltildi: satır ve fatura toplamı sınırı, 400 |
+| O1 | `ALISFTRKDV` NULL ise hariç kabul ediliyor | Varsayılan karar: NULL = hariç (formun varsayılanı; bütün müşterilerde hariç) |
+| O2 | `BIRIMMALIYET`/`ANABIRIMFIYAT` yuvarlama kuralı izlenmedi | Değişiklik yok: izdeki değerler tam bölünüyordu; açık |
+| O3 | Birim verilmezse API ana birimi alır, form kartın varsayılan birimini (KUTU) getirir | Varsayılan karar: birim verilmezse ana birim (basit kural; istemci birimi gönderir) |
+
+**Sınanmayanlar:** aynı stok iki satırda, %100 indirim, sıfır fiyat, `IND3`/`IND4`, dip iskontosuz fatura, çok satırlı dip iskonto yuvarlaması.
+
 ## Açık sorular (proje sahibine)
 
 - Kapatmalı (nakit) bir faturanın kasa hareketi tek başına silinebiliyor (fatura açık hesaba dönüyor). API'de buna izin verilsin mi, yoksa 409 mu?

@@ -1,0 +1,156 @@
+{
+ "kosu": "20261213232322",
+ "baslangicUtc": "2026-12-13T20:23:22",
+ "bitisUtc": "2026-12-13T20:24:02",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz alış faturası (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-fatura-1-20261213232322-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPARKG3FFD:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'FT_AlisEkleme' yetkisi gerekiyor.",
+    "traceId": "00-45deecb5636bfc278dc6d78502652773-d0a182dfb266c19c-02",
+    "kayitNo": "0HNQPARKG3FFD:00000001"
+   },
+   "gunluk": {},
+   "once": "fatura-1-api-0",
+   "sonra": "fatura-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-fatura-1-20261213232322-2",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPARKG3FFF:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 99999 yok.",
+    "traceId": "00-194a7e4fe58ecbefc7da24a01c58a5e5-1a5e59da74354285-02",
+    "kayitNo": "0HNQPARKG3FFF:00000001"
+   },
+   "gunluk": {},
+   "once": "fatura-1-api-1",
+   "sonra": "fatura-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "tanımsız birim (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-fatura-1-20261213232322-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPARKG3FFG:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok kartı 1 için gönderilen birim tanımlı değil.",
+    "traceId": "00-7d6791cfb571ed7971156262b5e9ea4e-73e260c0752f3e0d-02",
+    "kayitNo": "0HNQPARKG3FFG:00000001"
+   },
+   "gunluk": {},
+   "once": "fatura-1-api-2",
+   "sonra": "fatura-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "geçersiz indirim oranı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-fatura-1-20261213232322-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPARKG3FFH:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "İndirim oranı 0–100 olmalı.",
+    "traceId": "00-8dce66cd1c25fcd6299d2bea42894ad6-b7ce8a56abbb9d8e-02",
+    "kayitNo": "0HNQPARKG3FFH:00000001"
+   },
+   "gunluk": {},
+   "once": "fatura-1-api-3",
+   "sonra": "fatura-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "alış faturası",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-fatura-1-20261213232322-5",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPARKG3FFI:00000001",
+   "yanit": {
+    "id": 16,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00008",
+    "cariId": 4,
+    "araToplam": 799.19,
+    "indirim": 150.8125,
+    "kdv": 140.84,
+    "genelToplam": 940.03,
+    "satirlar": [
+     {
+      "id": 1052,
+      "stokId": 4,
+      "miktar": 5,
+      "birim": "KUTU",
+      "birimFiyat": 150,
+      "kdv": 20,
+      "indirim": 140.81,
+      "satirTutari": 609.19,
+      "kdvTutari": 121.84
+     },
+     {
+      "id": 1053,
+      "stokId": 1,
+      "miktar": 10,
+      "birim": "Adet",
+      "birimFiyat": 20,
+      "kdv": 10,
+      "indirim": 10,
+      "satirTutari": 190,
+      "kdvTutari": 19
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "fatura-1-api-4",
+   "sonra": "fatura-1-api-5",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPARKG3FFJ:00000001",
+    "sonra": "fatura-1-api-5t"
+   }
+  }
+ ]
+}
