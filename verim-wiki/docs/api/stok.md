@@ -1,6 +1,8 @@
 # Stok modülü (API + rapor)
 
 > Durum: **veri kontrolü ve ana taslak tamam**, 2026-11-19. Sıradaki: proje sahibinin onayı, sonra kod. Sorular cevapsız kaldı; varsayılan kararlarla ilerleniyor (§2.1), öğrenildikçe değişecek. Kaynak: tıpış tıpış `Verim_21` (18 Kasım), karşılaştırma için `tipis_Verim_20` (2025), `tipis_V21_1112` (12 Kasım) ve diğer müşteri veritabanları. Yalnız `SELECT`.
+>
+> Yazma reçeteleri (ERP izinden, yazma API'si): [yazma-stok](yazma-stok.md); kanıt standardı: [yazma doğrulama](yazma-dogrulama.md).
 > Döngü ve başlama koşulları: [Kararlar ve yol haritası](index.md).
 
 ## 1. Veri kontrolü
@@ -65,7 +67,7 @@
     - `BARKOD.BARKODU` üzerinde indeks **yok**, `SatirVerNo` kolonlarında da yok.
     - Bugünkü hacimde (95 bin barkod, 233 bin fiyat) sorun değil.
     - Barkodla anlık arama (POS) için indeks önerilecek. Veritabanına biz dokunmuyoruz; karar senin.
-13. **Silme yan etkisi:** Stok kartı silinince `__STOKKART_Delete` trigger'ı bütün pazar yeri eşleme tablolarından (`__TY_STOK`, `__HB_STOK`…) o kartı siliyor. Yazma aşamasında API **kart silmeyecek, pasife çekecek**.
+13. **Silme yan etkisi:** Stok kartı silinince `__STOKKART_Delete` trigger'ı bütün pazar yeri eşleme tablolarından (`__TY_STOK`, `__HB_STOK`…) o kartı siliyor. ~~Yazma aşamasında API kart silmeyecek, pasife çekecek.~~ **Değişti (K13, 2026-12):** API program gibi siler; trigger eşlemeleri de siler. Pazar yeri eşlemesi olan kart silinmez (409) → [stok yazma reçeteleri](yazma-stok.md), bölüm 3.
 
 ### Sorular (proje sahibine)
 

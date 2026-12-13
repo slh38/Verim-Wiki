@@ -83,12 +83,12 @@ Kaynak: `VerimSQL.dbo.ISLEMKODU` (Grubu = 'Fatura' / 'Irsaliye'). `FATURA.ISLEMT
 ## API için kurallar (özet)
 
 1. Faturayı **tek tek** ve **satırları tek tek** yazın; trigger'lar çok satırlı işlemi desteklemez.
-2. Mümkünse mevcut SP'yi (`__FaturaWebIslemleri` / `__FaturaIslemleri`) kullanın, ama **hata dönüşünü** ayrıca kontrol edin (`__SQLHATALARI`, dönüş ID'si).
+2. ~~Mümkünse mevcut SP'yi (`__FaturaWebIslemleri` / `__FaturaIslemleri`) kullanın.~~ **Yazma API'si için değişti (K13):** program gibi doğrudan INSERT/UPDATE → [fatura yazma reçeteleri](../api/yazma-fatura.md). `__` SP'leri kullanan eski entegrasyonlarda hata dönüşü ayrıca denetlenmeli (`__SQLHATALARI`, dönüş ID'si).
 3. FATURADT'de sonradan UPDATE edilemeyen kolonlar var (`TGR_FaturaDT_InsteadOf_Update`); bu değerleri INSERT'te verin.
 4. Belge tipini `ISLEMTIPI` ile değil `ISLEMKODU` ile belirleyin.
 5. Cari ve stok bakiyelerini elle güncellemeyin; bozulursa bakım SP'lerini çalıştırın.
 6. Masaüstü kaydı açık tutuyorsa (`__KULLANILIYOR`) belgeyi değiştirmeyin.
-7. Silmek yerine iptal (`__FaturaIptal`) tercih edin; silme global irsaliye temizliği dahil geniş yan etkiler yaratır.
+7. Silmek yerine iptal (`__FaturaIptal`) tercih edin; silme global irsaliye temizliği dahil geniş yan etkiler yaratır. (Yazma API'si silmeyi program gibi yapar ve yan etkileri reçetede kayıtlıdır: [fatura silme](../api/yazma-fatura.md#fatura-silme-sats).)
 
 ## Açık sorular (iş tarafına)
 

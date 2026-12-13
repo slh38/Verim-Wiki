@@ -24,6 +24,8 @@ Bu repo (**Verim-Wiki**, GitHub `slh38/Verim-Wiki`, özel) Verim ERP veritabanla
 
 Kararlar ve yol haritası: `verim-wiki/docs/api/index.md` (K1, K2… numaralı kararlar).
 
+**Yazma (CRUD) döngüsü** ayrıdır: ERP'de izleme (XE izi + görüntü farkı) → reçete (`docs/api/yazma-<modul>.md`) → Codex denetimi → kod (`verim-rapor/`) → **kanıt standardı** (`docs/api/yazma-dogrulama.md`: ERP = API = Günlük, `tools/esitlik.py`) → belgeler. Süreç `docs/api/yazma-sureci.md`, sıra ve durum `docs/api/yazma-plan.md`, günlük `docs/api/yazma-gunluk.md`.
+
 ## Klasörler
 
 | Yol | İçerik | Elle düzenlenir mi? |
@@ -36,7 +38,11 @@ Kararlar ve yol haritası: `verim-wiki/docs/api/index.md` (K1, K2… numaralı k
 | `verim-wiki/data/catalog/firma.json`, `sistem.json` | **Makine okunur birleşik katalog: önce buraya bak** | **Hayır** (script) |
 | `verim-wiki/notes/<firma\|sistem>/<NESNE>.md` | **Bilgi katmanı:** açıklamalar, sektöre göre kolon anlamları | **Evet: belgeleme burada yapılır** |
 | `verim-wiki/docs/ref/` | Üretilmiş wiki sayfaları | **Asla** (her üretimde silinir) |
-| `verim-wiki/docs/api/` | Ürün modül planları, kararlar, SQL doğrulamaları | Evet |
+| `verim-wiki/docs/api/` | Ürün modül planları, kararlar, SQL doğrulamaları, yazma reçeteleri (`yazma-*.md`) | Evet |
+| `verim-wiki/config/esitlik_kurallari.yaml`, `config/esitlik_vakalari/` | Eşitlik testinin bilinçli fark kuralları (gerekçeli) ve vakaları | Evet |
+| `verim-wiki/data/esitlik/` | Eşitlik raporları (`<vaka>-<n>.md`) ve API istek kayıtları | **Hayır** (`esitlik.py`) |
+| `verim-wiki/data/demo-anlik/` | Demo/test kopyası anlık görüntüleri (gz) | **Hayır** (script) |
+| `verim-wiki/data/denetim/` | Codex denetim çıktıları ve gönderilen istemler | **Hayır** (`codex_denetim.py`) |
 | `verim-wiki/docs/` (diğer) | Rehber, iş akışları (`akislar/`), inceleme raporları | Evet |
 | `scriptler/` | Müşteri destek betikleri (ör. e-fatura birim düzeltme) | Evet |
 | `_ref/` | Mevcut GeraPOSWeb API kaynak kodu (salt okunur referans) | **Hayır.** Git dışı, canlı parolalar içerir |
@@ -83,7 +89,7 @@ Verim şeması ve uygulamaları zamanla "günü kurtaracak" biçimde büyümüş
 
 ## Kesin kurallar
 
-1. **Veritabanlarına sadece okuma.** `SELECT` ve sistem katalogları dışında hiçbir sorgu (INSERT/UPDATE/DELETE/DDL, SP çalıştırma) yok. SP'ler yan etkili olabilir; **SP'yi çalıştırarak anlamaya çalışma, tanımını oku.** (İstisna: proje sahibinin açıkça onayladığı ayrı yazma test kopyaları.)
+1. **Veritabanlarına sadece okuma.** `SELECT` ve sistem katalogları dışında hiçbir sorgu (INSERT/UPDATE/DELETE/DDL, SP çalıştırma) yok. SP'ler yan etkili olabilir; **SP'yi çalıştırarak anlamaya çalışma, tanımını oku.** (İstisna: proje sahibinin açıkça onayladığı ayrı yazma test kopyaları: `PC\MASTER` üzerinde `test_Verim_1`, `test_VerimSQL` (yalnız `esitlik.py hazirla` demo yedeğinden açar) ve günlük `test_VerimApi`. Demo `Verim_1`/`VerimSQL` yalnız ERP ekranından değişir.)
 2. **Parola yazma.** Test sunucusu parolası `VERIM_TEST_SQL_PASSWORD` ortam değişkeninden okunur; hiçbir dosyaya, nota veya commit'e yazılmaz. `_ref/` içindeki bağlantı bilgilerini ve `VerimSQL.FIRMA`'daki e-Fatura/SMTP parolalarını hiçbir yere kopyalama.
 3. **Kişisel veri yazma.** Notlarda gerçek müşteri/cari adı, telefon, TC/VKN, adres kullanma. Profil dosyaları maskelidir; maskeyi açmaya çalışma.
 4. **Kanıta dayan.** Her açıklama SQL tanımına, profil verisine ya da kullanıcı onayına dayansın. Tahmin ise "muhtemelen" de ve `durum: taslak` bırak. `onaylandi` durumunu sadece proje sahibi verir.
@@ -107,4 +113,5 @@ Verim şeması ve uygulamaları zamanla "günü kurtaracak" biçimde büyümüş
 - Test sunucusu `192.168.1.171,555` (SQL 2014 Express, `sa`): `VerimSQL`, `Verim_1`, `Verim_2`, `Verim_3`, `Verim_8`.
 - Wiki sitesi: `cd verim-wiki; .venv\Scripts\mkdocs.exe serve` → http://127.0.0.1:8000
 - Ürünü geliştirme sunucuları (ayrıntı `verim-rapor/AGENTS.md`): tıpış 5080, Brango 5081, Elitra 5082, Mezbaha (emin helal, `eminhelal_*`) 5083.
+- Yazma geliştirmesi: Fornext Master demo sunucusu `PC\MASTER` (`Verim_1`, `VerimSQL`, lisans 26.12.2026'da biter); API `yazma-test` profili 5090.
 - Bu bilgisayardaki test kurulumları (Windows hizmeti, ağdan erişilir): tıpış 8443, Elitra 8444, Mezbaha 8445.

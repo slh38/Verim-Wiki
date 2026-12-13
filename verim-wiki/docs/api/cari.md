@@ -1,6 +1,8 @@
 # Cari modülü (API + rapor)
 
 > Durum: **ilk sürüm teslim**, 2026-11-19 (API + ekranlar + doğrulama). Raporların seçimi proje sahibince Claude'a bırakıldı; ihtiyaç oldukça yenileri eklenecek.
+>
+> Yazma reçeteleri (ERP izinden, yazma API'si): [yazma-cari](yazma-cari.md); kanıt standardı: [yazma doğrulama](yazma-dogrulama.md).
 > Kaynak: 7 firma veritabanı (tıpış tıpış `Verim_21`, Altın, Adım, DB Mobilya, Elitra, Zelmira, Brango). Yalnız `SELECT`.
 
 ## 1. Veri turu

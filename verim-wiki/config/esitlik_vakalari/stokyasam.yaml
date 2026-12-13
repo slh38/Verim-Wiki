@@ -1,0 +1,75 @@
+# Eşitlik vakası: stok kartının yaşam döngüsü (ekle → düzenle → sil) ve ret yolları. Standart: docs/api/yazma-dogrulama.md
+# Reçeteler: docs/api/yazma-stok.md bölüm 1 (ekleme), 9 (düzenleme), 3 (silme).
+islem: StokKart yaşam döngüsü
+kullanici: 1
+firma: 1
+degiskenler:
+  KOD: "00004ESIT002"      # ERP'nin önerdiği kod; farklıysa koşudan önce burada düzeltilir
+  AD: "ESITLIK YASAM"
+  AD2: "ESITLIK YASAM 2"
+
+# ERP'de (demo Verim_1) sırayla; her adımdan sonra: esitlik.py erp <ad> <adım no>
+erp: |
+  1. Stok Kartları > Yeni Stok Ekle: Stok Kodu {KOD} (program önerir), Stok Adı {AD}, Birimler sekmesinde 01 Adet, KDV satış 10. Kaydet.
+  2. Listede karta çift tık: Stok Adı {AD2}, KDV satış 20. Kaydet.
+  3. Stok listesinde kartın satırına sağ tık > Sil > Evet (kart ekranındaki Sil düğmesi demoda tepki vermedi).
+
+api:
+  - ad: ekle
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "{KOD}", ad: "{AD}", birimTanimId: 1, kdv: 10}
+    beklenen: 201
+    erp: 1
+    kaydet: {ID: id, SV: satirVerNo}
+    gunluk: {islem: StokKartEkle, tablolar: [STOKKART]}
+  # Yetkisiz kullanıcı: demoda Adisyon (3) için StokEkleme/StokDegistirme/StokSilme ERP yetki ekranından kapatıldı (2026-12-13).
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "00004ESIT9", ad: "YETKISIZ", birimTanimId: 1, kdv: 10}
+    beklenen: 403
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 3
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/{ID}
+    govde: {satirVerNo: "{SV}", ad: "YETKISIZ"}
+    beklenen: 403
+  - ad: yetkisiz silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/{ID}?satirVerNo={SV}
+    beklenen: 403
+  - ad: mükerrer kod (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "{KOD}", ad: "BASKA", birimTanimId: 1, kdv: 10}
+    beklenen: 409
+  - ad: eski sürümle düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/{ID}
+    govde: {satirVerNo: "0x0000000000000001", ad: "YANLIS"}
+    beklenen: 409
+  - ad: düzenle
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/{ID}
+    govde: {satirVerNo: "{SV}", ad: "{AD2}", kdv: 20}
+    beklenen: 200
+    erp: 2
+    kaydet: {SV: satirVerNo}
+    gunluk: {islem: StokKartDuzenle, tablolar: [STOKKART]}
+  - ad: eski sürümle silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/{ID}?satirVerNo=0x0000000000000001
+    beklenen: 409
+  - ad: sil
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/{ID}?satirVerNo={SV}
+    beklenen: 204
+    erp: 3
+    gunluk: {islem: StokKartSil, tablolar: [STOKKART]}
+  - ad: olmayan kartı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/{ID}
+    beklenen: 404

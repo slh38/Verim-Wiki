@@ -9,14 +9,21 @@ her_zaman_dislanan_kolonlar:
   - DEGISTIRMESAATI
   - SAAT                # belge saati (form açılış saati)
   - Saat                # SILINEN saati
+  - DeletedDatetime     # rpr_DELETEDRECORDS silme zamanı
 
 # Her iki tarafta da işlemle ilgisiz değişen tablolar.
 gurultu_tablolar:
   - VerimSQL.KULLANICIZAMANI   # programın oturum zaman damgası
 
 # İşleme özgü bilinçli farklar: <ad öneki>: { "TABLO.KOLON": "gerekçe (wiki reçetesi / karar)" }
+# Tablo kuralı "TABLO.*" sözlük olmalı: {gerekce, yalniz_erp: {KOLON: değer}}; yalnız bu koşula uyan, ERP'de olup API'de
+# olmayan eklenen satırlar affedilir (içerikle eşlenir). API fazlası, silme ve değişiklik farkları her zaman farktır.
 # Ad öneki: esitlik.py'ye verilen adın ilk "-"den önceki kısmı (ör. "stokkart-1" → "stokkart").
 islemler:
-  stokkart:
-    rpr_DELETEDRECORDS.*: "program her kayıtta boş etiket temizliği DELETE'i çalıştırıyor (0 satır), trigger yine iz satırı yazıyor; API bu DELETE'i yapmıyor (yazma-stok.md reçete 1 adım 7)"
+  stokkart: &stokkart
+    rpr_DELETEDRECORDS.*:
+      gerekce: "program her kayıtta boş etiket temizliği DELETE'i çalıştırıyor (0 satır), trigger yine iz satırı yazıyor; API bu DELETE'i yapmıyor (yazma-stok.md reçete 1 adım 7)"
+      yalniz_erp: {TableNameOfDeletedRecord: STOKKARTETIKETDEGER}   # yalnız bu satırlar affedilir
     STOKKART.ENVANTEREDERI: "program her kayıtta yeniden yazıyor; API dokunmuyor (yazma-stok.md, varsayılan karar)"
+  stokyasam:
+    <<: *stokkart

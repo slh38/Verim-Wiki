@@ -1,6 +1,8 @@
 # Sipariş modülü (API + rapor)
 
 > Durum: **ilk sürüm teslim**, 2026-11-19 (API + ekranlar + SQL karşılaştırması). Kaynak: tıpış tıpış `Verim_21`, Adım (e-ticaret), Elitra, Brango (üretim); iş akışı [Sipariş ve sevkiyat](../akislar/siparis.md). Yalnız `SELECT`.
+>
+> Yazma reçeteleri (ERP izinden, yazma API'si): [yazma-siparis](yazma-siparis.md); kanıt standardı: [yazma doğrulama](yazma-dogrulama.md).
 
 ## 1. Veri turu
 

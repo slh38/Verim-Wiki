@@ -14,6 +14,8 @@ Program boşta beklerken yalnız dakikada bir `VerimSQL.KULLANICIZAMANI` satır�
 
 ## 1. Stok kartı ekleme
 
+> **Kanıt (2026-12-13):** API ile ERP aynı satırları yazıyor, günlük veritabanıyla aynı, tekrar güvenli: `data/esitlik/stokyasam-3.md` (yetkisiz 403 dahil) ([doğrulama standardı](yazma-dogrulama.md)).
+
 **Yapılan:** Stok kartı ekranında yeni kart: ad "DOLMA KALEM", birim Adet, KDV %20, açıklama, ve kart ekranından yeni stok grubu "KIRTASİYE" açıldı. Barkod, fiyat, kategori girilmedi.
 
 **Programın sırası:**
@@ -102,6 +104,8 @@ Varsayılan değerden gelenler: `TEVKIFAT = 1`, `Upt_Flg = 1`, `WebteYayinla = 0
 - **Yetki kodu dönüşümü (önemli):** Fiyat sekmesi her açıldığında program `StokMaliyetiIzleme` yetkisini bütün kullanıcılarda `StokFiyatIsleme`'ye çeviriyor. Müşterilerde sonuç: `StokMaliyetiIzleme` satırı hiç kalmamış ve `StokFiyatIsleme` çift kayıtlı (tıpış 122, Brango 253, Elitra 177, Adım 22, Zelmira 18 kullanıcı×firma çifti). Emin helal'de henüz olmamış (230 `StokMaliyetiIzleme`, çift yok). Bu, [Giriş ve yetki](yetki.md) sayfasındaki "çift yetki satırları" sorusunun kaynağı. Rapor ürünü maliyet için `MaliyetIzleme` kullandığından etkilenmez.
 
 ## 3. Stok kartı silme
+
+> **Kanıt (2026-12-13):** API ile ERP aynı satırları yazıyor, günlük veritabanıyla aynı, tekrar güvenli: `data/esitlik/stokyasam-3.md` (yetkisiz 403 dahil) ([doğrulama standardı](yazma-dogrulama.md)).
 
 **Yapılan:** Hareketsiz "DOLMA KALEM" kartı (`StokKart_ID` = 3) stok kartı ekranından silindi.
 
@@ -263,6 +267,8 @@ Yani masaüstündeki "durdur / uyar" kipi bu tablolarda da yok; GeraPOS'un eksi 
 - Davranış (durdur / uyar / izin ver) API ayarı olmalı; Verim'in seçimi veritabanında olmadığı için ondan okunamıyor.
 
 ## 9. Stok kartı düzenleme: pasif yapma (S4)
+
+> **Kanıt (2026-12-13):** API ile ERP aynı satırları yazıyor, günlük veritabanıyla aynı, tekrar güvenli: `data/esitlik/stokyasam-3.md` (yetkisiz 403 dahil) ([doğrulama standardı](yazma-dogrulama.md)). Düzenlemede kanıtlanan: ad ve KDV değişikliği; pasif yapma ayrıca vakalanacak.
 
 **Yapılan (2026-12-12):** Stok kartı ekranında iki kart Pasif yapılıp kaydedildi: `00002` (`StokKart_ID` = 2, hareketsiz) ve `00003` KURŞUN KALEM (`StokKart_ID` = 4, mevcut −22). İzleme: `tools/demo_iz.py 2026-12-12T11:34:00`.
 

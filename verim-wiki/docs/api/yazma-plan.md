@@ -26,7 +26,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 
 | # | İş | Durum |
 |---|---|---|
-| 0.1 | Yazma çekirdeği (`YazmaVeritabani`: tek transaction, `XACT_ABORT`, kilit, hata eşleme, izin listesi) | ✅ günlükle birlikte; commit'lenmedi |
+| 0.1 | Yazma çekirdeği (`YazmaVeritabani`: tek transaction, `XACT_ABORT`, kilit, hata eşleme, izin listesi) | ✅ günlükle birlikte (Verim-Rapor `ece1290`) |
 | 0.2 | T1 betiği: demo → test kopyası aynı noktadan | ✅ `tools/esitlik.py hazirla` (COPY_ONLY yedek → `test_` kopyası, iki başlangıç görüntüsü eşit mi) |
 | 0.3 | T4 betiği: ERP farkı ↔ API farkı karşılaştırması, dışlama kuralları, rapor | ✅ `tools/esitlik.py karsilastir` + `config/esitlik_kurallari.yaml` → `data/esitlik/<ad>.md`; ilk kanıt `stokkart-1` |
 | 0.4 | Codex denetim adımının betiğe bağlanması (kod + rapor) | 🟨 `codex_denetim.py` var |
@@ -37,7 +37,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | 0.10 | Şema bekçisi: imza, sınıflandırma, işlem bazında durdurma, açılış kapısı | ✅ |
 | 0.11 | `VerimApi` kurulum/güncelleme betikleri, sürüm denetimi, SQL hesap ayrımı | 🟨 betik + roller hazır; müşteri kurulumuna bağlanmadı |
 | 0.12 | Saklama/temizlik, kapasite ve sağlık denetimi | 🟨 kod var; uzun süreli denenmedi |
-| 0.13 | Günlük altyapısı kabul testleri ([liste](yazma-gunluk.md#kabul-testleri-faz-013-yalniz-test-kopyalarinda)) | 🟨 11/14; Codex kod denetimi 26 bulgu işlendi ([sonuçlar](yazma-gunluk.md#uygulama-durumu-2026-12-12)) |
+| 0.13 | Günlük altyapısı kabul testleri ([liste](yazma-gunluk.md#kabul-testleri-faz-013-yalnz-test-kopyalarnda)) | 🟨 11/14; Codex kod denetimi 26 bulgu işlendi ([sonuçlar](yazma-gunluk.md#uygulama-durumu-2026-12-12)) |
 | 0.5 | Performans ölçümü: uç başına süre, SQL komut sayısı; ERP'nin aynı işlemdeki komut sayısıyla kıyas | ⬜ |
 
 ### Faz 1: Giriş ve yetki
@@ -53,7 +53,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 
 | # | İşlem (reçete) | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 2.1 | Kart ekle / düzenle / sil (S1–S4) | 🟨 | 🟨 ekleme ✅ (`stokkart-1`, 2026-12-12) | ⬜ |
+| 2.1 | Kart ekle / düzenle / sil (S1–S4) | 🟨 | ✅ ekle→düzenle→sil adım adım + 4 ret yolu + tekrar, ERP = API = Günlük + yetkisiz 403 (`stokyasam-3`, 2026-12-13, [standart](yazma-dogrulama.md)) | ⬜ |
 | 2.2 | Birim, liste değeri (S4) | 🟨 | ⬜ | ⬜ |
 | 2.3 | Fiyat (S5), barkod (S6) | ⬜ | ⬜ | ⬜ |
 | 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ⬜ | ⬜ | ⬜ |

@@ -138,5 +138,6 @@ nav:
       - Sipariş ve teklif yazma reçeteleri: api/yazma-siparis.md
       - "Yazma API faz planı ve ERP eşitlik testi": api/yazma-plan.md
       - "Yazma API işlem ve hata günlüğü": api/yazma-gunluk.md
+      - "Yazma doğrulama standardı (ERP = API = Günlük)": api/yazma-dogrulama.md
       - Firma seçenekleri: api/yazma-secenekler.md
   - Durum: ref/durum.md

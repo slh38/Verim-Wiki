@@ -21,12 +21,14 @@
 | K5 | Dil ve yapı: C# / **.NET 10 LTS** (2026-11-19: .NET 8'in desteği 10 Kasım 2026'da bitti; proje sahibi onayıyla 10'a geçildi, destek Kasım 2028'e kadar), ASP.NET Core minimal API, Dapper, SQL 2014 uyumlu sorgular; modüler tek uygulama. | Ekip C# biliyor; Dapper trigger'lı ve şeması değiştirilemeyen ERP'ye uygun. |
 | K6 | Yetki ilk günden: kullanıcı Verim kullanıcısıyla girer; firma/yıl ve şube/depo yetkisi her istekte uygulanır. Rapor/ekran bazlı ayrıntılı yetki sonra. | Sonradan eklemek bütün raporları yeniden dolaşmayı gerektirir. Ayrıntı: [Giriş ve yetki](yetki.md). |
 | K8 | Web arayüzü: React + TypeScript + Vite (Node yalnız geliştirmede); ECharts (grafik), AG Grid Community (tablo), TanStack Query, lucide simgeleri. Derlenen arayüz API ile aynı adresten sunulur. Açık/koyu tema. (2026-11-19) | Proje sahibinin örnek ekranı ve isteği: modern, görsel, ileride React Native'e taşınabilir; API istemcisi ve veri hook'ları React'ten ayrı. |
-| K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** |
+| K7 | Mükerrer kaydı önlemek için müşteri veritabanına tek bir `__API_ESLEME` tablosu (dış belge no → Verim kaydı). | **Proje sahibinin onayı bekleniyor.** Not (2026-12-12): aynı isteğin tekrarı artık `Idempotency-Key` ile ayrı `VerimApi` veritabanında önleniyor (K15); dış belge no eşlemesi hâlâ açık soru. |
 | K9 | Firma ve mali yıl giriş ekranında seçilir; oturum içinde menüden değiştirilir (yeni token). Firma listesi `VerimSQL.FIRMA`'dan otomatik (arşivlenmemiş + veritabanı sunucuda), 10 dakikada bir yenilenir; kullanıcı yalnız `FIRMAYETKISI`'nde açık firmaya girer. (2026-11-20) | Proje sahibi: "login olmadan bir yıl seçmem gerekebilir". Yeni yıl açılınca ayar değiştirmeye gerek kalmaz. |
 | K10 | İlk dağıtım müşteride yerel: tek paket, Windows hizmeti, HTTPS (kuruluma özel sertifika), sunucu düzeyinde salt okunur SQL kullanıcısı + `FIRMA` parola kolonlarına `DENY`. Multi-tenant ve mobil sonra. (2026-11-20) | Proje sahibi: "şimdilik localde yani müşteride kuracaz, ileride multi tenant". Ayrıntı: Verim-Rapor reposu `kurulum/KURULUM.md`. |
 | K11 | Yazma uçları firmanın **Seçenekler** ayarlarına (`SECENEK` tablosu) uyar: KDV durumu varsayılanları, stok mevcudu denetimi, fiyat getirme vb. her istekte o firma/yılın `SECENEK` satırından okunur; ayar programdan değişince API davranışı da değişir. API `SECENEK`'e yazmaz. (2026-12-12) | Proje sahibi: "programdan değişince bizde ona göre işlem yapmalıyız". Trigger'lar bu ayarları okumuyor, yalnız program uyguluyor. Ayrıntı: [Firma seçenekleri](yazma-secenekler.md). |
 | K12 | Programdaki "devam edilsin mi?" türü uyarılar (stok mevcudu "Uyar", maliyet altı satış, risk limiti…) API'de **409 + onayla tekrar** ile karşılanır: ilk istek kaydetmez, yanıtta uyarı kodları ve metinleri döner; istemci kullanıcıya sorup aynı isteği `uyarilariKabulEt: [kod…]` ile tekrar gönderir, API yalnız kabul edilen uyarıları atlar. "İşlemi Durdur" türü ayarlar onayla da geçilemez (409, kabul edilemez). (2026-12-12) | Proje sahibi seçti. Programdaki Evet/Hayır'ın birebir karşılığı; sessiz kayıt yok. |
 | K13 | Yazma API'si **ERP programı gibi** çalışır: aynı tablolara aynı sırayla yazar, programın yaptığı yan işleri (dekont, SP çağrısı, ilişkili silmeler) kendisi de yapar, programın izin verdiğine izin verir. Trigger hatası toplamları bozsa bile **şimdilik sapma yok** (2026-12-12): hatalar [ERP ekibine rapor](../inceleme/07-erp-trigger-raporu.md)'da kayıtlı; gerekirse ileride izlenip karar değişir. (2026-12-12) | Proje sahibi: "API tamamen olmasa da çoğunlukla ERP programı gibi çalışsın"; "şimdilik program gibi yap, ama kayıtlı kalsın". |
+| K15 | Yazma günlüğü ayrı `VerimApi` veritabanında (aynı SQL Server): işlem günlüğü ERP değişikliğiyle **aynı transaction'da** (yazılamazsa işlem geri alınır, 503); hata günlüğü önce yerel dosya sonra SQL; şema bekçisi doğrulanmış imzayla farkı yakalar, yalnız etkilenen işlemi durdurur; `Idempotency-Key` ile tekrar cevabı. API hesabı günlüğü silemez/değiştiremez. Günlüğü yalnız yönetici (`Verim:Gunluk:YoneticiKullanicilar`, varsayılan kullanıcı 1 = master) `/yonetim/gunluk` uçlarından okur. (2026-12-12; yönetici kararı 2026-12-13) | Proje sahibi yöntemi Claude'a bıraktı ("ayrı DB, tablo ya da TXT, sen nasıl uygun görürsen"); Codex iki kez denetledi. Ayrıntı: [Yazma günlüğü](yazma-gunluk.md). |
+| K16 | Her yazma işlemi tek standartla kanıtlanır: aynı yedekten iki kopya, işlem ERP'de ve API'de, kolon kolon fark + günlük yeniden oynatma + tekrar denemesi; açıklanmamış fark varsa işlem tamamlanmış sayılmaz. (2026-12-12) | Proje sahibi: "karşılaştırmayı bir standart haline getirip … adım adım kalıcı bir yapı". Ayrıntı: [Yazma doğrulama standardı](yazma-dogrulama.md). |
 | K14 | Yazma uçlarında yetki **program gibi** (2026-12-12): kullanıcının `KULLANICIYETKI`'de satırı olmayan kod **izinli** sayılır (program bu kodları ağaçta göstermiyor, kapatılamıyor; ör. `FT_SatisIptal`, `KS_*`). Satır varsa `Yetki=0` → 403 + kapalı kod. Çift satırdan biri kapalıysa kapalı. Rapor uçlarındaki "satır yoksa kapalı" kuralı değişmez. Ayrıntı: [Giriş ve yetki](yetki.md) |
 
 ## İş sırası
@@ -41,7 +43,7 @@
 8. ✅ **Kod iskeleti** (`api/`, 2026-11-19): giriş + yetki, kayıt numaralı hata logu, sağlık ucu. Ayrıntı: [Verim-Rapor README](https://github.com/slh38/Verim-Rapor/blob/main/README.md).
 9. 🟡 Stok rapor uçları **yazıldı ve yerel Verim_21'de denendi** (2026-11-19). Kalan: **doğrulama**, sayıların Verim masaüstü raporlarıyla karşılaştırılması (proje sahibiyle).
 10. ✅ Web arayüzü (2026-11-19): ilk sürüm sade HTML/JS idi; proje sahibinin örnek ekranıyla **React + Vite**'a geçildi (K8). Rapor paneli (satış, alış, stok değeri, satış yapılan cari, aylık trend, stok dağılımı, hızlı raporlar, en çok satanlar), stok listesi, stok kartı, satış raporu (ayrıntıya inen grafik). Açık/koyu tema, telefon görünümü denendi. Ayrıntı: Verim-Rapor reposu `README.md`.
-11. ⬜ Stok yazma (Panopos vb.): en son; `__API_ESLEME` (K7) onayı gerekir.
+11. 🟨 **Yazma aşaması** (2026-11-23'ten): ERP izleme ile işlem reçeteleri ([süreç](yazma-sureci.md)), fazlı plan ([yazma planı](yazma-plan.md)), günlük altyapısı ([günlük](yazma-gunluk.md)), kanıt standardı ([doğrulama](yazma-dogrulama.md)). Stok kartı ekle/düzenle/sil kodda ve kanıtlı; diğerleri planda. `__API_ESLEME` (K7) hâlâ açık.
 
 12. ✅ **Cari modülü** (2026-11-19): veri turu, rapor planı, API, ekranlar, Verim fonksiyonlarıyla doğrulama → [Cari](cari.md).
 
@@ -63,7 +65,7 @@
 
 21. ✅ **Mezbaha modülü** (2026-11-21): emin helal tam yedekleri (`eminhelal_*`, 2024 + 2026). Özet (hayvan, karkas, randıman, tür, günlük kesim, kesim ürünleri), hayvan listesi/kartı, getiren cari, kontroller. Yetki `FT_MustahsilIzleme`. SQL karşılaştırması 4 dönemde 15/15. Test kurulumu 8445. Kararlar onaylandı → [Mezbaha](mezbaha.md).
 
-Sonraki modüller aynı döngüyle (istek sırasına göre): henüz belirlenmedi.
+Sonraki rapor modülleri aynı döngüyle (istek sırasına göre): henüz belirlenmedi. Yazma işleri: [yazma planı](yazma-plan.md).
 
 ## Her modülün döngüsü
 
@@ -73,7 +75,7 @@ Sonraki modüller aynı döngüyle (istek sırasına göre): henüz belirlenmedi
 | 2. Plan | Uç noktalar, okunacak tablolar, yetki kodu, hata durumları | Aynı dosya → uç noktalar, örnek yanıtlar |
 | 3. Onay | Proje sahibi planı ve soru cevaplarını onaylar | Kod buradan sonra başlar |
 | 4. Kod | Önce okuma (rapor), yazma (entegrasyon) en son | Çalışan uçlar |
-| 5. Doğrulama | API sayıları Verim masaüstü raporlarıyla karşılaştırılır | Fark varsa kod/not düzeltilir |
+| 5. Doğrulama | Rapor: API sayıları Verim masaüstü raporlarıyla ya da doğrudan SQL ile karşılaştırılır. Yazma: [doğrulama standardı](yazma-dogrulama.md) (ERP = API = Günlük) | Fark varsa kod/not düzeltilir |
 | 6. Arayüz | Web rapor ekranı, ayrı ajan | Rapor ekranı |
 
 ## API'ye başlama koşulları

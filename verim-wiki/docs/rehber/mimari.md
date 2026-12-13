@@ -56,7 +56,7 @@ Bazı `_FID` kolonları adlarının çağrıştırdığı tabloya değil, başka
 ## Yazma işlemlerinde dikkat
 
 - İş mantığının büyük kısmı **trigger'larda** (her firma DB'sinde ~220 trigger). Bir tabloya doğrudan INSERT/UPDATE yapmak bakiye, stok toplamı, gölge tablo ve pazar yeri senkronizasyonu gibi yan etkileri tetikler.
-- Mümkün olduğunca mevcut SP'ler kullanılmalı (ör. `__FaturaWebIslemleri` + `__FaturaWebType` TVP).
+- ~~Mümkün olduğunca mevcut SP'ler kullanılmalı (ör. `__FaturaWebIslemleri`).~~ **Değişti (K3 düzeltmesi, K13):** ERP programı SP değil doğrudan INSERT/UPDATE gönderiyor; yazma API'si aynı sırayı izler ve `__` nesnelere dayanmaz → [yazma süreci](../api/yazma-sureci.md).
 - **Kayıt kilidi:** Masaüstü uygulama açık belgeyi `__KULLANILIYOR` tablosuna kilitler.
 - **Audit:** Kimin eklediği/değiştirdiği `TABLODEGKISI` tablosunda tutulur.
 - Enum benzeri alanlar metin olarak saklanır (`ISLEMTIPI = 'Satış Faturası'`) ve kolon uzunluğuna göre **kesilebilir** (`'İhraç Kayıtlı Satış Fatur'`).

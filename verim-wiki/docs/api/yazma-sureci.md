@@ -22,7 +22,7 @@ Codex ve alt ajanın bulguları **olduğu gibi kabul edilmez**: yönetici her bu
 | **G2 Reçete denetimi** | Codex + Claude alt ajanı reçeteyi ve trigger tanımlarını ayrı ayrı inceler; yönetici bulguları doğrular. | Doğrulanan bulgular reçetede; "açık" kalanlar ya yeni izlemeyle kapanır ya da proje sahibi kararı olur. |
 | **G3 Kod** | Claude yazma ucunu yazar (Verim-Rapor, `/entegrasyon` bölümü, K2). | Derleme, birim kuralları (aşağıda). |
 | **G4 Kod denetimi** | Codex'e reçete + kod (`--kod`) verilir; Claude alt ajanı kodu reçeteye karşı okur. | Kritik bulgu kalmaz. |
-| **G5 Yazma testi** | API demo veritabanında işlemi yapar; aynı işlemin program izindeki satırlarıyla **kolon kolon** karşılaştırılır (tablo görüntüsü farkı). Kayıt programda açılır, düzenlenir, silinir. | Fark yalnız beklenen alanlarda (kimlik, saat). **Demo dışında hiçbir veritabanına yazılmaz.** |
+| **G5 Yazma testi** | API demo veritabanında işlemi yapar; aynı işlemin program izindeki satırlarıyla **kolon kolon** karşılaştırılır (tablo görüntüsü farkı). Kayıt programda açılır, düzenlenir, silinir. | Fark yalnız beklenen alanlarda (kimlik, saat). **Yalnız demonun test kopyasına (`test_Verim_1`, günlük `test_VerimApi`) yazılır**; demo yalnız ERP ekranından değişir. Standart: [yazma doğrulama](yazma-dogrulama.md). |
 | **G6 Belge** | Reçeteye "API karşılaştırması: …" ve bilinen sınırlar yazılır. | Proje sahibi onayı. |
 
 Bir kapıda kritik bulgu çıkarsa geri dönülür; kod, reçete onaylanmadan yazılmaz.
@@ -179,7 +179,7 @@ Kod `verim-rapor/src/VerimApi`: `Altyapi/YazmaVeritabani.cs` (bütün yazmalar b
 |---|---|---|---|
 | `POST /entegrasyon/stok/kart` | `StokEkleme` | 1 | kod zorunlu, kilit altında tekrar denetimi; `ENVANTEREDERI` yazılmaz; etiket temizliği yok; `KDVDURUMU` yalnız `Kdv_H` |
 | `PATCH /entegrasyon/stok/kart/{id}` | `StokDegistirme` | 9, 9b | `SatirVerNo` zorunlu (başkası değiştirdiyse 409); `ENVANTEREDERI` yazılmaz |
-| `DELETE /entegrasyon/stok/kart/{id}` | `StokSilme` | 3 | fatura/fiş/sipariş dışında sayım, üretim, takım, seri/lot, pazar yeri eşlemesi de denetlenir (FK yok, yetim kalırdı) |
+| `DELETE /entegrasyon/stok/kart/{id}[?satirVerNo=]` | `StokSilme` | 3 | `satirVerNo` isteğe bağlı: verilirse kart o sürümde değilse 409 (program silmede sürüm denetlemiyor). fatura/fiş/sipariş dışında sayım, üretim, takım, seri/lot, pazar yeri eşlemesi de denetlenir (FK yok, yetim kalırdı) |
 | `POST /entegrasyon/stok/kart/{id}/birim` | `StokDegistirme` | 9c | `EFaturaBirimi` zorunlu (UN/ECE kodu) |
 | `POST /entegrasyon/stok/liste` | `StokEkleme` | 1, 9b | aynı değer varsa var olanı döner |
 

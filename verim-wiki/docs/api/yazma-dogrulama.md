@@ -1,0 +1,138 @@
+# Yazma doğrulama standardı (ERP = API = Günlük)
+
+Her yazma uç noktası (ekle, düzenle, sil, belge) **aynı adımlarla** kanıtlanır. Bir işlem bu adımların hepsinden
+geçmeden plan tablosunda ✅ olmaz ([yazma-plan.md](yazma-plan.md)). Araç: `tools/esitlik.py`; vaka dosyaları:
+`config/esitlik_vakalari/`; kurallar: `config/esitlik_kurallari.yaml`; raporlar: `data/esitlik/<ad>.md`.
+Karar: K16 ([index](index.md)).
+
+## Neyi kanıtlıyoruz
+
+Her adım **ayrı** karşılaştırılır: ERP'de her adımdan, API'de her istekten ve her tekrar denemesinden sonra görüntü
+alınır. Yalnız baştaki ve sondaki görüntü karşılaştırılsaydı ekle→düzenle→sil zincirinde ara değerler net farkta
+kaybolurdu (Codex `dogrulama-1` K01).
+
+| # | Soru | Nasıl |
+|---|---|---|
+| A | API veritabanına ERP ile **aynı** satırları yazıyor mu? | Demo ve test kopyası aynı yedekten açılır. ERP adımı *k*'nin farkı (demo), eşlendiği API isteğinin farkıyla (test kopyası) tablo tablo, kolon kolon, tip duyarlı karşılaştırılır. Satırlar kimlikle eşlenir; yalnız bilinçli fark tablolarında içerikle |
+| B | Günlük gerçeği anlatıyor mu? | İsteğin `IslemGunlugu` değişiklikleri, **o isteğin bağımsız önce/sonra görüntüsüyle** karşılaştırılır: her eklendi/silindi/değişti olayı veritabanında var ve değerleri aynı; vakada beklenen tablolarda ve günlüğe giren tablolarda değişen her satır günlükte var; aynı kayıt bir istekte iki kez geçmez; bilinmeyen olay türü yok |
+| C | Ret yolları temiz mi? | Başarısız istek (409, 404…): veri farkı yok, `IslemGunlugu`'nda yok, `HataGunlugu`'nda tek satır |
+| D | Tekrar güvenli mi? | Aynı `Idempotency-Key` ile ikinci istek: aynı yanıt, `Tekrar-Cevabi: evet`, tekrar öncesi/sonrası veri farkı yok, yeni günlük satırı yok |
+| E | Şema doğrulanmış mıydı? | Her başarılı istekte `SemaSurum` dolu; istekler sırasında `SemaGunlugu`'nda `Durdur` yok |
+| K | Kapsam tam mı? | Görüntüde atlanan (20.000 satır üstü) tablo, eksik görüntü, ERP adımı eşlenmemiş başarılı istek ya da vaka/istek kaydı yoksa sonuç **EKSİK KANIT** (başarısız) |
+
+Açıklanmamış her fark testi düşürür. Bilinçli farklar gerekçesi ve wiki reçetesine bağlantısıyla
+`esitlik_kurallari.yaml`'a yazılır; gerekçesiz kural eklenmez. Tablo kuralı (`TABLO.*`) dar olmalı: yalnız
+`yalniz_erp` koşuluna uyan, ERP'de olup API'de olmayan eklenen satırları affeder; API fazlası, silme ve değişiklik
+farkları her zaman farktır.
+
+## Adımlar
+
+| Adım | Komut / iş | Çıktı | Kim |
+|---|---|---|---|
+| 0. Reçete | İşlem ERP'de izlenmiş, `yazma-<modul>.md`'de reçetesi yazılı (XE izi + görüntü farkı) | Reçete bölümü | Claude |
+| 1. Vaka | `config/esitlik_vakalari/<vaka>.yaml`: değişkenler, numaralı ERP adımları, API istekleri (`erp:` adım eşlemesi, beklenen HTTP, `gunluk.islem`, `gunluk.tablolar`), **ret yolları** | Vaka dosyası | Claude |
+| 2. Hazırla | `esitlik.py hazirla <vaka>-<n>` (eski görüntüleri siler) | Demo COPY_ONLY yedeği → `test_*` kopyaları, iki aynı başlangıç görüntüsü | araç |
+| 3. ERP | Her ERP adımı demo ekranında, **her adımdan hemen sonra** `esitlik.py erp <vaka>-<n> <adım>` | `-erp-<adım>` görüntüleri | Claude (bilgisayar kullanımı) |
+| 4. API | API `yazma-test` profiliyle çalışırken `esitlik.py api <vaka>-<n>` | Her istek ve tekrar sonrası görüntü, `data/esitlik/<ad>-api.json` (koşu kimliğiyle anahtarlar) | araç |
+| 5. Karşılaştır | `esitlik.py karsilastir <vaka>-<n>` (çıkış 0 = geçti) | `data/esitlik/<ad>.md`: A, B–E, eksik kanıt | araç |
+| 6. Fark varsa | Sebep bulunur (reçete eksik, kod hatası, bilinçli fark). Kod ya da reçete düzeltilir, **2. adımdan** yeniden | Yeni rapor | Claude |
+| 7. Denetim | Rapor + değişen kod/araç Codex'e (`codex_denetim.py`); bulgular `data/denetim/`, Claude koda karşı doğrular | Denetim notu | Codex + Claude |
+| 8. Belgeler | Aşağıdaki "Güncellenecek belgeler" listesi | Belgeler güncel | Claude |
+
+Notlar:
+
+- Kimlikler iki tarafta aynı çıkar (aynı yedek, aynı kimlik sayaçları). ERP'de vakadaki sıradan farklı bir işlem
+  yapılırsa (ör. yanlışlıkla ikinci kart) test geçersizdir; 2. adımdan başlanır. Hazırlık ile ERP adımı arasında uzun
+  süre geçtiyse (demo başka iş için kullanılmış olabilir) hazırlık yenilenir.
+- Demo veritabanları yalnız ERP ekranından değişir; araç demoya yalnız okuma ve COPY_ONLY yedek yapar.
+- Ret yollarının hata kaydı SQL'e 30 sn'de bir aktarılır; araç ret varsa karşılaştırmadan önce bekler.
+
+## Güncellenecek belgeler (her geçen vakadan sonra)
+
+| Belge | Ne yazılır |
+|---|---|
+| `docs/api/yazma-<modul>.md` | Reçete bölümüne "Kanıt: `data/esitlik/<ad>.md` (tarih, geçti)", bulunan bilinçli farklar |
+| `docs/api/yazma-plan.md` | İlgili satırın durumu ✅ ve rapor adı |
+| Bu sayfa | Kanıt tablosu |
+| `docs/api/yazma-gunluk.md` | Yeni işlem adı / günlüğe giren tablo / politika (izinli kolon) değiştiyse |
+| `docs/api/index.md` | Yeni karar (K…) çıktıysa |
+| `notes/firma/<TABLO>.md` | Veriyle doğrulanan kolon anlamı çıktıysa (`kaynaklar:`) |
+| `verim-rapor/AGENTS.md` | Kod düzeni, kurallar değiştiyse (ürün reposu, ayrı commit) |
+| Şema imzası | Yeni işlem yeni tablo/trigger'a dokunuyorsa `SemaBagimliliklariniBildir` + imza yeniden üretimi |
+
+Son adım: `.venv/Scripts/mkdocs.exe build` hatasız.
+
+## Vaka dosyası biçimi
+
+Tam örnek: `config/esitlik_vakalari/stokyasam.yaml`.
+
+```yaml
+islem: StokKart yaşam döngüsü
+kullanici: 1                 # geliştirme token'ı kullanıcısı (istek başına `kullanici:` ile değişir)
+firma: 1
+degiskenler: {KOD: "00004ESIT002", AD: "ESITLIK YASAM"}
+erp: |                       # ERP ekranında sırayla; her adımdan sonra `esitlik.py erp <ad> <no>`
+  1. Stok Kartları > Yeni Stok Ekle: ...
+api:
+  - ad: ekle
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "{KOD}", ad: "{AD}", birimTanimId: 1, kdv: 10}
+    beklenen: 201
+    erp: 1                             # bu isteğin ERP adımı (A); başarılı her istekte zorunlu
+    kaydet: {ID: id, SV: satirVerNo}   # yanıttan sonraki isteklere değişken
+    gunluk: {islem: StokKartEkle, tablolar: [STOKKART]}
+    # tekrar: false                    # tekrar denemesini kapatmak için (varsayılan açık)
+  - ad: mükerrer kod (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "{KOD}", ad: "BASKA", birimTanimId: 1, kdv: 10}
+    beklenen: 409                      # ERP adımı yok; veri farkı yok, hata günlüğünde var
+```
+
+Her vakada en az şu ret yolları: mükerrer/çakışan kayıt (409), eski `satirVerNo` (409), olmayan kayıt (404); yetkisiz
+kullanıcı (403): demoda **Adisyon (Kullanici_ID 3)** için `StokEkleme`, `StokDegistirme`, `StokSilme` ERP yetki ekranından
+kapatıldı (2026-12-13, proje sahibi onayı); vakada `kullanici: 3`.
+
+Not: demoda yeni açılan `Yetkisiz Test` (4) kullanıcısına program ne açılışta ne girişte `KULLANICIYETKI` satırı yazdı;
+yetki ağacı boş, ERP onu her şeye izinli sayıyor (K14'ün ikinci kanıtı). Yetki ekranında işaret fareyle değil
+satır seçilip **boşluk** tuşuyla değişiyor.
+
+## Denetim geçmişi
+
+- `data/denetim/dogrulama-1.md` (Codex, ilk araç): 23 bulgu. En önemlisi: yalnız baş/son görüntü karşılaştırıldığı için ara
+  değerler kanıtlanmıyordu → araç adım adım görüntüye geçirildi, `stokyasam-1` kısmi sayıldı.
+- `data/denetim/dogrulama-2.md` (Codex, yeni araç): eski bulguların 4'ü kapandı, 11'i kısmen; 16 yeni bulgu (çoğu eksik ya
+  da kurcalanmış kanıtla "geçti" yolu). Kapatılanlar: istek kaydı vakayla birebir (N01, N02), başlangıç eşitliği
+  karşılaştırmada da (N05), ERP adım sırası (N06), tekrar kaydı zorunlu (N07), boş/dolu olmaması gereken eski-yeni
+  değerler (N03, N09), `eklendi-sonra-silindi` yalnız vakada izinliyse (N04), günlük satırında anahtar = istek (N10),
+  tekrarın kayıt no'su zorunlu (N11), tip duyarlı yanıt eşitliği (N12), tek taraflı değişen kolon (N13), tarih kesri
+  (N14), ret beklemesinden sonra son görüntü (N15), başlık büyük/küçük harf (N16), koşu boyunca günlük satırı = başarılı
+  istek sayısı (Y10), görüntüde kapsam bilgisi zorunlu (K06).
+- **Öz-sınama** (2026-12-13): `stokyasam-2` kanıtı kopyalanıp bozuldu (boş liste, eksik istek, ERP adımı tekrarı, silinmiş
+  tekrar kaydı, başka isteğin günlüğü, yanlış adım görüntüsü): araç altısını da reddetti.
+
+## Bilinen sınırlar (Codex bulgularından açık kalanlar)
+
+| Bulgu | Durum |
+|---|---|
+| Y04 ilk kolon kimlik sayılıyor; birleşik anahtar desteklenmiyor | Açık. Verim tablolarında ilk kolon `<Tablo>_ID`; birleşik anahtarlı tabloya yazan ilk işlemde katalogdan PK okunacak |
+| Y05 içerikle eşlenen satırların başka tablolardaki referansları | Açık. Yalnız `rpr_DELETEDRECORDS` içerikle eşleniyor (referansı yok) |
+| Y06/Y07/Y08 geniş dışlamalar (`ENVANTEREDERI`, `*_UUID`, `SAAT`, `KULLANICIZAMANI`) | Kısmen: tablo kuralı daraltıldı; kolon dışlamaları raporda tek tek görünür. Tablo/kolon bazına indirme belge işlemlerinde |
+| Y09 günlük olayları `Verim_1`'e uygulanıyor | Açık: `VerimSQL`'e ya da başka firmaya yazan ilk işlemde (kullanıcı, firma) olaylara veritabanı eklenecek |
+| O01 eşzamanlı istekler | Açık: aynı anahtar paralel ve aynı sürümle iki düzenleme vakası, fatura öncesi |
+| O02 çok satırlı belgeler | Açık: fatura/fiş vakalarında başlık-satır, toplam ve ara satır hatasında tam geri alma zorunlu olacak |
+| Y13 yetkisiz 403 | Kapandı (`stokyasam-3`: ekle/düzenle/sil 403, veri farkı yok, hata günlüğünde). Doğrulama hatası (400) vakası açık |
+| N08 günlüğe girmeyen yan tablolar | Tasarım gereği: günlük yalnız izinli ana tabloları anlatır (`yazma-gunluk.md` politika); yan tablolar (TABLODEGKISI, SILINEN, rpr_DELETEDRECORDS) A ile ERP'ye karşı kanıtlanır |
+| K05 tablo kuralında adet sınırı | Kısmen: koşul içerikle daraltıldı; adım başına beklenen adet henüz yok |
+| Y03 `"1"` = `"1.00"` metin | Kabul: SQL tipi görüntüde yok; sayısal görünen metin kolonlar (kod alanları) baştaki sıfırla ayrışır |
+| O03 pozitif şema doğrulaması | Kısmen: `SemaSurum` dolu ve `Durdur` yok; beklenen imza karşılaştırması yok |
+
+## Kanıt tablosu
+
+| Vaka | Tarih | Kapsam | Sonuç | Rapor (`data/esitlik/`) |
+|---|---|---|---|---|
+| stokkart-1 | 2026-12-12 | Ekleme, tek görüntü, günlük öncesi | EKSİK KANIT (yalnız A; araç yenilenince yeniden değerlendirildi) | `stokkart-1.md` |
+| stokyasam-1 | 2026-12-12 | Ekle→düzenle→sil, yalnız baş/son görüntü | Kısmi (Codex `dogrulama-1`: ara değerler kanıtlanmadı) | — (eski araçla, silindi) |
+| stokyasam-2 | 2026-12-13 | Ekle→düzenle→sil adım adım + 4 ret yolu + 3 tekrar | ✅ ERP = API = Günlük | `stokyasam-2.md` |
+| stokyasam-3 | 2026-12-13 | stokyasam-2 + yetkisiz kullanıcıyla ekle/düzenle/sil (3 × 403) | ✅ ERP = API = Günlük | `stokyasam-3.md` |

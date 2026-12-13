@@ -111,7 +111,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 
 ## SP7. Siparişten kesilen faturayı silme
 
-**Sıra (iz42, 18:12:05):** [Fatura silme](yazma-fatura.md#fatura-silme-satis) ile aynı; ek olarak `FATURADT` silinince sipariş satırı geri açılır (`SP$SiparisDurumuAyarla…` `KARSILANAN`'ı yeniden toplar, `TGR_SiparisDT_After_Update` iç içe birkaç kez çalışır): `KARSILANAN` NULL, `KALAN 2`, `BEKLEYENMIKTAR 2`, satır ve başlık `SP_Bekliyor`, `REZERVMIKAR` → 2. Stok `CIKAN` −2, `SATISFIYATI` 12 → 30 (önceki satıştan geri hesap), cari `BORC` geri. 🟧 `__REZERVUPDATE` da sipariş satırına `WebTeklif_ID = 0, DURUMU 'Bekliyor'` yazmayı deniyor (alınan siparişte görünür değişiklik yok).
+**Sıra (iz42, 18:12:05):** [Fatura silme](yazma-fatura.md#fatura-silme-sats) ile aynı; ek olarak `FATURADT` silinince sipariş satırı geri açılır (`SP$SiparisDurumuAyarla…` `KARSILANAN`'ı yeniden toplar, `TGR_SiparisDT_After_Update` iç içe birkaç kez çalışır): `KARSILANAN` NULL, `KALAN 2`, `BEKLEYENMIKTAR 2`, satır ve başlık `SP_Bekliyor`, `REZERVMIKAR` → 2. Stok `CIKAN` −2, `SATISFIYATI` 12 → 30 (önceki satıştan geri hesap), cari `BORC` geri. 🟧 `__REZERVUPDATE` da sipariş satırına `WebTeklif_ID = 0, DURUMU 'Bekliyor'` yazmayı deniyor (alınan siparişte görünür değişiklik yok).
 
 ## SP8. Verilen sipariş ekleme (birim çevrimli satır)
 

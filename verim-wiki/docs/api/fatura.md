@@ -1,6 +1,8 @@
 # Fatura modülü (API + rapor)
 
 > Durum: **ilk sürüm teslim**, 2026-11-19 (API + ekranlar + SQL karşılaştırması). Kaynak: tıpış tıpış `Verim_21`, Elitra, Altın; iş akışı [Fatura](../akislar/fatura.md) ve [e-Fatura](../akislar/efatura.md) sayfaları. Yalnız `SELECT`.
+>
+> Yazma reçeteleri (ERP izinden, yazma API'si): [yazma-fatura](yazma-fatura.md); kanıt standardı: [yazma doğrulama](yazma-dogrulama.md).
 
 ## 1. Veri turu
 

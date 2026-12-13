@@ -1,6 +1,8 @@
 # Kasa / Banka / Çek modülü (API + rapor)
 
 > Durum: **plan + ilk sürüm**, 2026-11-19. Kaynak: 7 firma veritabanı (tıpış tıpış `Verim_21`, Altın, Adım, DB Mobilya, Elitra, Zelmira, Brango). Yalnız `SELECT`. Akış ve yön kuralları: [Kasa, banka, çek, dekont](../akislar/finans.md).
+>
+> Yazma reçeteleri (ERP izinden, yazma API'si): [yazma-kasa](yazma-kasa.md); kanıt standardı: [yazma doğrulama](yazma-dogrulama.md).
 
 ## 1. Veri analizi
 

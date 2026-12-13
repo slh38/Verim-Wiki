@@ -1,0 +1,250 @@
+{
+ "kosu": "20261213141306",
+ "baslangicUtc": "2026-12-13T11:13:06",
+ "bitisUtc": "2026-12-13T11:13:50",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "ekle",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP0OSACOHF:00000001",
+   "yanit": {
+    "id": 8,
+    "kod": "00004ESIT002",
+    "satirVerNo": "0x0000000000020789"
+   },
+   "gunluk": {
+    "islem": "StokKartEkle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokyasam-3-api-0",
+   "sonra": "stokyasam-3-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP0OSACOHG:00000001",
+    "sonra": "stokyasam-3-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHI:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokEkleme' yetkisi gerekiyor.",
+    "traceId": "00-57f95a4e6f7d0d028923ab9f3ac4996a-a1d0593bafa4ad37-02",
+    "kayitNo": "0HNQP0OSACOHI:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-1t",
+   "sonra": "stokyasam-3-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/8",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHJ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-e91661b2b5f84ebcf546fcfe41b90c00-3cee68e147a05251-02",
+    "kayitNo": "0HNQP0OSACOHJ:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-2",
+   "sonra": "stokyasam-3-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/8?satirVerNo=0x0000000000020789",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-4",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokSilme' yetkisi gerekiyor.",
+    "traceId": "00-f17a327c21584989cf71c99fad1fd008-42be8c1ba9f92a19-02",
+    "kayitNo": "0HNQP0OSACOHK:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-3",
+   "sonra": "stokyasam-3-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "mükerrer kod (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-5",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'00004ESIT002' kodu başka kartta kullanılıyor (StokKart_ID 8).",
+    "traceId": "00-104610afde66b5530f963520c87cb670-500c62df28d867a2-02",
+    "kayitNo": "0HNQP0OSACOHL:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-4",
+   "sonra": "stokyasam-3-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "eski sürümle düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/8",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-6",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart siz açtıktan sonra değiştirilmiş; yeniden okuyup tekrar deneyin.",
+    "traceId": "00-ae2178c261359503efdfad00c289282b-6d59d79c4dc56402-02",
+    "kayitNo": "0HNQP0OSACOHM:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-5",
+   "sonra": "stokyasam-3-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "düzenle",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/8",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-7",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP0OSACOHN:00000001",
+   "yanit": {
+    "id": 8,
+    "kod": "00004ESIT002",
+    "satirVerNo": "0x000000000002078A"
+   },
+   "gunluk": {
+    "islem": "StokKartDuzenle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokyasam-3-api-6",
+   "sonra": "stokyasam-3-api-7",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP0OSACOHO:00000001",
+    "sonra": "stokyasam-3-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "eski sürümle silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/8?satirVerNo=0x0000000000000001",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-8",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart siz açtıktan sonra değiştirilmiş; yeniden okuyup tekrar deneyin.",
+    "traceId": "00-79b317a59430195706eeb60b87196227-f41e287f81ef2d3e-02",
+    "kayitNo": "0HNQP0OSACOHP:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-7t",
+   "sonra": "stokyasam-3-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/8?satirVerNo=0x000000000002078A",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-9",
+   "durum": 204,
+   "beklenen": 204,
+   "erp": 3,
+   "kayitNo": "0HNQP0OSACOHQ:00000001",
+   "yanit": null,
+   "gunluk": {
+    "islem": "StokKartSil",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokyasam-3-api-8",
+   "sonra": "stokyasam-3-api-9",
+   "tekrar": {
+    "durum": 204,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP0OSACOHR:00000001",
+    "sonra": "stokyasam-3-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "olmayan kartı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/8",
+   "anahtar": "esitlik-stokyasam-3-20261213141306-10",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP0OSACOHS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Stok kartı 8 yok.",
+    "traceId": "00-782a474ff74533d833bdacfb5105e314-5721985b73e6b5d4-02",
+    "kayitNo": "0HNQP0OSACOHS:00000001"
+   },
+   "gunluk": {},
+   "once": "stokyasam-3-api-9t",
+   "sonra": "stokyasam-3-api-10"
+  }
+ ]
+}

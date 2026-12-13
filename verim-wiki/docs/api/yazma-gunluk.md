@@ -18,7 +18,7 @@ Sürüm 2 (2026-12-12): ilk tasarım Codex'e denetletildi (`data/denetim/gunluk-
 | # | Katman | Nerede | Ne zaman | Arıza olursa |
 |---|---|---|---|---|
 | 1 | **İşlem günlüğü** | `VerimApi.IslemGunlugu` | ERP değişikliğiyle aynı transaction | yazma 503, ERP'ye hiçbir şey yazılmaz |
-| 2 | **Hata günlüğü** | önce **yerel kalıcı dosya** (`C:\ProgramData\VerimRapor\log\hata-*.jsonl`), arka planda `VerimApi.HataGunlugu`'na aktarılır | geri almadan sonra | dosya kalır, aktarım sonra (açılışta da) tekrar denenir |
+| 2 | **Hata günlüğü** | önce **yerel kalıcı dosya** (`<Log:Klasor>\hata\hata-*.jsonl`, müşteride `C:\ProgramData\VerimRapor\logs\hata\`; `Verim:Gunluk:HataKlasoru` ile değişir; okunamayan satırlar `karantina.jsonl`), arka planda `VerimApi.HataGunlugu`'na aktarılır | geri almadan sonra | dosya kalır, aktarım sonra (açılışta da) tekrar denenir |
 | 3 | **Şema bekçisi** | `VerimApi.SemaGunlugu` | açılışta (yazma bundan sonra açılır), 10 dk'da bir ve kritik işlemden önce (imza yaşı) | imza okunamazsa kritik işlem durur |
 | 4 | **Teknik log** (Serilog) | `api-*.json`, 30 gün | her istek | maskeli |
 
@@ -77,15 +77,33 @@ Hepsi **`KayitNo`** (istek, `X-Kayit-No` başlığı) ve **`OlayId`** (kalıcı 
 
 ## `VerimApi` veritabanı ve yetkiler
 
-- **Kurulum ve güncelleme betikleri** (`Kur.ps1`, `Guncelle.ps1`) veritabanını ve sürüm betiklerini uygular (`SurumGecmisi`: sürüm, dosya, checksum, zaman, durum). **API migration yapmaz**, açılışta yalnız sürümü denetler; uyumsuzsa yazma kapanır, raporlar çalışır.
+- **Kurulum ve güncelleme betikleri** (`kurulum/Gunluk-Kur.ps1`; kurulum ve güncelleme aynı betik, henüz `Kur.ps1`'e bağlı değil) veritabanını ve sürüm betiklerini uygular (`SurumGecmisi`: sürüm, dosya, checksum, zaman, durum). **API migration yapmaz**, açılışta yalnız sürümü denetler; uyumsuzsa yazma kapanır, raporlar çalışır.
 - Hesaplar: kurulum (DDL, izin), API yazma (ERP nesneleri + günlük **yalnız INSERT/SELECT**), günlük görüntüleme (SELECT), temizlik (sınırlı DELETE). Çalışma zamanında `db_owner` yok. Yazma bağlantısı ayrı ve zorunlu.
 - **Saklama** ayarlanabilir (varsayılan: işlem 2 yıl, hata 1 yıl), hizmet içindeki arka plan görevi küçük parçalarla siler (500–1.000 satır); Agent gerekmez. **Sağlık denetimi:** veri/log dosyası doluluğu (%70 uyarı, %85 kritik), büyüme hızı, erişim, sürüm.
 - Kapasite örneği (ham veri, 2 yıl): günde 1.000 işlem × 5 KB ≈ 3,7 GB. Büyük müşteride süre kısaltılır.
 - Verim ile `VerimApi` yedekleri birlikte alınmalı (ayrı zamana dönülürse günlük ile ERP uyuşmaz); kurulum rehberine yazılır.
 
-## Görüntüleme
+## Görüntüleme (yönetim uçları, 2026-12-13)
 
-`GET /yonetim/gunluk/islem`, `/yonetim/gunluk/hata`, `/yonetim/gunluk/kayit/{kayitNo}`, `/yonetim/gunluk/sema`: yönetici yetkisi + firma erişimi. Web'de "Günlük" ekranı.
+Yalnız **yönetici** görür: `Verim:Gunluk:YoneticiKullanicilar` (varsayılan `[1]` = `master`; Verim'de ayrı "yönetici" bayrağı
+yok, proje sahibi kararı). Yönetici bütün firmaları görür; başka kullanıcıya 403. Uçlar yalnız `SELECT` yapar (günlük
+bağlantısı, `VerimApiYazar` rolünün SELECT izni). Listeler en yeni kayıttan geriye `ust` (varsayılan 100, en çok 500) ve
+`oncesi=<son görülen Id>` ile sayfalanır.
+
+| Uç | Ne gösterir | Süzgeçler |
+|---|---|---|
+| `GET /yonetim/gunluk/islemler` | Kim, ne zaman, hangi kayda hangi işlemi yaptı (özet) | `baslangic`, `bitis` (UTC), `kullaniciId`, `firmaId`, `islem`, `tablo`, `kayitId`, `kayitNo` |
+| `GET /yonetim/gunluk/islemler/{id}` | Alan alan eski/yeni değerler (`degisiklik`), sonuç, adımlar | |
+| `GET /yonetim/gunluk/hatalar` | Reddedilen / geri alınan / sonucu belirsiz istekler | `baslangic`, `bitis`, `kullaniciId`, `firmaId`, `islem`, `sonuc`, `httpDurum`, `kayitNo` |
+| `GET /yonetim/gunluk/hatalar/{id}` | Hatanın adımı, SQL hata numaraları, trigger/prosedür, adım izi, yığın | |
+| `GET /yonetim/gunluk/sema` | ERP güncellemesiyle değişen tablo/trigger/prosedür olayları (`Durdur`/`Uyar`/`Bilgi`) | `baslangic`, `bitis`, `veritabani`, `nesne`, `seviye` |
+| `GET /yonetim/gunluk/sema/durum` | Şema bekçisinin şu anki durumu: nesne başına `Tamam`/`Uyar`/`Durdur` | |
+
+Bir kaydın geçmişi: `islemler?tablo=STOKKART&kayitId=7` (ekle → düzenle → sil sırasıyla). Bir hata bildiriminden kayda:
+yanıttaki `X-Kayit-No` → `hatalar?kayitNo=…` ya da `islemler?kayitNo=…`. Web'de "Günlük" ekranı sonra.
+
+Sınama (2026-12-13, `yazma-test`): kullanıcı 1 → 200; kullanıcı 2 → 403; tokensiz → 401; olmayan Id → 404; `ust=9999` → 500
+satırla sınırlı; `STOKKART 7` geçmişi `stokyasam-2` koşusunun üç işlemini verdi.
 
 ## Kabul testleri (Faz 0.13; yalnız test kopyalarında)
 
