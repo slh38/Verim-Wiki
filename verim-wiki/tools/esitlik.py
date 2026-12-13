@@ -5,6 +5,8 @@ ERP = API = Günlük eşitlik testi. Standart: docs/api/yazma-dogrulama.md.
   (ERP'de vakadaki 1. adım, demo Verim_1 üzerinde)
   .venv\\Scripts\\python.exe -I tools\\esitlik.py erp <ad> 1          # ERP 1. adım sonrası görüntü (her ERP adımından sonra)
   .venv\\Scripts\\python.exe -I tools\\esitlik.py api <ad>            # vakadaki istekler; her istek ve tekrarından sonra görüntü
+  .venv\\Scripts\\python.exe -I tools\\esitlik.py api-yeniden <ad>    # API düzeltmesinden sonra: test kopyası aynı başlangıç
+                                                                  #   yedeğinden yeniden açılır, ERP adımları korunur, istekler yeniden
   .venv\\Scripts\\python.exe -I tools\\esitlik.py karsilastir <ad>    # → data/esitlik/<ad>.md; çıkış 0 = geçti
 
 <ad> = <vaka>-<n> (ör. stokyasam-2); vaka dosyası config/esitlik_vakalari/<vaka>.yaml.
@@ -47,6 +49,7 @@ VAKALAR = ROOT / "config" / "esitlik_vakalari"
 YEDEK = r"C:\Program Files\Microsoft SQL Server\MSSQL15.MASTER\MSSQL\Backup\esitlik_{}.bak"
 VERI = r"C:\Program Files\Microsoft SQL Server\MSSQL15.MASTER\MSSQL\DATA\test_{}"
 ONEK = "test_"
+SON_HAZIRLA = ROOT / "data" / "demo-anlik" / "esitlik-son-hazirla.txt"   # başlangıç yedeği hangi koşunun
 API = "http://localhost:5090"
 GUNLUK_DB = "test_VerimApi"
 TURLER = {"eklendi", "degisti", "silindi", "eklendi-sonra-silindi"}
@@ -65,20 +68,42 @@ def hazirla(ad: str) -> None:
         eski.unlink(missing_ok=True)   # aynı ad yeniden kullanılırsa eski kanıt karışmasın
     for db in demo_anlik.VERITABANLARI:
         _calistir(f"BACKUP DATABASE [{db}] TO DISK = N'{YEDEK.format(db)}' WITH COPY_ONLY, INIT, FORMAT")
+    SON_HAZIRLA.write_text(ad, encoding="utf-8")
+    _test_kopyasini_ac()
+    print("T1: demo yedeklendi (COPY_ONLY), test kopyası aynı noktadan açıldı.")
+    demo_anlik.al(f"{ad}-erp-0")
+    _api_baslangici(ad)
+    print(f"Başlangıç görüntüleri aynı. ERP'de 1. adımı yapın, sonra: esitlik.py erp {ad} 1")
+
+
+def _test_kopyasini_ac() -> None:
+    for db in demo_anlik.VERITABANLARI:
         hedef = ONEK + db
         _calistir(f"""
             IF DB_ID('{hedef}') IS NOT NULL ALTER DATABASE [{hedef}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
             RESTORE DATABASE [{hedef}] FROM DISK = N'{YEDEK.format(db)}' WITH REPLACE, RECOVERY,
                 MOVE '{db}' TO N'{VERI.format(db)}.mdf', MOVE '{db}_log' TO N'{VERI.format(db)}_log.ldf';
             ALTER DATABASE [{hedef}] SET MULTI_USER; ALTER DATABASE [{hedef}] SET RECOVERY SIMPLE;""")
-    print("T1: demo yedeklendi (COPY_ONLY), test kopyası aynı noktadan açıldı.")
-    demo_anlik.al(f"{ad}-erp-0")
+
+
+def _api_baslangici(ad: str) -> None:
     demo_anlik.al(f"{ad}-api-0", ONEK)
     f = demo_anlik.fark_veri(_anlik(f"{ad}-erp-0")["tablolar"], _anlik(f"{ad}-api-0")["tablolar"])
     if f:
         print("UYARI: başlangıç görüntüleri farklı (yedek ile görüntü arasında demo değişti?):", ", ".join(f))
         sys.exit(1)
-    print(f"Başlangıç görüntüleri aynı. ERP'de 1. adımı yapın, sonra: esitlik.py erp {ad} 1")
+
+
+def api_yeniden(ad: str) -> None:
+    """API düzeltmesinden sonra yalnız API tarafını yeniden koşturur: test kopyası bu koşunun başlangıç yedeğinden açılır
+    (yedek yalnız son hazirla'nın; başka koşu hazırlandıysa reddedilir), başlangıç görüntüsü ERP'ninkiyle yeniden sınanır."""
+    if not SON_HAZIRLA.exists() or SON_HAZIRLA.read_text(encoding="utf-8").strip() != ad:
+        sys.exit(f"Başlangıç yedeği {ad} koşusuna ait değil (son hazirla başka): yeni koşu hazırlayın.")
+    for eski in list(demo_anlik.KLASOR.glob(f"{ad}-api-*.json.gz")) + [RAPOR / f"{ad}-api.json", RAPOR / f"{ad}.md"]:
+        eski.unlink(missing_ok=True)
+    _test_kopyasini_ac()
+    _api_baslangici(ad)
+    print("Test kopyası başlangıç yedeğinden yeniden açıldı; ERP görüntüleri korunuyor.")
 
 
 # ---------- kurallar ve karşılaştırma yardımcıları ----------
@@ -110,7 +135,8 @@ def _bit(x):
 
 OZET = re.compile(r"^#[0-9a-f]{12}$")
 # API GunlukVeriPolitikasi'ndaki Gizli kolonlar (günlükte değer yerine özet). Yeni gizli kolon orada eklenince burada da eklenir.
-GIZLI = {"CARIKART": ("HESAPADI", "VDAIRESI", "VNO", "TELEFON_1"), "DEKONTISL": ("HESAPADI", "ACIKLAMA")}
+GIZLI = {"CARIKART": ("HESAPADI", "VDAIRESI", "VNO", "TELEFON_1"), "DEKONTISL": ("HESAPADI", "ACIKLAMA"),
+         "KASAISLEM": ("HESAPADI", "ACIKLAMA")}
 
 
 def _gesit(db, gunluk) -> bool:
@@ -524,14 +550,16 @@ def karsilastir(ad: str) -> int:
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     a = sys.argv[1:]
-    if len(a) not in (2, 3) or a[0] not in {"hazirla", "erp", "api", "karsilastir"} or (len(a) == 3 and a[0] != "erp"):
+    if len(a) not in (2, 3) or a[0] not in {"hazirla", "erp", "api", "api-yeniden", "karsilastir"} or (len(a) == 3 and a[0] != "erp"):
         sys.exit(__doc__)
     komut, ad = a[0], a[1]
     if komut == "hazirla":
         hazirla(ad)
     elif komut == "erp":
         demo_anlik.al(f"{ad}-erp-{a[2] if len(a) == 3 else 1}")
-    elif komut == "api":
+    elif komut in ("api", "api-yeniden"):
+        if komut == "api-yeniden":
+            api_yeniden(ad)
         v = vaka(ad)
         if v:
             api_calistir(ad, v)

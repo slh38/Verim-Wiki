@@ -49,7 +49,7 @@ Cari kartından açılan ödeme formu kasadan açılanla **aynı form** (kasa NA
 
 **Sıra:** `UPDATE KASAISLEM SET BORC, ALACAK, TLBORC, TLALACAK, DOVIZBORC, DOVIZALACAK, DONEMNO WHERE KasaIslem_ID = 124` (iyimser kilit **yok**) → `TGR_KASAISLEM_After_Update`: kasa `GIREN` ve cari toplamları **farkla** düzeltilir, `SONISLEMTRH` yeniden hesaplanır → `UPDATE TABLODEGKISI` (değiştiren).
 
-**🟧 Bulgu:** düzenleme `TABLODEGKISI.DOSYAADI`'yi `'KASAISLEM'` → **`'KASAISLEM '`** (sonda boşluk) yazıyor; tekil tahsil/ödeme formundan ekleme boşluksuz yazıyor; toplu fiş, virman, bankaya yatan ve fatura kapatma eklemede de boşluklu yazıyor. `DOSYAADI` ile arama yapan her okuma (ör. "son değiştiren") ikisini de denemeli (`RTRIM`).
+**🟧 Bulgu:** düzenleme `TABLODEGKISI.DOSYAADI`'yi `'KASAISLEM'` → **`'KASAISLEM '`** (sonda boşluk) yazıyor; tekil tahsil/ödeme formundan ekleme 12 Aralık izinde boşluksuz, **13 Aralık eşitlik koşusunda boşluklu** yazdı (cari açılışta da aynı değişim; API güncel davranışı izliyor); toplu fiş, virman, bankaya yatan ve fatura kapatma eklemede de boşluklu yazıyor. `DOSYAADI` ile arama yapan her okuma (ör. "son değiştiren") ikisini de denemeli (`RTRIM`).
 
 ## Silme (cari kartından ödeme)
 
@@ -172,6 +172,44 @@ Codex 20 bulgu verdi (`data/denetim/kasa-1.md`). Aşağıdakiler trigger tanıml
 - **Döviz alış/satış:** API tek satır (`KS_DovizAlis`) yazar, TL ayna satırını trigger açar; döviz bakiyesi `KASAISLEM`'den hesaplanır.
 - **Virman ve bankaya yatan:** API **tek satır** yazar, ayna/banka satırını trigger açar; silmede de yalnız ana satır silinir.
 - Döviz (`ISLEMKURU`, `CARIKURU`, `DOVIZBORC`) TL dışı kasada izlenmedi (K2, K6).
+
+## Uygulama (API, 2026-12-13): açılış, tahsil, ödeme, tutar düzenleme, silme
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/kasa/islem` (`tur: acilis \| tahsil \| odeme`, `kasaId`, `cariId`, `tutar`, `aciklama`, `tarih`) | `KasaIslemleriEkleme` | K1/K3/K4 satırı, programın kolonları ve değerleriyle; `Idempotency-Key` **zorunlu** |
+| `PATCH /entegrasyon/kasa/islem/{id}` (`tutar`) | `KasaIslemleriDegistirme` | Programın UPDATE'i: altı tutar kolonu + `DONEMNO`; toplamları trigger farkla düzeltir |
+| `DELETE /entegrasyon/kasa/islem/{id}` | `KasaIslemleriSilme` | `DELETE` + `SILINEN (IslemKodu)` + `UPDATE BAKIMONARIM … 'Açık Hesap'` (programın sırası) |
+
+**Seri no:** ortak `BelgeSerisi` (öneki `BELGESERISI`'nden, işlem türünün kendi sayacı; toplu tahsil satırları aynı `IslemKodu` ile aynı sayacı paylaşır).
+
+**Varsayılan kararlar:**
+
+- Yalnız para birimi tam `TL` olan kasa ve TL carisi (NULL para birimli kasa reddedilir: trigger `=` ile karşılaştırıyor, toplam güncellenmez).
+- Düzenleme ve silme yalnız **tekil, bağsız** açılış/tahsil/ödeme satırında: fiş, virman, banka, fatura, sipariş, masraf (dekont bağı dahil), taksit, çek, gider kartı, kredi carisi bağlı satır, dövizli/kurlu satır ve yönü ters satır 400. Bunlar kendi akışlarıyla gelecek.
+- Program cari seçilince `UPDATE CARIKART SET DurumKodu = 'Aktif'` gönderiyor; API göndermez (cari açılıştaki karar; pasif cariye işlem kartı pasif bırakır).
+- `KASATARIH = 1` ise bugünden önceki tarih 400 (onayla geçilmez); düzenlemede satırın tarihine de uygulanır (programın düzenleme davranışı izlenmedi, güvenli taraf).
+- Kasa eksiye düşebilir (program gibi; açık soru duruyor).
+- `KASAISLEM`'de sürüm kolonu yok, program da kilit koymuyor: düzenleme son yazan kazanır.
+- Kilit sırası her komutta kasa → cari → satır.
+
+**Kod denetimi** (Codex, 2026-12-13, `data/denetim/kasa-yazma-1.md`; 0 kritik, 5 yüksek, 6 orta). Normal TL hareketinde kolonlar, yönler, `KasaFisi_FID = 0`, ayna koşulları ve silme sırası uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Anahtarsız tekrar POST ikinci para hareketi açar | Kapandı: `Idempotency-Key` zorunlu |
+| Y2 | Dövizli cari/kurlu satırda PATCH döviz kolonlarını ezer | Kapandı: `CARIDOVIZI` TL değilse ya da kur doluysa 400 |
+| Y3 | NULL para birimli kasa TL sayılıyordu | Kapandı: tam `TL` |
+| Y4 | Ters yönlü/iki tarafı dolu satırda PATCH (`ELSE IF` yalnız `GIREN`'i düzeltir) | Kapandı: yön denetimi |
+| Y5 | Bağ denetiminde `Siparis_FID`, `Fatura_FID2`, `Fatura_UUID`, `CekBordroDT_FID`, masraf dekontu eksik | Kapandı |
+| O1 | `KASATARIH` düzenlemede yok | Kapandı (yukarıda) |
+| O2 | Silinmiş cariye bağlı satır kabul ediliyordu | Kapandı: 400 |
+| O3 | ERP satırı önce, API kasayı önce kilitliyor (eşzamanlı ERP + API'de kilitlenme olası) | Bilinen sınır: SQL kilitlenmeyi bir tarafı geri alarak çözer (API 503/tekrar) |
+| O4 | `DurumKodu = 'Aktif'` gönderilmiyor | Varsayılan karar |
+| O5 | `BAKIMONARIM` güncellemesi günlüğe girmiyor | Bilinen sınır (tablo bütün veritabanlarında boş) |
+| O6 | Vaka kapsamı (açılış düzenleme/silme, dövizli, eşzamanlı seri) | Açık, düşük |
+
+**Kanıt:** [`kasaislem-1`](../../data/esitlik/kasaislem-1.md) (2026-12-13): ERP'de NAKİT kasada açılış 7500, cari 00002'den tahsil 1000 → 1500, ödeme 300 → sil; API'de aynısı + yetkisiz ekle/düzenle/sil 403 (demoda Adisyon'un `KasaIslemleriEkleme/Degistirme/Silme` yetkileri kapatıldı), carisiz tahsil 400, geriye dönük tarih 400, olmayan kasa 404, bankaya yatan satırı silme 400, silineni tekrar silme 404. **ERP = API = Günlük**; kasa (`GIREN/CIKAN/BAKIYE`) ve cari toplamları, `KASAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir. İlk API koşusu `TABLODEGKISI.DOSYAADI` boşluğunda düştü; düzeltilip aynı başlangıç yedeğinden `api-yeniden` ile koşturuldu.
 
 ## Açık sorular (proje sahibine)
 

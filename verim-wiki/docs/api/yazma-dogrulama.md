@@ -34,6 +34,7 @@ farkları her zaman farktır.
 | 2. Hazırla | `esitlik.py hazirla <vaka>-<n>` (eski görüntüleri siler) | Demo COPY_ONLY yedeği → `test_*` kopyaları, iki aynı başlangıç görüntüsü | araç |
 | 3. ERP | Her ERP adımı demo ekranında, **her adımdan hemen sonra** `esitlik.py erp <vaka>-<n> <adım>` | `-erp-<adım>` görüntüleri | Claude (bilgisayar kullanımı) |
 | 4. API | API `yazma-test` profiliyle çalışırken `esitlik.py api <vaka>-<n>` | Her istek ve tekrar sonrası görüntü, `data/esitlik/<ad>-api.json` (koşu kimliğiyle anahtarlar) | araç |
+| 4b. API düzeltmesi | ERP adımları bittikten sonra API'de hata çıkarsa: kodu düzelt, `esitlik.py api-yeniden <vaka>-<n>` | Test kopyası aynı başlangıç yedeğinden yeniden açılır (yalnız son `hazirla`'nın koşusu), başlangıç görüntüsü ERP'ninkiyle yeniden sınanır, ERP görüntüleri korunur; istekler yeniden | araç |
 | 5. Karşılaştır | `esitlik.py karsilastir <vaka>-<n>` (çıkış 0 = geçti) | `data/esitlik/<ad>.md`: A, B–E, eksik kanıt | araç |
 | 6. Fark varsa | Sebep bulunur (reçete eksik, kod hatası, bilinçli fark). Kod ya da reçete düzeltilir, **2. adımdan** yeniden | Yeni rapor | Claude |
 | 7. Denetim | Rapor + değişen kod/araç Codex'e (`codex_denetim.py`); bulgular `data/denetim/`, Claude koda karşı doğrular | Denetim notu | Codex + Claude |
@@ -141,3 +142,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | cariyasam-3 | 2026-12-13 | cariyasam-2, Codex `cari-yazma-1` düzeltmelerinden sonra (VNO kilidi, gizli kolon özet zorunluluğu) | ✅ ERP = API = Günlük | `cariyasam-3.md` |
 | cariacilis-2 | 2026-12-13 | cari açılış ekle/sil + 2 × 403 + 4 ret yolu | ❌ tek fark `TABLODEGKISI.DOSYAADI` (program `'DEKONTISL '`); API düzeltildi | — |
 | cariacilis-3 | 2026-12-13 | cariacilis-2, `DOSYAADI` ve Codex `cari-acilis-1` düzeltmelerinden sonra | ✅ ERP = API = Günlük | `cariacilis-3.md` |
+| kasaislem-1 | 2026-12-13 | kasa açılış, tahsil → tutar düzenle, ödeme → sil + 3 × 403 + 4 ret yolu | ✅ ERP = API = Günlük (ilk API koşusu `TABLODEGKISI.DOSYAADI` boşluğunda düştü; düzeltip `api-yeniden`) | `kasaislem-1.md` |

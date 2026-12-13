@@ -41,7 +41,7 @@ Kolonların bütün müşterilerdeki değerleri: `.venv/Scripts/python.exe -I to
 
 - Fatura uçları `kdvDurumu`'nu **istekten** almalı; verilmezse `SECENEK.SATISFTRKDV` / `ALISFTRKDV`. Fatura satırına yazılan değer `FATURA.KdvDurumKodu`'dur; okuma tarafı ayarı değil faturadaki değeri kullanır.
 - **Karar K12 (2026-12-12):** uyarı türündeki ayarlar (Uyar, maliyet altı) → ilk istekte 409 + uyarı kodları; istemci `uyarilariKabulEt` ile tekrar gönderir. Durdur türü (`STOKSEVIYE = 1`, `KASATARIH`) onayla geçilemez.
-- Kasa tarihi: `KASATARIH = 1` ise `tarih < bugün` → 422.
+- Kasa tarihi: `KASATARIH = 1` ise `tarih < bugün` → 400 (ekleme ve tutar düzenlemesi; uygulandı 2026-12-13, `kasaislem-1`).
 - Stok mevcudu denetimi: [stok depo kararı](yazma-stok.md) ile birlikte. API kendi depo bazında ayarını kullanacak; `SECENEK.STOKSEVIYE` firma genelinde varsayılan olarak okunabilir (`1` → 409; NULL → kaydet + yanıtta uyarı; `0` → sessiz kaydet).
 - `SECENEK`'e API yazmaz; ayar değişikliği programdan yapılır.
 

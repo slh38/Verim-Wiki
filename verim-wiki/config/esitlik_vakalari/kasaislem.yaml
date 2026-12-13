@@ -1,0 +1,95 @@
+# Eşitlik vakası: kasa açılış, tahsil (ekle → tutar düzenle), ödeme (ekle → sil) (K1, K3, K4). Standart: docs/api/yazma-dogrulama.md,
+# reçete: docs/api/yazma-kasa.md. Kasa NAKİT (KasaKart_ID 1), cari 00002 (CariKart_ID 4, uydurma ad). Kasa ve cari toplamlarını
+# trigger yazar, karşılaştırmaya girer.
+islem: Kasa açılış, tahsil, ödeme
+kullanici: 1
+firma: 1
+degiskenler:
+  KASA: "1"
+  CARI: "4"
+
+erp: |
+  1. Kasalar: NAKİT seçili > şeritte Kasa Açılış Fişi: Açıklama "ESITLIK KASA ACILIS", tutar 7500. Kaydet.
+  2. Kasalar > Tahsil: Hesap no 00002 + Enter, Açıklama "ESITLIK TAHSIL", tahsil edilen 1000. Kaydet.
+  3. Kasa hareketlerinde bu tahsil satırı seçili + Enter: tutar 1500 (Ctrl+A ile). Kaydet.
+  4. Kasalar > Ödeme: Hesap no 00002 + Enter, Açıklama "ESITLIK ODEME", tutar 300. Kaydet.
+  5. Kasa hareketlerinde bu ödeme satırı seçili, Ctrl+Del > Evet.
+
+api:
+  - ad: kasa açılış
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: acilis, kasaId: 1, tutar: 7500, aciklama: "ESITLIK KASA ACILIS"}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: KasaIslemEkle, tablolar: [KASAISLEM]}
+  - ad: tahsil
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: tahsil, kasaId: 1, cariId: 4, tutar: 1000, aciklama: "ESITLIK TAHSIL"}
+    beklenen: 201
+    erp: 2
+    kaydet: {TAHSIL: id}
+    gunluk: {islem: KasaIslemEkle, tablolar: [KASAISLEM]}
+  - ad: tahsil tutarı düzenle
+    yontem: PATCH
+    yol: /entegrasyon/kasa/islem/{TAHSIL}
+    govde: {tutar: 1500}
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: KasaIslemDuzenle, tablolar: [KASAISLEM]}
+  - ad: ödeme
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: odeme, kasaId: 1, cariId: 4, tutar: 300, aciklama: "ESITLIK ODEME"}
+    beklenen: 201
+    erp: 4
+    kaydet: {ODEME: id}
+    gunluk: {islem: KasaIslemEkle, tablolar: [KASAISLEM]}
+  # Yetkisiz: demoda Adisyon (3) için KasaIslemleriEkleme/Degistirme/Silme ERP yetki ekranından kapatıldı.
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: tahsil, kasaId: 1, cariId: 4, tutar: 1}
+    beklenen: 403
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 3
+    yontem: PATCH
+    yol: /entegrasyon/kasa/islem/{TAHSIL}
+    govde: {tutar: 1}
+    beklenen: 403
+  - ad: yetkisiz silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{ODEME}
+    beklenen: 403
+  - ad: carisiz tahsil (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: tahsil, kasaId: 1, tutar: 1}
+    beklenen: 400
+  - ad: geriye dönük tarih (ret, KASATARIH = 1)
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: odeme, kasaId: 1, cariId: 4, tutar: 1, tarih: "2026-12-01"}
+    beklenen: 400
+  - ad: olmayan kasa (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: acilis, kasaId: 99, tutar: 1}
+    beklenen: 404
+  - ad: bankaya yatan satırı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/132
+    beklenen: 400
+  - ad: ödeme sil
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{ODEME}
+    beklenen: 200
+    erp: 5
+    gunluk: {islem: KasaIslemSil, tablolar: [KASAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{ODEME}
+    beklenen: 404

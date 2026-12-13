@@ -1,0 +1,353 @@
+{
+ "kosu": "20261213195921",
+ "baslangicUtc": "2026-12-13T16:59:21",
+ "bitisUtc": "2026-12-13T17:00:07",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "kasa açılış",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP79JPVHCB:00000001",
+   "yanit": {
+    "id": 140,
+    "tur": "acilis",
+    "kasaId": 1,
+    "cariId": null,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 7500
+   },
+   "gunluk": {
+    "islem": "KasaIslemEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasaislem-1-api-0",
+   "sonra": "kasaislem-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP79JPVHCC:00000001",
+    "sonra": "kasaislem-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "tahsil",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-2",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQP79JPVHCD:00000001",
+   "yanit": {
+    "id": 141,
+    "tur": "tahsil",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00004",
+    "tutar": 1000
+   },
+   "gunluk": {
+    "islem": "KasaIslemEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasaislem-1-api-1t",
+   "sonra": "kasaislem-1-api-2",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP79JPVHCE:00000001",
+    "sonra": "kasaislem-1-api-2t"
+   }
+  },
+  {
+   "sira": 3,
+   "ad": "tahsil tutarı düzenle",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/kasa/islem/141",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-3",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQP79JPVHCF:00000001",
+   "yanit": {
+    "id": 141,
+    "tur": "tahsil",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00004",
+    "tutar": 1500
+   },
+   "gunluk": {
+    "islem": "KasaIslemDuzenle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasaislem-1-api-2t",
+   "sonra": "kasaislem-1-api-3",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP79JPVHCG:00000001",
+    "sonra": "kasaislem-1-api-3t"
+   }
+  },
+  {
+   "sira": 4,
+   "ad": "ödeme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-4",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 4,
+   "kayitNo": "0HNQP79JPVHCH:00000001",
+   "yanit": {
+    "id": 142,
+    "tur": "odeme",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00005",
+    "tutar": 300
+   },
+   "gunluk": {
+    "islem": "KasaIslemEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasaislem-1-api-3t",
+   "sonra": "kasaislem-1-api-4",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP79JPVHCI:00000001",
+    "sonra": "kasaislem-1-api-4t"
+   }
+  },
+  {
+   "sira": 5,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-5",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-9395b0c4630e9d135be755b8f19b58e3-a57b40b22164b178-02",
+    "kayitNo": "0HNQP79JPVHCK:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-4t",
+   "sonra": "kasaislem-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/kasa/islem/141",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-6",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-1a909de2940c03524664d035bba0a1cc-e1adc296a3f2ffe5-02",
+    "kayitNo": "0HNQP79JPVHCL:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-5",
+   "sonra": "kasaislem-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/142",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-7",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-72a3f62c99795b011b6b1222bb457a97-154f3a26394b9971-02",
+    "kayitNo": "0HNQP79JPVHCM:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-6",
+   "sonra": "kasaislem-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "carisiz tahsil (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-8",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCN:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Cari hesap belirtilmedi.",
+    "traceId": "00-fca5b7ed7da1be0a94adb64530e95757-3b86a7b4b448b9ea-02",
+    "kayitNo": "0HNQP79JPVHCN:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-7",
+   "sonra": "kasaislem-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "geriye dönük tarih (ret, KASATARIH = 1)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-9",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCO:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Geriye dönük kasa işlemi yapılamaz (firma seçeneği: Kasada Tarih Kontrolü).",
+    "traceId": "00-f454e6d58eb12db15c92dcad16dea110-5c7d51752f04d127-02",
+    "kayitNo": "0HNQP79JPVHCO:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-8",
+   "sonra": "kasaislem-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "olmayan kasa (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-10",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa 99 yok.",
+    "traceId": "00-045918dc7fdbc8a62bc8d4c2107e3836-7189d8e59ad3aace-02",
+    "kayitNo": "0HNQP79JPVHCP:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-9",
+   "sonra": "kasaislem-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "bankaya yatan satırı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/132",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-11",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCQ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 132 tekil bir kasa açılış/tahsil/ödeme satırı değil (bu uçla değiştirilemez).",
+    "traceId": "00-aa4acd7e8d0b62f84c930c15efad97d9-7d028a32b1b03a8c-02",
+    "kayitNo": "0HNQP79JPVHCQ:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-10",
+   "sonra": "kasaislem-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "ödeme sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/142",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-12",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 5,
+   "kayitNo": "0HNQP79JPVHCR:00000001",
+   "yanit": {
+    "id": 142,
+    "tur": "odeme",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00005",
+    "tutar": 300.0
+   },
+   "gunluk": {
+    "islem": "KasaIslemSil",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasaislem-1-api-11",
+   "sonra": "kasaislem-1-api-12",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP79JPVHCS:00000001",
+    "sonra": "kasaislem-1-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/142",
+   "anahtar": "esitlik-kasaislem-1-20261213195921-13",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP79JPVHCT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa işlemi 142 yok.",
+    "traceId": "00-130fc72defafa14f6d20d78c98620418-2dceaaf2c9a27ae6-02",
+    "kayitNo": "0HNQP79JPVHCT:00000001"
+   },
+   "gunluk": {},
+   "once": "kasaislem-1-api-12t",
+   "sonra": "kasaislem-1-api-13"
+  }
+ ]
+}
