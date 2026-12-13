@@ -1,0 +1,93 @@
+# Eşitlik vakası: döviz alış (ekle → sil) ve döviz satış (K6). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-kasa.md.
+# NAKİT (TL kasa, 1). Döviz satırı kasanın kendi para biriminde değil; TL ayna satırını trigger açar, kasa kartı yalnız TL tarafını alır.
+islem: Kasa döviz alış/satış
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Kasalar: NAKİT seçili > Diğer Kasa İşlemleri > Döviz Alış: Döviz $, tutar 100, İşlem Döviz Kuru 35, Açıklama "ESITLIK DOVIZ ALIS". Kaydet.
+  2. Kasa hareketlerinde bu döviz alış satırı seçili, Ctrl+Del > Evet.
+  3. NAKİT > Diğer Kasa İşlemleri > Döviz Satış: Döviz $, tutar 50, İşlem Döviz Kuru 36, Açıklama "ESITLIK DOVIZ SATIS". Kaydet.
+
+api:
+  - ad: döviz alış ($ 100, kur 35)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "$", tutar: 100, kur: 35, aciklama: "ESITLIK DOVIZ ALIS"}
+    beklenen: 201
+    erp: 1
+    kaydet: {DVZ: id, AYNA: karsiIslemId}
+    gunluk: {islem: KasaTransferEkle, tablolar: [KASAISLEM]}
+  # Yetkisiz: demoda Adisyon (3) için KasaIslemleriEkleme/Silme kapalı (kasaislem-1'den).
+  - ad: yetkisiz döviz alış (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "$", tutar: 1, kur: 35}
+    beklenen: 403
+  - ad: yetkisiz döviz silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/kasa/doviz/{DVZ}
+    beklenen: 403
+  - ad: TL ile döviz alış (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "TL", tutar: 1, kur: 1}
+    beklenen: 400
+  - ad: kur tablosunda olmayan döviz (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "XYZ", tutar: 1, kur: 1}
+    beklenen: 400
+  - ad: sıfır kur (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: satis, kasaId: 1, paraBirimi: "$", tutar: 1, kur: 0}
+    beklenen: 400
+  - ad: olmayan kasa (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 99, paraBirimi: "$", tutar: 1, kur: 35}
+    beklenen: 404
+  - ad: TL ayna satırını silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/doviz/{AYNA}
+    beklenen: 400
+  - ad: döviz satırını tekil uçla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{DVZ}
+    beklenen: 400
+  - ad: döviz alışı sil
+    yontem: DELETE
+    yol: /entegrasyon/kasa/doviz/{DVZ}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: KasaTransferSil, tablolar: [KASAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/doviz/{DVZ}
+    beklenen: 404
+  - ad: döviz satış ($ 50, kur 36)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: satis, kasaId: 1, paraBirimi: "$", tutar: 50, kur: 36, aciklama: "ESITLIK DOVIZ SATIS"}
+    beklenen: 201
+    erp: 3
+    gunluk: {islem: KasaTransferEkle, tablolar: [KASAISLEM]}
+  - ad: çok büyük kur (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "€", tutar: 1, kur: 100000}
+    beklenen: 400
+  # Kur gönderilmezse kur tablosundaki işlem tarihinin kuru (programın FN$KurBilgisi'si); demoda bugünün kuru yok → 400.
+  - ad: kursuz döviz alış, tabloda günün kuru yok (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/doviz
+    govde: {tur: alis, kasaId: 1, paraBirimi: "$", tutar: 1}
+    beklenen: 400
+  - ad: yetkisiz kur sorgusu (ret)
+    kullanici: 3
+    yontem: GET
+    yol: /entegrasyon/kasa/kur?paraBirimi=%24
+    beklenen: 403

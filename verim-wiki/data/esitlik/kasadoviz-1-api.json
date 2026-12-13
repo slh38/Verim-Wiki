@@ -1,0 +1,385 @@
+{
+ "kosu": "20261213214127",
+ "baslangicUtc": "2026-12-13T18:41:27",
+ "bitisUtc": "2026-12-13T18:42:13",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "döviz alış ($ 100, kur 35)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP9216IHFD:00000001",
+   "yanit": {
+    "id": 151,
+    "tur": "alis",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": null,
+    "karsiIslemId": 152,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 100,
+    "kur": 35,
+    "tlTutar": 3500
+   },
+   "gunluk": {
+    "islem": "KasaTransferEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasadoviz-1-api-0",
+   "sonra": "kasadoviz-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP9216IHFE:00000001",
+    "sonra": "kasadoviz-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz döviz alış (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFG:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-95a277d42123966ab845a2319c787d55-07b1addb172cbad3-02",
+    "kayitNo": "0HNQP9216IHFG:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-1t",
+   "sonra": "kasadoviz-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz döviz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/doviz/151",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFH:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-4840544864044aa31ec93d88d732ef91-eeca2937c99534e5-02",
+    "kayitNo": "0HNQP9216IHFH:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-2",
+   "sonra": "kasadoviz-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "TL ile döviz alış (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFI:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Para birimi TL dışı bir döviz olmalı.",
+    "traceId": "00-e06991889ed7c2530fbabd724329fb18-2c051081c0577a8c-02",
+    "kayitNo": "0HNQP9216IHFI:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-3",
+   "sonra": "kasadoviz-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "kur tablosunda olmayan döviz (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-5",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFJ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Para birimi 'XYZ' kur tablosunda yok.",
+    "traceId": "00-909e45b46b9826f3af2f9dca5b404bca-c6cb461d77c6de84-02",
+    "kayitNo": "0HNQP9216IHFJ:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-4",
+   "sonra": "kasadoviz-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "sıfır kur (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kur 0 ile 100.000 arasında olmalı (en çok 6 ondalık).",
+    "traceId": "00-931598e8a6fa477d5456f1002394c975-4e3c331e3df8d999-02",
+    "kayitNo": "0HNQP9216IHFK:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-5",
+   "sonra": "kasadoviz-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "olmayan kasa (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-7",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa 99 yok.",
+    "traceId": "00-1f994247a5fddd0284d8903d437cfdd2-1d333d9377bf64ce-02",
+    "kayitNo": "0HNQP9216IHFL:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-6",
+   "sonra": "kasadoviz-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "TL ayna satırını silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/doviz/152",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-8",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 152 bir döviz alış/satışın ana satırı değil ya da başka bir işleme bağlı (bu uçla silinemez).",
+    "traceId": "00-fd5cc8151d27cdb13811354f50d71671-b3412a4622935cd7-02",
+    "kayitNo": "0HNQP9216IHFM:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-7",
+   "sonra": "kasadoviz-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "döviz satırını tekil uçla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/151",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-9",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFN:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 151 tekil bir kasa açılış/tahsil/ödeme satırı değil (bu uçla değiştirilemez).",
+    "traceId": "00-e3c9d1e63197442a47d2306cb6b83bb9-7fffff9a00e2c6a2-02",
+    "kayitNo": "0HNQP9216IHFN:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-8",
+   "sonra": "kasadoviz-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "döviz alışı sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/doviz/151",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-10",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP9216IHFO:00000001",
+   "yanit": {
+    "id": 151,
+    "tur": "alis",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": null,
+    "karsiIslemId": 152,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 100.0,
+    "kur": null,
+    "tlTutar": null
+   },
+   "gunluk": {
+    "islem": "KasaTransferSil",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasadoviz-1-api-9",
+   "sonra": "kasadoviz-1-api-10",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP9216IHFP:00000001",
+    "sonra": "kasadoviz-1-api-10t"
+   }
+  },
+  {
+   "sira": 11,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/doviz/151",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-11",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFQ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa işlemi 151 yok.",
+    "traceId": "00-2dce0a9bc9751fa2205ef52fee1b7c96-d11fcfb6aabc162c-02",
+    "kayitNo": "0HNQP9216IHFQ:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-10t",
+   "sonra": "kasadoviz-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "döviz satış ($ 50, kur 36)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-12",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQP9216IHFR:00000001",
+   "yanit": {
+    "id": 153,
+    "tur": "satis",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": null,
+    "karsiIslemId": 154,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 50,
+    "kur": 36,
+    "tlTutar": 1800
+   },
+   "gunluk": {
+    "islem": "KasaTransferEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasadoviz-1-api-11",
+   "sonra": "kasadoviz-1-api-12",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP9216IHFS:00000001",
+    "sonra": "kasadoviz-1-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "çok büyük kur (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-13",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kur 0 ile 100.000 arasında olmalı (en çok 6 ondalık).",
+    "traceId": "00-6bebdb7557925fd39a28a7e237eb3580-eba642bdba0726a4-02",
+    "kayitNo": "0HNQP9216IHFT:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-12t",
+   "sonra": "kasadoviz-1-api-13"
+  },
+  {
+   "sira": 14,
+   "ad": "kursuz döviz alış, tabloda günün kuru yok (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/doviz",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-14",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFU:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "13.12.2026 için kur tablosunda '$' kuru yok; kur gönderin.",
+    "traceId": "00-df88ae99f97d4a4d98602ff7095ae33f-ac8cd60e60308be0-02",
+    "kayitNo": "0HNQP9216IHFU:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-13",
+   "sonra": "kasadoviz-1-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "yetkisiz kur sorgusu (ret)",
+   "yontem": "GET",
+   "yol": "/entegrasyon/kasa/kur?paraBirimi=%24",
+   "anahtar": "esitlik-kasadoviz-1-20261213214127-15",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP9216IHFV:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-711b5b4dd9acd15a620046c630d5e03b-4137594ffd586adb-02",
+    "kayitNo": "0HNQP9216IHFV:00000001"
+   },
+   "gunluk": {},
+   "once": "kasadoviz-1-api-14",
+   "sonra": "kasadoviz-1-api-15"
+  }
+ ]
+}

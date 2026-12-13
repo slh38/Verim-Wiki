@@ -134,7 +134,7 @@ Seri: ödeme fişi `…/00004`, tekil ödemenin sayacıyla ortak (tahsilde oldu�
 
 - `KASAKART` yalnız TL çıkışını aldı (`CIKAN += 3500`); 100 $ girişi `GIREN`'e yansımadı. Kasa kartındaki toplamlar **kasanın kendi para biriminde**; kasadaki döviz bakiyesi yalnız `KASAISLEM`'den `PARABIRIMI`'ne göre toplanarak bulunur (kasa kartı ekranındaki "Dovizi / Toplam Giren / Bakiye" ızgarası). Rapor tarafı `KASAKART.BAKIYE`'yi dövizli kasada tek başına kullanmamalı.
 - Ayna satırının açıklaması `KS_DovizAlisA` diyor, kodu `KS_DovizAlisE`: açıklamadaki kod güvenilmez.
-- Döviz satış (`KS_DovizSatis` beklenir) simetrik; izlenmedi.
+- Döviz satış simetrik (iz 2026-12-13, aşağıda Uygulama bölümünde): `ALACAK` döviz, `TLALACAK`/`DOVIZALACAK` TL karşılığı, `KS_DovizSatis`; ayna `KS_DovizSatisA` (açıklamasında `KS_DovizSatisE`).
 
 ## Tarih ve seri notları (16:48–16:49)
 
@@ -278,6 +278,37 @@ Codex 20 bulgu verdi (`data/denetim/kasa-1.md`). Aşağıdakiler trigger tanıml
 | O3 | `BANKAISLEM` günlükte yoktu | Kapandı (ekleme ve silme; vakada beklenen tablo) |
 
 Vaka, denetimden sonra bankadan çekilen satırın tekil uçla silinmesi (400) ile genişletildi (16 istek).
+
+## Uygulama (API, 2026-12-13): döviz alış ve satış
+
+**İz (2026-12-13, `kasadoviz-1` ERP adımları):** program tek `KASAISLEM` satırı yazıyor: `KarsiKasaKart_FID` ve `HESAPKODU/HESAPADI` kasanın kendisi; `BORC` (alış) / `ALACAK` (satış) **döviz tutarı**; `TLBORC`/`TLALACAK` ve `DOVIZBORC`/`DOVIZALACAK` **TL karşılığı** (tutar × kur; 100 × 35 = 3500, 50 × 36 = 1800); `PARABIRIMI` döviz, `ISLEMKURU` kur, `CARIKURU` NULL, `CARIDOVIZI 'TL'`, `Plasiyer_FID -1`, `TMP_Virman 1`. Ardından `TABLODEGKISI ('KASAISLEM ')`. TL ayna satırını trigger açıyor; kasa kartı yalnız TL tarafını alıyor (alışta `CIKAN`, satışta `GIREN`). Silme: `DELETE` + `SILINEN (KS_DovizAlis)` + `BAKIMONARIM`; aynayı trigger siliyor. Program kasada satılacak kadar döviz olup olmadığına bakmadı. Kur formda kullanıcıdan alınıyor (`FN$KurBilgisi` `KURTBL`'den günün kurunu arıyor; demoda yok).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `GET /entegrasyon/kasa/kur?paraBirimi=$&tarih=` | `KasaIslemleriEkleme` | Ekranda önerilecek günün kuru (`KURTBL.SERBESTKURU`, programın `FN$KurBilgisi`'si); yoksa `kur: null` |
+| `POST /entegrasyon/kasa/doviz` (`tur: alis \| satis`, `kasaId`, `paraBirimi`, `tutar` (döviz), `kur` (isteğe bağlı), `aciklama`, `tarih`) | `KasaIslemleriEkleme` | Programın döviz satırı; yanıtta kullanılan `kur`, `tlTutar` ve TL ayna satırının id'si (`karsiIslemId`) |
+| `DELETE /entegrasyon/kasa/doviz/{id}` | `KasaIslemleriSilme` | Döviz satırını siler, TL satırını trigger siler |
+
+**Varsayılan kararlar:**
+
+- **Kur (proje sahibi, 2026-12-13): programdaki gibi.** Ekran günün kurunu `GET /kur` ile gösterir, kullanıcı isterse değiştirir (51,35 yerine 52 ya da 51 gibi). İstekte `kur` gönderilirse o kullanılır; gönderilmezse kur tablosundaki işlem tarihinin kuru; o da yoksa 400 ("kur gönderin"). Kur 0–100.000, en çok 6 ondalık. TL karşılığı = tutar × kur, 6 ondalık (kolon hassasiyeti; trigger'ın ayna hesabıyla aynı). Döviz tutarı en çok 999.999.999,99.
+- Firmanın sistem dövizi (`SECENEK.SISTEMDOVIZI`) TL olmalı.
+- Para birimi `KURTBL.DOVIZTURU`'nda bulunan, TL dışı bir döviz olmalı.
+- Yalnız TL kasa (dövizli kasada kasa kartı toplamları izlenmedi). Kasadaki döviz bakiyesi denetlenmez (program gibi).
+- Silme yalnız döviz satırının id'siyle; TL satırı aynı kasada, ters yönde ve tutar × kur kadar olmalı. Düzenleme yok (izlenmedi).
+- TL ayna satırı da işlem günlüğüne yazılır; günlüğe `ISLEMKURU` eklendi.
+
+**Kanıt:** [`kasadoviz-1`](../../data/esitlik/kasadoviz-1.md) (2026-12-13): ERP'de NAKİT kasada $ 100 alış (kur 35) → sil, $ 50 satış (kur 36); API'de aynısı + yetkisiz ekle/sil 403, TL ile alış 400, kur tablosunda olmayan döviz 400, sıfır kur 400, çok büyük kur 400, tabloda günün kuru yokken kursuz istek 400, yetkisiz kur sorgusu 403, olmayan kasa 404, TL satırını silme 400, döviz satırını tekil uçla silme 400, silineni tekrar silme 404. **ERP = API = Günlük** ilk koşuda ve Codex düzeltmelerinden sonra (15 istek); ayna satırları, kasa toplamları, `KASAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir.
+
+**Kod denetimi** (Codex, 2026-12-13, `data/denetim/kasa-doviz-1.md`; 0 kritik, 3 yüksek, 2 orta). Kolonlar, değerler, yönler ve silme sırası iz ile uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Silmede ayna tutarı ham çarpımla karşılaştırılıyordu; kesirli tutar × 6 ondalık kurda geçerli işlem silinemezdi | Kapandı: TL karşılığı 6 ondalığa yuvarlanır, karşılaştırma kolon hassasiyetinde |
+| Y2 | Trigger aynaya `SECENEK.SISTEMDOVIZI`'ni yazıyor; TL değilse kasa toplamı bozulur | Kapandı: sistem dövizi TL değilse 400 |
+| Y3 | Silmede işlem kodu ile yön eşleşmesi aranmıyordu | Kapandı |
+| O1 | Trigger açıklamada tutarı ve kuru `varchar(12)`'ye çeviriyor; çok büyük değer SQL hatası verir | Kapandı: döviz tutarı < 1 milyar, kur < 100.000 |
+| O2 | Ayna satırının karşı kasası ve kuru eşleşmesi aranmıyordu | Kapandı |
 
 ## Açık sorular (proje sahibine)
 
