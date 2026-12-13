@@ -244,6 +244,41 @@ Codex 20 bulgu verdi (`data/denetim/kasa-1.md`). Aşağıdakiler trigger tanıml
 
 **Kanıt:** [`kasafis-1`](../../data/esitlik/kasafis-1.md) (2026-12-13): ERP'de toplu tahsil fişi (cari 00001 550, 00002 100) → sil, toplu ödeme fişi (00002 200), gider kartı G00001 ile ödeme 300; API'de aynısı + yetkisiz fiş ekle/sil 403, satırsız fiş 400, olmayan cari 404, masraf carili fişi silme 400, silineni tekrar silme 404, tahsilde gider kartı 400, olmayan gider kartı 404. **ERP = API = Günlük**; kasa, cari ve gider kartı toplamları, `KASAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir. API ERP adımlarından sonra yazıldı ve `api-yeniden` ile aynı başlangıç yedeğinden koşturuldu.
 
+## Uygulama (API, 2026-12-13): virman, bankaya yatan, bankadan çekilen
+
+**İz (2026-12-13, `kasavirman-1` ERP adımları)** 12 Aralık reçetesiyle aynı: program yalnız ana `KASAISLEM` satırını yazıyor (virmanda `KarsiKasaKart_FID`, bankada `BankaKart_FID`; `Plasiyer_FID -1`, `ISLEMKURU`/`CARIKURU` NULL, `KasaFisi_FID 0`, `TMP_Virman 1`, `Upt_Flg 1`) ve `TABLODEGKISI ('KASAISLEM ')`. Ayna satırını ve `BANKAISLEM`'i trigger açıyor. Silmede `DELETE` + `SILINEN` + `BAKIMONARIM` güncellemesi; ayna satırını / `BANKAISLEM`'i trigger siliyor. Seri her işlem kodunun kendi sayacından (`KS_VirmanBorc`, `KS_BankayaYatan`, `KS_BankadanCekilen`).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/kasa/virman` (`kasaId`, `karsiKasaId`, `tutar`, `aciklama`, `tarih`) | `KasaIslemleriEkleme` | Para karşı kasadan `kasaId`'ye: programın "Virman Borç" satırı; yanıtta ayna satırının id'si (`karsiIslemId`) |
+| `DELETE /entegrasyon/kasa/virman/{id}` | `KasaIslemleriSilme` | Ana satırı siler, ayna satırını trigger siler |
+| `POST /entegrasyon/kasa/banka` (`tur: yatan \| cekilen`, `kasaId`, `bankaId`, `tutar`, `aciklama`, `tarih`) | `KasaIslemleriEkleme` | Bankaya yatan (kasadan çıkış) / bankadan çekilen (kasaya giriş); yanıtta `BANKAISLEM` id'si |
+| `DELETE /entegrasyon/kasa/banka/{id}` | `KasaIslemleriSilme` | `KASAISLEM` satırını siler, `BANKAISLEM`'i trigger siler |
+
+**Varsayılan kararlar:**
+
+- "Virman Alacak" formu ayrıca yok: aynı sonuç kasalar yer değiştirerek "Virman Borç" ile alınır.
+- Virman silme yalnız ana satırın id'siyle (ayna satırı 400); iki satır da bağsız, TL ve birbirine bağlı olmalı.
+- Banka satırında `HESAPADI` = `BANKAKART.HESAPADI` (demoda `BANKA` ile aynı değer; formdaki "Hesap Adı" alanı).
+- Yalnız TL kasa ve TL banka hesabı. Karşı kasanın eksiye düşmesi engellenmez (programda da yok).
+- Düzenleme yok (program izlenmedi): silip yeniden eklenir. Tekil uç (`/islem`) virman ve banka satırını 400 ile reddeder.
+- Trigger'ın açtığı ayna satırı da işlem günlüğüne yazılır (eşitlik testinin ilk koşusunda eksik bulundu, düzeltildi).
+
+**Kanıt:** [`kasavirman-1`](../../data/esitlik/kasavirman-1.md) (2026-12-13): ERP'de MERKEZ KASA → NAKİT virman 1000 → sil, bankaya yatan 2000 → sil, bankadan çekilen 500; API'de aynısı + yetkisiz virman/banka silme 403, aynı kasaya virman 400, olmayan karşı kasa 404, ayna satırını silme 400, virmanı ve bankadan çekileni tekil uçla silme 400, silineni tekrar silme 404, olmayan banka hesabı 404, geçersiz tür 400, tahsil satırını banka uçla silme 400. **ERP = API = Günlük**; iki kasa ve banka toplamları, ayna satırları, `BANKAISLEM`, `KASAISLEM_DEL`, `BANKAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir.
+
+**Kod denetimi** (Codex, 2026-12-13, `data/denetim/kasa-virman-1.md`; 0 kritik, 3 yüksek, 3 orta). Kolonlar, yönler, işlem kodları ve komut sırası iz ile uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Virman silmede ayna satırının bağları denetlenmiyordu | Kapandı: ayna satırı da bağsız, TL, kursuz olmalı |
+| Y2 | Banka silmede `BANKAISLEM`'in kendi bağları (cari, fatura, kredi, taksit, masraf…) denetlenmiyordu | Kapandı |
+| Y3 | Banka hareketine dışarıdan bağlı POS tahsilatı (`POSTAHSILDT`) ve masraf dekontu denetlenmiyordu | Kapandı: kilitli `NOT EXISTS` |
+| O1 | Karşı satırın tutarı, yönü, para birimi ve kasası eşleşmesi aranmıyordu | Kapandı |
+| O2 | `BAGLIPROJEDT` bağı denetlenmiyor | Program davranışı: programın silmesinde de trigger proje bağını siliyor; değiştirilmedi |
+| O3 | `BANKAISLEM` günlükte yoktu | Kapandı (ekleme ve silme; vakada beklenen tablo) |
+
+Vaka, denetimden sonra bankadan çekilen satırın tekil uçla silinmesi (400) ile genişletildi (16 istek).
+
 ## Açık sorular (proje sahibine)
 
 - Kasa eksiye düşebilsin mi (kasa bazında ayar)?

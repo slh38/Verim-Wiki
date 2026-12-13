@@ -144,3 +144,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | cariacilis-3 | 2026-12-13 | cariacilis-2, `DOSYAADI` ve Codex `cari-acilis-1` düzeltmelerinden sonra | ✅ ERP = API = Günlük | `cariacilis-3.md` |
 | kasaislem-1 | 2026-12-13 | kasa açılış, tahsil → tutar düzenle, ödeme → sil + 3 × 403 + 4 ret yolu | ✅ ERP = API = Günlük (ilk API koşusu `TABLODEGKISI.DOSYAADI` boşluğunda düştü; düzeltip `api-yeniden`) | `kasaislem-1.md` |
 | kasafis-1 | 2026-12-13 | toplu tahsil fişi → sil, toplu ödeme fişi, gider kartıyla ödeme + 2 × 403 + 6 ret yolu | ✅ ERP = API = Günlük (ERP adımlarından sonra API yazıldı, `api-yeniden`; Codex düzeltmelerinden sonra yeniden geçti) | `kasafis-1.md` |
+| kasavirman-1 | 2026-12-13 | virman → sil, bankaya yatan → sil, bankadan çekilen + 2 × 403 + 10 ret yolu | ✅ ERP = API = Günlük (ilk koşuda trigger'ın açtığı ayna satırı günlükte yoktu; düzeltildi; Codex düzeltmelerinden sonra yeniden geçti) | `kasavirman-1.md` |

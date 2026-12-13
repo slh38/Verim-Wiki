@@ -1,0 +1,103 @@
+# Eşitlik vakası: kasalar arası virman (ekle → sil), bankaya yatan (ekle → sil), bankadan çekilen (K7, K8). Standart: docs/api/yazma-dogrulama.md,
+# reçete: docs/api/yazma-kasa.md. Kasa NAKİT (1) ve MERKEZ KASA (3), banka hesabı 01 (BankaKart_ID 1). Ayna satırı ve BANKAISLEM'i
+# trigger açar; karşılaştırmaya girer.
+islem: Kasa virman ve banka
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Kasalar: NAKİT seçili > Diğer Kasa İşlemleri > Virman Borç: Kasa No 00003, Açıklama "ESITLIK VIRMAN", 1000. Kaydet.
+  2. Kasa hareketlerinde bu virman satırı seçili, Ctrl+Del > Evet.
+  3. NAKİT > Diğer Kasa İşlemleri > Bankaya Yatan: Hesap No 01, Açıklama "ESITLIK BANKAYA", 2000. Kaydet.
+  4. Kasa hareketlerinde bu satır seçili, Ctrl+Del > Evet.
+  5. NAKİT > Diğer Kasa İşlemleri > Bankadan Çekilen: Hesap No 01, Açıklama "ESITLIK BANKADAN", 500. Kaydet.
+
+api:
+  - ad: virman (MERKEZ KASA → NAKİT)
+    yontem: POST
+    yol: /entegrasyon/kasa/virman
+    govde: {kasaId: 1, karsiKasaId: 3, tutar: 1000, aciklama: "ESITLIK VIRMAN"}
+    beklenen: 201
+    erp: 1
+    kaydet: {VIR: id, AYNA: karsiIslemId}
+    gunluk: {islem: KasaTransferEkle, tablolar: [KASAISLEM]}
+  # Yetkisiz: demoda Adisyon (3) için KasaIslemleriEkleme/Silme kapalı (kasaislem-1'den).
+  - ad: yetkisiz virman (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/kasa/virman
+    govde: {kasaId: 1, karsiKasaId: 3, tutar: 1}
+    beklenen: 403
+  - ad: yetkisiz banka silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/kasa/banka/{VIR}
+    beklenen: 403
+  - ad: aynı kasaya virman (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/virman
+    govde: {kasaId: 1, karsiKasaId: 1, tutar: 1}
+    beklenen: 400
+  - ad: olmayan karşı kasa (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/virman
+    govde: {kasaId: 1, karsiKasaId: 99, tutar: 1}
+    beklenen: 404
+  - ad: virmanın ayna satırını silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/virman/{AYNA}
+    beklenen: 400
+  - ad: virmanı tekil uçla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{VIR}
+    beklenen: 400
+  - ad: virmanı sil
+    yontem: DELETE
+    yol: /entegrasyon/kasa/virman/{VIR}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: KasaTransferSil, tablolar: [KASAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/virman/{VIR}
+    beklenen: 404
+  - ad: bankaya yatan
+    yontem: POST
+    yol: /entegrasyon/kasa/banka
+    govde: {tur: yatan, kasaId: 1, bankaId: 1, tutar: 2000, aciklama: "ESITLIK BANKAYA"}
+    beklenen: 201
+    erp: 3
+    kaydet: {BNK: id}
+    gunluk: {islem: KasaTransferEkle, tablolar: [KASAISLEM, BANKAISLEM]}
+  - ad: olmayan banka hesabı (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/banka
+    govde: {tur: cekilen, kasaId: 1, bankaId: 99, tutar: 1}
+    beklenen: 404
+  - ad: geçersiz banka türü (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/banka
+    govde: {tur: havale, kasaId: 1, bankaId: 1, tutar: 1}
+    beklenen: 400
+  - ad: tahsil satırını banka uçla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/banka/141
+    beklenen: 400
+  - ad: bankaya yatanı sil
+    yontem: DELETE
+    yol: /entegrasyon/kasa/banka/{BNK}
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: KasaTransferSil, tablolar: [KASAISLEM, BANKAISLEM]}
+  - ad: bankadan çekilen
+    yontem: POST
+    yol: /entegrasyon/kasa/banka
+    govde: {tur: cekilen, kasaId: 1, bankaId: 1, tutar: 500, aciklama: "ESITLIK BANKADAN"}
+    beklenen: 201
+    erp: 5
+    kaydet: {CEK: id}
+    gunluk: {islem: KasaTransferEkle, tablolar: [KASAISLEM, BANKAISLEM]}
+  - ad: bankadan çekileni tekil uçla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/islem/{CEK}
+    beklenen: 400

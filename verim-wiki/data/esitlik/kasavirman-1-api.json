@@ -1,0 +1,432 @@
+{
+ "kosu": "20261213211639",
+ "baslangicUtc": "2026-12-13T18:16:39",
+ "bitisUtc": "2026-12-13T18:17:28",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "virman (MERKEZ KASA → NAKİT)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/virman",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP8KPUVMLN:00000001",
+   "yanit": {
+    "id": 147,
+    "tur": "virman",
+    "kasaId": 1,
+    "karsiKasaId": 3,
+    "bankaId": null,
+    "karsiIslemId": 148,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 1000
+   },
+   "gunluk": {
+    "islem": "KasaTransferEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasavirman-1-api-0",
+   "sonra": "kasavirman-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP8KPUVMLO:00000001",
+    "sonra": "kasavirman-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/virman",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLQ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-1f563907836bfe27adceb82f491d8161-0c0bfc6080babb72-02",
+    "kayitNo": "0HNQP8KPUVMLQ:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-1t",
+   "sonra": "kasavirman-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz banka silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/banka/147",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLR:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-c33681cbae92f73885061e2ba5b7fdd1-102aaa0a05e51c72-02",
+    "kayitNo": "0HNQP8KPUVMLR:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-2",
+   "sonra": "kasavirman-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "aynı kasaya virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/virman",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Virmanda iki kasa farklı olmalı.",
+    "traceId": "00-d8f974380f0f85f5ef7a040e5bc58c08-d4060500de04bc42-02",
+    "kayitNo": "0HNQP8KPUVMLS:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-3",
+   "sonra": "kasavirman-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "olmayan karşı kasa (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/virman",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-5",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa 99 yok.",
+    "traceId": "00-8923a1467e8b86f38f0e4dae31d8e272-e10f88650b74b815-02",
+    "kayitNo": "0HNQP8KPUVMLT:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-4",
+   "sonra": "kasavirman-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "virmanın ayna satırını silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/virman/148",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLU:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 148 bir virmanın ana satırı değil ya da başka bir işleme bağlı (bu uçla silinemez).",
+    "traceId": "00-22c5860028f6393656688e326cd088cd-6eecce7c3bda12b5-02",
+    "kayitNo": "0HNQP8KPUVMLU:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-5",
+   "sonra": "kasavirman-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "virmanı tekil uçla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/147",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-7",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMLV:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 147 tekil bir kasa açılış/tahsil/ödeme satırı değil (bu uçla değiştirilemez).",
+    "traceId": "00-50c90106a26d40b7d22e6703b81fed96-76c6037c8ace86c4-02",
+    "kayitNo": "0HNQP8KPUVMLV:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-6",
+   "sonra": "kasavirman-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "virmanı sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/virman/147",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-8",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP8KPUVMM0:00000001",
+   "yanit": {
+    "id": 147,
+    "tur": "virman",
+    "kasaId": 1,
+    "karsiKasaId": 3,
+    "bankaId": null,
+    "karsiIslemId": 148,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 1000.0
+   },
+   "gunluk": {
+    "islem": "KasaTransferSil",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasavirman-1-api-7",
+   "sonra": "kasavirman-1-api-8",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP8KPUVMM1:00000001",
+    "sonra": "kasavirman-1-api-8t"
+   }
+  },
+  {
+   "sira": 9,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/virman/147",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-9",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMM2:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa işlemi 147 yok.",
+    "traceId": "00-ac723b5d430e3eda5fa085bcfaa31512-4377e3de433792fc-02",
+    "kayitNo": "0HNQP8KPUVMM2:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-8t",
+   "sonra": "kasavirman-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "bankaya yatan",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/banka",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-10",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQP8KPUVMM3:00000001",
+   "yanit": {
+    "id": 149,
+    "tur": "yatan",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": 1,
+    "karsiIslemId": 3,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 2000
+   },
+   "gunluk": {
+    "islem": "KasaTransferEkle",
+    "tablolar": [
+     "KASAISLEM",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "kasavirman-1-api-9",
+   "sonra": "kasavirman-1-api-10",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP8KPUVMM4:00000001",
+    "sonra": "kasavirman-1-api-10t"
+   }
+  },
+  {
+   "sira": 11,
+   "ad": "olmayan banka hesabı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/banka",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-11",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMM5:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Banka hesabı 99 yok.",
+    "traceId": "00-57d6f3807f7f63f2fec6109885ca0b1f-c634f4e3202dd6f1-02",
+    "kayitNo": "0HNQP8KPUVMM5:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-10t",
+   "sonra": "kasavirman-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "geçersiz banka türü (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/banka",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-12",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMM6:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür 'yatan' ya da 'cekilen' olmalı.",
+    "traceId": "00-4cd1bbea25288ca6ea171e2f05e1b69f-9f2efd5efa2b90ab-02",
+    "kayitNo": "0HNQP8KPUVMM6:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-11",
+   "sonra": "kasavirman-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "tahsil satırını banka uçla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/banka/141",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-13",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMM7:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 141 bir banka işlemi değil (bu uçla silinemez).",
+    "traceId": "00-071a66ac31bbd310dceaaad7fea9f995-4b51cc44d79b0207-02",
+    "kayitNo": "0HNQP8KPUVMM7:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-12",
+   "sonra": "kasavirman-1-api-13"
+  },
+  {
+   "sira": 14,
+   "ad": "bankaya yatanı sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/banka/149",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-14",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 4,
+   "kayitNo": "0HNQP8KPUVMM8:00000001",
+   "yanit": {
+    "id": 149,
+    "tur": "yatan",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": 1,
+    "karsiIslemId": 3,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 2000.0
+   },
+   "gunluk": {
+    "islem": "KasaTransferSil",
+    "tablolar": [
+     "KASAISLEM",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "kasavirman-1-api-13",
+   "sonra": "kasavirman-1-api-14",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP8KPUVMM9:00000001",
+    "sonra": "kasavirman-1-api-14t"
+   }
+  },
+  {
+   "sira": 15,
+   "ad": "bankadan çekilen",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/banka",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-15",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 5,
+   "kayitNo": "0HNQP8KPUVMMA:00000001",
+   "yanit": {
+    "id": 150,
+    "tur": "cekilen",
+    "kasaId": 1,
+    "karsiKasaId": null,
+    "bankaId": 1,
+    "karsiIslemId": 4,
+    "seriNo": "FİS0000000/00002",
+    "tutar": 500
+   },
+   "gunluk": {
+    "islem": "KasaTransferEkle",
+    "tablolar": [
+     "KASAISLEM",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "kasavirman-1-api-14t",
+   "sonra": "kasavirman-1-api-15",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP8KPUVMMB:00000001",
+    "sonra": "kasavirman-1-api-15t"
+   }
+  },
+  {
+   "sira": 16,
+   "ad": "bankadan çekileni tekil uçla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/islem/150",
+   "anahtar": "esitlik-kasavirman-1-20261213211639-16",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP8KPUVMMC:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 150 tekil bir kasa açılış/tahsil/ödeme satırı değil (bu uçla değiştirilemez).",
+    "traceId": "00-1715c065d42d9e5e2e131a27b3c15729-c8ad9f1fd63393b5-02",
+    "kayitNo": "0HNQP8KPUVMMC:00000001"
+   },
+   "gunluk": {},
+   "once": "kasavirman-1-api-15t",
+   "sonra": "kasavirman-1-api-16"
+  }
+ ]
+}
