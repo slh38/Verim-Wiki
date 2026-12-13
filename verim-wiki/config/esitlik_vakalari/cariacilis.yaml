@@ -1,0 +1,59 @@
+# Eşitlik vakası: cari açılış kartı ekle → sil (C3). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-cari.md C3.
+# Demo kartı 00002 (CariKart_ID 4, uydurma ad) kullanılır; kart toplamlarını trigger yazar, karşılaştırmaya girer.
+islem: Cari açılış kartı
+kullanici: 1
+firma: 1
+degiskenler:
+  CARI: "4"
+  TUTAR: "2500"
+  ACIKLAMA: "ESITLIK ACILIS"
+
+erp: |
+  1. Cari Kartlar: 00002 satırı seçili > şeritte Açılış Kartı: Borç bakiyesi {TUTAR}, Açıklama {ACIKLAMA} (tarih bugün). Kaydet.
+  2. Alttaki Hesap Hareketleri'nde bu açılış satırı seçili, Ctrl+Del > Evet.
+
+api:
+  - ad: açılış ekle
+    yontem: POST
+    yol: /entegrasyon/cari/kart/{CARI}/acilis
+    govde: {borc: 2500, aciklama: "{ACIKLAMA}"}
+    beklenen: 201
+    erp: 1
+    kaydet: {ID: id}
+    gunluk: {islem: CariAcilisEkle, tablolar: [DEKONTISL]}
+  # Yetkisiz: demoda Adisyon (3) için CariFisleriEkleme/CariFisleriSilme ERP yetki ekranından kapatıldı.
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/cari/kart/{CARI}/acilis
+    govde: {borc: 1}
+    beklenen: 403
+  - ad: yetkisiz silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/cari/acilis/{ID}
+    beklenen: 403
+  - ad: borç ve alacak birlikte (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/kart/{CARI}/acilis
+    govde: {borc: 1, alacak: 2}
+    beklenen: 400
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/kart/999/acilis
+    govde: {borc: 1}
+    beklenen: 404
+  - ad: açılış olmayan dekontu silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/acilis/1026
+    beklenen: 400
+  - ad: açılış sil
+    yontem: DELETE
+    yol: /entegrasyon/cari/acilis/{ID}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: CariAcilisSil, tablolar: [DEKONTISL]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/acilis/{ID}
+    beklenen: 404

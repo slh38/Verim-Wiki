@@ -139,3 +139,5 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | cariyasam-1 | 2026-12-13 | cari ekle/düzenle/sil | ❌ ERP 1. adım Escape yolundan kaydedildi (`TABLODEGKISI` yazılmadı); silindi, program bulgusu `yazma-cari.md`'de | — |
 | cariyasam-2 | 2026-12-13 | cari ekle/düzenle/sil + 3 × 403 + 7 ret yolu | ✅ ERP = API = Günlük | `cariyasam-2.md` |
 | cariyasam-3 | 2026-12-13 | cariyasam-2, Codex `cari-yazma-1` düzeltmelerinden sonra (VNO kilidi, gizli kolon özet zorunluluğu) | ✅ ERP = API = Günlük | `cariyasam-3.md` |
+| cariacilis-2 | 2026-12-13 | cari açılış ekle/sil + 2 × 403 + 4 ret yolu | ❌ tek fark `TABLODEGKISI.DOSYAADI` (program `'DEKONTISL '`); API düzeltildi | — |
+| cariacilis-3 | 2026-12-13 | cariacilis-2, `DOSYAADI` ve Codex `cari-acilis-1` düzeltmelerinden sonra | ✅ ERP = API = Günlük | `cariacilis-3.md` |

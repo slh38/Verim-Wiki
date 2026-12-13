@@ -1,0 +1,201 @@
+{
+ "kosu": "20261213191602",
+ "baslangicUtc": "2026-12-13T16:16:02",
+ "bitisUtc": "2026-12-13T16:16:44",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "açılış ekle",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart/4/acilis",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP67CML6SH:00000001",
+   "yanit": {
+    "id": 1029,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00002"
+   },
+   "gunluk": {
+    "islem": "CariAcilisEkle",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "cariacilis-3-api-0",
+   "sonra": "cariacilis-3-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP67CML6SI:00000001",
+    "sonra": "cariacilis-3-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart/4/acilis",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-a15ccc4e823e0217ae42f301b9180e63-81fe3787f612eb3c-02",
+    "kayitNo": "0HNQP67CML6SK:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-1t",
+   "sonra": "cariacilis-3-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/acilis/1029",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-a4a4dc0f8a6f8ccace83eb70e45b4eac-87d9338ce21f3716-02",
+    "kayitNo": "0HNQP67CML6SL:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-2",
+   "sonra": "cariacilis-3-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "borç ve alacak birlikte (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart/4/acilis",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Borç ya da alacaktan yalnız biri girilmeli (sıfırdan büyük).",
+    "traceId": "00-042cd21eec6a3613169c2635ac67e914-00194faf709bbc13-02",
+    "kayitNo": "0HNQP67CML6SM:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-3",
+   "sonra": "cariacilis-3-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart/999/acilis",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-5",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SN:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 999 yok.",
+    "traceId": "00-ce81bdeaccb2ed0bd25b219f71534a71-a32888ebcf2f6d1b-02",
+    "kayitNo": "0HNQP67CML6SN:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-4",
+   "sonra": "cariacilis-3-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "açılış olmayan dekontu silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/acilis/1026",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SO:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1026 bir cari açılış kartı değil.",
+    "traceId": "00-e22ff2a23ced6f65132d64d181fb6645-36963e950a4ad224-02",
+    "kayitNo": "0HNQP67CML6SO:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-5",
+   "sonra": "cariacilis-3-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "açılış sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/acilis/1029",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-7",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP67CML6SP:00000001",
+   "yanit": {
+    "id": 1029,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00002"
+   },
+   "gunluk": {
+    "islem": "CariAcilisSil",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "cariacilis-3-api-6",
+   "sonra": "cariacilis-3-api-7",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP67CML6SQ:00000001",
+    "sonra": "cariacilis-3-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/acilis/1029",
+   "anahtar": "esitlik-cariacilis-3-20261213191602-8",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP67CML6SR:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Açılış kartı 1029 yok.",
+    "traceId": "00-4776aa77544685177e09e3065822e6f7-03ca5ae89b603526-02",
+    "kayitNo": "0HNQP67CML6SR:00000001"
+   },
+   "gunluk": {},
+   "once": "cariacilis-3-api-7t",
+   "sonra": "cariacilis-3-api-8"
+  }
+ ]
+}

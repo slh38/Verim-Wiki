@@ -46,6 +46,41 @@ Kullanılan adlar uydurmadır ("Deneme Tedarikci AS", "Deneme Musteri Ltd").
 
 **API için:** `POST /entegrasyon/cari/kart/{id}/acilis` → tek transaction: `DEKONTISL` (`CR_AcilisKarti`, `DekontFisi_FID = 0`, seri sunucuda kilit altında) + `TABLODEGKISI`. Kart toplamlarını trigger yapar, API dokunmaz. Döviz açılışı izlenmedi (kur alanları).
 
+### C3 uygulaması (API, 2026-12-13)
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/cari/kart/{id}/acilis` | `CariFisleriEkleme` | `{borc? \| alacak?, aciklama?, tarih?}` → 201 `{id, cariId, seriNo}`. Programın INSERT'i aynı kolon ve değerlerle (tutar TL, döviz ve TL kolonlarına aynen; kurlar, plasiyer, şube NULL; `DekontFisi_FID = 0`, `DONEMNO = yyyy_MM`, `Upt_Flg = 1`) + `TABLODEGKISI ('DEKONTISL ')`. Kart toplamlarını `TGR_DekontIsl_After_Insert` yazar. |
+| `DELETE /entegrasyon/cari/acilis/{id}` | `CariFisleriSilme` | Yalnız `ISLEMKODU = 'CR_AcilisKarti'` ve başlıksız satır; başka dekont 400. `DELETE` (trigger toplamdan düşer, `DEKONTISL_DEL`, `rpr_DELETEDRECORDS`) + `SILINEN ('DEKONTISL', id, '')`. |
+
+**Seri no** (ortak yardımcı `Altyapi/BelgeSerisi.cs`, plan 1.3'ün ilk parçası): önek kullanıcının `VerimSQL.BELGESERISI.SeriTipi`'si (kullanıcı × firma × işlem kodu; demoda `FİS0000000/`, müşterilerde `DVR`, `ELT-013-00/`, boş…). Kural `SP$GetLastSeriNo` + `SP$SeriNoArttir` ile aynı: o önekle başlayan ve aynı işlem kodlu **en son eklenen** kaydın numarası, sondaki sayı genişliği korunarak +1; kayıt yoksa önek + `00001` (önek boşsa `000001`); alınmışsa bir sonraki. Program kilitsiz (iki kullanıcı aynı numarayı alabilir), API uygulama kilidi + `UPDLOCK, HOLDLOCK` altında. Program ve API aynı numarayı verdi (`FİS0000000/00002`).
+
+**Varsayılan kararlar:**
+
+- Yalnız TL carisi; dövizli cari 400 (döviz açılışı izlenmedi).
+- Tarih verilmezse bugün (program da bugünü öneriyor); mali yıl denetimi yok (program da yapmıyor).
+- Program pencere açılırken `UPDATE CARIKART SET DurumKodu = 'Aktif'` gönderiyor (değer değişmez, yalnız sürüm); API göndermez. Eşitlikte fark çıkarmadı (`SatirVerNo` doğal fark).
+- Açılış kartı düzenleme şimdilik yok (sil + yeniden ekle).
+- `TABLODEGKISI.DOSYAADI` açılış penceresinde `'DEKONTISL '` (sonda boşluk; 2026-12-13 izi). 2026-12-12 izinde aynı pencere boşluksuz göndermişti; demodaki satırlar karışık. API bugünkü programı izler.
+- Günlükte `HESAPADI` ve `ACIKLAMA` özetle (kişisel veri olabilir).
+
+**Kanıt:** [`cariacilis-3`](../../data/esitlik/cariacilis-3.md) (2026-12-13): ERP'de 00002 kartına borç 2500 açılış → sil; API'de aynısı + yetkisiz ekle/sil 403 (demoda Adisyon'un `CariFisleriEkleme`/`CariFisleriSilme` kapatıldı), borç+alacak 400, olmayan cari 404, açılış olmayan dekont 400, silineni tekrar silme 404. **ERP = API = Günlük**; kart toplamları (`BORC`, `TLBORC`) ve `DEKONTISL_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir. Yalnız 7 doğal fark (saat ve `SatirVerNo`).
+
+**Kod denetimi** (Codex, 2026-12-13, `data/denetim/cari-acilis-1.md`; 0 kritik, 6 yüksek, 8 orta). 24 INSERT kolonu ve `'DEKONTISL '` iz ile uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Boş önekte ilk numara: SP `00001` veriyor (`000001` dalı NULL karşılaştırması yüzünden çalışmıyor) | Kapandı |
+| Y3 | Silmede `DekontFisi_FID` NULL ve carisiz satır kabul ediliyordu | Kapandı: yalnız `CR_AcilisKarti`, `DekontFisi_FID = 0`, carisi olan |
+| Y4 | Ekleme kart → dekont, silme dekont → kart kilitliyordu (kilitlenme) | Kapandı: silme de önce kartı kilitler |
+| Y5 | Seri sayısı taşması | Kapandı: kontrollü 409 |
+| O5 | `DONEMNO` kültüre bağlı biçim | Kapandı (InvariantCulture) |
+| Y2 | ERP formu numarayı açılışta alıp bekletirse API aynı numarayı verebilir | Bilinen sınır: program kayıtta `SP$CheckSeriNo` ile yeniden denetliyor (izde kayıt anında görülüyor); `SERINO`'da benzersiz indeks yok |
+| Y6 | Yanıt kaybolunca tekrar POST çift açılış | Ortak altyapı: `Idempotency-Key` ile aynı sonuç döner (eşitlik koşusunda tekrar denendi) |
+| O2, O1 | SP'nin artırılmış numarayla yeniden `LIKE` araması ve `ISNUMERIC` ayrıştırması | Bilinen sınır: olağan önek biçimlerinde (`FİS0000000/`, `DVR`, `ELT-013-00/`, boş) aynı sonuç |
+| O4 | Program pencere açılışında kartı `Aktif` yapıyor: pasif kartta API farklı | Bilinen fark (varsayılan karar) |
+| O3, O6, O7, O8 | Önek okuma zamanı, sıfır tutar, günlük kolon kapsamı, vaka kapsamı (alacak, dövizli, masraf) | Açık, düşük |
+
 ## C4. Cari düzenleme (ünvan, telefon)
 
 **Yapılan:** alıcı kartı açıldı (satır seçili + Enter), ünvana " Sti" eklendi, telefon 1 yazıldı, Kaydet. Hareketi olan kartta **Cari Dövizi alanı kilitli**.

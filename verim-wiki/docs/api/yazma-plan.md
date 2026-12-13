@@ -46,7 +46,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 |---|---|---|
 | 1.1 | Giriş (kullanıcı, firma/yıl seçimi), oturum | ✅ rapor ürününde var; yazma için gözden geçirilecek |
 | 1.2 | Yazma yetkisi K14 (satır yoksa izinli, `Yetki=0` → 403, çift satırdan biri kapalıysa kapalı) | ⬜ |
-| 1.3 | Belge serisi kullanıcıya göre (`BELGESERISI`), depo/şube yetkisi | ⬜ |
+| 1.3 | Belge serisi kullanıcıya göre (`BELGESERISI`), depo/şube yetkisi | 🟨 seri yardımcısı `BelgeSerisi` (cari açılışta kullanılıyor); depo/şube yetkisi yok |
 | 1.4 | T5: yetkisiz kullanıcıyla her yazma ucu 403 ve iz yok | ⬜ |
 
 ### Faz 2: Stok
@@ -65,7 +65,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
 | 3.1 | Kart ekle / düzenle / sil (C1, C4, C5) | ✅ | ✅ ekle→düzenle→sil + 3 × 403 + 7 ret yolu, ERP = API = Günlük (`cariyasam-3`, 2026-12-13, denetim düzeltmelerinden sonra) | ✅ `cari-yazma-1` (Y4, Y5, O1–O3 kapandı) |
-| 3.2 | Açılış kartı (C3) | ⬜ | ⬜ | ⬜ |
+| 3.2 | Açılış kartı (C3) | ✅ | ✅ ekle→sil + 2 × 403 + 4 ret yolu + tekrar, ERP = API = Günlük, kart toplamları dahil (`cariacilis-3`, 2026-12-13) | ✅ `cari-acilis-1` (Y1, Y3–Y5, O5 kapandı) |
 
 ### Faz 4: Kasa
 
