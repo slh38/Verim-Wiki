@@ -227,6 +227,46 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 - **Faturalandırma:** fatura ucuna `siparisSatirId` (`FATURADT.SiparisDT_FID`); her satırdan sonra `SP$FaturaAfterInsertTriggerYerine` aynı transaction'da çağrılır. API bağı doğrular: aynı stok kartı, aynı cari, yön (alınan sipariş → satış, verilen → alış), satır iptal değil. Miktar denetimi **ana birimde**: `fatura MIKTARI × fatura REFCARP ≤ sipariş KALAN × sipariş REFCARP`; aynı istekte aynı satır birden çok geçerse toplamı. Sipariş satırları `UPDLOCK, HOLDLOCK` ile kilitlenip denetim kilitten sonra yapılır (iptal ucu da aynı sırayla kilitler). Fazla faturalandırma ilk sürümde reddedilir (program engellemiyor, SP13). Faturası olan sipariş satırında birim/`REFCARP` değişikliği reddedilir.
 - **Yetki kodları:** `SP_AlinanSiparis{Izleme,Ekleme,Degistirme,Silme}`, `SP_VerilenTeklif…`; dönüştürme ve faturalandırma için ayrı kod (`SP_*Faturala`) kullanıcılarda satır olarak yok → [K14](index.md) gereği izinli.
 
+## Uygulama (API, 2026-12-13): alınan/verilen sipariş ekle, düzenle, sil (5.1)
+
+**İz (2026-12-13, `siparis-1` ERP adımları):** SP1, SP2, SP3 ve SP8 ile aynı komutlar. Bu koşuda `TABLODEGKISI` eklemede de sonda boşlukla (`'SIPARIS '`) yazıldı (kasa ve caride de 12 → 13 Aralık arasında aynı değişiklik görüldü; güncel davranış).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/siparis` (`tur: alinan \| verilen`, `cariId`, `depoId`, `tarih`, `aciklama`, `satirlar: [{stokId, miktar, birim?, birimFiyat, kdv?}]`) | `SP_AlinanSiparisEkleme` / `SP_VerilenSiparisEkleme` (türe göre) | Başlık + satırlar; rezerv/beklenen sipariş miktarını trigger yazar |
+| `PUT /entegrasyon/siparis/{id}` (`satirlar: [{id, miktar, birimFiyat}]`) | `SP_…Degistirme` | Mevcut satırların miktarı ve birim fiyatı; başlık toplamları yeniden hesaplanır |
+| `DELETE /entegrasyon/siparis/{id}` | `SP_…Silme` | Program gibi `DELETE SIPARIS` + `SILINEN`; satırları ve arşivi trigger'lar yapar |
+
+**Varsayılan kararlar:**
+
+- Fiyat istemciden gelir, **KDV hariç** (program formu `FN$FiyatGetir` ile fiyat listesinden doldurur; liste fiyatını önermek sonraki adım). KDV oranı verilmezse stok kartındaki `KDV`. Birim verilmezse stoğun ana birimi; başka birim `BIRIMTANIMDT`'de o stoğa tanımlı olmalı (`CARPAN`).
+- Tutarlar: satır `TOPLAM = miktar × fiyat` (2 ondalık), `KDVTL = TOPLAM × oran / 100`; başlık `KDV` satır KDV'lerinin toplamının 2 ondalığa yuvarlanmışı; genel toplam alınanda `NETBORC/TLBORC/DOVIZBORC/Borc`, verilende `…ALACAK` kolonlarında.
+- Satır: alınanda `CIKANMIKTAR`, verilende `GIRENMIKTAR` = miktar × çarpan; alınanda `SEVIYE -1`, `TOTALSTOK` = miktar × çarpan, verilende `SEVIYE` yazılmaz, `TOTALSTOK 0` (izdeki gibi; `TOTALSTOK`'un anlamı bilinmiyor, ürün okumaz).
+- Depo zorunlu (`depoId`); kullanıcının depo yetkisi varsa ona uymalı. Cari ve stok yalnız TL; pasif stok reddedilir. Program cari seçilince `CARIKART.DurumKodu = 'Aktif'` yazıyor; API yazmaz (cari açılıştaki karar).
+- `VADESI = TARIH + CARIKART.VADEGUNU` (boşsa tarih).
+- Düzenleme ve silme yalnız faturası/karşılanması/devri/hazır miktarı olmayan, başlığı ya da satırı iptal edilmemiş alınan/verilen siparişte (yoksa 409); kullanıcının depo yetkisi başlık ve satır depolarına uymalı (yoksa 403). Düzenleme ayrıca dövizli, indirimli ya da ek vergili (ÖTV, masraf, tevkifat) siparişi reddeder (400): uç tutarları indirimsiz TL olarak yeniden hesaplar. Düzenlemede siparişin bütün satırları gönderilir; satır ekleme/çıkarma, birim ve KDV değişikliği yok (izlenmedi). Program düzenlemede kilit kullanmıyor (`SIPARIS`'te sürüm kolonu yok: reçetedeki "`SatirVerNo` ile iyimser kilit" kararı uygulanamadı); API satırları kilitler, son yazan kazanır (program gibi; iki ekranın eski kopyadan gönderdiği düzenlemeden ikincisi kazanır).
+- Programın `UPDATE URETIM` (bağlı üretim emrinin cari adı/numarası) komutu bu uçta gönderilmez: uç cariyi ve numarayı değiştirmediği için hep etkisiz.
+- Silmeden sonra başlığın gerçekten silindiği doğrulanır (InsteadOf trigger karşılanmış siparişi sessizce silmez).
+- Kilit sırası: stok kartları (kimlik sırasıyla), başlık, satırlar. Satırlar kilitlendikten sonra stok kümesi değişmişse 409 (tekrar denenir).
+- Çok satırlı siparişte başlık KDV'si satır KDV'lerinin toplamı yuvarlanarak bulunur; programın satır satır mı topluca mı yuvarladığı izlenmedi (tek satırlı izlerde ikisi aynı).
+
+**Kanıt:** [`siparis-1`](../../data/esitlik/siparis-1.md) (2026-12-13): ERP'de alınan sipariş (cari 00002, stok 00001, 3 Adet × 9,090909, %10) → miktar 5 → sil; verilen sipariş (stok 00003, 2 KUTU × 1000, %20); API'de aynısı + yetkisiz ekle/düzenle/sil 403, satırsız sipariş 400, boş satır 400, tanımsız birim 400, pasif stok 400, olmayan cari 404, sıfır miktar 400, düzenlemede eksik satır 400, silineni tekrar silme 404. **ERP = API = Günlük** ilk koşuda (13 istek) ve Codex düzeltmelerinden sonra (15 istek); stok kartı `REZERVMIKAR`/`BEKLENENSIPARIS`, `SIPARIS_DEL`, `SIPARISDT_DEL`, `SILINEN` birebir.
+
+**Codex denetimi** ([`siparis-yazma-1`](../../data/denetim/siparis-yazma-1.md), 1 K, 4 Y, 5 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| K1 | Düzenleme/silmede depo yetkisi yok | Düzeltildi: başlık ve satır depoları (403) |
+| Y1 | Yalnız satırı iptal edilmiş sipariş kabul ediliyor | Düzeltildi: satırda `SP_IptalEdildi` → 409 |
+| Y2 | Dövizli sipariş düzenlemede TL olarak eziliyor | Düzeltildi: düzenlemede 400 |
+| Y3 | İndirimli/ek vergili sipariş düzenlemede bozuluyor | Düzeltildi: düzenlemede 400 |
+| Y4 | Eşzamanlı düzenlemede kayıp güncelleme | Program da kilitsiz; `SIPARIS`'te sürüm kolonu yok. Varsayılan karar olarak yazıldı |
+| O1 | Stok kümesi kilitten sonra değişebilir | Düzeltildi: yeniden karşılaştırma, 409 |
+| O2 | Satırsız başlıkta boş düzenleme | Düzeltildi: 400 |
+| O3 | `satirlar: [null]` 500 veriyor | Düzeltildi: 400 |
+| O4 | Hata mesajında istemcinin birim metni | Düzeltildi: mesajdan çıkarıldı |
+| O5 | Eklemede `TABLODEGKISI 'SIPARIS'` boşluksuz mu | Eşitlik koşusunda program da `'SIPARIS '` yazdı; değişiklik yok |
+
 ## Denetim (G2, Codex, 2026-12-12)
 
 Codex 20 bulgu verdi (`data/denetim/siparis-1.md`); başlıcaları tanımla doğrulandı:

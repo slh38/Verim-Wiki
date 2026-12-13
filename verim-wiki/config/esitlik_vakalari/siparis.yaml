@@ -1,0 +1,98 @@
+# Eşitlik vakası: alınan sipariş (ekle → düzenle → sil) ve verilen sipariş (birim çevrimli satır). Standart: docs/api/yazma-dogrulama.md,
+# reçete: docs/api/yazma-siparis.md (SP1, SP2, SP3, SP8). Cari 00002 (4), depo Merkez (1); stok 00001 (1, Adet, %10), stok 00003 (4, KUTU = 10 Adet, %20).
+islem: Sipariş ekle/düzenle/sil
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Siparişler > Alınan Sipariş: cari 00002, depo Merkez Depo; satır stok 00001, 3 Adet (fiyat listeden 9,090909 + %10 KDV). Kaydet.
+  2. Bu siparişi aç, satır miktarı 3 → 5. Kaydet.
+  3. Sipariş listesinde bu sipariş: sağ tık > Sil > Evet.
+  4. Siparişler > Verilen Sipariş: cari 00002, depo Merkez Depo; satır stok 00003, 2 KUTU, birim fiyat 1000 (KDV hariç, %20). Kaydet.
+
+api:
+  - ad: alınan sipariş (3 Adet)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 3, birimFiyat: 9.090909}]}
+    beklenen: 201
+    erp: 1
+    kaydet: {SIP: id, DT1: satirlar.0.id}
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}
+  # Yetkisiz: demoda kullanıcı 4'ün sipariş yetki satırı yok (satır yoksa kapalı).
+  - ad: yetkisiz sipariş ekleme (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 1}]}
+    beklenen: 403
+  - ad: yetkisiz sipariş silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/siparis/{SIP}
+    beklenen: 403
+  - ad: satırsız sipariş (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: []}
+    beklenen: 400
+  - ad: tanımsız birim (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birim: KUTU, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: pasif stok (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: verilen, cariId: 4, depoId: 1, satirlar: [{stokId: 2, miktar: 1, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 99, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 1}]}
+    beklenen: 404
+  - ad: sıfır miktar (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 0, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: düzenleme (3 → 5)
+    yontem: PUT
+    yol: /entegrasyon/siparis/{SIP}
+    govde: {satirlar: [{id: "{DT1}", miktar: 5, birimFiyat: 9.090909}]}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: SiparisDuzenle, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 4
+    yontem: PUT
+    yol: /entegrasyon/siparis/{SIP}
+    govde: {satirlar: [{id: "{DT1}", miktar: 9, birimFiyat: 1}]}
+    beklenen: 403
+  - ad: boş satır (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [null]}
+    beklenen: 400
+  - ad: düzenlemede eksik satır (ret)
+    yontem: PUT
+    yol: /entegrasyon/siparis/{SIP}
+    govde: {satirlar: []}
+    beklenen: 400
+  - ad: silme
+    yontem: DELETE
+    yol: /entegrasyon/siparis/{SIP}
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: SiparisSil, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/siparis/{SIP}
+    beklenen: 404
+  - ad: verilen sipariş (2 KUTU)
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde: {tur: verilen, cariId: 4, depoId: 1, satirlar: [{stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 1000}]}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}

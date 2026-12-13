@@ -81,7 +81,7 @@ api:
     govde: {kod: "{KOD}", ad: "{AD}", birimTanimId: 1, kdv: 10}
     beklenen: 201
     erp: 1                             # bu isteğin ERP adımı (A); başarılı her istekte zorunlu
-    kaydet: {ID: id, SV: satirVerNo}   # yanıttan sonraki isteklere değişken
+    kaydet: {ID: id, SV: satirVerNo, DT1: satirlar.0.id}   # yanıttan sonraki isteklere değişken (noktalı yol: iç alan, liste sırası)
     gunluk: {islem: StokKartEkle, tablolar: [STOKKART]}
     # tekrar: false                    # tekrar denemesini kapatmak için (varsayılan açık)
   - ad: mükerrer kod (ret)
@@ -146,3 +146,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | kasafis-1 | 2026-12-13 | toplu tahsil fişi → sil, toplu ödeme fişi, gider kartıyla ödeme + 2 × 403 + 6 ret yolu | ✅ ERP = API = Günlük (ERP adımlarından sonra API yazıldı, `api-yeniden`; Codex düzeltmelerinden sonra yeniden geçti) | `kasafis-1.md` |
 | kasavirman-1 | 2026-12-13 | virman → sil, bankaya yatan → sil, bankadan çekilen + 2 × 403 + 10 ret yolu | ✅ ERP = API = Günlük (ilk koşuda trigger'ın açtığı ayna satırı günlükte yoktu; düzeltildi; Codex düzeltmelerinden sonra yeniden geçti) | `kasavirman-1.md` |
 | kasadoviz-1 | 2026-12-13 | döviz alış → sil, döviz satış + 3 × 403 + 9 ret yolu (kursuz istek: tablodan kur) | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `kasadoviz-1.md` |
+| siparis-1 | 2026-12-13 | alınan sipariş ekle → düzenle → sil, verilen sipariş (KUTU) + 3 × 403 + 8 ret yolu | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `siparis-1.md` |

@@ -137,7 +137,7 @@ OZET = re.compile(r"^#[0-9a-f]{12}$")
 # API GunlukVeriPolitikasi'ndaki Gizli kolonlar (günlükte değer yerine özet). Yeni gizli kolon orada eklenince burada da eklenir.
 GIZLI = {"CARIKART": ("HESAPADI", "VDAIRESI", "VNO", "TELEFON_1"), "DEKONTISL": ("HESAPADI", "ACIKLAMA"),
          "KASAISLEM": ("HESAPADI", "ACIKLAMA"), "KASAFISI": ("ACIKLAMA",),
-         "BANKAISLEM": ("BANKAHESAPADI", "ACIKLAMA")}
+         "BANKAISLEM": ("BANKAHESAPADI", "ACIKLAMA"), "SIPARIS": ("HESAPADI", "ACIKLAMA"), "SIPARISDT": ("CARIADI",)}
 
 
 def _gesit(db, gunluk) -> bool:
@@ -325,7 +325,11 @@ def api_calistir(ad: str, v: dict) -> None:
         print(f"  {i}. {ist['yontem']} {yol} → {s} (beklenen {ist.get('beklenen')})" +
               (f", tekrar {k['tekrar']['durum']} {k['tekrar']['baslik']}" if "tekrar" in k else ""))
         for ad_, alan in (ist.get("kaydet") or {}).items():
-            degiskenler[ad_] = g.get(alan) if isinstance(g, dict) else None
+            deger = g   # noktalı yol: "satirlar.0.id"
+            for p in str(alan).split("."):
+                deger = (deger.get(p) if isinstance(deger, dict) else
+                         deger[int(p)] if isinstance(deger, list) and p.isdigit() and int(p) < len(deger) else None)
+            degiskenler[ad_] = deger
     if any(k["durum"] >= 400 for k in kayitlar):
         import time
         print("  ret yolları var: hata günlüğü aktarımı için 35 sn bekleniyor (aktarıcı 30 sn'de bir)")
