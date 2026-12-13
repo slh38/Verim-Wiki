@@ -97,7 +97,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 1. Her satır için `UPDATE SIPARISDT SET ISLEMKODU = 'SP_AlinanSiparis' WHERE SiparisDT_ID = @id AND ISLEMKODU = 'SP_VerilenTeklif'` (satırda `ISLEMTIPI` değişmez) → `TGR_SiparisDT_After_Update` satırın türüne baktığı için başlık henüz teklifken rezervi hesaplar (`REZERVMIKAR` NULL → 2).
 2. `UPDATE SIPARIS SET SIPARISNO, ISLEMTIPI 'Alınan Sipariş', DONEM, NETALACAK, TLBORC, TLALACAK, DOVIZBORC, DOVIZALACAK, ISLEMKODU 'SP_AlinanSiparis', DONEMNO, GC_Tipi, Alacak WHERE <bütün eski değerler>` (bu komutta iyimser kilit var).
 
-**Sonuç:** numara aynı kaldı (`FİS0000000/00001`), `TeklifDurumu = 1` siparişte de kaldı; teklifin kendisi artık yok (geçmişi yalnız `TeklifDurumu` ve `TABLODEGKISI` gösteriyor). Verilen teklif → **alınan** sipariş olur (müşteriye verilen teklif müşterinin siparişi olur).
+**Sonuç:** numara bu izde aynı kaldı (`FİS0000000/00001`), çünkü alınan sipariş serisinin sıradaki numarası da oydu: **başlığa alınan sipariş serisinden yeni numara verilir** (2026-12-13 `teklif-1`: teklif `/00001` → sipariş `/00002`; satırların `SIPARISNO`'su teklifinki kalır). `TeklifDurumu = 1` siparişte de kaldı; teklifin kendisi artık yok (geçmişi yalnız `TeklifDurumu` ve `TABLODEGKISI` gösteriyor). Verilen teklif → **alınan** sipariş olur (müşteriye verilen teklif müşterinin siparişi olur).
 
 ## SP6. Siparişi faturalandırma (tam miktar)
 
@@ -219,7 +219,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 - **Sipariş/teklif ekleme:** `POST /entegrasyon/siparis` (`tur: alinanSiparis | verilenSiparis | verilenTeklif | alinanTeklif`) tek transaction: `SIPARIS` (programın ikinci `UPDATE`'indeki kolonlar ilk `INSERT`'te) → satırlar tek tek `SIPARISDT` (trigger'lar tek satır varsayar) → `TABLODEGKISI ('SIPARIS ')`. Rezerv ve kalan kolonları trigger'a bırakılır.
 - **Satırda `CIKANMIKTAR`/`GIRENMIKTAR`:** program alınan siparişte `CIKANMIKTAR = MIKTARI` yazıyor (`REFCARP = 1` örneği; birim çevrimli satır izlenmedi). Kalan hesabında kullanılmıyor (`KALAN` hesaplanan kolon, `KARSILANAN` faturadan); API program gibi yazar. Hesaplanan kolonlar (`KALAN`, `BEKLEYENMIKTAR`, `KalanTedarikMiktari`, `SiparisBekleyenTedarikMiktari`) yazılmaz. Verilen siparişte `GIRENMIKTAR = MIKTARI × REFCARP` (SP8).
 - **Teklif:** fiyat istemciden gelir (program getirmiyor); `TeklifDurumu = 1`.
-- **Teklif → sipariş:** `POST /entegrasyon/siparis/{id}/siparise-donustur`: satırlarda sonra başlıkta `ISLEMKODU`/`ISLEMTIPI` değişir, numara aynı kalır.
+- **Teklif → sipariş:** `POST /entegrasyon/siparis/{id}/siparise-donustur`: satırlarda sonra başlıkta `ISLEMKODU`/`ISLEMTIPI` değişir, başlığa alınan sipariş serisinden yeni numara verilir (satırların numarası teklifinki kalır; 5.2 uygulama bölümü).
 - **Düzenleme:** `SIPARIS.SatirVerNo` ile iyimser kilit (program yapmıyor); bağlı üretim emirlerinde `HESAPADI`/`SIPARISNO` eşitlemesi program gibi yapılır.
 - **Silme:** trigger yalnız `SUM(KARSILANAN) = 0` ise siler; değilse sessizce hiçbir şey yapmaz (`DevirKarsilanan` bakılmıyor). API aynı transaction'da satırları kilitleyerek (`UPDLOCK`) bağlı `FATURADT`/`KARSILANAN`/`DevirKarsilanan` denetler, varsa **409**; `DELETE`'ten sonra başlığın gerçekten silindiğini doğrular, sonra `SILINEN` yazar.
 - **Satır silme** (düzenlemede satır çıkarma): `TGR_SiparisDT_InsteadOf_Delete`'te karşılanma denetimi yok → API faturalanmış satırın silinmesini reddeder; istemcinin göndermediği satırları otomatik silmez.
@@ -266,6 +266,35 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 | O3 | `satirlar: [null]` 500 veriyor | Düzeltildi: 400 |
 | O4 | Hata mesajında istemcinin birim metni | Düzeltildi: mesajdan çıkarıldı |
 | O5 | Eklemede `TABLODEGKISI 'SIPARIS'` boşluksuz mu | Eşitlik koşusunda program da `'SIPARIS '` yazdı; değişiklik yok |
+
+## Uygulama (API, 2026-12-13): verilen teklif, teklifi siparişe dönüştürme (5.2)
+
+**İz (2026-12-13, `teklif-1` ERP adımları):** teklif ekleme SP4 ile aynı; fiyat yine listeden gelmedi (0, elle girildi). Dönüştürme SP5 ile aynı sırada, ancak başlığın `SIPARISNO`'su alınan sipariş serisinden yeni numara aldı (yukarıda). Teklif silme sipariş silme ile aynı (`SILINEN.IslemKodu 'SP_VerilenTeklif'`).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/siparis` (`tur: teklif`) | `SP_VerilenTeklifEkleme` | Verilen teklif: alınan siparişle aynı yazım, `TeklifDurumu = 1`; rezerv tutmaz |
+| `POST /entegrasyon/siparis/{id}/siparise-donustur` | `SP_AlinanSiparisEkleme` | Teklifi alınan siparişe çevirir: satırların, sonra başlığın türü; başlığa alınan sipariş serisinden yeni numara; rezervi trigger yazar |
+| `PUT` / `DELETE /entegrasyon/siparis/{id}` | `SP_VerilenTeklifDegistirme` / `…Silme` | Sipariş ile aynı kurallar |
+
+**Varsayılan kararlar:**
+
+- Dönüştürmenin Verim'de ayrı yetki kodu yok ([K14](index.md)); sipariş açıldığı için `SP_AlinanSiparisEkleme` istenir.
+- Yalnız verilen teklif dönüştürülür (alınan teklif izlenmedi, API'de yok). Faturalı/iptal satırlı teklif reddedilir (siparişle aynı denetim); satırsız, dövizli/indirimli/ek vergili ya da bekleyen durumda olmayan satırlı teklif de (400). Program dönüştürmede başlığı iyimser kilitle günceller; API kilit altında yapar, ekranda eski görülen teklif sonradan değişmişse yeni haliyle dönüşür (siparişteki kilitsiz düzenleme kararıyla aynı).
+- Satırdaki `STOKDOVIZEDERI` program formunda fiyatın girildiği andaki `miktar × fiyat`'tır (fiyat miktardan önce girilirse birim fiyat; SP4 izinde 24, bu koşuda 12): ekran yan etkisi, ürün okumaz; API birim fiyatı (2 ondalık) yazar. Vakada ERP'de fiyat miktardan önce girildi.
+
+**Kanıt:** [`teklif-1`](../../data/esitlik/teklif-1.md) (2026-12-13): ERP'de teklif (2 Adet × 12, %10) → siparişe dönüştür; ikinci teklif (1 × 15) → sil; API'de aynısı + yetkisiz teklif ekleme ve dönüştürme 403, teklif olmayan kaydı dönüştürme 400, olmayan kayıt 404, dönüştürülmüş teklifi tekrar dönüştürme 400. İlk koşuda tek fark başlık numarasıydı (API numarayı koruyordu); düzeltmeden sonra ve Codex düzeltmelerinden sonra **ERP = API = Günlük** (9 istek); rezerv (`REZERVMIKAR` → 2), `SIPARIS_DEL`, `SILINEN` birebir.
+
+**Codex denetimi** ([`teklif-1`](../../data/denetim/teklif-1.md), 0 K, 3 Y, 3 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Dövizli teklif dönüştürülebiliyor | Düzeltildi: 400 |
+| Y2 | Satırsız teklif dönüştürülebiliyor | Düzeltildi: 400 |
+| Y3 | Kapalı (`SP_Tamamlandi`) satır dönüşür ama rezerv tutmaz | Düzeltildi: yalnız bekleyen satırlı teklif |
+| O1 | Programın dönüştürmedeki iyimser kilidi yok | Kilit altında; varsayılan karar olarak yazıldı |
+| O2 | Dönüştürme yetkisi kayıt okunduktan sonra denetleniyor | Düzeltildi: önce yetki |
+| O3 | Açıklamalarda "aynı numara" | Düzeltildi (uç açıklaması ve reçete) |
 
 ## Denetim (G2, Codex, 2026-12-12)
 

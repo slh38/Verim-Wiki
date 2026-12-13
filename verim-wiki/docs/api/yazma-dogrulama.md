@@ -147,3 +147,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | kasavirman-1 | 2026-12-13 | virman → sil, bankaya yatan → sil, bankadan çekilen + 2 × 403 + 10 ret yolu | ✅ ERP = API = Günlük (ilk koşuda trigger'ın açtığı ayna satırı günlükte yoktu; düzeltildi; Codex düzeltmelerinden sonra yeniden geçti) | `kasavirman-1.md` |
 | kasadoviz-1 | 2026-12-13 | döviz alış → sil, döviz satış + 3 × 403 + 9 ret yolu (kursuz istek: tablodan kur) | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `kasadoviz-1.md` |
 | siparis-1 | 2026-12-13 | alınan sipariş ekle → düzenle → sil, verilen sipariş (KUTU) + 3 × 403 + 8 ret yolu | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `siparis-1.md` |
+| teklif-1 | 2026-12-13 | verilen teklif → siparişe dönüştür, ikinci teklif → sil + 2 × 403 + 3 ret yolu | ✅ ERP = API = Günlük (numara düzeltmesi ve Codex düzeltmelerinden sonra) | `teklif-1.md` |
