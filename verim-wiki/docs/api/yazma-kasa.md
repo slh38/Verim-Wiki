@@ -211,6 +211,39 @@ Codex 20 bulgu verdi (`data/denetim/kasa-1.md`). Aşağıdakiler trigger tanıml
 
 **Kanıt:** [`kasaislem-1`](../../data/esitlik/kasaislem-1.md) (2026-12-13): ERP'de NAKİT kasada açılış 7500, cari 00002'den tahsil 1000 → 1500, ödeme 300 → sil; API'de aynısı + yetkisiz ekle/düzenle/sil 403 (demoda Adisyon'un `KasaIslemleriEkleme/Degistirme/Silme` yetkileri kapatıldı), carisiz tahsil 400, geriye dönük tarih 400, olmayan kasa 404, bankaya yatan satırı silme 400, silineni tekrar silme 404. **ERP = API = Günlük**; kasa (`GIREN/CIKAN/BAKIYE`) ve cari toplamları, `KASAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir. İlk API koşusu `TABLODEGKISI.DOSYAADI` boşluğunda düştü; düzeltilip aynı başlangıç yedeğinden `api-yeniden` ile koşturuldu.
 
+## Uygulama (API, 2026-12-13): toplu tahsil/ödeme fişi, gider kartı
+
+**Fiş silme izi (2026-12-13, `kasafis-1` ERP 2. adımı):** listede fiş satırı + Ctrl+Del → "Seçili KASA İŞLEMİNİ silmek istediğinizden emin misiniz?" → fiş formu açılır → "Kasa fişinin tüm hareketlerini silmek istediğinize emin misiniz?" → Evet. Program her satır için `DELETE KASAISLEM` + `INSERT SILINEN ('KASAISLEM', id, IslemKodu)`, en sonda `DELETE KASAFISI` gönderiyor. `KASAFISI`'nin trigger'ı ve FK'si yok; başlık için `SILINEN` ve `TABLODEGKISI` yazılmıyor. Silmeden sonra boş kalan formda Vazgeç'e basınca program "Access violation" hatası verdi (veriye etkisi yok; demo sürümüne bağlı olabilir).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/kasa/fis` (`tur: tahsil \| odeme`, `kasaId`, `aciklama`, `tarih`, `satirlar: [{cariId, tutar}]`) | `KasaIslemleriEkleme` | `KASAFISI` + satır başına `KASAISLEM` (programın kolonları: `ISLEMKURU 0`, boş metinler, `ISLEMTIPI` ve açıklama yok) + satır başına `TABLODEGKISI ('KASAISLEM ')`; `Idempotency-Key` zorunlu |
+| `DELETE /entegrasyon/kasa/fis/{id}` | `KasaIslemleriSilme` | Programın sırası: satırlar (`DELETE` + `SILINEN`), sonra başlık |
+| `POST /entegrasyon/kasa/islem` + `giderKartiId` | `KasaIslemleriEkleme` | Gider kartıyla ödeme (K10): `IndMasHiz_FID`; trigger `INDMASHIZ.BORC`'u artırır |
+
+**Varsayılan kararlar:**
+
+- Seri tekil tahsil/ödemenin sayacından (`BELGESERISI` satır işlem koduyla; programda da aynı).
+- Masraf carili fiş (K5b) yok: iş anlamı açık soru. Masraf carili fiş API'den silinemez.
+- Fiş silme yalnız başlık ve satırlar tutarlıysa: aynı kasa, seri, tarih, tür, yön, TL, kursuz, bağsız, satır toplamı = başlık toplamı.
+- Fiş düzenleme yok (program formu izlenmedi): silip yeniden eklenir. Fiş satırı tekil uçla düzenlenip silinemez.
+- Gider kartı yalnız ödemede ve `TURU = 'Gider'` kartla; gider kartlı satır tekil uçla düzenlenip silinemez (düzenleme izlenmedi).
+
+**Kod denetimi** (Codex, 2026-12-13, `data/denetim/kasa-fis-1.md`; 0 kritik, 3 yüksek, 5 orta). Kolonlar, yönler, NULL/0/boş metin ayrımı ve silme sırası iz ile uyumlu bulundu.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Fiş silmede bağ denetimi eksikti (kredi carisi, taksit, sipariş, e-fatura, çek bordrosu, banka, karşı kasa) | Kapandı: tekil uçla ortak koşul |
+| Y2 | Başlık–satır tutarlılığı denetlenmiyordu | Kapandı (yukarıdaki koşullar) |
+| Y3 | Başlık ve cari listesi kilitten önce okunuyordu | Kapandı: kilitten sonra yeniden okunup cari kümesi karşılaştırılıyor; dekont bağı kilitli |
+| O1 | Silme yanıtında toplam 0 | Kapandı |
+| O2 | `IndMasHiz_FID` günlükte yoktu | Kapandı |
+| O3 | `satirlar: [null]` 500 veriyordu | Kapandı: 400 |
+| O4 | `DurumKodu = 'Aktif'` gönderilmiyor | Varsayılan karar (tekil işlemdeki gibi) |
+| O5 | Vaka kapsamı (ödeme fişi silme, bozuk fiş, eşzamanlı seri) | Açık, düşük |
+
+**Kanıt:** [`kasafis-1`](../../data/esitlik/kasafis-1.md) (2026-12-13): ERP'de toplu tahsil fişi (cari 00001 550, 00002 100) → sil, toplu ödeme fişi (00002 200), gider kartı G00001 ile ödeme 300; API'de aynısı + yetkisiz fiş ekle/sil 403, satırsız fiş 400, olmayan cari 404, masraf carili fişi silme 400, silineni tekrar silme 404, tahsilde gider kartı 400, olmayan gider kartı 404. **ERP = API = Günlük**; kasa, cari ve gider kartı toplamları, `KASAISLEM_DEL`, `rpr_DELETEDRECORDS`, `SILINEN` birebir. API ERP adımlarından sonra yazıldı ve `api-yeniden` ile aynı başlangıç yedeğinden koşturuldu.
+
 ## Açık sorular (proje sahibine)
 
 - Kasa eksiye düşebilsin mi (kasa bazında ayar)?

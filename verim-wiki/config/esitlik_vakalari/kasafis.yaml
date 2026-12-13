@@ -1,0 +1,81 @@
+# Eşitlik vakası: toplu tahsil fişi (ekle → sil), toplu ödeme fişi, gider kartıyla ödeme (K5, K10). Standart: docs/api/yazma-dogrulama.md,
+# reçete: docs/api/yazma-kasa.md. Kasa NAKİT (1), cariler 00001 (1) ve 00002 (4), gider kartı G00001 (1); uydurma adlar.
+islem: Kasa toplu tahsil/ödeme fişi, gider kartı
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Kasalar > Toplu Tahsil: satır 1 cari 00001 550, satır 2 cari 00002 100; Açıklama "ESITLIK TOPLU TAHSIL". Kaydet.
+  2. Kasa hareketlerinde bu fişin bir satırı seçili, Ctrl+Del > Evet (fiş silinir).
+  3. Kasalar > Toplu Ödeme: satır cari 00002 200; Açıklama "ESITLIK TOPLU ODEME" (masraf carisi boş). Kaydet.
+  4. Kasalar > Ödeme: Hesap no 00002, Gider Kartı G00001, Açıklama "ESITLIK GIDER", 300. Kaydet.
+
+api:
+  - ad: toplu tahsil fişi
+    yontem: POST
+    yol: /entegrasyon/kasa/fis
+    govde: {tur: tahsil, kasaId: 1, aciklama: "ESITLIK TOPLU TAHSIL", satirlar: [{cariId: 1, tutar: 550}, {cariId: 4, tutar: 100}]}
+    beklenen: 201
+    erp: 1
+    kaydet: {FIS: id}
+    gunluk: {islem: KasaFisEkle, tablolar: [KASAFISI, KASAISLEM]}
+  # Yetkisiz: demoda Adisyon (3) için KasaIslemleriEkleme/Silme kapalı (kasaislem-1'den).
+  - ad: yetkisiz fiş ekleme (ret)
+    kullanici: 3
+    yontem: POST
+    yol: /entegrasyon/kasa/fis
+    govde: {tur: tahsil, kasaId: 1, satirlar: [{cariId: 4, tutar: 1}]}
+    beklenen: 403
+  - ad: yetkisiz fiş silme (ret)
+    kullanici: 3
+    yontem: DELETE
+    yol: /entegrasyon/kasa/fis/{FIS}
+    beklenen: 403
+  - ad: satırsız fiş (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/fis
+    govde: {tur: tahsil, kasaId: 1, satirlar: []}
+    beklenen: 400
+  - ad: olmayan cari satırı (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/fis
+    govde: {tur: odeme, kasaId: 1, satirlar: [{cariId: 999, tutar: 1}]}
+    beklenen: 404
+  - ad: masraf carili fişi silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/fis/9
+    beklenen: 400
+  - ad: toplu tahsil fişini sil
+    yontem: DELETE
+    yol: /entegrasyon/kasa/fis/{FIS}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: KasaFisSil, tablolar: [KASAFISI, KASAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/kasa/fis/{FIS}
+    beklenen: 404
+  - ad: toplu ödeme fişi
+    yontem: POST
+    yol: /entegrasyon/kasa/fis
+    govde: {tur: odeme, kasaId: 1, aciklama: "ESITLIK TOPLU ODEME", satirlar: [{cariId: 4, tutar: 200}]}
+    beklenen: 201
+    erp: 3
+    gunluk: {islem: KasaFisEkle, tablolar: [KASAFISI, KASAISLEM]}
+  - ad: tahsilde gider kartı (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: tahsil, kasaId: 1, cariId: 4, tutar: 1, giderKartiId: 1}
+    beklenen: 400
+  - ad: olmayan gider kartı (ret)
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: odeme, kasaId: 1, cariId: 4, tutar: 1, giderKartiId: 99}
+    beklenen: 404
+  - ad: gider kartıyla ödeme
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: odeme, kasaId: 1, cariId: 4, tutar: 300, aciklama: "ESITLIK GIDER", giderKartiId: 1}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: KasaIslemEkle, tablolar: [KASAISLEM]}

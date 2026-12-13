@@ -143,3 +143,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | cariacilis-2 | 2026-12-13 | cari açılış ekle/sil + 2 × 403 + 4 ret yolu | ❌ tek fark `TABLODEGKISI.DOSYAADI` (program `'DEKONTISL '`); API düzeltildi | — |
 | cariacilis-3 | 2026-12-13 | cariacilis-2, `DOSYAADI` ve Codex `cari-acilis-1` düzeltmelerinden sonra | ✅ ERP = API = Günlük | `cariacilis-3.md` |
 | kasaislem-1 | 2026-12-13 | kasa açılış, tahsil → tutar düzenle, ödeme → sil + 3 × 403 + 4 ret yolu | ✅ ERP = API = Günlük (ilk API koşusu `TABLODEGKISI.DOSYAADI` boşluğunda düştü; düzeltip `api-yeniden`) | `kasaislem-1.md` |
+| kasafis-1 | 2026-12-13 | toplu tahsil fişi → sil, toplu ödeme fişi, gider kartıyla ödeme + 2 × 403 + 6 ret yolu | ✅ ERP = API = Günlük (ERP adımlarından sonra API yazıldı, `api-yeniden`; Codex düzeltmelerinden sonra yeniden geçti) | `kasafis-1.md` |

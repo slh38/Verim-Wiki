@@ -72,7 +72,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
 | 4.1 | Açılış, tahsil, ödeme (K1, K3, K4) + tutar düzenleme, silme | ✅ | ✅ `kasaislem-1` (2026-12-13), kasa ve cari toplamları dahil | ✅ `kasa-yazma-1` (Y1–Y5, O1, O2 kapandı) |
-| 4.2 | Toplu tahsil/ödeme, gider kartı (K5, K5b, K10) | ⬜ | ⬜ | ⬜ |
+| 4.2 | Toplu tahsil/ödeme fişi ekle/sil, gider kartıyla ödeme (K5, K10); masraf carili fiş (K5b) yok | ✅ | ✅ `kasafis-1` (2026-12-13) | ✅ `kasa-fis-1` (Y1–Y3, O1–O3 kapandı) |
 | 4.3 | Virman, banka, döviz alış (K6–K8) | ⬜ | ⬜ | ⬜ |
 
 ### Faz 5: Sipariş ve teklif

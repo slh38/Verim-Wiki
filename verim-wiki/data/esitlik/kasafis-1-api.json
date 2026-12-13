@@ -1,0 +1,330 @@
+{
+ "kosu": "20261213201420",
+ "baslangicUtc": "2026-12-13T17:14:20",
+ "bitisUtc": "2026-12-13T17:15:05",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "toplu tahsil fişi",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/fis",
+   "anahtar": "esitlik-kasafis-1-20261213201420-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQP7I004UFP:00000001",
+   "yanit": {
+    "id": 10,
+    "tur": "tahsil",
+    "kasaId": 1,
+    "seriNo": "FİS0000000/00005",
+    "toplam": 650,
+    "satirIdleri": [
+     143,
+     144
+    ]
+   },
+   "gunluk": {
+    "islem": "KasaFisEkle",
+    "tablolar": [
+     "KASAFISI",
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasafis-1-api-0",
+   "sonra": "kasafis-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP7I004UFQ:00000001",
+    "sonra": "kasafis-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz fiş ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/fis",
+   "anahtar": "esitlik-kasafis-1-20261213201420-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UFS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-1b48ba4ae89162e8bf5b3aefd275554a-bd04e23a59731a80-02",
+    "kayitNo": "0HNQP7I004UFS:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-1t",
+   "sonra": "kasafis-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz fiş silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/fis/10",
+   "anahtar": "esitlik-kasafis-1-20261213201420-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UFT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'KasaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-f1fba26e3e882e8ea442efcd861bffc7-98b136d5bdc8f98e-02",
+    "kayitNo": "0HNQP7I004UFT:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-2",
+   "sonra": "kasafis-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "satırsız fiş (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/fis",
+   "anahtar": "esitlik-kasafis-1-20261213201420-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UFU:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Fişte 1–500 satır olmalı.",
+    "traceId": "00-c323d6626a6f2e4e5984c33ddc25d00b-40b9b78a5076e6ee-02",
+    "kayitNo": "0HNQP7I004UFU:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-3",
+   "sonra": "kasafis-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "olmayan cari satırı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/fis",
+   "anahtar": "esitlik-kasafis-1-20261213201420-5",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UFV:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 999 yok.",
+    "traceId": "00-0cbd0dbbf839faed446ad66acccb8091-388383ec2fec4868-02",
+    "kayitNo": "0HNQP7I004UFV:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-4",
+   "sonra": "kasafis-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "masraf carili fişi silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/fis/9",
+   "anahtar": "esitlik-kasafis-1-20261213201420-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UG0:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Fiş 9 masrafsız bir TL toplu tahsil/ödeme fişi değil (bu uçla silinemez).",
+    "traceId": "00-4851ad8c669cd66cb8350973ca64c3a1-3cbd122699a4d2f0-02",
+    "kayitNo": "0HNQP7I004UG0:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-5",
+   "sonra": "kasafis-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "toplu tahsil fişini sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/fis/10",
+   "anahtar": "esitlik-kasafis-1-20261213201420-7",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP7I004UG1:00000001",
+   "yanit": {
+    "id": 10,
+    "tur": "tahsil",
+    "kasaId": 1,
+    "seriNo": "FİS0000000/00005",
+    "toplam": 650.0,
+    "satirIdleri": [
+     143,
+     144
+    ]
+   },
+   "gunluk": {
+    "islem": "KasaFisSil",
+    "tablolar": [
+     "KASAFISI",
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasafis-1-api-6",
+   "sonra": "kasafis-1-api-7",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP7I004UG2:00000001",
+    "sonra": "kasafis-1-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/kasa/fis/10",
+   "anahtar": "esitlik-kasafis-1-20261213201420-8",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UG3:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa fişi 10 yok.",
+    "traceId": "00-0a24c03eefd3d66c1163f71c193853e7-b1b2cb378dd97346-02",
+    "kayitNo": "0HNQP7I004UG3:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-7t",
+   "sonra": "kasafis-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "toplu ödeme fişi",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/fis",
+   "anahtar": "esitlik-kasafis-1-20261213201420-9",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQP7I004UG4:00000001",
+   "yanit": {
+    "id": 11,
+    "tur": "odeme",
+    "kasaId": 1,
+    "seriNo": "FİS0000000/00005",
+    "toplam": 200,
+    "satirIdleri": [
+     145
+    ]
+   },
+   "gunluk": {
+    "islem": "KasaFisEkle",
+    "tablolar": [
+     "KASAFISI",
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasafis-1-api-8",
+   "sonra": "kasafis-1-api-9",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP7I004UG5:00000001",
+    "sonra": "kasafis-1-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "tahsilde gider kartı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasafis-1-20261213201420-10",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UG6:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Gider kartı yalnız ödemede kullanılabilir.",
+    "traceId": "00-15e305b98ef914ae708e5bc092f6d4fa-4431b64da03984da-02",
+    "kayitNo": "0HNQP7I004UG6:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-9t",
+   "sonra": "kasafis-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "olmayan gider kartı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasafis-1-20261213201420-11",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP7I004UG7:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Gider kartı 99 yok.",
+    "traceId": "00-804b6d024efb97dc2b39cd923e81265f-77aadadd2755a551-02",
+    "kayitNo": "0HNQP7I004UG7:00000001"
+   },
+   "gunluk": {},
+   "once": "kasafis-1-api-10",
+   "sonra": "kasafis-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "gider kartıyla ödeme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-kasafis-1-20261213201420-12",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 4,
+   "kayitNo": "0HNQP7I004UG8:00000001",
+   "yanit": {
+    "id": 146,
+    "tur": "odeme",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00006",
+    "tutar": 300
+   },
+   "gunluk": {
+    "islem": "KasaIslemEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "kasafis-1-api-11",
+   "sonra": "kasafis-1-api-12",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP7I004UG9:00000001",
+    "sonra": "kasafis-1-api-12t"
+   }
+  }
+ ]
+}
