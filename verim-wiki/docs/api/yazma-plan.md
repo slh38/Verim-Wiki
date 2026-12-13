@@ -82,7 +82,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 |---|---|---|---|---|
 | 5.1 | Alınan/verilen sipariş ekle, düzenle, sil (SP1–SP3, SP8) | ✅ | ✅ `siparis-1` | ✅ `siparis-yazma-1` |
 | 5.2 | Teklif, teklifi siparişe dönüştürme (SP4–SP5) | ✅ | ✅ `teklif-1` | ✅ `teklif-1` |
-| 5.3 | İptal (SP11) | ⬜ | ⬜ | ⬜ |
+| 5.3 | İptal (SP11) | ✅ | ✅ `iptal-1` | ✅ `iptal-1` |
 
 ### Faz 6: Fatura
 

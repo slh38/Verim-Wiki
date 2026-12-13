@@ -148,3 +148,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | kasadoviz-1 | 2026-12-13 | döviz alış → sil, döviz satış + 3 × 403 + 9 ret yolu (kursuz istek: tablodan kur) | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `kasadoviz-1.md` |
 | siparis-1 | 2026-12-13 | alınan sipariş ekle → düzenle → sil, verilen sipariş (KUTU) + 3 × 403 + 8 ret yolu | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden geçti) | `siparis-1.md` |
 | teklif-1 | 2026-12-13 | verilen teklif → siparişe dönüştür, ikinci teklif → sil + 2 × 403 + 3 ret yolu | ✅ ERP = API = Günlük (numara düzeltmesi ve Codex düzeltmelerinden sonra) | `teklif-1.md` |
+| iptal-1 | 2026-12-13 | alınan ve verilen sipariş iptali + 403 + faturalı 409 + olmayan 404 + tekrar iptal 409 + iptal edilmişi düzenleme 409 | ✅ ERP = API = Günlük (satır yeniden yazım ve Codex düzeltmelerinden sonra) | `iptal-1.md` |

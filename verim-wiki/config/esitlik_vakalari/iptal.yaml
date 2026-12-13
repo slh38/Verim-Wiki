@@ -1,0 +1,46 @@
+# Eşitlik vakası: alınan ve verilen siparişi iptal etme. Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-siparis.md (SP11).
+# Demodaki faturasız siparişler: 1033 (alınan, teklif-1'den, stok 00001 2 Adet), 1032 (verilen, siparis-1'den, stok 00003 2 KUTU).
+islem: Sipariş iptali
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Siparişler listesinde FİS0000000/00002 (Alınan Sipariş, 13.12.2026) aç > Diğer Bilgiler I > Durumu = İptal Edildi > Kaydet.
+  2. FİS0000000/00005 (Verilen Sipariş, 13.12.2026) aç > Durumu = İptal Edildi > Kaydet.
+
+api:
+  # Yetkisiz: demoda kullanıcı 4'ün sipariş yetki satırı yok (satır yoksa kapalı).
+  - ad: yetkisiz iptal (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/siparis/1033/iptal
+    beklenen: 403
+  - ad: faturalanmış siparişi iptal (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis/1027/iptal
+    beklenen: 409
+  - ad: olmayan siparişi iptal (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis/99999/iptal
+    beklenen: 404
+  - ad: alınan sipariş iptali
+    yontem: POST
+    yol: /entegrasyon/siparis/1033/iptal
+    beklenen: 200
+    erp: 1
+    gunluk: {islem: SiparisIptal, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: iptal edilmiş siparişi tekrar iptal (ret)
+    yontem: POST
+    yol: /entegrasyon/siparis/1033/iptal
+    beklenen: 409
+  - ad: iptal edilmiş siparişi düzenleme (ret)
+    yontem: PUT
+    yol: /entegrasyon/siparis/1033
+    govde: {satirlar: [{id: 9, miktar: 3, birimFiyat: 12}]}
+    beklenen: 409
+  - ad: verilen sipariş iptali
+    yontem: POST
+    yol: /entegrasyon/siparis/1032/iptal
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: SiparisIptal, tablolar: [SIPARIS, SIPARISDT]}

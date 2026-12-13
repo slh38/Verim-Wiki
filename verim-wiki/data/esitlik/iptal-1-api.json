@@ -1,0 +1,211 @@
+{
+ "kosu": "20261213223222",
+ "baslangicUtc": "2026-12-13T19:32:22",
+ "bitisUtc": "2026-12-13T19:33:03",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz iptal (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/1033/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQP9V49EB1T:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'SP_AlinanSiparisDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-72fa4fb0d6622cbe986624ee2a2a2c32-af0aa1fe162157a0-02",
+    "kayitNo": "0HNQP9V49EB1T:00000001"
+   },
+   "gunluk": {},
+   "once": "iptal-1-api-0",
+   "sonra": "iptal-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "faturalanmış siparişi iptal (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/1027/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-2",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP9V49EB1V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Siparişin faturalanmış/karşılanmış satırı var; bu uçla değiştirilemez.",
+    "traceId": "00-a9f9e3d57cbddcf396e695c6987bb694-299e7004de8470b0-02",
+    "kayitNo": "0HNQP9V49EB1V:00000001"
+   },
+   "gunluk": {},
+   "once": "iptal-1-api-1",
+   "sonra": "iptal-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "olmayan siparişi iptal (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/99999/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-3",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQP9V49EB20:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Sipariş 99999 yok.",
+    "traceId": "00-f6100e4048d00a31e7761017f33c329a-ce8efb6d69ccf24a-02",
+    "kayitNo": "0HNQP9V49EB20:00000001"
+   },
+   "gunluk": {},
+   "once": "iptal-1-api-2",
+   "sonra": "iptal-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "alınan sipariş iptali",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/1033/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-4",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 1,
+   "kayitNo": "0HNQP9V49EB21:00000001",
+   "yanit": {
+    "id": 1033,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00002",
+    "cariId": 4,
+    "toplam": 0,
+    "kdv": 0,
+    "genelToplam": 0,
+    "satirlar": [
+     {
+      "id": 9,
+      "stokId": 1,
+      "miktar": 2.0,
+      "birim": "Adet",
+      "birimFiyat": 12.0,
+      "kdv": 10.0,
+      "toplam": 0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisIptal",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "iptal-1-api-3",
+   "sonra": "iptal-1-api-4",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP9V49EB22:00000001",
+    "sonra": "iptal-1-api-4t"
+   }
+  },
+  {
+   "sira": 5,
+   "ad": "iptal edilmiş siparişi tekrar iptal (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/1033/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-5",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP9V49EB23:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Siparişin iptal edilmiş satırı var.",
+    "traceId": "00-0f2f1f822d569014ed30c5978de4bc25-a873ca109f525a49-02",
+    "kayitNo": "0HNQP9V49EB23:00000001"
+   },
+   "gunluk": {},
+   "once": "iptal-1-api-4t",
+   "sonra": "iptal-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "iptal edilmiş siparişi düzenleme (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/siparis/1033",
+   "anahtar": "esitlik-iptal-1-20261213223222-6",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQP9V49EB24:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Siparişin iptal edilmiş satırı var.",
+    "traceId": "00-cca726e2b24a8000b0d750c640c8b8c5-4a221818948d43bd-02",
+    "kayitNo": "0HNQP9V49EB24:00000001"
+   },
+   "gunluk": {},
+   "once": "iptal-1-api-5",
+   "sonra": "iptal-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "verilen sipariş iptali",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis/1032/iptal",
+   "anahtar": "esitlik-iptal-1-20261213223222-7",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQP9V49EB25:00000001",
+   "yanit": {
+    "id": 1032,
+    "tur": "verilen",
+    "siparisNo": "FİS0000000/00005",
+    "cariId": 4,
+    "toplam": 0,
+    "kdv": 0,
+    "genelToplam": 0,
+    "satirlar": [
+     {
+      "id": 8,
+      "stokId": 4,
+      "miktar": 2.0,
+      "birim": "KUTU",
+      "birimFiyat": 1000.0,
+      "kdv": 20.0,
+      "toplam": 0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisIptal",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "iptal-1-api-6",
+   "sonra": "iptal-1-api-7",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQP9V49EB26:00000001",
+    "sonra": "iptal-1-api-7t"
+   }
+  }
+ ]
+}

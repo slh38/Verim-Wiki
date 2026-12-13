@@ -296,6 +296,35 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 | O2 | Dönüştürme yetkisi kayıt okunduktan sonra denetleniyor | Düzeltildi: önce yetki |
 | O3 | Açıklamalarda "aynı numara" | Düzeltildi (uç açıklaması ve reçete) |
 
+## Uygulama (API, 2026-12-13): sipariş iptali (5.3)
+
+**İz (2026-12-13, `iptal-1` ERP adımları):** SP11 ile aynı. Ek olarak form satırı bütün kolonlarıyla yeniden yazdığı için iptalde satırda `STOKDOVIZEDERI = miktar × birim fiyat`, `TOPLAMMALIYET` doluysa 0 (verilende 2000 → 0, alınanda NULL kalır) ve satırın `SIPARISNO`'su başlığınkiyle eşitlenir (teklif dönüşümünden kalan satır `/00001` → `/00002`).
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/siparis/{id}/iptal` | `SP_AlinanSiparisDegistirme` / `SP_VerilenSiparisDegistirme` | Başlık ve satırlar `SP_IptalEdildi`, tutarlar 0/NULL, miktar korunur → `TABLODEGKISI`. Başlığı trigger `SP_Karsilandi` yapar, rezerv düşer |
+
+**Varsayılan kararlar:**
+
+- Program iptali formdan düzenleme olarak kaydettiği için yetki `…Degistirme`.
+- Faturalı ya da kısmen karşılanmış sipariş iptal edilmez (409, düzenleme ile aynı denetim); iptal edilmiş sipariş yeniden iptal edilmez, düzenlenmez (409). Teklif iptali yok (400; teklif silinir). Dövizli/indirimli/ek vergili sipariş (iz yok) ve miktarı 0 satırlı sipariş (trigger iptali `SP_Karsilandi` ile ezer) reddedilir (400). İptalden geri dönüş yok.
+- `UPDATE URETIM` (bağlı üretim emri yoksa etkisiz) ve `SPSEVKIYATPLANIDT` gönderilmez (5.1 ile aynı).
+- İptal edilmiş sipariş başlıktan anlaşılmaz (trigger `SP_Karsilandi` yazar, [K13](index.md)); okuyan taraf satır durumuna bakar (SP11 kuralı).
+
+**Bulgu (çekirdek trigger):** verilen sipariş iptalinde `STOKKART.BEKLENENSIPARIS` yeniden hesaplanmıyor, satır miktarı kadar düşülüyor: demoda önceki işlemlerden kalan 10 değeri iptalden sonra **-10** oldu (ERP ve API aynı). `BEKLENENSIPARIS` güvenilir değil; ürün bekleyen siparişi satırlardan hesaplamalı.
+
+**Kanıt:** [`iptal-1`](../../data/esitlik/iptal-1.md) (2026-12-13): ERP'de alınan sipariş (teklif-1'den, 2 Adet) ve verilen sipariş (siparis-1'den, 2 KUTU) iptal; API'de aynısı + yetkisiz 403, faturalı sipariş 409, olmayan 404, tekrar iptal 409, iptal edilmişi düzenleme 409. İlk koşudaki satır farkları (`SIPARISNO`, `STOKDOVIZEDERI`, `TOPLAMMALIYET`) giderildikten sonra ve Codex düzeltmelerinden sonra **ERP = API = Günlük** (7 istek); rezerv (`REZERVMIKAR` 2 → NULL) birebir.
+
+**Codex denetimi** ([`iptal-1`](../../data/denetim/iptal-1.md), 0 K, 2 Y, 2 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Miktarı 0 satırda trigger iptali `SP_Karsilandi` ile ezer | Düzeltildi: 400 |
+| Y2 | `SPSEVKIYATPLANIDT` eklemesi yok | Değişiklik yok: 5.1 kararı (demoda sevkiyat planı yok, 5.1 Y4) |
+| O1 | `UPDATE URETIM` yok | Değişiklik yok: 5.1 kararı (bağlı üretim emri senaryosu izlenmedi) |
+| O2 | Teklif iptali 400 yerine yetkiye göre 403 dönebilir | Düzeltildi: teklif denetimi yetkiden önce |
+| — | Dövizli/indirimli iptal izi yok | Önlem: 400 |
+
 ## Denetim (G2, Codex, 2026-12-12)
 
 Codex 20 bulgu verdi (`data/denetim/siparis-1.md`); başlıcaları tanımla doğrulandı:
