@@ -1,0 +1,259 @@
+{
+ "kosu": "20261214125342",
+ "baslangicUtc": "2026-12-14T09:53:42",
+ "bitisUtc": "2026-12-14T09:54:24",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz giriş (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB1V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_SairGirisEkleme' yetkisi gerekiyor.",
+    "traceId": "00-4a0d2d1de6f81ee4f961661eb2afbe92-b9533f991f4f5f77-02",
+    "kayitNo": "0HNQPP0E0OB1V:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-0",
+   "sonra": "stokfis-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "geçersiz tür (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-2",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB21:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür 'giris' ya da 'cikis' olmalı.",
+    "traceId": "00-035210d480f091225caa8cf35a357809-4b6ff3f735d38b6f-02",
+    "kayitNo": "0HNQPP0E0OB21:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-1",
+   "sonra": "stokfis-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "listede olmayan depo (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-3",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB22:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'Depo 999' yetkisi gerekiyor.",
+    "traceId": "00-eb6a2e15b9cd5f4b1ce3bcea693f9dbe-2e1eb77a107ad823-02",
+    "kayitNo": "0HNQPP0E0OB22:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-2",
+   "sonra": "stokfis-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "olmayan stok (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-4",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB23:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Stok kartı 999999 yok.",
+    "traceId": "00-9e4a6cab5da77ecf9786ca833fc76dd2-3da042b1e70ca0d1-02",
+    "kayitNo": "0HNQPP0E0OB23:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-3",
+   "sonra": "stokfis-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "kartta olmayan birim (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-5",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB24:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok kartı 5 için gönderilen birim tanımlı değil.",
+    "traceId": "00-022029fc5e2825028752a5f143db28ad-9c811a8dfe45c409-02",
+    "kayitNo": "0HNQPP0E0OB24:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-4",
+   "sonra": "stokfis-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "sıfır miktar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPP0E0OB25:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Miktar pozitif olmalı (en çok 6 ondalık).",
+    "traceId": "00-13815c75e123a5e443ca238f6e910025-0eb815e9406103f2-02",
+    "kayitNo": "0HNQPP0E0OB25:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfis-1-api-5",
+   "sonra": "stokfis-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "sair giriş, iki satır (KUTU ve Adet)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-7",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPP0E0OB26:00000001",
+   "yanit": {
+    "id": 38,
+    "tur": "giris",
+    "fisNo": "0000000000000004",
+    "depoId": 1,
+    "toplam": 410,
+    "kdv": 79.0,
+    "genelToplam": 489.0,
+    "satirlar": [
+     {
+      "id": 39,
+      "stokId": 4,
+      "miktar": 2,
+      "birim": "KUTU",
+      "anaMiktar": 20.0,
+      "birimFiyat": 190,
+      "kdv": 20.0,
+      "toplam": 380,
+      "kdvTutari": 76.0
+     },
+     {
+      "id": 40,
+      "stokId": 5,
+      "miktar": 3,
+      "birim": "Adet",
+      "anaMiktar": 3,
+      "birimFiyat": 10,
+      "kdv": 10.0,
+      "toplam": 30,
+      "kdvTutari": 3.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisEkle",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "stokfis-1-api-6",
+   "sonra": "stokfis-1-api-7",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPP0E0OB27:00000001",
+    "sonra": "stokfis-1-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "sair çıkış, fiyatlı ve fiyatsız satır",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/fis",
+   "anahtar": "esitlik-stokfis-1-20261214125342-8",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQPP0E0OB28:00000001",
+   "yanit": {
+    "id": 39,
+    "tur": "cikis",
+    "fisNo": "0000000000000007",
+    "depoId": 1,
+    "toplam": 80,
+    "kdv": 16.0,
+    "genelToplam": 96.0,
+    "satirlar": [
+     {
+      "id": 41,
+      "stokId": 4,
+      "miktar": 4,
+      "birim": "Adet",
+      "anaMiktar": 4,
+      "birimFiyat": 20,
+      "kdv": 20.0,
+      "toplam": 80,
+      "kdvTutari": 16.0
+     },
+     {
+      "id": 42,
+      "stokId": 5,
+      "miktar": 1,
+      "birim": "Adet",
+      "anaMiktar": 1,
+      "birimFiyat": 0,
+      "kdv": 10.0,
+      "toplam": 0,
+      "kdvTutari": 0.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisEkle",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "stokfis-1-api-7t",
+   "sonra": "stokfis-1-api-8",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPP0E0OB29:00000001",
+    "sonra": "stokfis-1-api-8t"
+   }
+  }
+ ]
+}

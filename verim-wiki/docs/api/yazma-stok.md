@@ -579,6 +579,41 @@ Böylece bölüm 5'teki açık soru kapandı: **fişe sayım farkı yazılıyor*
 
 **Sınanmayanlar:** dövizli ve pasif kartta fiyat, cariye özel fiyatın korunması, birden çok genel satır (409), farklı birimli mevcut fiyat, NULL fiyatın güncellenmesi (`TGR_FIYAT_After_Update` `<> NULL` karşılaştırması yüzünden `FIYAT_UPT` yazmaz), eşzamanlı barkod ekleme, karta özel birimli barkod, kartta görünen (son) barkodun silinmesi.
 
+## Uygulama (API, 2026-12-14): sair giriş ve sair çıkış fişi (2.4)
+
+**Uç:** `POST /entegrasyon/stok/fis` `{tur: giris|cikis, depoId, tarih?, aciklama?, satirlar: [{stokId, miktar, birim?, birimFiyat?, kdv?}]}` → 201. `Idempotency-Key` zorunlu. Yetki `ST_SairGirisEkleme` / `ST_SairCikisEkleme`; birim fiyat (≠ 0) girilirse ayrıca `ST_SairGirisBirimFiyat` / `ST_SairCikisBirimFiyat`; depo yetkisi (`DEPOYETKISI`).
+
+**Program izi (stokfis-1, 2026-12-14)** bölüm 6 ve 12 ile aynı: seri (`SP$GetLastSeriNo`, işlem kodu başına) → `INSERT STOKFISI` (33 kolon) → satır satır `INSERT STOKFISIDT` → `INSERT TABLODEGKISI ('STOKFISI ')`. Ayrıntılar:
+
+- Başlık: giriş tutarı `NETALACAK` = `TLALACAK` = `DOVIZALACAK` = `Alacak`, `NETBORC` 0, `TLBORC`/`DOVIZBORC`/`Borc` NULL; çıkışta tersi. `KDV` = Σ satır KDV, `TOPLAM` = `ARATOPLAM` = Σ satır tutarı, `MASRAF`/`INDIRIM`/`OTV`/`TEVKIFAT_KDVSI`/`EkVergiler`/`MFIndirim` 0, `ISLEMKURU` NULL, `KdvDurumKodu` `Kdv_Haric`, `ToplamMiktar` girilen birimde, `ToplamReferansMiktar` ana birimde.
+- Satır: giriş `GIRENMIKTAR` = miktar × çarpan, `BIRIMMALIYET` = `DVZBIRIMMALIYETI` = ana birim fiyatı, `TOPLAMMALIYET` = `DVZTOPLAMMALIYET` = `TOPLAM`, `TOTALSTOK` 0. Çıkış `CIKANMIKTAR`, maliyet kolonları **hiç yazılmaz**, `TOTALSTOK` = ana miktar. İkisinde `ALTIND`/`OTV`/`TEVKIFAT_KDVSI` NULL, `TEVKIFAT` 1, `IS_IRSALIYEDEN` 1, `OTVTUTARI`/`INDTL` 0, `CARIKODU`/`LOKASYON`/`KARSILOKASYON`/`CARIADI` `''`, `KDVSIZTOPLAM` = `STOKDOVIZEDERI` = `TOPLAM`, `ANABIRIMFIYAT` = fiyat / çarpan.
+- Form kendiliğinden birim (KURŞUN KALEM'de KUTU) ve fiyat (113,84; ESITLIK KALEM'de son giriş fiyatı 10) önerdi; kanıtta elle değiştirildi. API önermez: birim boşsa ana birim, fiyat boşsa 0.
+- `SEVIYE`: program fiyatsız çıkış satırına −1 yazdı. Demo verisinde de tutarsız (fiş 31–33 fiyatlı satırlarda −1, fiş 27 fiyatsız satırda NULL); anlamı bilinmiyor, ürün okumaz, API yazmaz (kural dosyasında, `SIPARISDT.SEVIYE` ile aynı).
+
+**Varsayılan kararlar:**
+
+- KDV her zaman hariç (fiş formunda yalnız "Hariç" izlendi; firmanın fiş için KDV seçeneği bulunamadı). KDV oranı verilmezse kartın oranı.
+- Stok mevcudu denetlenmez (program da denetlemiyor, bölüm 7–8); eksiye düşebilir.
+- Giriş birim maliyeti faturadaki kural: satır tutarı / ana miktar, 6. haneden kesilir (`faturayuvarlama-1`). Kesirli fiyatlı fiş izlenmedi (Codex Y1).
+- Fiyatsız giriş satırında `ANABIRIMFIYAT` NULL (bölüm 12), çıkışta 0 (stokfis-1).
+- `birimFiyat: 0` fiyat girmek sayılmaz; fiyat yetkisi aranmaz (Codex O4).
+- Kart pasif ya da dövizliyse 400; birim kartın ana birimi ya da karta özel birimi (`BIRIMTANIMDT.StokKart_FID`) olmalı.
+- `SiparisDT_FID`, masraf (`IndMasHiz_FID`), lokasyon, cari bağı kabul edilmez (H2, H3, E2).
+
+**Kanıt:** [`stokfis-1`](../../data/esitlik/stokfis-1.md): ERP'de sair giriş (KURŞUN KALEM 2 KUTU × 190 + ESITLIK KALEM 3 Adet × 10, açıklamalı) ve sair çıkış (KURŞUN KALEM 4 Adet × 20 + ESITLIK KALEM 1 Adet fiyatsız). API'de aynısı + 403 (yetkisiz kullanıcı, listede olmayan depo), 404 (olmayan stok), 400 (geçersiz tür, kartta olmayan birim, sıfır miktar) → **ERP = API = Günlük**, kart toplamları (trigger) aynı. İlk koşuda olmayan depo 404 beklenmişti; kullanıcının depo yetkisi listeli olduğundan 403 döner (fatura ile aynı sıra), vaka düzeltildi.
+
+**Codex denetimi** ([`stokfis-yazma-1`](../../data/denetim/stokfis-yazma-1.md), 0 K, 1 Y, 4 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Birim maliyet yuvarlanmış toplamdan (kesirli fiyatta ana birim fiyatından sapar) | Faturadaki kanıtlı kural korundu; kesirli fiyatlı fiş izlenmedi (sınanmayanlarda) |
+| O1 | Web önekli seride `SP$GetLastSeriNo` işlem kodu ayrımını kaldırıyor | Bilinen sınır (`BelgeSerisi` bütün modüllerde aynı; web serisi kullanılmıyor) |
+| O2 | Ana miktar büyüklüğü denetlenmiyor | Düzeltildi: ana miktar < 1 milyar |
+| O3 | `ALTSTOKSIPARIS`, `View_STOKHAREKETLERI_KISA` bağımlılıkta yok | Düzeltildi |
+| O4 | `birimFiyat: 0` fiyat yetkisi istemiyor | Karar: 0 fiyat girilmemiş sayılır |
+
+**Sınanmayanlar:** fiyatsız giriş, KUTU birimli çıkış, kesirli fiyat ve KDV yuvarlaması, yalnız fiyat yetkisi kapalı kullanıcı, çıkış yetkisi reddi, eşzamanlı seri üretimi, firmanın ilk fişi (programın ilk numara genişliği, bölüm 6'da `0000000000000001`; API önek yoksa `00001` üretir), pazar yeri kuyruğu.
+
 ## Denetim bulguları (tur 1)
 
 **2026-12-12.** Bölüm 1–8 ve stok tablolarının 25 trigger/SP tanımı iki bağımsız denetçiye verildi: Codex (C, `data/denetim/stok-recete-1-codex.md`) ve öteki denetçiyi görmeyen bir Claude alt ajanı (A, `data/denetim/stok-recete-1-claude.md`). Her bulgu tanımdan ya da salt okunur katalog sorgusundan ayrıca doğrulandı. Süreç: [Yazma süreci](yazma-sureci.md).

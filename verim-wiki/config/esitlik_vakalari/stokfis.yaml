@@ -1,0 +1,62 @@
+# Eşitlik vakası: sair giriş ve sair çıkış fişi, çok satırlı ve birimli (S7–S8, 2.4). Standart: docs/api/yazma-dogrulama.md
+# Reçete: docs/api/yazma-stok.md bölüm 6 (sair giriş/çıkış), 12 (KUTU birimli, iki satırlı fiş).
+# Kart 4 = KURŞUN KALEM (Adet; karta özel KUTU = 10 Adet; KDV %20 hariç), kart 5 = ESITLIK KALEM (Adet; KDV %10 hariç, hareketsiz).
+# Depo 1 = Merkez Depo.
+islem: Stok sair fiş
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Stok fişleri > sağ tık > Yeni > Sair Giriş. Depo Merkez, açıklama "ESITLIK GIRIS".
+     Satır 1: KURŞUN KALEM 2 KUTU × 190. Satır 2: ESITLIK KALEM 3 Adet × 10. Kaydet.
+  2. Stok fişleri > sağ tık > Yeni > Sair Çıkış. Depo Merkez, açıklama "ESITLIK CIKIS".
+     Satır 1: KURŞUN KALEM 4 Adet × 20. Satır 2: ESITLIK KALEM 1 Adet (fiyatsız). Kaydet.
+
+api:
+  # Yetkisiz: demoda kullanıcı 4'ün firma 1'de hiç yetkisi yok (ST_SairGirisEkleme kapalı).
+  - ad: yetkisiz giriş (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: giris, depoId: 1, satirlar: [{stokId: 5, miktar: 1}]}
+    beklenen: 403
+  - ad: geçersiz tür (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: devir, depoId: 1, satirlar: [{stokId: 5, miktar: 1}]}
+    beklenen: 400
+  # Kullanıcının depo yetkisi listeli olduğundan (DEPOYETKISI) yetkisiz/olmayan depo varlık denetiminden önce 403 alır (fatura ile aynı).
+  - ad: listede olmayan depo (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: giris, depoId: 999, satirlar: [{stokId: 5, miktar: 1}]}
+    beklenen: 403
+  - ad: olmayan stok (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: giris, depoId: 1, satirlar: [{stokId: 999999, miktar: 1}]}
+    beklenen: 404
+  - ad: kartta olmayan birim (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: giris, depoId: 1, satirlar: [{stokId: 5, miktar: 1, birim: KUTU}]}
+    beklenen: 400
+  - ad: sıfır miktar (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: cikis, depoId: 1, satirlar: [{stokId: 4, miktar: 0}]}
+    beklenen: 400
+  - ad: sair giriş, iki satır (KUTU ve Adet)
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: giris, depoId: 1, aciklama: ESITLIK GIRIS, satirlar: [{stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 190}, {stokId: 5, miktar: 3, birimFiyat: 10}]}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: StokFisEkle, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: sair çıkış, fiyatlı ve fiyatsız satır
+    yontem: POST
+    yol: /entegrasyon/stok/fis
+    govde: {tur: cikis, depoId: 1, aciklama: ESITLIK CIKIS, satirlar: [{stokId: 4, miktar: 4, birim: Adet, birimFiyat: 20}, {stokId: 5, miktar: 1}]}
+    beklenen: 201
+    erp: 2
+    gunluk: {islem: StokFisEkle, tablolar: [STOKFISI, STOKFISIDT]}

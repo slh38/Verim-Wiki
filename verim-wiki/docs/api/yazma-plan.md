@@ -56,7 +56,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | 2.1 | Kart ekle / düzenle / sil (S1–S4) | 🟨 | ✅ ekle→düzenle→sil adım adım + 4 ret yolu + tekrar, ERP = API = Günlük + yetkisiz 403 (`stokyasam-3`, 2026-12-13, [standart](yazma-dogrulama.md)) | ⬜ |
 | 2.2 | Birim, liste değeri (S4) | 🟨 | ⬜ | ⬜ |
 | 2.3 | Fiyat (S5), barkod (S6) | ✅ | ✅ `stokfiyat-1` | ✅ `stokfiyat-yazma-1` (Y1 proje sahibi kararı; Y2, O1–O4 kapandı) |
-| 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ⬜ | ⬜ | ⬜ |
+| 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |
 | 2.5 | Fiş düzenleme, silme (S9–S10) | ⬜ | ⬜ | ⬜ |
 | 2.6 | Sayım, aktarma, silme (S11–S13); depo transferi (S15) | ⬜ | ⬜ | ⬜ |
 

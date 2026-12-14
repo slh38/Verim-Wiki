@@ -33,6 +33,8 @@ islemler:
     FIYAT.DegismeZamani: "program fiyatın ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 10, 2.3)"
     BARKOD.DegismeZamani: "program barkodun ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 11, 2.3)"
     FIYAT_UPT.UpdateZamani: "TGR_FIYAT_After_Update sunucu saati (her yazımda farklı)"
+  stokfis:
+    STOKFISIDT.SEVIYE: "program tutarlı yazmıyor: sair çıkışta bazı satırlarda -1 (demoda fiş 31–33 fiyatlı, stokfis-1'de fiyatsız satır), diğerlerinde NULL (fiş 27 fiyatsız); anlamı bilinmiyor, ürün okumaz, API yazmaz (SIPARISDT.SEVIYE ile aynı; yazma-stok.md 2.4)"
   fatura: &fatura
     EDITTEMP.*:
       gerekce: "programın belge kilidi (form açılınca yazılır); ardışık girilen faturalarda kayıttan sonra silinmeden kalabiliyor (F10 izi, kdvdahil-1, faturayuvarlama-1; fatura-1 ve satisfatura'da kalmadı, nedeni bilinmiyor). API belge kilidi tutmaz (yazma-fatura.md F10)"
