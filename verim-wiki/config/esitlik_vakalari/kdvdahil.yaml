@@ -1,0 +1,84 @@
+# Eşitlik vakası: KDV dahil fatura ve sipariş (F10). Firmanın seçenekleri hariç; belgeye özel KDV durumu (formdaki "Kdv Durumu" = Dahil,
+# API'de kdvDahil: true). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-fatura.md (F10), yazma-siparis.md.
+# Cari 00001 (1), 00002 (4); stok 00001 (1, Adet, %10), 00003 (4, KUTU = 10 Adet, %20); depo Merkez (1).
+islem: KDV dahil fatura ve sipariş
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar > Satış Faturası; cari 00001; Kdv Durumu = Dahil.
+     Satır 1: stok 00003, 2 KUTU × 300, İND 10, KDV 20. Satır 2: stok 00001, 3 Adet × 33,33, KDV 10. Kapatma boş. Kaydet.
+  2. Faturalar > Alış Faturası; cari 00002; Kdv Durumu = Dahil.
+     Satır 1: stok 00003, 5 KUTU × 150, İND 10, İND2 5, KDV 20. Satır 2: stok 00001, 10 Adet × 20, KDV 10.
+     Satır 3: türü İskonto, birim Yüzde, İND 5. Kaydet.
+  3. Siparişler > Alınan Sipariş; cari 00002; KDV = Dahil. Satır 1: stok 00003, 2 KUTU × 300. Satır 2: stok 00001, 3 Adet × 33,33. Kaydet.
+  4. Siparişler > Verilen Sipariş; cari 00002; KDV = Dahil. Satır: stok 00003, 2 KUTU × 300. Kaydet.
+
+api:
+  - ad: satış faturası, KDV dahil
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: satis
+      cariId: 1
+      depoId: 1
+      tarih: "2026-12-14"
+      kdvDahil: true
+      satirlar:
+        - {stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, kdv: 20, ind: 10}
+        - {stokId: 1, miktar: 3, birimFiyat: 33.33, kdv: 10}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: alış faturası, KDV dahil, dip iskonto
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      kdvDahil: true
+      dipIskonto: 5
+      satirlar:
+        - {stokId: 4, miktar: 5, birim: KUTU, birimFiyat: 150, kdv: 20, ind: 10, ind2: 5}
+        - {stokId: 1, miktar: 10, birimFiyat: 20, kdv: 10}
+    beklenen: 201
+    erp: 2
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: alınan sipariş, KDV dahil
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde:
+      tur: alinan
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      kdvDahil: true
+      satirlar:
+        - {stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, kdv: 20}
+        - {stokId: 1, miktar: 3, birimFiyat: 33.33, kdv: 10}
+    beklenen: 201
+    erp: 3
+    kaydet: {SIP: id, DT1: satirlar.0.id, DT2: satirlar.1.id}
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}
+  # KDV dahil siparişin düzenlemesi izlenmedi: 400, hiçbir şey yazılmaz. Bütün satırlar gönderilir (eksik satır reddine takılmasın; Codex O2).
+  - ad: KDV dahil sipariş düzenleme (ret)
+    yontem: PUT
+    yol: /entegrasyon/siparis/{SIP}
+    govde: {satirlar: [{id: "{DT1}", miktar: 3, birimFiyat: 300}, {id: "{DT2}", miktar: 3, birimFiyat: 33.33}]}
+    beklenen: 400
+  - ad: verilen sipariş, KDV dahil
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde:
+      tur: verilen
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      kdvDahil: true
+      satirlar:
+        - {stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, kdv: 20}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}

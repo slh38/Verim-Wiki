@@ -1,0 +1,43 @@
+# Eşitlik vakası: KDV hariç faturada yuvarlama (F10 sonrası). Zincirleme indirimli tutar tam bölünmüyor: INDTL 2 haneye yuvarlanmıyor,
+# ALTIND yuvarlanmamış tutardan, başlık INDIRIM/Alacak 4 hane. Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-fatura.md (F10).
+# Cari 00001 (1), 00002 (4); stok 00001 (1, Adet, %10), 00003 (4, KUTU = 10 Adet, %20); depo Merkez (1). Firmanın seçenekleri hariç.
+islem: Fatura yuvarlaması (KDV hariç)
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar > Alış Faturası; cari 00002 (Kdv Durumu Hariç).
+     Satır 1: stok 00003, 3 KUTU × 33,33, İND 7,5, KDV 20. Satır 2: stok 00001, 7 Adet × 13,57, İND 3, KDV 10.
+     Satır 3: türü İskonto, birim Yüzde, İND 5. Kaydet.
+  2. Faturalar > Satış Faturası; cari 00001 (Kdv Durumu Hariç). Satır: stok 00001, 3 Adet × 33,33, İND 7,5, KDV 10. Kaydet.
+
+api:
+  - ad: alış faturası, hariç, kesirli indirim + dip iskonto
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      dipIskonto: 5
+      satirlar:
+        - {stokId: 4, miktar: 3, birim: KUTU, birimFiyat: 33.33, kdv: 20, ind: 7.5}
+        - {stokId: 1, miktar: 7, birimFiyat: 13.57, kdv: 10, ind: 3}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: satış faturası, hariç, kesirli indirim
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: satis
+      cariId: 1
+      depoId: 1
+      tarih: "2026-12-14"
+      kdvDahil: false
+      satirlar:
+        - {stokId: 1, miktar: 3, birimFiyat: 33.33, kdv: 10, ind: 7.5}
+    beklenen: 201
+    erp: 2
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}

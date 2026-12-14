@@ -210,6 +210,17 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 
 **API:** kararı değişmez: kalan miktarı aşan faturalandırma ilk sürümde **reddedilir** (409, ana birimde karşılaştırma). Program buna izin verdiği için mevcut veride `KALAN < 0` satırlar ve negatif `BEKLENENSIPARIS`/`REZERVMIKAR` olabilir; raporlar bunları sıfıra kırpmalı ya da ayrıca göstermeli.
 
+## SP14. KDV dahil sipariş (alınan ve verilen, 2026-12-14)
+
+**Yapılan:** formdaki **KDV** alanı (Hariç / Dahil) siparişe özeldir; varsayılanı alınan siparişte firmanın `SiparisKdvDurumu` seçeneği (seçenek penceresinde "Kdv → Alınan Siparişler"). Seçenek hariçken Dahil ile: alınan sipariş (cari 00002; stok 00003, 2 KUTU × 300, KDV 20; stok 00001, 3 Adet × 33,33, KDV 10) ve verilen sipariş (cari 00002; stok 00003, 2 KUTU × 300, KDV 20).
+
+**Komut sırası hariçle aynı** (SP1, SP8); değişen tutar kolonları, `KdvDurumKodu = 'Kdv_Dahil'` ve alınanda `SEVIYE`:
+
+- Satır: `TOPLAM` = miktar × fiyat (dahil: 600 / 99,99), `KDVSIZTOPLAM` = `SATIRTUTARI` = TOPLAM / (1 + KDV%), 2 hane (500 / 90,90), `KDVTL` matrahtan (100 / 9,09); verilende `TOPLAMMALIYET` = matrah (500).
+- Başlık: `TOPLAM` = `ARATOPLAM` = Σ matrah (590,90), `KDV` 109,09, net 699,99.
+- **`SEVIYE`:** KDV dahil alınan siparişte program yazmadı (NULL); bütün hariç alınan siparişlerde -1. Anlamı bilinmiyor; API izdeki gibi yazar.
+- Düzenleme, iptal ve faturalandırma KDV dahil siparişte izlenmedi.
+
 ## Yan bulgu: "Yeni Kasa Ekle" formu açılır açılmaz kart yazar
 
 İzleme sırasında Kasalar → "Yeni Kasa Ekle" yanlışlıkla açıldı ve **Vazgeç** ile kapatıldı. Program form açılır açılmaz `INSERT KASAKART (KASAKODU '00004', PARABIRIMI 'TL')` yazmıştı (iz37, 18:06:42); Vazgeç silmedi. Demoda adsız `00004` kasası kaldı (eski adsız `00002` kasası da muhtemelen aynı yoldan). API'de kart ekleme tek `INSERT` olarak, ad zorunlu yapılmalı. **Proje sahibi (2026-12-12):** bu davranış programın demo sürümünden kaynaklanıyor olabilir; lisanslı programda yeniden denenecek. O zamana kadar ERP raporuna bulgu olarak girmez.
@@ -324,6 +335,17 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 | O1 | `UPDATE URETIM` yok | Değişiklik yok: 5.1 kararı (bağlı üretim emri senaryosu izlenmedi) |
 | O2 | Teklif iptali 400 yerine yetkiye göre 403 dönebilir | Düzeltildi: teklif denetimi yetkiden önce |
 | — | Dövizli/indirimli iptal izi yok | Önlem: 400 |
+
+## Uygulama (API, 2026-12-14): KDV dahil sipariş (SP14)
+
+- `POST /entegrasyon/siparis` isteğinde **`kdvDahil`** (true/false), formdaki KDV alanı gibi siparişe özel. Verilmezse: alınan sipariş ve teklif `SECENEK.SiparisKdvDurumu`; verilen sipariş **hariç** (varsayılan karar: verilen siparişin varsayılanını belirleyen seçenek izlenmedi). Verilirse seçeneği ezer.
+- Hesap SP14: `TOPLAM` brüt, `KDVSIZTOPLAM` = `SATIRTUTARI` = matrah, KDV matrahtan; başlık `TOPLAM` = `ARATOPLAM` = Σ matrah; verilende `TOPLAMMALIYET` = matrah; `SEVIYE` yalnız hariç alınanda -1.
+- **Düzenleme:** KDV dahil sipariş `PUT` ile düzenlenemez → 400 (izlenmedi). Dönüştürme (teklif → sipariş) KDV durumunu korur; iptal ve silme tutar hesaplamaz.
+- Yanıtta `kdvDahil`.
+
+**Kanıt:** [`kdvdahil-2`](../../data/esitlik/kdvdahil-2.md) (2026-12-14): ERP'de alınan sipariş (2 satır) ve verilen sipariş Dahil ile; API'de aynısı + dahil düzenleme 400 (iki satır gönderilir, Codex O2) → **ERP = API = Günlük**. İlk koşuda (`kdvdahil-1`) `SEVIYE` farkı (dahilde NULL) çıktı, düzeltildi.
+
+**Sınanmayanlar:** dahil teklif ve dönüşümü, dahil siparişi faturalandırma (6.3), seçenek dahilken `kdvDahil: false`.
 
 ## Denetim (G2, Codex, 2026-12-12)
 
