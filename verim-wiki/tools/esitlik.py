@@ -47,7 +47,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAPOR = ROOT / "data" / "esitlik"
 KURALLAR = ROOT / "config" / "esitlik_kurallari.yaml"
 VAKALAR = ROOT / "config" / "esitlik_vakalari"
-YEDEK = r"C:\Program Files\Microsoft SQL Server\MSSQL15.MASTER\MSSQL\Backup\esitlik_{}.bak"
+YEDEK = r"C:\Program Files\Microsoft SQL Server\MSSQL15.MASTER\MSSQL\Backup\esitlik_{}.bak"   # {} = <koşu>_<db>; her koşunun başlangıcı ayrı saklanır (~31 MB)
 VERI = r"C:\Program Files\Microsoft SQL Server\MSSQL15.MASTER\MSSQL\DATA\test_{}"
 ONEK = "test_"
 SON_HAZIRLA = ROOT / "data" / "demo-anlik" / "esitlik-son-hazirla.txt"   # başlangıç yedeği hangi koşunun
@@ -68,21 +68,27 @@ def hazirla(ad: str) -> None:
     for eski in list(demo_anlik.KLASOR.glob(f"{ad}-*.json.gz")) + [RAPOR / f"{ad}-api.json", RAPOR / f"{ad}.md"]:
         eski.unlink(missing_ok=True)   # aynı ad yeniden kullanılırsa eski kanıt karışmasın
     for db in demo_anlik.VERITABANLARI:
-        _calistir(f"BACKUP DATABASE [{db}] TO DISK = N'{YEDEK.format(db)}' WITH COPY_ONLY, INIT, FORMAT")
+        _calistir(f"BACKUP DATABASE [{db}] TO DISK = N'{YEDEK.format(ad + '_' + db)}' WITH COPY_ONLY, INIT, FORMAT")
     SON_HAZIRLA.write_text(ad, encoding="utf-8")
-    _test_kopyasini_ac()
+    _test_kopyasini_ac(ad)
     print("T1: demo yedeklendi (COPY_ONLY), test kopyası aynı noktadan açıldı.")
     demo_anlik.al(f"{ad}-erp-0")
     _api_baslangici(ad)
     print(f"Başlangıç görüntüleri aynı. ERP'de 1. adımı yapın, sonra: esitlik.py erp {ad} 1")
 
 
-def _test_kopyasini_ac() -> None:
+def _yedek_var(ad: str) -> bool:
+    cur = demo_anlik.baglan("master").cursor()
+    return all(cur.execute("EXEC master.dbo.xp_fileexist ?", YEDEK.format(ad + "_" + db)).fetchone()[0] == 1
+               for db in demo_anlik.VERITABANLARI)
+
+
+def _test_kopyasini_ac(ad: str) -> None:
     for db in demo_anlik.VERITABANLARI:
         hedef = ONEK + db
         _calistir(f"""
             IF DB_ID('{hedef}') IS NOT NULL ALTER DATABASE [{hedef}] SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
-            RESTORE DATABASE [{hedef}] FROM DISK = N'{YEDEK.format(db)}' WITH REPLACE, RECOVERY,
+            RESTORE DATABASE [{hedef}] FROM DISK = N'{YEDEK.format(ad + '_' + db)}' WITH REPLACE, RECOVERY,
                 MOVE '{db}' TO N'{VERI.format(db)}.mdf', MOVE '{db}_log' TO N'{VERI.format(db)}_log.ldf';
             ALTER DATABASE [{hedef}] SET MULTI_USER; ALTER DATABASE [{hedef}] SET RECOVERY SIMPLE;""")
 
@@ -96,13 +102,13 @@ def _api_baslangici(ad: str) -> None:
 
 
 def api_yeniden(ad: str) -> None:
-    """API düzeltmesinden sonra yalnız API tarafını yeniden koşturur: test kopyası bu koşunun başlangıç yedeğinden açılır
-    (yedek yalnız son hazirla'nın; başka koşu hazırlandıysa reddedilir), başlangıç görüntüsü ERP'ninkiyle yeniden sınanır."""
-    if not SON_HAZIRLA.exists() or SON_HAZIRLA.read_text(encoding="utf-8").strip() != ad:
-        sys.exit(f"Başlangıç yedeği {ad} koşusuna ait değil (son hazirla başka): yeni koşu hazırlayın.")
+    """API düzeltmesinden sonra yalnız API tarafını yeniden koşturur: test kopyası bu koşunun kendi başlangıç yedeğinden açılır
+    (esitlik_<koşu>_<db>.bak; 2026-12-14'ten önce hazırlanan koşuların yedeği yoktur → ret), başlangıç görüntüsü ERP'ninkiyle yeniden sınanır."""
+    if not _yedek_var(ad):
+        sys.exit(f"HATA: {ad} koşusunun başlangıç yedeği yok: ERP adımlarıyla yeni koşu hazırlayın (karsilastir eski API verisini kullanır, çalıştırmayın).")
     for eski in list(demo_anlik.KLASOR.glob(f"{ad}-api-*.json.gz")) + [RAPOR / f"{ad}-api.json", RAPOR / f"{ad}.md"]:
         eski.unlink(missing_ok=True)
-    _test_kopyasini_ac()
+    _test_kopyasini_ac(ad)
     _api_baslangici(ad)
     print("Test kopyası başlangıç yedeğinden yeniden açıldı; ERP görüntüleri korunuyor.")
 

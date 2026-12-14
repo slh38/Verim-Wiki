@@ -1,0 +1,456 @@
+{
+ "kosu": "20261214171335",
+ "baslangicUtc": "2026-12-14T14:13:35",
+ "bitisUtc": "2026-12-14T14:14:23",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "alınan sipariş (3 Adet)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-1",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 1,
+   "kayitNo": "0HNQPSQ201FJ7:00000001",
+   "yanit": {
+    "id": 1043,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00008",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 27.27,
+    "kdv": 2.73,
+    "genelToplam": 30.0,
+    "satirlar": [
+     {
+      "id": 22,
+      "stokId": 1,
+      "miktar": 3,
+      "birim": "Adet",
+      "birimFiyat": 9.090909,
+      "kdv": 10.0,
+      "toplam": 27.27
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisEkle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparis-2-api-0",
+   "sonra": "siparis-2-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPSQ201FJ8:00000001",
+    "sonra": "siparis-2-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz sipariş ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-2",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJA:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'SP_AlinanSiparisEkleme' yetkisi gerekiyor.",
+    "traceId": "00-717a83798893de77c0cb12268f5fa7b2-e47632fa79f11329-02",
+    "kayitNo": "0HNQPSQ201FJA:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-1t",
+   "sonra": "siparis-2-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz sipariş silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-3",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'SP_AlinanSiparisSilme' yetkisi gerekiyor.",
+    "traceId": "00-5a69a9f016329f85d95eb3fac70aa0c7-2be7e64eada4675d-02",
+    "kayitNo": "0HNQPSQ201FJB:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-2",
+   "sonra": "siparis-2-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "satırsız sipariş (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-4",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJC:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sipariş en az bir, en çok 500 satır olmalı.",
+    "traceId": "00-5cb21ab812eaa41b9a34d84a22ce1138-abc9d434aafd1622-02",
+    "kayitNo": "0HNQPSQ201FJC:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-3",
+   "sonra": "siparis-2-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "tanımsız birim (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-5",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJD:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok kartı 1 için gönderilen birim tanımlı değil.",
+    "traceId": "00-cdb65beed90b2242742ebcaf843142e3-031b529d2cec10ec-02",
+    "kayitNo": "0HNQPSQ201FJD:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-4",
+   "sonra": "siparis-2-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "pasif stok (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-6",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJE:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok kartı 2 pasif.",
+    "traceId": "00-fb60ddd6e1748a08acc83d7e38b0af8a-5cd019560828d28d-02",
+    "kayitNo": "0HNQPSQ201FJE:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-5",
+   "sonra": "siparis-2-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-7",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJF:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 99 yok.",
+    "traceId": "00-71e8bbec0de4cc3578959631daa311eb-426e14f5991eec7d-02",
+    "kayitNo": "0HNQPSQ201FJF:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-6",
+   "sonra": "siparis-2-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "sıfır miktar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-8",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJG:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Miktar pozitif olmalı (en çok 6 ondalık).",
+    "traceId": "00-e86fba5889a9dde4644bd986bdf17637-916a2eeea18db58d-02",
+    "kayitNo": "0HNQPSQ201FJG:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-7",
+   "sonra": "siparis-2-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "düzenleme (3 → 5)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-9",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 2,
+   "kayitNo": "0HNQPSQ201FJH:00000001",
+   "yanit": {
+    "id": 1043,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00008",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 45.45,
+    "kdv": 4.55,
+    "genelToplam": 50.0,
+    "satirlar": [
+     {
+      "id": 22,
+      "stokId": 1,
+      "miktar": 5,
+      "birim": "Adet",
+      "birimFiyat": 9.090909,
+      "kdv": 10.0,
+      "toplam": 45.45
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisDuzenle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparis-2-api-8",
+   "sonra": "siparis-2-api-9",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPSQ201FJI:00000001",
+    "sonra": "siparis-2-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-10",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJJ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'SP_AlinanSiparisDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-fd0d9dcb7820931e6c1b730521824620-568d7641f66fb6a4-02",
+    "kayitNo": "0HNQPSQ201FJJ:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-9t",
+   "sonra": "siparis-2-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "boş satır (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-11",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Boş satır gönderilmiş.",
+    "traceId": "00-8a0439a3c4f0b687777f60342e185102-cb87bc17b863b757-02",
+    "kayitNo": "0HNQPSQ201FJK:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-10",
+   "sonra": "siparis-2-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "düzenlemede eksik satır (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-12",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Siparişin bütün satırları (ve yalnız onlar) gönderilmeli; satır ekleme/çıkarma henüz desteklenmiyor.",
+    "traceId": "00-06a69e71cc76591ed6b3ca3ff80285c4-a206442838e933b4-02",
+    "kayitNo": "0HNQPSQ201FJL:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-11",
+   "sonra": "siparis-2-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-13",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 3,
+   "kayitNo": "0HNQPSQ201FJM:00000001",
+   "yanit": {
+    "id": 1043,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00008",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 45.45,
+    "kdv": 4.55,
+    "genelToplam": 50.0,
+    "satirlar": [
+     {
+      "id": 22,
+      "stokId": 1,
+      "miktar": 5.0,
+      "birim": "Adet",
+      "birimFiyat": 9.090909,
+      "kdv": 10.0,
+      "toplam": 45.45
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisSil",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparis-2-api-12",
+   "sonra": "siparis-2-api-13",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPSQ201FJN:00000001",
+    "sonra": "siparis-2-api-13t"
+   }
+  },
+  {
+   "sira": 14,
+   "ad": "tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/siparis/1043",
+   "anahtar": "esitlik-siparis-2-20261214171335-14",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FJO:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Sipariş 1043 yok.",
+    "traceId": "00-8fe309280642251373f7e641d4c84591-169a52d47e903ca0-02",
+    "kayitNo": "0HNQPSQ201FJO:00000001"
+   },
+   "gunluk": {},
+   "once": "siparis-2-api-13t",
+   "sonra": "siparis-2-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "verilen sipariş (2 KUTU)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparis-2-20261214171335-15",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 4,
+   "kayitNo": "0HNQPSQ201FJP:00000001",
+   "yanit": {
+    "id": 1044,
+    "tur": "verilen",
+    "siparisNo": "FİS0000000/00009",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 2000,
+    "kdv": 400.0,
+    "genelToplam": 2400.0,
+    "satirlar": [
+     {
+      "id": 23,
+      "stokId": 4,
+      "miktar": 2,
+      "birim": "KUTU",
+      "birimFiyat": 1000,
+      "kdv": 20.0,
+      "toplam": 2000
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisEkle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparis-2-api-14",
+   "sonra": "siparis-2-api-15",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPSQ201FJQ:00000001",
+    "sonra": "siparis-2-api-15t"
+   }
+  }
+ ]
+}

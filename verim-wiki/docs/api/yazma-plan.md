@@ -73,10 +73,10 @@ Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit sa
 
 | # | İşlem (reçete) | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 2.1 | Kart ekle / düzenle / sil (S1–S4) | ✅ | ✅ `stokyasam-3` (ekle→düzenle→sil + retler) ve `stokbirim-1` (grup, pasif, aktif + Codex retleri, 2026-12-14); `stokyasam-3` Codex düzeltmelerinden sonra yeniden koşulmadı ([sınır](yazma-dogrulama.md)) | ✅ `kart-yazma-1` (K1, Y1–Y7, O1, O2, O5–O7, O9 kapandı; Y8, Y9, O3, O4, O8 sınır) |
+| 2.1 | Kart ekle / düzenle / sil (S1–S4) | ✅ | ✅ `stokyasam-3` (ekle→düzenle→sil + retler) ve `stokbirim-1` (grup, pasif, aktif + Codex retleri, 2026-12-14); Codex düzeltmelerinden sonra yeniden `stokyasam-4` ✅ | ✅ `kart-yazma-1` (K1, Y1–Y7, O1, O2, O5–O7, O9 kapandı; Y8, Y9, O3, O4, O8 sınır) |
 | 2.2 | Birim, liste değeri (S4) | ✅ | ✅ `stokbirim-1` (25 istek, 2026-12-14) | ✅ `kart-yazma-1` |
 | 2.3 | Fiyat (S5), barkod (S6) | ✅ | ✅ `stokfiyat-1` | ✅ `stokfiyat-yazma-1` (Y1 proje sahibi kararı; Y2, O1–O4 kapandı) |
-| 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |
+| 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1`, yeniden `stokfis-4` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |
 | 2.5 | Fiş düzenleme, silme (S9–S10) | ✅ | ✅ `fisduzen-1` | ✅ `fisduzen-yazma-1` (K1–K2, Y1–Y5, Y7–Y8, O1, O3–O6 kapandı; Y6 sınır, O2 sınanmadı) |
 | 2.6 | Sayım, aktarma, silme (S11–S13); depo transferi (S15) | ✅ | ✅ `sayim-1` | ✅ `sayim-yazma-1` (K1, Y1–Y5, Y7, Y9, O2, O4, O6–O8 kapandı; Y6, O3, O5 sınır; Y8 programla aynı; O1 bilinçli) |
 
@@ -100,8 +100,8 @@ Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit sa
 
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 5.1 | Alınan/verilen sipariş ekle, düzenle, sil (SP1–SP3, SP8) | ✅ | ✅ `siparis-1` | ✅ `siparis-yazma-1` |
-| 5.2 | Teklif, teklifi siparişe dönüştürme (SP4–SP5) | ✅ | ✅ `teklif-1` | ✅ `teklif-1` |
+| 5.1 | Alınan/verilen sipariş ekle, düzenle, sil (SP1–SP3, SP8) | ✅ | ✅ `siparis-1`, yeniden `siparis-2` | ✅ `siparis-yazma-1` |
+| 5.2 | Teklif, teklifi siparişe dönüştürme (SP4–SP5) | ✅ | ✅ `teklif-1`, yeniden `teklif-2` | ✅ `teklif-1` |
 | 5.3 | İptal (SP11) | ✅ | ✅ `iptal-1` | ✅ `iptal-1` |
 
 ### Faz 6: Fatura
@@ -109,9 +109,9 @@ Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit sa
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
 | 6.1 | Alış faturası (F1–F3) | ✅ | ✅ `fatura-1` | ✅ `fatura-yazma-1` |
-| 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ✅ | ✅ `satisfatura` | ✅ `satisfatura-yazma-1` (Y1, Y2, O3 kapandı) |
-| 6.2b | KDV dahil fatura ve sipariş (`kdvDahil`, F10, SP14); kesirli tutar yuvarlaması | ✅ | ✅ `kdvdahil-2`, `faturayuvarlama-1` | ✅ `kdvdahil-yazma-1` (O2 kapandı) |
-| 6.3 | Siparişten fatura: tam, kısmi, farklı birim, fazla red (SP6, SP9, SP10, SP12, SP13) | ✅ | ✅ `siparisfatura-1` | ✅ `siparisfatura-yazma-1` (K1, Y1–Y3, O1 kapandı) |
+| 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ✅ | ✅ `satisfatura`, yeniden `satisfatura-2` | ✅ `satisfatura-yazma-1` (Y1, Y2, O3 kapandı) |
+| 6.2b | KDV dahil fatura ve sipariş (`kdvDahil`, F10, SP14); kesirli tutar yuvarlaması | ✅ | ✅ `kdvdahil-2`, yeniden `kdvdahil-3`, `faturayuvarlama-1` | ✅ `kdvdahil-yazma-1` (O2 kapandı) |
+| 6.3 | Siparişten fatura: tam, kısmi, farklı birim, fazla red (SP6, SP9, SP10, SP12, SP13) | ✅ | ✅ `siparisfatura-1`, yeniden `siparisfatura-4` | ✅ `siparisfatura-yazma-1` (K1, Y1–Y3, O1 kapandı) |
 | 6.4 | Fatura düzenleme, silme (F-dz, F-sl, SP7) | ✅ | ✅ `faturaduzen-1` | ✅ `faturaduzen-yazma-1` (K1–K3, Y1–Y6, O1, O3 kapandı; O2 bilinen sınır) |
 
 ### Faz 7: Uçtan uca senaryo

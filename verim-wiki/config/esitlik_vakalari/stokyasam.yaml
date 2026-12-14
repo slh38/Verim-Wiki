@@ -4,7 +4,7 @@ islem: StokKart yaşam döngüsü
 kullanici: 1
 firma: 1
 degiskenler:
-  KOD: "00004ESIT002"      # ERP'nin önerdiği kod; farklıysa koşudan önce burada düzeltilir
+  KOD: "00004ESIT003"      # ERP'nin önerdiği kod; farklıysa koşudan önce burada düzeltilir
   AD: "ESITLIK YASAM"
   AD2: "ESITLIK YASAM 2"
 

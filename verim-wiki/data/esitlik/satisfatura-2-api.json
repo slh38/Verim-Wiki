@@ -1,0 +1,183 @@
+{
+ "kosu": "20261214172555",
+ "baslangicUtc": "2026-12-14T14:25:55",
+ "bitisUtc": "2026-12-14T14:26:36",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz satış faturası (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-1",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FKB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'FT_SatisEkleme' yetkisi gerekiyor.",
+    "traceId": "00-d1d3b2c5223e7a48c502990f874466e5-a9d088bebd3ed924-02",
+    "kayitNo": "0HNQPSQ201FKB:00000001"
+   },
+   "gunluk": {},
+   "once": "satisfatura-2-api-0",
+   "sonra": "satisfatura-2-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "satışta dip iskonto (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-2",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FKD:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Satış faturasında dip iskonto henüz desteklenmiyor.",
+    "traceId": "00-d4e58f5694f470acf1beaa8994034a62-eef6707d1107643a-02",
+    "kayitNo": "0HNQPSQ201FKD:00000001"
+   },
+   "gunluk": {},
+   "once": "satisfatura-2-api-1",
+   "sonra": "satisfatura-2-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "alışta kapatma (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-3",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FKE:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Alış faturası kapatması henüz desteklenmiyor (açık hesap).",
+    "traceId": "00-801d36dcf791745ed8f3f6e71a8dc6ee-3f453364392f250d-02",
+    "kayitNo": "0HNQPSQ201FKE:00000001"
+   },
+   "gunluk": {},
+   "once": "satisfatura-2-api-2",
+   "sonra": "satisfatura-2-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "olmayan kasa (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-4",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FKF:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kasa 999 yok.",
+    "traceId": "00-4f3501d58137c6e0780db5e48cd09933-4ec189292b77b1bf-02",
+    "kayitNo": "0HNQPSQ201FKF:00000001"
+   },
+   "gunluk": {},
+   "once": "satisfatura-2-api-3",
+   "sonra": "satisfatura-2-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "stok mevcudu yetersiz (uyarı)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-5",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQPSQ201FKG:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Onay gerekiyor",
+    "status": 409,
+    "detail": "Onay gerekiyor: [STOK_MEVCUT] Stok mevcudu yeterli değil. Devam edilsin mi?",
+    "uyarilar": [
+     {
+      "kod": "STOK_MEVCUT",
+      "mesaj": "Stok mevcudu yeterli değil. Devam edilsin mi?"
+     }
+    ],
+    "traceId": "00-aee1c986cca4ab8335f6dd8579e6d8c7-ad87286a0d8bc3d9-02",
+    "kayitNo": "0HNQPSQ201FKG:00000001"
+   },
+   "gunluk": {},
+   "once": "satisfatura-2-api-4",
+   "sonra": "satisfatura-2-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "satış faturası, nakit",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-satisfatura-2-20261214172555-6",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 1,
+   "kayitNo": "0HNQPSQ201FKH:00000001",
+   "yanit": {
+    "id": 31,
+    "tur": "satis",
+    "faturaNo": "FİS0000000/00010",
+    "cariId": 1,
+    "kdvDahil": false,
+    "araToplam": 540.0,
+    "indirim": 60.0,
+    "kdv": 108.0,
+    "genelToplam": 648.0,
+    "satirlar": [
+     {
+      "id": 1080,
+      "stokId": 4,
+      "miktar": 2,
+      "birim": "KUTU",
+      "birimFiyat": 300,
+      "kdv": 20,
+      "indirim": 60.0,
+      "satirTutari": 540.0,
+      "kdvTutari": 108.0,
+      "siparisSatirId": null
+     }
+    ],
+    "kasaIslemId": 158
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT",
+     "KASAISLEM"
+    ]
+   },
+   "once": "satisfatura-2-api-5",
+   "sonra": "satisfatura-2-api-6",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPSQ201FKI:00000001",
+    "sonra": "satisfatura-2-api-6t"
+   }
+  }
+ ]
+}

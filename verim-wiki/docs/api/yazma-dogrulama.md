@@ -99,17 +99,23 @@ Not: demoda yeni açılan `Yetkisiz Test` (4) kullanıcısına program ne açıl
 yetki ağacı boş, ERP onu her şeye izinli sayıyor (K14'ün ikinci kanıtı). 2026-12-14 (Faz 1, proje sahibi onayı): ERP yetki ekranında sağ tık **Yetki Güncelle** ağacı doldurdu, **Tümünü Kaldır** + Kaydet ile bütün kodlar kapatıldı → `VerimSQL.KULLANICIYETKI` firma 1 için 905 satır, hepsi `Yetki=0`. K14 ile satırsız kullanıcı izinli olduğundan yetkisiz testler artık bu kapalı satırlara dayanır (`yetki-1`). Yetki ekranında işaret fareyle değil
 satır seçilip **boşluk** tuşuyla değişiyor.
 
-## Yeniden koşu sınırı (2026-12-14)
+## Yeniden koşu sınırı ve toplu yeniden koşu (2026-12-14)
 
-`esitlik.py api-yeniden <ad>` yalnız **son `hazirla` edilen** vakada çalışır: test kopyası o koşunun başlangıç yedeğinden açılır, başka vakanın yedeği saklanmaz. Başka bir vakada komut hata verip çıkar; ardından çalıştırılan `karsilastir` **eski API verisiyle** raporu yeniden üretir ve "geçti" gösterir. 2026-12-14'te bu yüzden şu "yeniden koşuldu" kayıtları yanlıştı ve düzeltildi:
+Eskiden `esitlik.py api-yeniden <ad>` yalnız **son `hazirla` edilen** vakada çalışıyordu (başlangıç yedeği tekti). Başka vakada komut çıkıyor, ardından çalıştırılan `karsilastir` **eski API verisiyle** "geçti" gösteriyordu; 2026-12-14'te bu yüzden yazılan "yeniden koşuldu" kayıtları düzeltildi.
 
-| Vaka | Sonraki kod değişikliği | Durum |
-|---|---|---|
-| `stokfis-1` | 2.5 ortak kilit, 2.6 fiş komutları | Yeniden koşulmadı (son kanıt 2.4) |
-| `stokyasam-3` | 2.1 `kart-yazma-1` düzeltmeleri | Yeniden koşulmadı; silme test kopyasında elle sınandı |
-| `siparis-1`, `teklif-1`, `siparisfatura-1`, `satisfatura`, `kdvdahil-2` | Faz 7: sipariş `VADESI`, Y3–Y5 | Yeniden koşulmadı. Değişiklikler bu vakaların başarılı yollarını değiştirmez (vade günü dolu cari; yeni denetimler yalnız ret ekler) ama kanıtlanmadı |
+**Düzeltme:** `hazirla` artık her koşunun başlangıcını ayrı saklar (`esitlik_<koşu>_<db>.bak`, koşu başına ~31 MB); `api-yeniden` koşunun kendi yedeğinden açar, yedeği yoksa (2026-12-14'ten önceki koşular) hata verir.
 
-Çözüm önerisi: her vakanın başlangıç yedeğini saklamak (ya da tam vakayı ERP'de yeniden koşmak). Toplu yeniden koşudan önce `api-yeniden` çıktısı denetlenmeli.
+**Toplu yeniden koşu (2026-12-14, ERP adımlarıyla baştan):**
+
+| Önceki | Yeni koşu | Sonuç | Not |
+|---|---|---|---|
+| `stokyasam-3` | [`stokyasam-4`](../../data/esitlik/stokyasam-4.md) | ✅ ERP = API = Günlük | Yeni kural: stok kartı formu açılınca program `KULLANICIYETKI`'de `StokMaliyetiIzleme` → `StokFiyatIsleme` yapar (yetki.md açık soru 1); API VerimSQL'e yazmaz |
+| `stokfis-1` | [`stokfis-4`](../../data/esitlik/stokfis-4.md) | ✅ | Kart 4'ün varsayılan birimi artık KUTU: çıkış satırı 4 KUTU × 20 oldu (ERP formunda birim klavyeyle değişmiyor); ESITLIK KALEM'in kart fiyatı geldiği için "fiyatsız" satıra 0 yazıldı. `stokfis-2/3` iki yanlış ERP girişiyle bozuldu (formda **F2 kaydedip kapatır**); demoda yanlış fişler 43, 45 silindi, fazladan giriş fişleri 42, 44 kaldı |
+| `siparis-1` | [`siparis-2`](../../data/esitlik/siparis-2.md) | ✅ | |
+| `teklif-1` | [`teklif-2`](../../data/esitlik/teklif-2.md) | ✅ | |
+| `satisfatura` | [`satisfatura-2`](../../data/esitlik/satisfatura-2.md) | ✅ | Yeni kural: satış satırı maliyetin altındaysa program `FATURADT.KarDurum = -2` yazar (uyarı "Maliyet fiyatına ya da daha düşük satırlar var"); anlamı tam çözülmedi (-1 bilinmiyor; kâr ≤ 0 olup NULL kalan satırlar da var), ürün okumaz, API yazmaz (varsayılan karar) |
+| `kdvdahil-2` | [`kdvdahil-3`](../../data/esitlik/kdvdahil-3.md) | ✅ | `KarDurum` kuralıyla |
+| `siparisfatura-1` | [`siparisfatura-4`](../../data/esitlik/siparisfatura-4.md) | ✅ | İlk denemeler (`-2`, `-3`) boş fatura yüzünden yarıda kaldı ve silindi: liste satırında **shift+F10** açılan menü başka bir ızgaranın menüsü ("Diğerlerini Süz", "Toplu Onaylama"); oradaki Faturalandır formu satırsız açar. Satıra **sağ tıkla** açılan menü ("Seçimi Süz", "Belge Onayla") satırları getirir. Yetki nedeni değildi: kullanıcı 1'in kapalı "depo 2" satırı olmayan bir depoya ait (`DEPOLAR`'da yalnız 1 ve 3 var), yetki değiştirilmedi. Deneme siparişleri 1047, 1048 silindi |
 
 ## Denetim geçmişi
 
@@ -171,7 +177,14 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | stokfis-1 | 2026-12-14 | sair giriş (KUTU + Adet, iki satır), sair çıkış (fiyatlı + fiyatsız) + 2 × 403 + 404 + 3 × 400 | ✅ ERP = API = Günlük (`SEVIYE` gerekçeli; Codex düzeltmelerinden sonra yeniden) | `stokfis-1.md` |
 | fisduzen-1 | 2026-12-14 | sair giriş düzenleme (miktar + fiyat), sair çıkış silme, sair çıkış düzenleme + 2 × 403 + 2 × 404 + 3 × 400 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden; stokfis-1 da yeniden geçti) | `fisduzen-1.md` |
 | sayim-1 | 2026-12-14 | depo sayımı, stoğa aktarma, sayım fişi silme (bağ NULL: bilinçli fark), sayım silme, depo transferi ve silmesi + 6 × 403 + 2 × 409 + 3 × 400 + 1 × 404 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden) | `sayim-1.md` |
-| stokbirim-1 | 2026-12-14 | karta ek birim (KOLİ = 12), grup değeri, grup atama, pasif, aktif + 2 × 403 + 5 × 409 + 10 × 400 + 2 değişikliksiz 200 (Codex `kart-yazma-1` düzeltmeleri dahil). `stokyasam-3` yeniden **koşulmadı** (aşağıda "Yeniden koşu sınırı"); kart silmenin yeni kodu test kopyasında elle sınandı: fiyatlı+barkodlu kart 204, fiyat/barkod günlükte; karta özel birimli kart 409 | ✅ ERP = API = Günlük | `stokbirim-1.md` |
-| uctanuca-1 | 2026-12-14 | Faz 7 uçtan uca: stok kartı → cari → alınan sipariş → alış faturası → siparişten nakit satış faturası → kasadan ödeme + stoksuz satış 409; son durum (stok, maliyet, cari, kasa, sipariş) doğrudan SQL ile birebir | ✅ ERP = API = Günlük (sipariş `VADESI` düzeltmesinden ve Codex Y3–Y5 düzeltmelerinden sonra). `siparis-1`, `siparisfatura-1`, `satisfatura`, `teklif-1`, `kdvdahil-2` bu düzeltmelerden sonra **yeniden koşulmadı** (aşağıda "Yeniden koşu sınırı"); ara durumlar `tools/uctanuca_ozet.py` | `uctanuca-1.md` |
+| stokbirim-1 | 2026-12-14 | karta ek birim (KOLİ = 12), grup değeri, grup atama, pasif, aktif + 2 × 403 + 5 × 409 + 10 × 400 + 2 değişikliksiz 200 (Codex `kart-yazma-1` düzeltmeleri dahil). `stokyasam-3` sonra `stokyasam-4` olarak yeniden koşuldu ✅; kart silmenin yeni kodu test kopyasında elle sınandı: fiyatlı+barkodlu kart 204, fiyat/barkod günlükte; karta özel birimli kart 409 | ✅ ERP = API = Günlük | `stokbirim-1.md` |
+| uctanuca-1 | 2026-12-14 | Faz 7 uçtan uca: stok kartı → cari → alınan sipariş → alış faturası → siparişten nakit satış faturası → kasadan ödeme + stoksuz satış 409; son durum (stok, maliyet, cari, kasa, sipariş) doğrudan SQL ile birebir | ✅ ERP = API = Günlük (sipariş `VADESI` düzeltmesinden ve Codex Y3–Y5 düzeltmelerinden sonra). Bu düzeltmelerden sonra `siparis-2`, `teklif-2`, `satisfatura-2`, `kdvdahil-3`, `siparisfatura-4` yeniden koşuldu ✅ (yukarıda "Yeniden koşu sınırı"); ara durumlar `tools/uctanuca_ozet.py` | `uctanuca-1.md` |
 | yetki-1 | 2026-12-14 | Faz 1 T5: 40 yazma ucunun hepsi (43 istek) bütün kodları kapalı kullanıcı 4 ile 403; 6 istek kapalı depo 2 ile kullanıcı 1 (fatura, sipariş, stok fişi, sayım, transferin iki yönü); Codex `yetki-yazma-1` sonrası 5 istek: satırsız depo (K1), kasa yetkisi kapalıyken nakit satış (K3), olmayan fatura/sipariş/fiş 404 yerine 403 (Y1). Her istekte ret nedeni (`hata`) denetlendi. ERP adımı yok | ✅ ERP = API = Günlük: 54/54 doğru kod/depoyla 403, hiçbir istek veri değiştirmedi, işlem günlüğünde satır yok, hata günlüğünde 54 × Reddedildi | `yetki-1.md` |
 | kdvdahil-2 | 2026-12-14 | kdvdahil-1, maliyet düzeltmesi ve Codex O2'den sonra (düzenleme reddi iki satırla) | ✅ ERP = API = Günlük | `kdvdahil-2.md` |
+| stokyasam-4 | 2026-12-14 | stokyasam-3'ün ERP adımlarıyla yeniden koşusu (kart ekle/düzenle/sil + ret yolları), Faz 1 yetki ve `kart-yazma-1` kodu | ✅ ERP = API = Günlük (`KULLANICIYETKI.YetkiKodu` gerekçeli) | `stokyasam-4.md` |
+| stokfis-4 | 2026-12-14 | stokfis-1'in yeniden koşusu, 2.5/2.6 ve Faz 1 kodu; çıkış satırı 4 KUTU × 20, fiyatsız satır 0 | ✅ ERP = API = Günlük | `stokfis-4.md` |
+| siparis-2 | 2026-12-14 | siparis-1'in yeniden koşusu, Faz 7 (`VADESI`, Y3–Y5) ve Faz 1 kodu | ✅ ERP = API = Günlük | `siparis-2.md` |
+| teklif-2 | 2026-12-14 | teklif-1'in yeniden koşusu | ✅ ERP = API = Günlük | `teklif-2.md` |
+| satisfatura-2 | 2026-12-14 | satisfatura'nın yeniden koşusu (maliyet altı satış) | ✅ ERP = API = Günlük (`FATURADT.KarDurum` gerekçeli) | `satisfatura-2.md` |
+| kdvdahil-3 | 2026-12-14 | kdvdahil-2'nin yeniden koşusu | ✅ ERP = API = Günlük | `kdvdahil-3.md` |
+| siparisfatura-4 | 2026-12-14 | siparisfatura-1'in yeniden koşusu (tam, birim değiştirerek kısmi, kapanış + retler) | ✅ ERP = API = Günlük | `siparisfatura-4.md` |

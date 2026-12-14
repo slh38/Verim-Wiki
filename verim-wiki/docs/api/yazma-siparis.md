@@ -390,7 +390,7 @@ Kilit sırası: cari, stok kartları, sipariş başlıkları (kimlik sırası), 
 | O1 | Dövizli sipariş TL faturaya bağlanabiliyor | Düzeltildi: 400 |
 | O2 | `Miktar2/3` ve tedarik bağı (`SiparisDT_FID2`) aktarılmıyor | Önlem: ek miktarlı ya da tedarik bağlı sipariş satırı 400 (izlenmedi) |
 
-Düzeltmelerden sonra `siparisfatura-1` yeniden geçti (ERP = API = Günlük).
+Düzeltmelerden sonra `siparisfatura-1` yeniden geçti (ERP = API = Günlük). Faz 7 ve Faz 1 kodundan sonra ERP adımlarıyla baştan [`siparisfatura-4`](../../data/esitlik/siparisfatura-4.md) (2026-12-14) de geçti. ERP notu: Faturalandır sipariş satırına **sağ tıkla** açılan menüden seçilmeli; shift+F10 menüsündeki Faturalandır formu satırsız açar.
 
 **Sınanmayanlar:** depo yetkisi sınırlı kullanıcı (demoda yok; kod yolu), kesirli çarpanlı kapanış (1 KUTU = 3 Adet), eşzamanlı iki fatura, KDV dahil siparişin faturası, karışık (siparişli + siparişsiz) fatura, iki siparişten tek fatura, dövizli sipariş, `HAZIRMIKTAR` dolu sipariş, devir karşılanmış (`DevirKarsilanan`) satır, nakit kapatmalı siparişten fatura, siparişten kesilen faturanın silinmesi/düzenlenmesi (6.4).
 
