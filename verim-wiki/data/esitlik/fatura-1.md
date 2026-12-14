@@ -1,6 +1,6 @@
 # Eşitlik testi: fatura-1
 
-- Zaman: 2026-12-13 23:24
+- Zaman: 2026-12-13 23:39
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 21
 

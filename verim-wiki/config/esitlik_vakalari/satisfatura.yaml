@@ -1,0 +1,52 @@
+# Eşitlik vakası: satış faturası, nakit kapatma (F9). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-fatura.md.
+islem: Satış faturası
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar > Satış Faturası; cari 00001.
+     Satır 1: stok 00003, 2 KUTU × 300, İND 10, KDV 20 (KDV hariç, firmanın varsayılanı).
+     Fatura Kapatma = Nakit, kasa 00001. Kaydet.
+
+api:
+  - ad: yetkisiz satış faturası (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 1, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 30}]}
+    beklenen: 403
+  - ad: satışta dip iskonto (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 1, depoId: 1, dipIskonto: 5, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 30}]}
+    beklenen: 400
+  - ad: alışta kapatma (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, kapatma: {tur: nakit, kasaId: 1}, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: olmayan kasa (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 1, depoId: 1, kapatma: {tur: nakit, kasaId: 999}, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 30}]}
+    beklenen: 404
+  # Demo STOKSEVIYE NULL = Uyar (K12): onaysız istek 409 + STOK_MEVCUT, hiçbir şey yazılmaz.
+  - ad: stok mevcudu yetersiz (uyarı)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 1, depoId: 1, satirlar: [{stokId: 4, miktar: 1000, birim: KUTU, birimFiyat: 300}]}
+    beklenen: 409
+  - ad: satış faturası, nakit
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: satis
+      cariId: 1
+      depoId: 1
+      tarih: "2026-12-13"
+      kapatma: {tur: nakit, kasaId: 1}
+      satirlar:
+        - {stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, kdv: 20, ind: 10}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT, KASAISLEM]}

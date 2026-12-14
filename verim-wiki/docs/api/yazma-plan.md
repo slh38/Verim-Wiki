@@ -89,7 +89,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | # | İşlem | Kod | ERP = API | Codex |
 |---|---|---|---|---|
 | 6.1 | Alış faturası (F1–F3) | ✅ | ✅ `fatura-1` | ✅ `fatura-yazma-1` |
-| 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ⬜ | ⬜ | ⬜ |
+| 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ✅ | ✅ `satisfatura` | ✅ `satisfatura-yazma-1` (Y1, Y2, O3 kapandı) |
 | 6.3 | Siparişten fatura: tam, kısmi, farklı birim, fazla red (SP6, SP9, SP10, SP12, SP13) | ⬜ | ⬜ | ⬜ |
 | 6.4 | Fatura düzenleme, silme (F-dz, F-sl, SP7) | ⬜ | ⬜ | ⬜ |
 

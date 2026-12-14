@@ -150,3 +150,4 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | teklif-1 | 2026-12-13 | verilen teklif → siparişe dönüştür, ikinci teklif → sil + 2 × 403 + 3 ret yolu | ✅ ERP = API = Günlük (numara düzeltmesi ve Codex düzeltmelerinden sonra) | `teklif-1.md` |
 | iptal-1 | 2026-12-13 | alınan ve verilen sipariş iptali + 403 + faturalı 409 + olmayan 404 + tekrar iptal 409 + iptal edilmişi düzenleme 409 | ✅ ERP = API = Günlük (satır yeniden yazım ve Codex düzeltmelerinden sonra) | `iptal-1.md` |
 | fatura-1 | 2026-12-13 | alış faturası (satır indirimi + dip iskonto) + 403 + olmayan cari 404 + tanımsız birim 400 + geçersiz indirim 400 | ✅ ERP = API = Günlük (`OncekiAlis` düzeltmesinden sonra) | `fatura-1.md` |
+| satisfatura | 2026-12-13 | satış faturası, nakit kapatma + 403 + satışta dip iskonto 400 + alışta kapatma 400 + olmayan kasa 404 + stok mevcudu 409 | ✅ ERP = API = Günlük (`IS_IRSALIYEDEN`, `SATIRKARORANI` düzeltmelerinden sonra) | `satisfatura.md` |

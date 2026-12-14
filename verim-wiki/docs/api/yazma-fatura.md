@@ -180,6 +180,38 @@ Codex 20 bulgu verdi (`data/denetim/fatura-1.md`). Doğrulananlar:
 
 **Sınanmayanlar:** aynı stok iki satırda, %100 indirim, sıfır fiyat, `IND3`/`IND4`, dip iskontosuz fatura, çok satırlı dip iskonto yuvarlaması.
 
+## Uygulama (API, 2026-12-13): satış faturası, nakit kapatma (6.2)
+
+| Uç | Yetki | Ne yapar |
+|---|---|---|
+| `POST /entegrasyon/fatura` (`tur: satis`) | `FT_SatisEkleme` | Alıştaki sıra; `kapatma: {tur: nakit, kasaId}` verilirse satırlardan sonra faturaya bağlı kasa tahsili (`KASAISLEM`, `KS_Tahsil`) + `TABLODEGKISI ('KASAISLEM ')`, sonra SP'ler ve `TABLODEGKISI ('FATURA ')` (F9 sırası) |
+
+Aynı uç, aynı satır alanları; ek alanlar `kapatma` ve `uyarilariKabulEt`. `Idempotency-Key` artık her iki türde zorunlu (belge açan işlem).
+
+**Satışın alıştan farkı (F9 izi, `satisfatura`'da birebir):**
+
+- Başlık: tutar `NETBORC`/`TLBORC`/`DOVIZBORC`/`Borc`'ta; `GC_Tipi` 2; `KAPATMA` = `'Nakit'` ya da NULL; `FATURAMALIYETI` = satırların toplam maliyeti. Cari vade günü yoksa `VADESI` NULL (alışta da).
+- Satır: `CIKANMIKTAR`; maliyet = stok kartının son alış fiyatı (`ALISFIYATI`): `BIRIMMALIYET` 2 haneye yuvarlı (12,18), `TOPLAMMALIYET` = 12,18 × ana miktar, `DVZBIRIMMALIYETI`/`DVZTOPLAMMALIYET` yuvarlanmadan (12,1838); `SATIRKARI` = satır tutarı − `TOPLAMMALIYET`; `SATIRKARORANI` = kâr / satır tutarı × 100, **6 haneden kesilir** (54,888888); `TOTALSTOK` = ana birim miktarı; `IS_IRSALIYEDEN` 0 (NULL yazılırsa otomatik irsaliye **oluşmuyor**: ilk koşuda görüldü).
+- Kasa satırı: `BORC` = fatura net tutarı, `Fatura_FID`, `CariKart_FID`, `ACIKLAMA` = "<fatura no> nolu fatura kapatma işlemi", `SERINO` tahsil serisinden, `KasaFisi_FID` 0, `BELGENO`/`SATICIADI` boş, `Fatura_UUID`. Kasa ve cari bakiyesini kasa trigger'ı yazar (cari: fatura borcu + kapatma alacağı = 0).
+- **Stok mevcudu (K12):** `SECENEK.STOKSEVIYE` NULL (uyar) → mevcut aşılırsa 409 + uyarı `STOK_MEVCUT`, istemci `uyarilariKabulEt: ["STOK_MEVCUT"]` ile tekrar gönderir; `1` (durdur) → 400; `0` → denetim yok. Karşılaştırma kartın toplam `MEVCUT`'u ile, aynı stokun satırları toplanır (programın depo bazında bakıp bakmadığı izlenmedi).
+
+**Varsayılan kararlar:** satışta dip iskonto henüz yok (400; satış dip iskontosu izlenmedi); maliyet altı satış uyarısı (`MaliyettenDusukSatir`) uygulanmadı (karşılaştırdığı maliyet izlenmedi); kapatma yalnız nakit ve TL kasa (banka/POS/taksit sonra); alışta kapatma 400; `KASATARIH` kasa reçetesindeki gibi (geriye dönük kasa işlemi 400). F9 izi KDV dahil bir faturaydı; API yalnız hariç destekler (`SATISFTRKDV` hariç değilse 400), eşitlik koşusu hariç faturayla yapıldı.
+
+**Kanıt:** [`satisfatura`](../../data/esitlik/satisfatura.md) (2026-12-13): ERP'de cari 00001'e 2 KUTU × 300, %10 indirim, KDV %20 hariç, nakit (kasa 1) → fatura 17 (net 648); API'de aynısı + yetkisiz 403, satışta dip iskonto 400, alışta kapatma 400, olmayan kasa 404, stok mevcudu 409. İlk koşuda `IS_IRSALIYEDEN` (otomatik irsaliye oluşmadı) ve `SATIRKARORANI` kesme farkı vardı; düzeltmeden sonra **ERP = API = Günlük** (6 istek): `FATURA`, `FATURADT`, otomatik `IRSALIYE`, `KASAISLEM`, `KASAKART`, `CARIKART` (borç ve alacak), `STOKKART` (`CIKAN`, `MEVCUT`, `SATISFIYATI`) birebir. Değişiklikten sonra ve Codex düzeltmelerinden sonra `satisfatura` ve `fatura-1` (alış) yine geçti; 409 günlükte "Reddedildi" olarak yazılıyor (önceden "GeriAlindi"; `YazmaVeritabani` düzeltildi).
+
+**Codex denetimi** ([`satisfatura-yazma-1`](../../data/denetim/satisfatura-yazma-1.md), 0 K, 2 Y, 4 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Cari kart kilitlenmeden okunuyor; trigger cariyi kasa ve stoktan sonra günceller, kilitlenme riski | Düzeltildi: kilit sırası kasa komutlarıyla aynı (kasa kartı, cari kart, stok kartları), cari `UPDLOCK, HOLDLOCK` |
+| Y2 | Satış maliyeti (`DVZTOPLAMMALIYET`) taşma denetimi yok | Düzeltildi: satır ve fatura maliyeti de sınırda, 400 |
+| O1 | Firma satış KDV seçeneği dahilse bütün satışlar 400; istekte `kdvDurumu` yok | Bilinen kapsam: KDV dahil fatura ayrı adım (yazma-plan) |
+| O2 | Maliyet altı satış uyarısı (`MaliyettenDusukSatir`) yok | Bilinen kapsam: karşılaştırılan maliyet izlenmedi |
+| O3 | Stok uyarısı (409) miktar doğrulamasından (400) önce çalışıyor | Düzeltildi: uyarı en son |
+| O4 | Çekirdek kasa trigger'ı carinin `SONISLEMTRH`'ını kasa tarihine çekiyor, ileri tarihli faturada geriler | ERP ile ortak çekirdek davranışı; not edildi, değişiklik yok |
+
+**Sınanmayanlar:** `ALISFIYATI` NULL/0 olan stokta satış (API maliyeti 0 alır; ERP izlenmedi), zararına satış, sıfır fiyat/%100 indirimle nakit, aynı stok iki birimde, `STOKSEVIYE` 1/0 ve onaylı tekrar, kapatmasız satış, geri tarihli nakit.
+
 ## Açık sorular (proje sahibine)
 
 - Kapatmalı (nakit) bir faturanın kasa hareketi tek başına silinebiliyor (fatura açık hesaba dönüyor). API'de buna izin verilsin mi, yoksa 409 mu?
