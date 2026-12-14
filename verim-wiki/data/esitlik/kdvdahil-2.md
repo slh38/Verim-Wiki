@@ -1,6 +1,6 @@
 # Eşitlik testi: kdvdahil-2
 
-- Zaman: 2026-12-14 10:26
+- Zaman: 2026-12-14 15:52
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 60
 

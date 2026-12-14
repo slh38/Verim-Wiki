@@ -58,3 +58,7 @@ islemler:
     SIPARISDT.STOKDOVIZEDERI: "formun ekran yan etkisi: fiyat girildiği andaki miktar × fiyat (miktar önce girilirse brüt tutar); ürün okumaz, API birim fiyatı (2 hane) yazar (yazma-siparis.md, siparis-1)"
   faturaduzen:
     <<: *fatura
+  uctanuca:   # Faz 7: kart + sipariş + fatura adımları bir arada
+    <<: [*stokkart, *fatura]
+    SIPARISDT.SEVIYE: "program tutarlı yazmıyor; ürün okumaz, API yazmaz (siparisfatura kuralı)"
+    SIPARISDT.STOKDOVIZEDERI: "formun ekran yan etkisi; ürün okumaz, API birim fiyatı yazar (siparisfatura kuralı)"

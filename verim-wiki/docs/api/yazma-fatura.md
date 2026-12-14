@@ -325,6 +325,13 @@ Aynı uç, aynı satır alanları; ek alanlar `kapatma` ve `uyarilariKabulEt`. `
 
 **Sınanmayanlar:** değişmeyen satırlı düzenleme (yalnız bir satır değişir), indirimsiz/dip iskontosuz alış düzenlemesi, aynı stokun iki satırı, çarpanlı birimde miktar değişikliği, stok uyarısı ve onayı, satırsız irsaliye varken silme, birden çok siparişe bağlı fatura silme, irsaliyeden fatura silme, seri/lot, banka, taksit, e-fatura bağlantılı fatura.
 
+## Uçtan uca senaryo (Faz 7, 2026-12-14)
+
+`uctanuca-1` (stok kartı → cari → alınan sipariş → alış faturası → siparişten nakit satış → kasadan ödeme) her adımda ERP = API = Günlük; ara durumlar ve son durum [yazma-plan.md Faz 7](yazma-plan.md)'de. Codex `uctanuca-1` sonrası fatura ucuna eklenen denetimler:
+
+- Siparişten faturada sipariş **satırının** dolu `CariKart_FID`'i fatura carisinden farklıysa 400, satır deposu kullanıcının depo yetkisinde değilse 403 (başlık zaten denetleniyordu; Y3).
+- Net tutarı sıfır olan faturaya nakit kapatma 400 (`BORC 0` kasa satırı açılmasın; varsayılan karar, ERP izlenmedi; Y4).
+
 ## Açık sorular (proje sahibine)
 
 - Kapatmalı (nakit) bir faturanın kasa hareketi tek başına silinebiliyor (fatura açık hesaba dönüyor). API'de buna izin verilsin mi, yoksa 409 mu?

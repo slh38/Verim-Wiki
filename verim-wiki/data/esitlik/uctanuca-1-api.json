@@ -1,0 +1,286 @@
+{
+ "kosu": "20261214155150",
+ "baslangicUtc": "2026-12-14T12:51:50",
+ "bitisUtc": "2026-12-14T12:52:34",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "stok kartı",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPS3UT6FUS:00000001",
+   "yanit": {
+    "id": 9,
+    "kod": "00004ESIT002",
+    "satirVerNo": "0x0000000000020789"
+   },
+   "gunluk": {
+    "islem": "StokKartEkle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "uctanuca-1-api-0",
+   "sonra": "uctanuca-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FUT:00000001",
+    "sonra": "uctanuca-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "cari kart",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/kart",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-2",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQPS3UT6FUU:00000001",
+   "yanit": {
+    "id": 9,
+    "kod": "00003",
+    "satirVerNo": "0x000000000002078A"
+   },
+   "gunluk": {
+    "islem": "CariKartEkle",
+    "tablolar": [
+     "CARIKART"
+    ]
+   },
+   "once": "uctanuca-1-api-1t",
+   "sonra": "uctanuca-1-api-2",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FUV:00000001",
+    "sonra": "uctanuca-1-api-2t"
+   }
+  },
+  {
+   "sira": 3,
+   "ad": "alınan sipariş",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-3",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQPS3UT6FV0:00000001",
+   "yanit": {
+    "id": 1042,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00007",
+    "cariId": 9,
+    "kdvDahil": false,
+    "toplam": 200,
+    "kdv": 40,
+    "genelToplam": 240,
+    "satirlar": [
+     {
+      "id": 21,
+      "stokId": 9,
+      "miktar": 4,
+      "birim": "Adet",
+      "birimFiyat": 50,
+      "kdv": 20,
+      "toplam": 200
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisEkle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "uctanuca-1-api-2t",
+   "sonra": "uctanuca-1-api-3",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FV1:00000001",
+    "sonra": "uctanuca-1-api-3t"
+   }
+  },
+  {
+   "sira": 4,
+   "ad": "stoksuz satış (ret, mevcut 0)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-4",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPS3UT6FV2:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Onay gerekiyor",
+    "status": 409,
+    "detail": "Onay gerekiyor: [STOK_MEVCUT] Stok mevcudu yeterli değil. Devam edilsin mi?",
+    "uyarilar": [
+     {
+      "kod": "STOK_MEVCUT",
+      "mesaj": "Stok mevcudu yeterli değil. Devam edilsin mi?"
+     }
+    ],
+    "traceId": "00-6348cafa0c044032918bb9942bd56310-3dcca4b2b3f83a89-02",
+    "kayitNo": "0HNQPS3UT6FV2:00000001"
+   },
+   "gunluk": {},
+   "once": "uctanuca-1-api-3t",
+   "sonra": "uctanuca-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "alış faturası",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-5",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 4,
+   "kayitNo": "0HNQPS3UT6FV3:00000001",
+   "yanit": {
+    "id": 29,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00015",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 300,
+    "indirim": 0,
+    "kdv": 60,
+    "genelToplam": 360,
+    "satirlar": [
+     {
+      "id": 1078,
+      "stokId": 9,
+      "miktar": 10,
+      "birim": "Adet",
+      "birimFiyat": 30,
+      "kdv": 20,
+      "indirim": 0,
+      "satirTutari": 300,
+      "kdvTutari": 60,
+      "siparisSatirId": null
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "uctanuca-1-api-4",
+   "sonra": "uctanuca-1-api-5",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FV4:00000001",
+    "sonra": "uctanuca-1-api-5t"
+   }
+  },
+  {
+   "sira": 6,
+   "ad": "siparişten satış faturası, nakit",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-6",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 5,
+   "kayitNo": "0HNQPS3UT6FV5:00000001",
+   "yanit": {
+    "id": 30,
+    "tur": "satis",
+    "faturaNo": "FİS0000000/00009",
+    "cariId": 9,
+    "kdvDahil": false,
+    "araToplam": 200,
+    "indirim": 0,
+    "kdv": 40,
+    "genelToplam": 240,
+    "satirlar": [
+     {
+      "id": 1079,
+      "stokId": 9,
+      "miktar": 4,
+      "birim": "Adet",
+      "birimFiyat": 50,
+      "kdv": 20,
+      "indirim": 0,
+      "satirTutari": 200,
+      "kdvTutari": 40,
+      "siparisSatirId": 21
+     }
+    ],
+    "kasaIslemId": 156
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT",
+     "KASAISLEM"
+    ]
+   },
+   "once": "uctanuca-1-api-5t",
+   "sonra": "uctanuca-1-api-6",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FV6:00000001",
+    "sonra": "uctanuca-1-api-6t"
+   }
+  },
+  {
+   "sira": 7,
+   "ad": "kasadan satıcıya ödeme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/kasa/islem",
+   "anahtar": "esitlik-uctanuca-1-20261214155150-7",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 6,
+   "kayitNo": "0HNQPS3UT6FV7:00000001",
+   "yanit": {
+    "id": 157,
+    "tur": "odeme",
+    "kasaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00007",
+    "tutar": 360
+   },
+   "gunluk": {
+    "islem": "KasaIslemEkle",
+    "tablolar": [
+     "KASAISLEM"
+    ]
+   },
+   "once": "uctanuca-1-api-6t",
+   "sonra": "uctanuca-1-api-7",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPS3UT6FV8:00000001",
+    "sonra": "uctanuca-1-api-7t"
+   }
+  }
+ ]
+}

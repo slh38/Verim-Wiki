@@ -1,0 +1,93 @@
+# Eşitlik vakası (Faz 7): uçtan uca senaryo. Standart: docs/api/yazma-dogrulama.md; plan: docs/api/yazma-plan.md Faz 7.
+# stok kartı → cari → alınan sipariş → alış faturası → siparişten satış faturası (nakit) → kasadan satıcıya ödeme.
+# Her adım ayrı ayrı eşitlenir; son adımın görüntüsü ERP = API ise stok miktarı, maliyet, cari ve kasa bakiyesi, sipariş durumu ve
+# rezerv de eşittir (bütün tablolar karşılaştırılır). Özet tablo: data/esitlik/uctanuca-1.md altındaki "Son durum".
+islem: Uçtan uca senaryo
+kullanici: 1
+firma: 1
+degiskenler:
+  SKOD: "00004ESIT002"     # ERP'nin önerdiği stok kodu; farklıysa API koşusundan önce düzeltilir
+  SAD: "ESITLIK UCTAN"
+  CKOD: "00003"            # ERP'nin önerdiği cari kodu
+  CAD: "ESITLIK MUSTERI"
+
+erp: |
+  1. Stok İşlemleri > Yeni Stok Ekle: Stok Kodu {SKOD} (program önerir), Stok Adı {SAD}, Birimler 01 Adet, KDV satış 20. Kaydet.
+  2. Cari İşlemleri > Yeni Cari Ekle: Hesap tipi Alıcı/Satıcı, Hesap kodu {CKOD} (program önerir), Ünvan {CAD}. Kaydet.
+  3. Siparişler > Alınan Sipariş: cari {CKOD}, depo Merkez Depo; satır {SKOD}, 4 Adet × 50, KDV 20. Kaydet.
+  4. Faturalar > Alış Faturası: cari 00002, belge seri A, no 1003; satır {SKOD}, 10 Adet × 30, KDV 20. Kapatma boş. Kaydet.
+  5. Sipariş listesinde 3. adımın siparişi > sağ tık > Faturalandır (satış faturası); Fatura Kapatma = Nakit, kasa 00001. Kaydet.
+  6. Kasalar > Ödeme: Hesap no 00002 + Enter, Açıklama "ESITLIK UCTAN ODEME", tutar 360. Kaydet.
+
+api:
+  - ad: stok kartı
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "{SKOD}", ad: "{SAD}", birimTanimId: 1, kdv: 20}
+    beklenen: 201
+    erp: 1
+    kaydet: {STOK: id}
+    gunluk: {islem: StokKartEkle, tablolar: [STOKKART]}
+  - ad: cari kart
+    yontem: POST
+    yol: /entegrasyon/cari/kart
+    govde: {kod: "{CKOD}", ad: "{CAD}", tur: alicisatici}
+    beklenen: 201
+    erp: 2
+    kaydet: {CARI: id}
+    gunluk: {islem: CariKartEkle, tablolar: [CARIKART]}
+  - ad: alınan sipariş
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde:
+      tur: alinan
+      cariId: "{CARI}"
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: "{STOK}", miktar: 4, birimFiyat: 50, kdv: 20}
+    beklenen: 201
+    erp: 3
+    kaydet: {SIP1: satirlar.0.id}
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: stoksuz satış (ret, mevcut 0)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: "{CARI}", depoId: 1, satirlar: [{stokId: "{STOK}", miktar: 4, birimFiyat: 50, kdv: 20, siparisSatirId: "{SIP1}"}]}
+    beklenen: 409
+  - ad: alış faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      belgeSeri: A
+      belgeNo: "1003"
+      satirlar:
+        - {stokId: "{STOK}", miktar: 10, birimFiyat: 30, kdv: 20}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: siparişten satış faturası, nakit
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: satis
+      cariId: "{CARI}"
+      depoId: 1
+      tarih: "2026-12-14"
+      kapatma: {tur: nakit, kasaId: 1}
+      satirlar:
+        - {stokId: "{STOK}", miktar: 4, birimFiyat: 50, kdv: 20, siparisSatirId: "{SIP1}"}
+    beklenen: 201
+    erp: 5
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT, KASAISLEM]}
+  - ad: kasadan satıcıya ödeme
+    yontem: POST
+    yol: /entegrasyon/kasa/islem
+    govde: {tur: odeme, kasaId: 1, cariId: 4, tutar: 360, aciklama: "ESITLIK UCTAN ODEME"}
+    beklenen: 201
+    erp: 6
+    gunluk: {islem: KasaIslemEkle, tablolar: [KASAISLEM]}

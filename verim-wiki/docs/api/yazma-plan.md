@@ -100,9 +100,58 @@ Aynı senaryo bir kez ERP'de, bir kez API'de baştan sona çalıştırılır ve 
 
 | # | İş | Durum |
 |---|---|---|
-| 7.1 | Senaryo betiği (API) | ⬜ |
-| 7.2 | Aynı senaryo ERP'de, iz + fark | ⬜ |
-| 7.3 | Son durum karşılaştırması, Codex denetimi | ⬜ |
+| 7.1 | Senaryo betiği (API) | ✅ `config/esitlik_vakalari/uctanuca.yaml` (6 adım + stoksuz satış 409) |
+| 7.2 | Aynı senaryo ERP'de, iz + fark | ✅ `uctanuca-1` (2026-12-14): her adım ERP = API = Günlük. Bulunan fark: vade günü boş caride sipariş `VADESI` program NULL, API tarih yazıyordu → düzeltildi (`yazma-siparis.md`) |
+| 7.3 | Son durum karşılaştırması, Codex denetimi | ✅ son durum birebir (aşağıda); Codex `uctanuca-1`: 0 K, 5 Y, 6 O; Y1–Y5 kapandı (aşağıda) |
+
+**Son durum (`uctanuca-1`, demo `Verim_1` = `test_Verim_1`, doğrudan SQL):**
+
+| Ölçüt | Değer (iki tarafta aynı) |
+|---|---|
+| Stok kartı (yeni) | `GIREN` 10, `CIKAN` 4, `MEVCUT` 6, `ORTMALIYET` 30 |
+| Yeni cari (alıcı) | borç 240, alacak 240 (satış nakit kapandı) |
+| Satıcı cari 00002 | borç 4.400, alacak 29.584,75 (alış +360, ödeme +360 borç) |
+| Kasa 00001 | giren 22.388, çıkan 9.900, bakiye 12.488 |
+| Sipariş | başlık ve satır `SP_Karsilandi`, karşılanan 4, kalan 0 |
+| Faturalar | alış `NETALACAK` 360 açık hesap; satış `NETBORC` 240, `KAPATMA` Nakit |
+
+**Ara durumlar** (`tools/uctanuca_ozet.py uctanuca-1 9 9 1`; her ERP adımı ve eşleşen API isteğinden sonraki görüntü). Rezerv `STOKKART.REZERVMIKAR` (alınan sipariş açık kalanı × çarpan; satış sonrası NULL), `NetMiktar` = mevcut − rezerv. Stoksuz satış reddi (istek 4) `STOK_MEVCUT` uyarısıyla 409 döndü, veri değişmedi. Satış maliyeti 30 × 4 = 120, kâr 80.
+
+| Adım | Taraf | GIREN | CIKAN | MEVCUT | REZERVMIKAR | NetMiktar | ORTMALIYET | Sipariş satırı (karşılanan kalan durum) | Satış maliyeti × miktar | Cari 9 borç / alacak | Kasa 1 bakiye |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 0 | API = ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 1 | ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 1 | API = ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 2 | ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 2 | API = ERP | — | — | — | — | — | — | — | — | — / — | 12608 |
+| 3 | ERP | — | — | — | 4 | -4 | — | — 4 SP_Bekliyor | — | — / — | 12608 |
+| 3 | API = ERP | — | — | — | 4 | -4 | — | — 4 SP_Bekliyor | — | — / — | 12608 |
+| 4 | ERP | 10 | 0 | 10 | 4 | 6 | 30 | — 4 SP_Bekliyor | — | — / — | 12608 |
+| 4 | API = ERP | 10 | 0 | 10 | 4 | 6 | 30 | — 4 SP_Bekliyor | — | — / — | 12608 |
+| 5 | ERP | 10 | 4 | 6 | — | 6 | 30 | 4 0 SP_Karsilandi | 30 × 4 | 240 / 240 | 12848 |
+| 5 | API = ERP | 10 | 4 | 6 | — | 6 | 30 | 4 0 SP_Karsilandi | 30 × 4 | 240 / 240 | 12848 |
+| 6 | ERP | 10 | 4 | 6 | — | 6 | 30 | 4 0 SP_Karsilandi | 30 × 4 | 240 / 240 | 12488 |
+| 6 | API = ERP | 10 | 4 | 6 | — | 6 | 30 | 4 0 SP_Karsilandi | 30 × 4 | 240 / 240 | 12488 |
+
+**Codex `uctanuca-1`** ([rapor](../../data/denetim/uctanuca-1.md)):
+
+| # | Bulgu | Durum |
+|---|---|---|
+| Y1 | Rezerv ve ara durumlar açık değerle kanıtlanmamış | ✅ Ara durum tablosu (yukarıda), her adımda API = ERP |
+| Y2 | İlk alış öncesi satışta maliyet 0 olabilir; ret kodu gösterilmemiş | ✅ Ret kodu `STOK_MEVCUT` doğrulandı; satış maliyeti 120. Uyarıyı kabul edip alışsız satış (maliyet 0) programla aynı: ayrı vaka (sınanmadı) |
+| Y3 | Siparişten faturada satırın kendi carisi/deposu denetlenmiyor | ✅ Satırın dolu `CariKart_FID`'i fatura carisinden farklıysa 400, deposu yetki dışındaysa 403 |
+| Y4 | Sıfır tutarlı faturaya nakit kapatma `BORC 0` kasa satırı açabilir | ✅ 400 (varsayılan karar; ERP izlenmedi) |
+| Y5 | Sipariş ana birim miktarı 6 ondalık denetimi yok; fatura istiyor | ✅ Sipariş ekleme ve düzenlemede de 400 |
+| O1 | `CARIDOVIZI = ''` sipariş ve kasada red, faturada kabul | 🟨 Bilinen sınır; ortak karar sonra |
+| O2 | Sipariş eklemede cari kilitlenmiyor | 🟨 Sınır (vade/kod yarışı çok dar) |
+| O3 | Sipariş ve fatura KDV dahil/hariç seçimi bağımsız | 🟨 Bilinçli karar (`kdvdahil-2`); uçtan uca vaka yok |
+| O4 | Siparişli ve doğrudan satırlı karma fatura başlık alanları | 🟨 Sınanmadı |
+| O5 | Nakit kapatılmış faturanın API ile geri alınma yolu yok (kasa satırı faturaya bağlı, silinmez) | 🟨 Bilinen sınır: önce ERP'den kapatma silinir |
+| O6 | Ret ve ödeme istekleri tarihsiz (günün tarihi) | 🟨 Vaka aynı gün koşuldu; başka gün koşuda istekler tarihli yapılmalı |
+| Ek | Çekirdek `SONISLEMTRH` trigger'ları tablo başına hesaplıyor; geçmiş tarihli kasa işlemi son işlem tarihini geri alabilir | Programda da aynı (K13: trigger değiştirilmez) |
+
+**Önerilen sonraki uçtan uca vakalar** (Codex listesinden): kısmi faturalama ve rezerv (4 → 3 → NULL), iki sipariş + iptal, vade NULL/0/30 teklif → sipariş → fatura, yeni cariye tekil kasa ödemesi, fatura sil → sipariş yeniden açılsın.
 
 ### Faz 8: Performans ve dayanıklılık
 
