@@ -92,7 +92,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | 6.2 | Satış faturası, nakit kapatma (F9, F-ks) | ✅ | ✅ `satisfatura` | ✅ `satisfatura-yazma-1` (Y1, Y2, O3 kapandı) |
 | 6.2b | KDV dahil fatura ve sipariş (`kdvDahil`, F10, SP14); kesirli tutar yuvarlaması | ✅ | ✅ `kdvdahil-2`, `faturayuvarlama-1` | ✅ `kdvdahil-yazma-1` (O2 kapandı) |
 | 6.3 | Siparişten fatura: tam, kısmi, farklı birim, fazla red (SP6, SP9, SP10, SP12, SP13) | ✅ | ✅ `siparisfatura-1` | ✅ `siparisfatura-yazma-1` (K1, Y1–Y3, O1 kapandı) |
-| 6.4 | Fatura düzenleme, silme (F-dz, F-sl, SP7) | ⬜ | ⬜ | ⬜ |
+| 6.4 | Fatura düzenleme, silme (F-dz, F-sl, SP7) | ✅ | ✅ `faturaduzen-1` | ✅ `faturaduzen-yazma-1` (K1–K3, Y1–Y6, O1, O3 kapandı; O2 bilinen sınır) |
 
 ### Faz 7: Uçtan uca senaryo
 

@@ -271,6 +271,60 @@ Aynı uç, aynı satır alanları; ek alanlar `kapatma` ve `uyarilariKabulEt`. `
 
 **Sınanmayanlar:** firma seçeneği dahilken alanın verilmemesi ve `kdvDahil: false` (seçenek değiştirmek proje sahibi onayı ister; kod yolu seçeneği okur), dahil nakit satış, çok satırlı KDV yuvarlaması (iki ayrı 99,99 dahil satır: fatura satır satır matrahtan hesaplar), yarım kuruşlu matrah.
 
+## Uygulama (API, 2026-12-14): fatura düzenleme ve silme (6.4)
+
+**Uçlar:**
+
+- `PUT /entegrasyon/fatura/{id}`: `{satirlar: [{id, miktar, birimFiyat}], uyarilariKabulEt?}`. Faturanın **bütün stok satırları** (ve yalnız onlar; iskonto satırı gönderilmez) gönderilir; yalnız miktar ve birim fiyat değişir. Yetki `FT_AlisDegistirme` / `FT_SatisDegistirme` + fatura deposu.
+- `DELETE /entegrasyon/fatura/{id}`: yetki `FT_AlisSilme` / `FT_SatisSilme` + fatura deposu + bağlı siparişin deposu.
+
+**Düzenleme (program izi, faturaduzen-1):** `UPDATE FATURA` (tutarlar; alışta dip iskontoluysa `DipIsktOrani` da) → yalnız **değişen** stok satırları ve dip iskonto satırı için `UPDATE FATURADT` (stok, cari ve otomatik irsaliyeyi trigger'lar farkla düzeltir) → `UPDATE TABLODEGKISI` → `UPDATE LOTHAREKET`. `SP$FaturaAfterInsertTriggerYerine` düzenlemede çağrılmaz. Düzenleme formunun hesabı eklemeden farklı:
+
+- Satır tutarı yuvarlanmadan taşınır: U = indirim zinciri − `ALTIND`. `KDVTL` = R2(U × KDV) (112,5461 → 11,25; yuvarlı 112,55'ten 11,26 olurdu), `ARATOPLAM` = R2(ΣU) (204,8111 → 204,81; ΣSATIRTUTARI 204,82). `SATIRTUTARI` yine yuvarlı net − `ALTIND`.
+- Alış `TOPLAMMALIYET` = U'nun yarıda çifte yuvarlaması (92,265 → 92,26), `BIRIMMALIYET` 6. haneden kesilir; `FATURAMALIYETI` = `ARATOPLAM` (dip sonrası; eklemede öncesi, yukarıdaki bulgu).
+- Satışta birim maliyet korunur (`FN$SonAlisMaliyetiTarihli` yeniden çağrılmaz); toplam maliyet, kâr ve kâr oranı yeni miktarla.
+- İskonto satırı **bir kayıt geride** yazılır (programın hatası, aynen): `TOPLAM = INDTL` = düzenlemeden önceki dip tutarı, `ALTIND` = −(o tutar × dip %). Ürün dip tutarını bu satırdan okumaz.
+- Değişmeyen satır yazılmaz; başlık KDV'si o satırın kayıtlı `KDVTL`'sini toplar (başlık = Σ satır kalır; Codex Y1).
+- Satışta artan miktar stok mevcudunu aşarsa `SECENEK.STOKSEVIYE` kuralı (K12): `uyarilariKabulEt: ["STOK_MEVCUT"]` ile geçilir.
+
+**Silme (program izi):** `DELETE FATURA` (trigger'lar satırları, stok/cari toplamlarını, otomatik irsaliyeyi, `FATURA_DEL`/`FATURADT_DEL`/`rpr_DELETEDRECORDS` arşivini ve **bağlı sipariş karşılamasını** geri alır, SP7) → `INSERT SILINEN` → `SERIHRKT`/`LOTHAREKET`/`FATURADT`/`IRSALIYE` bağları NULL. Kilit sırası POST ile aynı: cari, stok kartları, bağlı sipariş başlıkları (kimlik sırası), sipariş satırları, fatura, fatura satırları.
+
+**Varsayılan kararlar (ret):**
+
+| Durum | Düzenleme | Silme |
+|---|---|---|
+| İptal edilmiş fatura (`Iptal = 1`) | 409 | 409 |
+| Kapatmalı (`KAPATMA` dolu ya da `KASAISLEM` bağlı) | 409 | 409 (önce kapatma silinmeli; izlenmedi) |
+| Siparişten (`SiparisDT_FID` / `SiparisDT_FID2`) | 409 | izinli (sipariş yeniden açılır) |
+| KDV dahil | 400 (izlenmedi) | izinli |
+| Dövizli (başlık, cari, satır ya da stok dövizi) | 400 | izinli |
+| Masraf, ÖTV, tevkifat, stopaj, ek vergi dolu | 400 (sıfırlanırdı) | izinli |
+| İrsaliyeden (`IS_IRSALIYEDEN`), hizmet/masraf satırı, satışta dip iskonto | 400 | izinli |
+| Satır ekleme/çıkarma, stok/birim/KDV/indirim değişikliği | 400 | – |
+| Veritabanında satırsız irsaliye var | – | 409 (`TGR_Fatura_After_Delete` hepsini silerdi, 🟥 bulgu) |
+
+**Kanıt:** [`faturaduzen-1`](../../data/esitlik/faturaduzen-1.md): ERP'de fatura 22 (alış, dip %5) satır 1 fiyat 33,33 → 35 ve satır 2 miktar 7 → 9; fatura 23 (satış) miktar 3 → 5; fatura 26 (siparişten satış) ve 25 (KDV dahil alış) silindi. API'de aynısı + 403 (düzenleme, silme), 404 (olmayan, silinmiş), 400 (eksik satır, iskonto satırı, KDV dahil), 409 (kapatmalı düzenleme ve silme, siparişli düzenleme) → **ERP = API = Günlük**, ilk koşuda; Codex düzeltmelerinden sonra yeniden koşu da geçti.
+
+**Codex denetimi** ([`faturaduzen-yazma-1`](../../data/denetim/faturaduzen-yazma-1.md), 3 K, 6 Y, 4 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| K1 | İptal edilmiş fatura düzenlenebiliyor (trigger `Iptal = 1`'de seri/lot siler) | Düzeltildi: düzenleme ve silme 409 |
+| K2 | Masraf/ÖTV/tevkifat/stopaj/ek vergi sıfırlanıyor | Düzeltildi: bu alanlardan biri doluysa düzenleme 400 |
+| K3 | Silmede bağlı siparişin depo yetkisi yok | Düzeltildi: sipariş deposu da denetlenir (403) |
+| Y1 | Değişmeyen satırın KDV'si başlıktan ayrışabilir | Düzeltildi: başlık değişmeyen satırın kayıtlı `KDVTL`'sini toplar |
+| Y2 | Stok uyarısı kabul edilemiyor | Düzeltildi: `uyarilariKabulEt` |
+| Y3 | Ana miktar hassasiyeti ve taşma sınırları yok | Düzeltildi: POST'taki sınırlar |
+| Y4 | Satır/cari/stok dövizi denetlenmiyor | Düzeltildi: 400 |
+| Y5 | Kasa bağlı (`KAPATMA` boş) fatura düzenlenebiliyor | Düzeltildi: 409 |
+| Y6 | `SiparisDT_FID2` gözden kaçıyor | Düzeltildi: düzenleme 409, silmede kilit ve yetki iki bağ için |
+| O1 | Silmede sipariş kilit sırası POST'tan farklı | Düzeltildi: sipariş kilitleri faturadan önce, kimlik sırasıyla |
+| O2 | Satırsız irsaliye taraması başka işlemin son satır silmesini engellemez | Açık (bilinen sınır): yarış penceresi dar; çekirdek trigger düzeltilmedikçe tam koruma yok |
+| O3 | `KAPATMA = ''` gereksiz ret | Düzeltildi: boşluk kapatma sayılmaz |
+| O4 | Eşitlik kapsamı | Aşağıda "Sınanmayanlar" |
+
+**Sınanmayanlar:** değişmeyen satırlı düzenleme (yalnız bir satır değişir), indirimsiz/dip iskontosuz alış düzenlemesi, aynı stokun iki satırı, çarpanlı birimde miktar değişikliği, stok uyarısı ve onayı, satırsız irsaliye varken silme, birden çok siparişe bağlı fatura silme, irsaliyeden fatura silme, seri/lot, banka, taksit, e-fatura bağlantılı fatura.
+
 ## Açık sorular (proje sahibine)
 
 - Kapatmalı (nakit) bir faturanın kasa hareketi tek başına silinebiliyor (fatura açık hesaba dönüyor). API'de buna izin verilsin mi, yoksa 409 mu?

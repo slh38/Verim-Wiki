@@ -1,0 +1,463 @@
+{
+ "kosu": "20261214114319",
+ "baslangicUtc": "2026-12-14T08:43:19",
+ "bitisUtc": "2026-12-14T08:44:06",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/22",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'FT_AlisDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-9b956d433d907601108e2fe8734738c3-256ade3cf0c40580-02",
+    "kayitNo": "0HNQPNP37HLKP:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-0",
+   "sonra": "faturaduzen-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "olmayan fatura (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/999999",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-2",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKR:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Fatura 999999 yok.",
+    "traceId": "00-76d5b5c0257ab52c7af16e7a5e9cd067-b0e90b28ff434e4b-02",
+    "kayitNo": "0HNQPNP37HLKR:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-1",
+   "sonra": "faturaduzen-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "satır çıkarma (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/22",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Faturanın bütün stok satırları (ve yalnız onlar) gönderilmeli; satır ekleme/çıkarma henüz desteklenmiyor.",
+    "traceId": "00-b8113d87ca3d8fd3696535f575136196-6e3fed241eac9632-02",
+    "kayitNo": "0HNQPNP37HLKS:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-2",
+   "sonra": "faturaduzen-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "iskonto satırını göndermek (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/22",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Faturanın bütün stok satırları (ve yalnız onlar) gönderilmeli; satır ekleme/çıkarma henüz desteklenmiyor.",
+    "traceId": "00-212fcd86635cb79aadf7b65b6de399ae-e79ad46141b3847b-02",
+    "kayitNo": "0HNQPNP37HLKT:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-3",
+   "sonra": "faturaduzen-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "KDV dahil fatura düzenlemesi (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/25",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-5",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKU:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Fatura 25 KDV dahil; KDV dahil fatura düzenlemesi henüz desteklenmiyor.",
+    "traceId": "00-10fcbbfd6186daafe51a4442c1c0333b-734aa193bc1e2b3f-02",
+    "kayitNo": "0HNQPNP37HLKU:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-4",
+   "sonra": "faturaduzen-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "kapatmalı fatura düzenlemesi (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/17",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-6",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLKV:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Fatura 17 kapatmalı (kasa hareketi var); kapatmalı fatura düzenlemesi henüz desteklenmiyor.",
+    "traceId": "00-15ae7f47ff1d5dc7a6cf62d8f7f75e10-06fc3c94a4092f27-02",
+    "kayitNo": "0HNQPNP37HLKV:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-5",
+   "sonra": "faturaduzen-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "siparişli fatura düzenlemesi (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/26",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-7",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLL0:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Fatura 26 siparişten; siparişli fatura düzenlemesi henüz desteklenmiyor (sipariş karşılaması).",
+    "traceId": "00-78366ae321c1b3a35c623e9bb42430b7-04099932daa6137e-02",
+    "kayitNo": "0HNQPNP37HLL0:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-6",
+   "sonra": "faturaduzen-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "alış düzenleme (fiyat, miktar, dip iskontolu)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/22",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-8",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 1,
+   "kayitNo": "0HNQPNP37HLL1:00000001",
+   "yanit": {
+    "id": 22,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00011",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 204.81,
+    "indirim": 22.3185,
+    "kdv": 29.7,
+    "genelToplam": 234.51,
+    "satirlar": [
+     {
+      "id": 1066,
+      "stokId": 4,
+      "miktar": 3,
+      "birim": "KUTU",
+      "birimFiyat": 35,
+      "kdv": 20.0,
+      "indirim": 12.735,
+      "satirTutari": 92.27,
+      "kdvTutari": 18.45,
+      "siparisSatirId": null
+     },
+     {
+      "id": 1067,
+      "stokId": 1,
+      "miktar": 9,
+      "birim": "Adet",
+      "birimFiyat": 13.57,
+      "kdv": 10.0,
+      "indirim": 9.5839,
+      "satirTutari": 112.55,
+      "kdvTutari": 11.25,
+      "siparisSatirId": null
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaDuzenle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "faturaduzen-1-api-7",
+   "sonra": "faturaduzen-1-api-8",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPNP37HLL2:00000001",
+    "sonra": "faturaduzen-1-api-8t"
+   }
+  },
+  {
+   "sira": 9,
+   "ad": "satış düzenleme (miktar)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/fatura/23",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-9",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQPNP37HLL3:00000001",
+   "yanit": {
+    "id": 23,
+    "tur": "satis",
+    "faturaNo": "FİS0000000/00007",
+    "cariId": 1,
+    "kdvDahil": false,
+    "araToplam": 154.15,
+    "indirim": 12.4988,
+    "kdv": 15.42,
+    "genelToplam": 169.57,
+    "satirlar": [
+     {
+      "id": 1069,
+      "stokId": 1,
+      "miktar": 5,
+      "birim": "Adet",
+      "birimFiyat": 33.33,
+      "kdv": 10.0,
+      "indirim": 12.4988,
+      "satirTutari": 154.15,
+      "kdvTutari": 15.42,
+      "siparisSatirId": null
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaDuzenle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "faturaduzen-1-api-8t",
+   "sonra": "faturaduzen-1-api-9",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPNP37HLL4:00000001",
+    "sonra": "faturaduzen-1-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/fatura/26",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-10",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLL5:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'FT_SatisSilme' yetkisi gerekiyor.",
+    "traceId": "00-1fbbaac3647f54fb81b1cf4eb6de1245-41ee6846bd6f0f51-02",
+    "kayitNo": "0HNQPNP37HLL5:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-9t",
+   "sonra": "faturaduzen-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "kapatmalı fatura silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/fatura/17",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-11",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLL6:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Fatura 17 kapatmalı (kasa hareketi var); önce kapatma hareketini silin.",
+    "traceId": "00-a4aa791050d41090de6c7317e9d566ae-fc23c382db290bba-02",
+    "kayitNo": "0HNQPNP37HLL6:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-10",
+   "sonra": "faturaduzen-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "siparişten satış faturasını silme (sipariş yeniden açılır)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/fatura/26",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-12",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQPNP37HLL7:00000001",
+   "yanit": {
+    "id": 26,
+    "tur": "satis",
+    "faturaNo": "FİS0000000/00009",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 100.0,
+    "indirim": 0.0,
+    "kdv": 10.0,
+    "genelToplam": 110.0,
+    "satirlar": [
+     {
+      "id": 1075,
+      "stokId": 1,
+      "miktar": 4.0,
+      "birim": "Adet",
+      "birimFiyat": 25.0,
+      "kdv": 10.0,
+      "indirim": 0.0,
+      "satirTutari": 100.0,
+      "kdvTutari": 10.0,
+      "siparisSatirId": 19
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaSil",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "faturaduzen-1-api-11",
+   "sonra": "faturaduzen-1-api-12",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPNP37HLL8:00000001",
+    "sonra": "faturaduzen-1-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "KDV dahil alış faturasını silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/fatura/25",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-13",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 4,
+   "kayitNo": "0HNQPNP37HLL9:00000001",
+   "yanit": {
+    "id": 25,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00012",
+    "cariId": 4,
+    "kdvDahil": true,
+    "araToplam": 680.39,
+    "indirim": 126.4348,
+    "kdv": 118.8,
+    "genelToplam": 799.19,
+    "satirlar": [
+     {
+      "id": 1072,
+      "stokId": 4,
+      "miktar": 5.0,
+      "birim": "KUTU",
+      "birimFiyat": 150.0,
+      "kdv": 20.0,
+      "indirim": 117.345,
+      "satirTutari": 507.66,
+      "kdvTutari": 101.53,
+      "siparisSatirId": null
+     },
+     {
+      "id": 1073,
+      "stokId": 1,
+      "miktar": 10.0,
+      "birim": "Adet",
+      "birimFiyat": 20.0,
+      "kdv": 10.0,
+      "indirim": 9.09,
+      "satirTutari": 172.73,
+      "kdvTutari": 17.27,
+      "siparisSatirId": null
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaSil",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "faturaduzen-1-api-12t",
+   "sonra": "faturaduzen-1-api-13",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPNP37HLLA:00000001",
+    "sonra": "faturaduzen-1-api-13t"
+   }
+  },
+  {
+   "sira": 14,
+   "ad": "silinmiş faturayı yeniden silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/fatura/25",
+   "anahtar": "esitlik-faturaduzen-1-20261214114319-14",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPNP37HLLB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Fatura 25 yok.",
+    "traceId": "00-5730eaac77b83856d597e53d521475dd-545c80edb7ee4f4e-02",
+    "kayitNo": "0HNQPNP37HLLB:00000001"
+   },
+   "gunluk": {},
+   "once": "faturaduzen-1-api-13t",
+   "sonra": "faturaduzen-1-api-14"
+  }
+ ]
+}

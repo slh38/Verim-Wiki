@@ -1,0 +1,92 @@
+# Eşitlik vakası: fatura düzenleme ve silme (6.4). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-fatura.md
+# ("Fatura düzenleme", "Fatura silme"), yazma-siparis.md SP7. Demoda var olan faturalar üzerinde (test kopyası aynı noktadan başlar):
+# 22 = alış, KDV hariç, stok 00003 3 KUTU × 33,33 İND 7,5 + stok 00001 7 × 13,57 İND 3, dip %5 (faturayuvarlama-1);
+# 23 = satış, hariç, stok 00001 3 × 33,33 İND 7,5; 25 = alış, KDV dahil (kdvdahil-2); 26 = alınan siparişten satış (siparisfatura-1);
+# 17 = nakit kapatmalı satış (satisfatura).
+islem: Fatura düzenleme ve silme
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar listesinde fatura 22 (alış, FİS0000000/00011) > Enter. Satır 1 birim fiyat 33,33 → 35; satır 2 miktar 7 → 9. Kaydet.
+  2. Fatura 23 (satış, FİS0000000/00007) > Enter. Satır miktar 3 → 5. Kaydet.
+  3. Fatura 26 (siparişten satış, FİS0000000/00009, 110 TL) > Ctrl+Del > Evet.
+  4. Fatura 25 (alış, KDV dahil, FİS0000000/00012) > Ctrl+Del > Evet.
+
+api:
+  # Yetkisiz: demoda kullanıcı 4'ün fatura yetki satırı yok.
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 4
+    yontem: PUT
+    yol: /entegrasyon/fatura/22
+    govde: {satirlar: [{id: 1066, miktar: 3, birimFiyat: 35}, {id: 1067, miktar: 9, birimFiyat: 13.57}]}
+    beklenen: 403
+  - ad: olmayan fatura (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/999999
+    govde: {satirlar: [{id: 1, miktar: 1, birimFiyat: 1}]}
+    beklenen: 404
+  - ad: satır çıkarma (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/22
+    govde: {satirlar: [{id: 1066, miktar: 3, birimFiyat: 35}]}
+    beklenen: 400
+  - ad: iskonto satırını göndermek (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/22
+    govde: {satirlar: [{id: 1066, miktar: 3, birimFiyat: 35}, {id: 1067, miktar: 9, birimFiyat: 13.57}, {id: 1068, miktar: 1, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: KDV dahil fatura düzenlemesi (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/25
+    govde: {satirlar: [{id: 1072, miktar: 5, birimFiyat: 150}, {id: 1073, miktar: 10, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: kapatmalı fatura düzenlemesi (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/17
+    govde: {satirlar: [{id: 1055, miktar: 1, birimFiyat: 300}]}
+    beklenen: 409
+  - ad: siparişli fatura düzenlemesi (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/26
+    govde: {satirlar: [{id: 1075, miktar: 3, birimFiyat: 25}]}
+    beklenen: 409
+  - ad: alış düzenleme (fiyat, miktar, dip iskontolu)
+    yontem: PUT
+    yol: /entegrasyon/fatura/22
+    govde: {satirlar: [{id: 1066, miktar: 3, birimFiyat: 35}, {id: 1067, miktar: 9, birimFiyat: 13.57}]}
+    beklenen: 200
+    erp: 1
+    gunluk: {islem: FaturaDuzenle, tablolar: [FATURA, FATURADT]}
+  - ad: satış düzenleme (miktar)
+    yontem: PUT
+    yol: /entegrasyon/fatura/23
+    govde: {satirlar: [{id: 1069, miktar: 5, birimFiyat: 33.33}]}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: FaturaDuzenle, tablolar: [FATURA, FATURADT]}
+  - ad: yetkisiz silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/fatura/26
+    beklenen: 403
+  - ad: kapatmalı fatura silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/fatura/17
+    beklenen: 409
+  - ad: siparişten satış faturasını silme (sipariş yeniden açılır)
+    yontem: DELETE
+    yol: /entegrasyon/fatura/26
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: FaturaSil, tablolar: [FATURA, FATURADT]}
+  - ad: KDV dahil alış faturasını silme
+    yontem: DELETE
+    yol: /entegrasyon/fatura/25
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: FaturaSil, tablolar: [FATURA, FATURADT]}
+  - ad: silinmiş faturayı yeniden silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/fatura/25
+    beklenen: 404

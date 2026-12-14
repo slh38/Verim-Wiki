@@ -45,3 +45,5 @@ islemler:
     <<: *fatura
     SIPARISDT.SEVIYE: "program tutarlı yazmıyor: ilk izlerde alınan siparişte -1 (1026, 1033), sonraki bütün siparişlerde (hariç ve dahil) NULL; anlamı bilinmiyor, ürün okumaz, API yazmaz (yazma-siparis.md SP14 düzeltmesi, siparisfatura-1)"
     SIPARISDT.STOKDOVIZEDERI: "formun ekran yan etkisi: fiyat girildiği andaki miktar × fiyat (miktar önce girilirse brüt tutar); ürün okumaz, API birim fiyatı (2 hane) yazar (yazma-siparis.md, siparis-1)"
+  faturaduzen:
+    <<: *fatura
