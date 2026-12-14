@@ -1,0 +1,438 @@
+{
+ "kosu": "20261214111047",
+ "baslangicUtc": "2026-12-14T08:10:47",
+ "bitisUtc": "2026-12-14T08:11:34",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "alınan sipariş",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-1",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPN6U5NT2R:00000001",
+   "yanit": {
+    "id": 1040,
+    "tur": "alinan",
+    "siparisNo": "FİS0000000/00006",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 100,
+    "kdv": 10,
+    "genelToplam": 110,
+    "satirlar": [
+     {
+      "id": 19,
+      "stokId": 1,
+      "miktar": 4,
+      "birim": "Adet",
+      "birimFiyat": 25,
+      "kdv": 10,
+      "toplam": 100
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisEkle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparisfatura-1-api-0",
+   "sonra": "siparisfatura-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPN6U5NT2S:00000001",
+    "sonra": "siparisfatura-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz siparişten fatura (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-2",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT2U:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'FT_SatisEkleme' yetkisi gerekiyor.",
+    "traceId": "00-c91f7569ddb8ce01450552c157d779c5-14a25254bcd2fee1-02",
+    "kayitNo": "0HNQPN6U5NT2U:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-1t",
+   "sonra": "siparisfatura-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "alınan siparişten alış faturası (ret, yön)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT2V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sipariş 1040 bu faturaya bağlanamaz: alış faturası verilen siparişten kesilir (teklif faturalanmaz).",
+    "traceId": "00-655b5e0ff2f7ad0e5e89bb0378a47b1e-9824a3a5781ac676-02",
+    "kayitNo": "0HNQPN6U5NT2V:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-2",
+   "sonra": "siparisfatura-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "başka carinin siparişi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT30:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sipariş 1040 başka bir cariye ait.",
+    "traceId": "00-35c2a7c430ccde75096d22e5d724470d-9201b82d0dc43ec5-02",
+    "kayitNo": "0HNQPN6U5NT30:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-3",
+   "sonra": "siparisfatura-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "başka stok kartı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-5",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT31:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sipariş satırı 19 başka bir stok kartına ait.",
+    "traceId": "00-b052ff1890af3c07a99709b5771ef9f9-1368e1ccccfce091-02",
+    "kayitNo": "0HNQPN6U5NT31:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-4",
+   "sonra": "siparisfatura-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "olmayan sipariş satırı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-6",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT32:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Sipariş satırı 999999 yok.",
+    "traceId": "00-5d30126755468d89bbcd5de4fe5b3362-3f863c34f3f74c85-02",
+    "kayitNo": "0HNQPN6U5NT32:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-5",
+   "sonra": "siparisfatura-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "siparişten satış faturası, tam",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-7",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQPN6U5NT33:00000001",
+   "yanit": {
+    "id": 26,
+    "tur": "satis",
+    "faturaNo": "FİS0000000/00009",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 100,
+    "indirim": 0,
+    "kdv": 10,
+    "genelToplam": 110,
+    "satirlar": [
+     {
+      "id": 1075,
+      "stokId": 1,
+      "miktar": 4,
+      "birim": "Adet",
+      "birimFiyat": 25,
+      "kdv": 10,
+      "indirim": 0,
+      "satirTutari": 100,
+      "kdvTutari": 10,
+      "siparisSatirId": 19
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "siparisfatura-1-api-6",
+   "sonra": "siparisfatura-1-api-7",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPN6U5NT34:00000001",
+    "sonra": "siparisfatura-1-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "karşılanmış siparişe ikinci fatura (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-8",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT35:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Sipariş satırı 19 tamamen karşılanmış.",
+    "traceId": "00-42b8913dc95934546da5377bec968a46-4bd049602638db95-02",
+    "kayitNo": "0HNQPN6U5NT35:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-7t",
+   "sonra": "siparisfatura-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "verilen sipariş",
+   "yontem": "POST",
+   "yol": "/entegrasyon/siparis",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-9",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQPN6U5NT36:00000001",
+   "yanit": {
+    "id": 1041,
+    "tur": "verilen",
+    "siparisNo": "FİS0000000/00008",
+    "cariId": 4,
+    "kdvDahil": false,
+    "toplam": 600,
+    "kdv": 120,
+    "genelToplam": 720,
+    "satirlar": [
+     {
+      "id": 20,
+      "stokId": 4,
+      "miktar": 2,
+      "birim": "KUTU",
+      "birimFiyat": 300,
+      "kdv": 20,
+      "toplam": 600
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "SiparisEkle",
+    "tablolar": [
+     "SIPARIS",
+     "SIPARISDT"
+    ]
+   },
+   "once": "siparisfatura-1-api-8",
+   "sonra": "siparisfatura-1-api-9",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPN6U5NT37:00000001",
+    "sonra": "siparisfatura-1-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "verilen siparişten kısmi alış faturası, farklı birim (5 Adet)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-10",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 4,
+   "kayitNo": "0HNQPN6U5NT38:00000001",
+   "yanit": {
+    "id": 27,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00013",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 150,
+    "indirim": 0,
+    "kdv": 30,
+    "genelToplam": 180,
+    "satirlar": [
+     {
+      "id": 1076,
+      "stokId": 4,
+      "miktar": 5,
+      "birim": "Adet",
+      "birimFiyat": 30,
+      "kdv": 20,
+      "indirim": 0,
+      "satirTutari": 150,
+      "kdvTutari": 30,
+      "siparisSatirId": 20
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "siparisfatura-1-api-9t",
+   "sonra": "siparisfatura-1-api-10",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPN6U5NT39:00000001",
+    "sonra": "siparisfatura-1-api-10t"
+   }
+  },
+  {
+   "sira": 11,
+   "ad": "kalandan fazla faturalandırma (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-11",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT3A:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Sipariş satırı 20: faturalanan miktar (20 ana birim) kalanı (15) aşıyor.",
+    "traceId": "00-1c7af924945bdaf087c56fc6b07afba3-25edb16857a39933-02",
+    "kayitNo": "0HNQPN6U5NT3A:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-10t",
+   "sonra": "siparisfatura-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "kalanı iki satırda aşma (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-12",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPN6U5NT3B:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Sipariş satırı 20: faturalanan miktar (16 ana birim) kalanı (15) aşıyor.",
+    "traceId": "00-6ba44057c9ade26b03fe0746a3192f99-4f42b733b41d2368-02",
+    "kayitNo": "0HNQPN6U5NT3B:00000001"
+   },
+   "gunluk": {},
+   "once": "siparisfatura-1-api-11",
+   "sonra": "siparisfatura-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "verilen siparişin kalanı (1,5 KUTU, kapanış)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/fatura",
+   "anahtar": "esitlik-siparisfatura-1-20261214111047-13",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 5,
+   "kayitNo": "0HNQPN6U5NT3C:00000001",
+   "yanit": {
+    "id": 28,
+    "tur": "alis",
+    "faturaNo": "FİS0000000/00014",
+    "cariId": 4,
+    "kdvDahil": false,
+    "araToplam": 450.0,
+    "indirim": 0.0,
+    "kdv": 90.0,
+    "genelToplam": 540.0,
+    "satirlar": [
+     {
+      "id": 1077,
+      "stokId": 4,
+      "miktar": 1.5,
+      "birim": "KUTU",
+      "birimFiyat": 300,
+      "kdv": 20,
+      "indirim": 0.0,
+      "satirTutari": 450.0,
+      "kdvTutari": 90.0,
+      "siparisSatirId": 20
+     }
+    ],
+    "kasaIslemId": null
+   },
+   "gunluk": {
+    "islem": "FaturaEkle",
+    "tablolar": [
+     "FATURA",
+     "FATURADT"
+    ]
+   },
+   "once": "siparisfatura-1-api-12",
+   "sonra": "siparisfatura-1-api-13",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPN6U5NT3D:00000001",
+    "sonra": "siparisfatura-1-api-13t"
+   }
+  }
+ ]
+}

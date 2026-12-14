@@ -218,7 +218,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 
 - Satır: `TOPLAM` = miktar × fiyat (dahil: 600 / 99,99), `KDVSIZTOPLAM` = `SATIRTUTARI` = TOPLAM / (1 + KDV%), 2 hane (500 / 90,90), `KDVTL` matrahtan (100 / 9,09); verilende `TOPLAMMALIYET` = matrah (500).
 - Başlık: `TOPLAM` = `ARATOPLAM` = Σ matrah (590,90), `KDV` 109,09, net 699,99.
-- **`SEVIYE`:** KDV dahil alınan siparişte program yazmadı (NULL); bütün hariç alınan siparişlerde -1. Anlamı bilinmiyor; API izdeki gibi yazar.
+- **`SEVIYE`:** KDV dahil alınan siparişte program yazmadı (NULL). İlk sanılan "hariçte -1" kuralı yanlış çıktı: -1 yalnız ilk izlerdeki iki alınan siparişte (1026, 1033) var; sonraki bütün siparişlerde (hariç `siparisfatura-1` dahil) NULL. Anlamı bilinmiyor, ürün okumaz; API 2026-12-14'ten beri yazmaz (eşitlikte gerekçeli kural).
 - Düzenleme, iptal ve faturalandırma KDV dahil siparişte izlenmedi.
 
 ## Yan bulgu: "Yeni Kasa Ekle" formu açılır açılmaz kart yazar
@@ -252,7 +252,7 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 
 - Fiyat istemciden gelir, **KDV hariç** (program formu `FN$FiyatGetir` ile fiyat listesinden doldurur; liste fiyatını önermek sonraki adım). KDV oranı verilmezse stok kartındaki `KDV`. Birim verilmezse stoğun ana birimi; başka birim `BIRIMTANIMDT`'de o stoğa tanımlı olmalı (`CARPAN`).
 - Tutarlar: satır `TOPLAM = miktar × fiyat` (2 ondalık), `KDVTL = TOPLAM × oran / 100`; başlık `KDV` satır KDV'lerinin toplamının 2 ondalığa yuvarlanmışı; genel toplam alınanda `NETBORC/TLBORC/DOVIZBORC/Borc`, verilende `…ALACAK` kolonlarında.
-- Satır: alınanda `CIKANMIKTAR`, verilende `GIRENMIKTAR` = miktar × çarpan; alınanda `SEVIYE -1`, `TOTALSTOK` = miktar × çarpan, verilende `SEVIYE` yazılmaz, `TOTALSTOK 0` (izdeki gibi; `TOTALSTOK`'un anlamı bilinmiyor, ürün okumaz).
+- Satır: alınanda `CIKANMIKTAR`, verilende `GIRENMIKTAR` = miktar × çarpan; `SEVIYE` yazılmaz (ilk sürüm alınanda -1 yazıyordu; programda tutarsız, SP14), alınanda `TOTALSTOK` = miktar × çarpan, verilende `TOTALSTOK 0` (izdeki gibi; `TOTALSTOK`'un anlamı bilinmiyor, ürün okumaz).
 - Depo zorunlu (`depoId`); kullanıcının depo yetkisi varsa ona uymalı. Cari ve stok yalnız TL; pasif stok reddedilir. Program cari seçilince `CARIKART.DurumKodu = 'Aktif'` yazıyor; API yazmaz (cari açılıştaki karar).
 - `VADESI = TARIH + CARIKART.VADEGUNU` (boşsa tarih).
 - Düzenleme ve silme yalnız faturası/karşılanması/devri/hazır miktarı olmayan, başlığı ya da satırı iptal edilmemiş alınan/verilen siparişte (yoksa 409); kullanıcının depo yetkisi başlık ve satır depolarına uymalı (yoksa 403). Düzenleme ayrıca dövizli, indirimli ya da ek vergili (ÖTV, masraf, tevkifat) siparişi reddeder (400): uç tutarları indirimsiz TL olarak yeniden hesaplar. Düzenlemede siparişin bütün satırları gönderilir; satır ekleme/çıkarma, birim ve KDV değişikliği yok (izlenmedi). Program düzenlemede kilit kullanmıyor (`SIPARIS`'te sürüm kolonu yok: reçetedeki "`SatirVerNo` ile iyimser kilit" kararı uygulanamadı); API satırları kilitler, son yazan kazanır (program gibi; iki ekranın eski kopyadan gönderdiği düzenlemeden ikincisi kazanır).
@@ -339,13 +339,59 @@ Sipariş ve teklif **aynı tablo çiftinde**: `SIPARIS` (başlık) + `SIPARISDT`
 ## Uygulama (API, 2026-12-14): KDV dahil sipariş (SP14)
 
 - `POST /entegrasyon/siparis` isteğinde **`kdvDahil`** (true/false), formdaki KDV alanı gibi siparişe özel. Verilmezse: alınan sipariş ve teklif `SECENEK.SiparisKdvDurumu`; verilen sipariş **hariç** (varsayılan karar: verilen siparişin varsayılanını belirleyen seçenek izlenmedi). Verilirse seçeneği ezer.
-- Hesap SP14: `TOPLAM` brüt, `KDVSIZTOPLAM` = `SATIRTUTARI` = matrah, KDV matrahtan; başlık `TOPLAM` = `ARATOPLAM` = Σ matrah; verilende `TOPLAMMALIYET` = matrah; `SEVIYE` yalnız hariç alınanda -1.
+- Hesap SP14: `TOPLAM` brüt, `KDVSIZTOPLAM` = `SATIRTUTARI` = matrah, KDV matrahtan; başlık `TOPLAM` = `ARATOPLAM` = Σ matrah; verilende `TOPLAMMALIYET` = matrah; `SEVIYE` yazılmaz.
 - **Düzenleme:** KDV dahil sipariş `PUT` ile düzenlenemez → 400 (izlenmedi). Dönüştürme (teklif → sipariş) KDV durumunu korur; iptal ve silme tutar hesaplamaz.
 - Yanıtta `kdvDahil`.
 
 **Kanıt:** [`kdvdahil-2`](../../data/esitlik/kdvdahil-2.md) (2026-12-14): ERP'de alınan sipariş (2 satır) ve verilen sipariş Dahil ile; API'de aynısı + dahil düzenleme 400 (iki satır gönderilir, Codex O2) → **ERP = API = Günlük**. İlk koşuda (`kdvdahil-1`) `SEVIYE` farkı (dahilde NULL) çıktı, düzeltildi.
 
 **Sınanmayanlar:** dahil teklif ve dönüşümü, dahil siparişi faturalandırma (6.3), seçenek dahilken `kdvDahil: false`.
+
+## Uygulama (API, 2026-12-14): siparişten fatura (6.3)
+
+**Uç:** ayrı uç yok; `POST /entegrasyon/fatura` satırında **`siparisSatirId`** (`FATURADT.SiparisDT_FID`). Bir faturada siparişli ve siparişsiz satırlar, birden çok siparişin satırları olabilir. Satırın stok, miktar, birim, fiyat, KDV ve indirimleri istemciden gelir (form siparişten doldurur; API kopyalamaz).
+
+**Denetim (aynı transaction, kilitten sonra):**
+
+| Durum | Sonuç |
+|---|---|
+| Sipariş satırı yok | 404 |
+| Alınan sipariş → alış faturası, verilen sipariş → satış faturası, teklif | 400 |
+| Sipariş başka carinin, satır başka stok kartının | 400 |
+| Siparişin deposu kullanıcının depo yetkisinde değil | 403 |
+| Dövizli sipariş; ek miktarlı (`Miktar2/3`) ya da tedarik bağlı (`SiparisDT_FID`) satır | 400 (izlenmedi) |
+| Sipariş ya da satır durumu `SP_Bekliyor`, `SP_Hazir`, `SP_Karsilandi` (ya da boş) dışında: iptal, tamamlandı, onay bekliyor | 409 |
+| Aynı sipariş satırına bağlı fatura satırlarının ana birim toplamı > izin verilen (tamamen karşılanmış dahil) | 409 (program engellemiyor, SP13) |
+
+İzin verilen ana miktar = (`MIKTARI` − `DevirKarsilanan`) × `REFCARP` − Σ bağlı `FATURADT` (`GIRENMIKTAR` + `CIKANMIKTAR`): SP'nin `KARSILANAN` için topladığı değerin aynısı, kilit altında `FATURADT`'den. Yuvarlanmış `KALAN` kullanılmaz (1 KUTU = 3 Adet'te 2 Adet sonra 1 Adet kapanışı yanlış reddedilirdi) ve programın SP'yi faturadan sonra ayrı oturumdan çağırdığı aralıkta da doğru kalır.
+
+Kilit sırası: cari, stok kartları, sipariş başlıkları (kimlik sırası), sipariş satırları ve bağlı fatura satırları; sipariş uçlarıyla aynı (stok, başlık, satır).
+
+**Sipariş tarafını API yazmaz:** `KARSILANAN`, satır/başlık `DURUMKODU`, rezerv ve `BEKLENENSIPARIS`'i her fatura satırından sonra çağrılan `SP$FaturaAfterInsertTriggerYerine` → `SP$SiparisDurumuAyarla_SiparisSatirinaGore` ve sipariş trigger'ları yazar (SP9).
+
+**Programın siparişten açılan faturası (iz, `siparisfatura-1`):**
+- Komut sırası normal faturayla aynı; ek olarak `SiparisDT_FID`.
+- Form boş alanları `''` ve `0` ile başlatır (normal faturada NULL): `FATURA.ACIKLAMA`, `ACIKLAMA2`, `ACIKLAMA3`, `TevkifatKodu`, `MagazaMaili` `''`, `TEVKIFAT` 0 (otomatik irsaliyeye de geçer); siparişten gelen satırda `OZELKOD`, `OZELKOD2`, `OZELKOD3`, `EKALAN1`, `EKALAN2`, `EKACIKLAMA` `''` (ölçü-renk ek açıklaması yazılmaz), `Miktar2`, `Miktar3` 0. API aynısını yapar: başlıkta herhangi bir satır siparişten ise, satırda o satır siparişten ise (karışık fatura izlenmedi).
+- Birim KUTU → Adet değiştirilince form fiyatı 300'den **100**'e getirdi (sipariş fiyatının çevrimi 30 olurdu; SP12'de 1.000 → 100). Fiyatın kaynağı bilinmiyor [veri karşılaştırması]; vakada elle 30 yazıldı. API istemcinin fiyatını yazar.
+
+**Kanıt:** [`siparisfatura-1`](../../data/esitlik/siparisfatura-1.md) (2026-12-14): ERP'de alınan sipariş (4 Adet × 25) → Faturalandır (tam satış faturası); verilen sipariş (2 KUTU × 300) → Faturalandır, birim Adet, 5 × 30 (kısmi, `KARSILANAN` 0,5, `KALAN` 1,5) → Faturalandır, önerilen kalan 1,5 KUTU (kapanış, `SP_Karsilandi`). API'de aynısı + yetkisiz 403, yanlış yön 400, başka cari 400, başka stok 400, olmayan satır 404, karşılanmışa ikinci fatura 409, kalandan fazla 409, iki satırda kalanı aşma 409. İlk koşuda `''`/0 başlatma ve `SEVIYE` farkları çıktı; düzeltmeden sonra **ERP = API = Günlük** (13 istek): `FATURA`, `FATURADT`, otomatik `IRSALIYE`, `SIPARIS`/`SIPARISDT` durum ve karşılama, `STOKKART` (`GIREN`, `CIKAN`, `BEKLENENSIPARIS`, rezerv), `CARIKART` birebir.
+
+**Varsayılan kararlar:** fazla faturalandırma reddedilir (program izin verir); fiyat/KDV/indirim siparişle karşılaştırılmaz (formda değiştirilebiliyor); KDV durumu siparişten alınmaz (faturanın `kdvDahil`'i ya da firma seçeneği).
+
+**Codex denetimi** ([`siparisfatura-yazma-1`](../../data/denetim/siparisfatura-yazma-1.md), 1 K, 3 Y, 2 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| K1 | Yalnız faturanın deposu denetleniyor; yetkisiz depodaki sipariş faturalanabilir | Düzeltildi: sipariş başlığının deposu da depo yetkisinde olmalı, 403 |
+| Y1 | Yuvarlanmış `KALAN` ile denetim kesirli çarpanda yanlış ret ya da fazla karşılama | Düzeltildi: kalan bağlı `FATURADT` ana miktarlarından |
+| Y2 | ERP faturayı yazıp SP'yi henüz çağırmamışken API eski `KALAN`'ı okur | Düzeltildi: Y1 ile aynı (`FATURADT` kilit altında toplanır) |
+| Y3 | Tamamlanmış ya da onay bekleyen satır faturalanabiliyor | Düzeltildi: açık durumlar dışı 409 |
+| O1 | Dövizli sipariş TL faturaya bağlanabiliyor | Düzeltildi: 400 |
+| O2 | `Miktar2/3` ve tedarik bağı (`SiparisDT_FID2`) aktarılmıyor | Önlem: ek miktarlı ya da tedarik bağlı sipariş satırı 400 (izlenmedi) |
+
+Düzeltmelerden sonra `siparisfatura-1` yeniden geçti (ERP = API = Günlük).
+
+**Sınanmayanlar:** depo yetkisi sınırlı kullanıcı (demoda yok; kod yolu), kesirli çarpanlı kapanış (1 KUTU = 3 Adet), eşzamanlı iki fatura, KDV dahil siparişin faturası, karışık (siparişli + siparişsiz) fatura, iki siparişten tek fatura, dövizli sipariş, `HAZIRMIKTAR` dolu sipariş, devir karşılanmış (`DevirKarsilanan`) satır, nakit kapatmalı siparişten fatura, siparişten kesilen faturanın silinmesi/düzenlenmesi (6.4).
 
 ## Denetim (G2, Codex, 2026-12-12)
 

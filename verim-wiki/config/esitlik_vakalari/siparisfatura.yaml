@@ -1,0 +1,130 @@
+# Eşitlik vakası: siparişten fatura (6.3): tam (SP6), farklı birimle kısmi (SP9, SP12), kalanı kapanış (SP10), fazla red (SP13).
+# Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-siparis.md ("API için → Faturalandırma"), yazma-fatura.md.
+# Cari 00001 (1), 00002 (4); stok 00001 (1, Adet, %10), 00003 (4, KUTU = 10 Adet, %20); depo Merkez (1). KDV hariç (firma varsayılanı).
+islem: Siparişten fatura
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Siparişler > Alınan Sipariş; cari 00002. Satır: stok 00001, 4 Adet × 25, KDV 10. Kaydet.
+  2. Sipariş listesinde bu sipariş > sağ tık > Faturalandır (satış faturası) > Kaydet (uyarılar Evet).
+  3. Siparişler > Verilen Sipariş; cari 00002. Satır: stok 00003, 2 KUTU × 300, KDV 20. Kaydet.
+  4. Bu sipariş > Faturalandır (alış faturası); satırda birim KUTU → Adet (fiyat 30'a döner), miktar 5. Kaydet.
+  5. Bu sipariş > Faturalandır; program kalanı önerir (1,5 KUTU × 300). Kaydet.
+
+api:
+  - ad: alınan sipariş
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde:
+      tur: alinan
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: 1, miktar: 4, birimFiyat: 25, kdv: 10}
+    beklenen: 201
+    erp: 1
+    kaydet: {A: id, A1: satirlar.0.id}
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: yetkisiz siparişten fatura (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 4, birimFiyat: 25, siparisSatirId: "{A1}"}]}
+    beklenen: 403
+  - ad: alınan siparişten alış faturası (ret, yön)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 25, siparisSatirId: "{A1}"}]}
+    beklenen: 400
+  - ad: başka carinin siparişi (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 1, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 25, siparisSatirId: "{A1}"}]}
+    beklenen: 400
+  - ad: başka stok kartı (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 4, depoId: 1, satirlar: [{stokId: 4, miktar: 1, birimFiyat: 25, siparisSatirId: "{A1}"}]}
+    beklenen: 400
+  - ad: olmayan sipariş satırı (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 25, siparisSatirId: 999999}]}
+    beklenen: 404
+  - ad: siparişten satış faturası, tam
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: satis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: 1, miktar: 4, birimFiyat: 25, kdv: 10, siparisSatirId: "{A1}"}
+    beklenen: 201
+    erp: 2
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: karşılanmış siparişe ikinci fatura (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satis, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 25, siparisSatirId: "{A1}"}]}
+    beklenen: 409
+  - ad: verilen sipariş
+    yontem: POST
+    yol: /entegrasyon/siparis
+    govde:
+      tur: verilen
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, kdv: 20}
+    beklenen: 201
+    erp: 3
+    kaydet: {V: id, V1: satirlar.0.id}
+    gunluk: {islem: SiparisEkle, tablolar: [SIPARIS, SIPARISDT]}
+  - ad: verilen siparişten kısmi alış faturası, farklı birim (5 Adet)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: 4, miktar: 5, birim: Adet, birimFiyat: 30, kdv: 20, siparisSatirId: "{V1}"}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  # Kalan 1,5 KUTU = 15 Adet; 2 KUTU = 20 Adet fazla (program izin verir, SP13; API reddeder).
+  - ad: kalandan fazla faturalandırma (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alis, cariId: 4, depoId: 1, satirlar: [{stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 300, siparisSatirId: "{V1}"}]}
+    beklenen: 409
+  - ad: kalanı iki satırda aşma (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      satirlar:
+        - {stokId: 4, miktar: 1, birim: KUTU, birimFiyat: 300, siparisSatirId: "{V1}"}
+        - {stokId: 4, miktar: 6, birim: Adet, birimFiyat: 30, siparisSatirId: "{V1}"}
+    beklenen: 409
+  - ad: verilen siparişin kalanı (1,5 KUTU, kapanış)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde:
+      tur: alis
+      cariId: 4
+      depoId: 1
+      tarih: "2026-12-14"
+      satirlar:
+        - {stokId: 4, miktar: 1.5, birim: KUTU, birimFiyat: 300, kdv: 20, siparisSatirId: "{V1}"}
+    beklenen: 201
+    erp: 5
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
