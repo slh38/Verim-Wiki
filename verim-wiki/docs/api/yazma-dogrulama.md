@@ -30,7 +30,7 @@ farkları her zaman farktır.
 | Adım | Komut / iş | Çıktı | Kim |
 |---|---|---|---|
 | 0. Reçete | İşlem ERP'de izlenmiş, `yazma-<modul>.md`'de reçetesi yazılı (XE izi + görüntü farkı) | Reçete bölümü | Claude |
-| 1. Vaka | `config/esitlik_vakalari/<vaka>.yaml`: değişkenler, numaralı ERP adımları, API istekleri (`erp:` adım eşlemesi, beklenen HTTP, `gunluk.islem`, `gunluk.tablolar`), **ret yolları** | Vaka dosyası | Claude |
+| 1. Vaka | `config/esitlik_vakalari/<vaka>.yaml`: değişkenler, numaralı ERP adımları, API istekleri (`erp:` adım eşlemesi, beklenen HTTP, `gunluk.islem`, `gunluk.tablolar`; değişiklik yapmayan başarılı istekte `gunluk.degisiklik_yok: true`), **ret yolları** | Vaka dosyası | Claude |
 | 2. Hazırla | `esitlik.py hazirla <vaka>-<n>` (eski görüntüleri siler) | Demo COPY_ONLY yedeği → `test_*` kopyaları, iki aynı başlangıç görüntüsü | araç |
 | 3. ERP | Her ERP adımı demo ekranında, **her adımdan hemen sonra** `esitlik.py erp <vaka>-<n> <adım>` | `-erp-<adım>` görüntüleri | Claude (bilgisayar kullanımı) |
 | 4. API | API `yazma-test` profiliyle çalışırken `esitlik.py api <vaka>-<n>` | Her istek ve tekrar sonrası görüntü, `data/esitlik/<ad>-api.json` (koşu kimliğiyle anahtarlar) | araç |
@@ -159,4 +159,5 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | stokfis-1 | 2026-12-14 | sair giriş (KUTU + Adet, iki satır), sair çıkış (fiyatlı + fiyatsız) + 2 × 403 + 404 + 3 × 400 | ✅ ERP = API = Günlük (`SEVIYE` gerekçeli; Codex düzeltmelerinden sonra yeniden) | `stokfis-1.md` |
 | fisduzen-1 | 2026-12-14 | sair giriş düzenleme (miktar + fiyat), sair çıkış silme, sair çıkış düzenleme + 2 × 403 + 2 × 404 + 3 × 400 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden; stokfis-1 da yeniden geçti) | `fisduzen-1.md` |
 | sayim-1 | 2026-12-14 | depo sayımı, stoğa aktarma, sayım fişi silme (bağ NULL: bilinçli fark), sayım silme, depo transferi ve silmesi + 6 × 403 + 2 × 409 + 3 × 400 + 1 × 404 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden) | `sayim-1.md` |
+| stokbirim-1 | 2026-12-14 | karta ek birim (KOLİ = 12), grup değeri, grup atama, pasif, aktif + 2 × 403 + 5 × 409 + 10 × 400 + 2 değişikliksiz 200 (Codex `kart-yazma-1` düzeltmeleri dahil); `stokyasam-3` aynı gün yeniden koşuldu ✅ | ✅ ERP = API = Günlük | `stokbirim-1.md` |
 | kdvdahil-2 | 2026-12-14 | kdvdahil-1, maliyet düzeltmesi ve Codex O2'den sonra (düzenleme reddi iki satırla) | ✅ ERP = API = Günlük | `kdvdahil-2.md` |

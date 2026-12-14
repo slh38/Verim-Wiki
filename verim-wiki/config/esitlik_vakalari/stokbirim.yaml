@@ -1,0 +1,159 @@
+# Eşitlik vakası: karta ek birim, seçim listesi değeri (grup), grup atama, pasif ve aktif yapma (2.1 eksiği + 2.2). Standart: docs/api/yazma-dogrulama.md
+# Reçeteler: docs/api/yazma-stok.md bölüm 9 (pasif), 9b (grup, liste değeri), 9c (birim).
+# Kart: ESITLIK KALEM (StokKart_ID 5, ana birim Adet, karta özel birimi yok, grubu yok).
+islem: Stok kartı birim, grup ve durum
+kullanici: 1
+firma: 1
+
+# ERP'de (demo Verim_1) sırayla; her adımdan sonra: esitlik.py erp <ad> <adım no>
+erp: |
+  1. Stok Kartları > ESITLIK KALEM aç > Birimler: yeni satır KOLI, çarpan 12, e-Fatura birimi CT (ızgaradaki EFaturaBirimi hücresi). Kaydet.
+  2. Aynı kartta Grubu açılır listesine yeni değer OKUL yaz/ekle (OZELLIST hemen yazılır; kart kaydedilmeden görüntü).
+  3. Grubu OKUL seçili olarak Kaydet.
+  4. Durum Pasif. Kaydet.
+  5. Durum Aktif. Kaydet.
+
+api:
+  - ad: yetkisiz birim ekleme (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: KOLI, carpan: 12, eFaturaBirimi: CT}
+    beklenen: 403
+  - ad: geçersiz e-Fatura birimi (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: KOLI, carpan: 12, eFaturaBirimi: "koli!"}
+    beklenen: 400
+  - ad: ana birimi yeniden ekleme (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: Adet, carpan: 1, eFaturaBirimi: C62}
+    beklenen: 409
+  - ad: birim ekle
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: KOLI, carpan: 12, eFaturaBirimi: CT}
+    beklenen: 201
+    erp: 1
+    kaydet: {SV: satirVerNo}
+    gunluk: {islem: StokBirimEkle, tablolar: [BIRIMTANIMDT]}
+  - ad: aynı birimi yeniden ekleme (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: KOLI, carpan: 10, eFaturaBirimi: CT}
+    beklenen: 409
+  - ad: geçersiz liste türü (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/liste
+    govde: {tur: beden, kod: OKUL}
+    beklenen: 400
+  - ad: yetkisiz liste değeri (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/liste
+    govde: {tur: grup, kod: OKUL}
+    beklenen: 403
+  - ad: grup değeri ekle
+    yontem: POST
+    yol: /entegrasyon/stok/liste
+    govde: {tur: grup, kod: OKUL}
+    beklenen: 201
+    erp: 2
+    kaydet: {G: id}
+    gunluk: {islem: StokListeDegeriEkle, tablolar: [OZELLIST]}
+  - ad: olmayan grup (ret)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", grupId: 999999}
+    beklenen: 400
+  - ad: marka yerine grup değeri (ret)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", markaId: "{G}"}
+    beklenen: 400
+  - ad: grubu ata
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", grupId: "{G}"}
+    beklenen: 200
+    erp: 3
+    kaydet: {SV: satirVerNo}
+    gunluk: {islem: StokKartDuzenle, tablolar: [STOKKART]}
+  - ad: geçersiz durum (ret)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", durum: Silindi}
+    beklenen: 400
+  - ad: pasif yap
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", durum: Pasif}
+    beklenen: 200
+    erp: 4
+    kaydet: {SV2: satirVerNo}
+    gunluk: {islem: StokKartDuzenle, tablolar: [STOKKART]}
+  - ad: eski sürümle aktif yapma (ret)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV}", durum: Aktif}
+    beklenen: 409
+  - ad: aktif yap
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV2}", durum: Aktif}
+    beklenen: 200
+    erp: 5
+    gunluk: {islem: StokKartDuzenle, tablolar: [STOKKART]}
+    kaydet: {SV3: satirVerNo}
+  # Codex kart-yazma-1 düzeltmelerinin ret ve "değişiklik yok" yolları (ERP karşılığı yok; veri değişmemeli).
+  - ad: sürümsüz düzenleme (ret, Y1)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {durum: Pasif}
+    beklenen: 400
+  - ad: biçimsiz sürüm (ret, Y1)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "abc", durum: Pasif}
+    beklenen: 400
+  - ad: sürümsüz silme (ret, Y1)
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/5
+    beklenen: 400
+  - ad: KDV'siz kart ekleme (ret, Y7)
+    yontem: POST
+    yol: /entegrasyon/stok/kart
+    govde: {kod: "00004ESIT9", ad: "KDVSIZ", birimTanimId: 1}
+    beklenen: 400
+  - ad: kod sayfası dışı karakter (ret, Y6)
+    yontem: POST
+    yol: /entegrasyon/stok/liste
+    govde: {tur: grup, kod: "OKUL 😀"}
+    beklenen: 400
+  - ad: ana birimi ek birim olarak (ret, O2)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: ADET, carpan: 10, eFaturaBirimi: C62}
+    beklenen: 409
+  - ad: sürümsüz varsayılan birim (ret, O1)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/birim
+    govde: {birim: KUTU, carpan: 6, eFaturaBirimi: BX, varsayilan: true}
+    beklenen: 400
+  - ad: aynı değerle düzenleme (değişiklik yok, O6)
+    yontem: PATCH
+    yol: /entegrasyon/stok/kart/5
+    govde: {satirVerNo: "{SV3}", durum: Aktif, grupId: "{G}"}
+    beklenen: 200
+    gunluk: {degisiklik_yok: true}
+  - ad: var olan liste değeri küçük harfle (yeni satır yok, O7)
+    yontem: POST
+    yol: /entegrasyon/stok/liste
+    govde: {tur: grup, kod: okul}
+    beklenen: 200
+    gunluk: {degisiklik_yok: true}
+  - ad: kartı kullanılan kartı silme (ret, Y2)
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/5?satirVerNo={SV3}
+    beklenen: 409

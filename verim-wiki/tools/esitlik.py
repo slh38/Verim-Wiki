@@ -16,6 +16,7 @@ sayaçlarından başlar. Her adımın farkı ayrı karşılaştırılır (ara de
   A  ERP adım farkı = API adım farkı (satırlar kimlikle; bilinçli fark tablolarında içerikle eşlenir)
   B  API adım farkı = o isteğin IslemGunlugu değişiklikleri (iki yönde, değerler tip duyarlı)
   C  başarısız istek: veri farkı yok, işlem günlüğü yok, hata günlüğü var
+  C2 değişikliksiz başarılı istek (vakada gunluk.degisiklik_yok): veri farkı yok, günlük satırı var ama değişiklik listesi boş, ERP adımı gerekmez
   D  tekrar (aynı Idempotency-Key): veri farkı yok, yeni günlük satırı yok, aynı yanıt, Tekrar-Cevabi: evet
   E  her başarılı istekte SemaSurum dolu; istekler sırasında SemaGunlugu'nda Durdur yok
   K  kapsam: görüntüde atlanan (büyük) tablo yok; eksik görüntü/kayıt = EKSİK KANIT (başarısız)
@@ -367,6 +368,11 @@ def gunluk_istek(cur, ist: dict, fark: dict, once: dict, her_zaman: list[str], g
     if bek.get("islem"):
         sonuc.append((f"{n}: işlem adı {bek['islem']}", islem == bek["islem"], islem))
     sonuc.append((f"{n}: şema sürümü kayıtlı (E)", bool(sema), str(sema)[:12]))
+    if bek.get("degisiklik_yok"):   # başarılı ama değişikliksiz istek (ör. aynı değerle düzenleme, var olan değeri döndürme)
+        veri = [t for t in fark if t not in gurultu]
+        sonuc.append((f"{n}: değişikliksiz istek veri değiştirmedi", not veri, ", ".join(veri)))
+        sonuc.append((f"{n}: günlükte değişiklik yok", not json.loads(degisiklik or "[]"), str(degisiklik)[:120]))
+        return sonuc
     sorunlar, gorulen = [], Counter()
     for d in json.loads(degisiklik or "[]"):
         t, k = f"Verim_1.{d['tablo']}", json.dumps(d["id"])
@@ -492,7 +498,7 @@ def karsilastir(ad: str) -> int:
                     a_satirlar += [f"| **{n} ↔ ERP adım {ist['erp']}** | | | |"] + s
                     a_sorun += so
                     bilinen += [f"{n}: {b}" for b in bi]
-            elif ist["durum"] < 400:
+            elif ist["durum"] < 400 and not (ist.get("gunluk") or {}).get("degisiklik_yok"):
                 eksik_kanit.append(f"{n}: başarılı isteğin ERP adımı yok (vakada `erp:`)")
             kontroller += gunluk_istek(cur, ist, fark, goruntu(ist["once"])["tablolar"], her_zaman, gurultu)
             vb = vk[ist["sira"] - 1] if ist["sira"] <= len(vk) else {}

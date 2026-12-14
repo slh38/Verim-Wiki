@@ -1,0 +1,617 @@
+{
+ "kosu": "20261214152537",
+ "baslangicUtc": "2026-12-14T12:25:37",
+ "bitisUtc": "2026-12-14T12:26:32",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz birim ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8B:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-fff1d3f6b455d661246c1cf343149f54-bb73b69533405c21-02",
+    "kayitNo": "0HNQPRJ78CQ8B:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-0",
+   "sonra": "stokbirim-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "geçersiz e-Fatura birimi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-2",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8D:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "e-Fatura birimi UN/ECE kodu olmalı (2–3 harf/rakam, ör. C62 adet, BX kutu, KGM kilogram).",
+    "traceId": "00-d153d42e88fe2d33c3db96f7c74e9bba-fdf115b5b4ad6ef8-02",
+    "kayitNo": "0HNQPRJ78CQ8D:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-1",
+   "sonra": "stokbirim-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "ana birimi yeniden ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-3",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8E:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'Adet' kartın ana birimi.",
+    "traceId": "00-eeee5fec89a7d5c150e65b9d2d8ac538-d513fd4f62633436-02",
+    "kayitNo": "0HNQPRJ78CQ8E:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-2",
+   "sonra": "stokbirim-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "birim ekle",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-4",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPRJ78CQ8F:00000001",
+   "yanit": {
+    "id": 4,
+    "birim": "KOLI",
+    "carpan": 12,
+    "satirVerNo": "0x000000000001EA39"
+   },
+   "gunluk": {
+    "islem": "StokBirimEkle",
+    "tablolar": [
+     "BIRIMTANIMDT"
+    ]
+   },
+   "once": "stokbirim-1-api-3",
+   "sonra": "stokbirim-1-api-4",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ8G:00000001",
+    "sonra": "stokbirim-1-api-4t"
+   }
+  },
+  {
+   "sira": 5,
+   "ad": "aynı birimi yeniden ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-5",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8H:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'KOLI' birimi bu kartta zaten var (BirimTanimDT_ID 4).",
+    "traceId": "00-393130030529d1a055471f1945007ca4-a73c33a8034c6e7f-02",
+    "kayitNo": "0HNQPRJ78CQ8H:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-4t",
+   "sonra": "stokbirim-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "geçersiz liste türü (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/liste",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-6",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8I:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür şunlardan biri olmalı: grup, marka, renk, olcu.",
+    "traceId": "00-5266309789e4235e155e183f86c51c00-2887b8596ae588e3-02",
+    "kayitNo": "0HNQPRJ78CQ8I:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-5",
+   "sonra": "stokbirim-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "yetkisiz liste değeri (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/liste",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-7",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8J:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokEkleme' yetkisi gerekiyor.",
+    "traceId": "00-a3c6a2fe85f10fd207c461701e551ef3-384dd2bf50ae2fc1-02",
+    "kayitNo": "0HNQPRJ78CQ8J:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-6",
+   "sonra": "stokbirim-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "grup değeri ekle",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/liste",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-8",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQPRJ78CQ8K:00000001",
+   "yanit": {
+    "id": 12,
+    "tur": "grup",
+    "kod": "OKUL",
+    "yeni": true
+   },
+   "gunluk": {
+    "islem": "StokListeDegeriEkle",
+    "tablolar": [
+     "OZELLIST"
+    ]
+   },
+   "once": "stokbirim-1-api-7",
+   "sonra": "stokbirim-1-api-8",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ8L:00000001",
+    "sonra": "stokbirim-1-api-8t"
+   }
+  },
+  {
+   "sira": 9,
+   "ad": "olmayan grup (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-9",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8M:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "grup 999999 yok.",
+    "traceId": "00-4e8ed4c1f2c3283c33e91e6098727634-16bba0a5315f066d-02",
+    "kayitNo": "0HNQPRJ78CQ8M:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-8t",
+   "sonra": "stokbirim-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "marka yerine grup değeri (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-10",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8N:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "marka 12 yok.",
+    "traceId": "00-258564ea82b973c5138f19b4dea970b3-de5c2ab82d319033-02",
+    "kayitNo": "0HNQPRJ78CQ8N:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-9",
+   "sonra": "stokbirim-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "grubu ata",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-11",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQPRJ78CQ8O:00000001",
+   "yanit": {
+    "id": 5,
+    "kod": "00004ESIT001",
+    "satirVerNo": "0x0000000000020789"
+   },
+   "gunluk": {
+    "islem": "StokKartDuzenle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokbirim-1-api-10",
+   "sonra": "stokbirim-1-api-11",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ8P:00000001",
+    "sonra": "stokbirim-1-api-11t"
+   }
+  },
+  {
+   "sira": 12,
+   "ad": "geçersiz durum (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-12",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8Q:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Durum 'Aktif' ya da 'Pasif' olmalı.",
+    "traceId": "00-e35fd5d9f33604faeec522becbe626fb-18a72555fd20f839-02",
+    "kayitNo": "0HNQPRJ78CQ8Q:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-11t",
+   "sonra": "stokbirim-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "pasif yap",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-13",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 4,
+   "kayitNo": "0HNQPRJ78CQ8R:00000001",
+   "yanit": {
+    "id": 5,
+    "kod": "00004ESIT001",
+    "satirVerNo": "0x000000000002078A"
+   },
+   "gunluk": {
+    "islem": "StokKartDuzenle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokbirim-1-api-12",
+   "sonra": "stokbirim-1-api-13",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ8S:00000001",
+    "sonra": "stokbirim-1-api-13t"
+   }
+  },
+  {
+   "sira": 14,
+   "ad": "eski sürümle aktif yapma (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-14",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ8T:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart siz açtıktan sonra değiştirilmiş; yeniden okuyup tekrar deneyin.",
+    "traceId": "00-d8f56c7dfd7d3e3cc44307dd799a3424-c4c0c7108af22b9f-02",
+    "kayitNo": "0HNQPRJ78CQ8T:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-13t",
+   "sonra": "stokbirim-1-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "aktif yap",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-15",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 5,
+   "kayitNo": "0HNQPRJ78CQ8U:00000001",
+   "yanit": {
+    "id": 5,
+    "kod": "00004ESIT001",
+    "satirVerNo": "0x000000000002078B"
+   },
+   "gunluk": {
+    "islem": "StokKartDuzenle",
+    "tablolar": [
+     "STOKKART"
+    ]
+   },
+   "once": "stokbirim-1-api-14",
+   "sonra": "stokbirim-1-api-15",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ8V:00000001",
+    "sonra": "stokbirim-1-api-15t"
+   }
+  },
+  {
+   "sira": 16,
+   "ad": "sürümsüz düzenleme (ret, Y1)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-16",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ90:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "SatirVerNo zorunlu (kartın okunduğu andaki sürüm, ör. 0x00000000000007D1).",
+    "traceId": "00-2770d6be609bd2b839e8d46e26240f78-0a66e43dc97e09a8-02",
+    "kayitNo": "0HNQPRJ78CQ90:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-15t",
+   "sonra": "stokbirim-1-api-16"
+  },
+  {
+   "sira": 17,
+   "ad": "biçimsiz sürüm (ret, Y1)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-17",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ91:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "SatirVerNo 0x ve 16 onaltılık haneden oluşmalı.",
+    "traceId": "00-1f0075c554071fd55914a7b846140624-b4c8662f24e0baae-02",
+    "kayitNo": "0HNQPRJ78CQ91:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-16",
+   "sonra": "stokbirim-1-api-17"
+  },
+  {
+   "sira": 18,
+   "ad": "sürümsüz silme (ret, Y1)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-18",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ92:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "SatirVerNo zorunlu (kartın okunduğu andaki sürüm, ör. 0x00000000000007D1).",
+    "traceId": "00-d3382f92c54c665cb0ec5105068338cd-083d98a9f1ee2be3-02",
+    "kayitNo": "0HNQPRJ78CQ92:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-17",
+   "sonra": "stokbirim-1-api-18"
+  },
+  {
+   "sira": 19,
+   "ad": "KDV'siz kart ekleme (ret, Y7)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-19",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ93:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "KDV zorunlu.",
+    "traceId": "00-1192f4fed1ae2e55b5c53017512a299e-20d0a784ba5cf221-02",
+    "kayitNo": "0HNQPRJ78CQ93:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-18",
+   "sonra": "stokbirim-1-api-19"
+  },
+  {
+   "sira": 20,
+   "ad": "kod sayfası dışı karakter (ret, Y6)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/liste",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-20",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ94:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kod veritabanının desteklemediği karakter içeriyor.",
+    "traceId": "00-476a59e32b4493b4054f68b4a300581e-f46123cc2f350d18-02",
+    "kayitNo": "0HNQPRJ78CQ94:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-19",
+   "sonra": "stokbirim-1-api-20"
+  },
+  {
+   "sira": 21,
+   "ad": "ana birimi ek birim olarak (ret, O2)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-21",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ95:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'ADET' kartın ana birimi.",
+    "traceId": "00-9d9fa7417571cd534cbbc101e044bfdb-bff0cab6352f3905-02",
+    "kayitNo": "0HNQPRJ78CQ95:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-20",
+   "sonra": "stokbirim-1-api-21"
+  },
+  {
+   "sira": 22,
+   "ad": "sürümsüz varsayılan birim (ret, O1)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/birim",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-22",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ96:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "SatirVerNo zorunlu (kartın okunduğu andaki sürüm, ör. 0x00000000000007D1).",
+    "traceId": "00-8b186297c570c8c85d474d8c3f1d20be-9a98b13063d04f33-02",
+    "kayitNo": "0HNQPRJ78CQ96:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-21",
+   "sonra": "stokbirim-1-api-22"
+  },
+  {
+   "sira": 23,
+   "ad": "aynı değerle düzenleme (değişiklik yok, O6)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/stok/kart/5",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-23",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ97:00000001",
+   "yanit": {
+    "id": 5,
+    "kod": "00004ESIT001",
+    "satirVerNo": "0x000000000002078B"
+   },
+   "gunluk": {
+    "degisiklik_yok": true
+   },
+   "once": "stokbirim-1-api-22",
+   "sonra": "stokbirim-1-api-23",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ98:00000001",
+    "sonra": "stokbirim-1-api-23t"
+   }
+  },
+  {
+   "sira": 24,
+   "ad": "var olan liste değeri küçük harfle (yeni satır yok, O7)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/liste",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-24",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ99:00000001",
+   "yanit": {
+    "id": 12,
+    "tur": "grup",
+    "kod": "OKUL",
+    "yeni": false
+   },
+   "gunluk": {
+    "degisiklik_yok": true
+   },
+   "once": "stokbirim-1-api-23t",
+   "sonra": "stokbirim-1-api-24",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPRJ78CQ9A:00000001",
+    "sonra": "stokbirim-1-api-24t"
+   }
+  },
+  {
+   "sira": 25,
+   "ad": "kartı kullanılan kartı silme (ret, Y2)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/5?satirVerNo=0x000000000002078B",
+   "anahtar": "esitlik-stokbirim-1-20261214152537-25",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPRJ78CQ9B:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart silinemez, kullanıldığı yerler: __EFATURAESLESTIR, BIRIMTANIMDT, STOKFISIDT.",
+    "traceId": "00-4c9aaf66d5a9854ca647e0bfabb93b0e-326799b2a5cb6e6c-02",
+    "kayitNo": "0HNQPRJ78CQ9B:00000001"
+   },
+   "gunluk": {},
+   "once": "stokbirim-1-api-24t",
+   "sonra": "stokbirim-1-api-25"
+  }
+ ]
+}

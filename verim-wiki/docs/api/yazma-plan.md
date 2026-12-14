@@ -53,8 +53,8 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 
 | # | İşlem (reçete) | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 2.1 | Kart ekle / düzenle / sil (S1–S4) | 🟨 | ✅ ekle→düzenle→sil adım adım + 4 ret yolu + tekrar, ERP = API = Günlük + yetkisiz 403 (`stokyasam-3`, 2026-12-13, [standart](yazma-dogrulama.md)) | ⬜ |
-| 2.2 | Birim, liste değeri (S4) | 🟨 | ⬜ | ⬜ |
+| 2.1 | Kart ekle / düzenle / sil (S1–S4) | ✅ | ✅ `stokyasam-3` (ekle→düzenle→sil + retler) ve `stokbirim-1` (grup, pasif, aktif + Codex retleri), 2026-12-14 yeniden koşuldu | ✅ `kart-yazma-1` (K1, Y1–Y7, O1, O2, O5–O7, O9 kapandı; Y8, Y9, O3, O4, O8 sınır) |
+| 2.2 | Birim, liste değeri (S4) | ✅ | ✅ `stokbirim-1` (25 istek, 2026-12-14) | ✅ `kart-yazma-1` |
 | 2.3 | Fiyat (S5), barkod (S6) | ✅ | ✅ `stokfiyat-1` | ✅ `stokfiyat-yazma-1` (Y1 proje sahibi kararı; Y2, O1–O4 kapandı) |
 | 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |
 | 2.5 | Fiş düzenleme, silme (S9–S10) | ✅ | ✅ `fisduzen-1` | ✅ `fisduzen-yazma-1` (K1–K2, Y1–Y5, Y7–Y8, O1, O3–O6 kapandı; Y6 sınır, O2 sınanmadı) |

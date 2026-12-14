@@ -1,6 +1,6 @@
 # Eşitlik testi: stokyasam-3
 
-- Zaman: 2026-12-13 14:13
+- Zaman: 2026-12-14 15:23
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 7
 

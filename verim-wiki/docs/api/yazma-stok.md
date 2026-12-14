@@ -544,6 +544,58 @@ Böylece bölüm 5'teki açık soru kapandı: **fişe sayım farkı yazılıyor*
 - Çıkan ≠ giren depo. Çıkan depoda yeterli miktar denetimi programda görülmedi. **Karar (proje sahibi, 2026-12-12):** eksi depo mevcuduna izin verilebilir; API denetimi yapar ve **depo bazında ayarla** yönetilir (bazı depolarda izin, bazılarında engel → 409). Ayarın yeri (API ayarı mı, Verim'de bir alan mı) kodlamada belirlenecek.
 - Transfer fişini düzenleme/silme izlenmedi: silmede `TGR_StokFisi_InsteadOf_Delete` iki satırı da siliyor olmalı (bölüm 14 zinciri), doğrulanacak.
 
+## Uygulama (API, 2026-12-14): birim, liste değeri, grup ve durum (2.1 eksiği, 2.2)
+
+**Uçlar** (kart ekle/düzenle/sil 2026-12-13'te `stokyasam-3` ile kanıtlandı):
+
+- `POST /entegrasyon/stok/kart/{id}/birim` `{birim, carpan, eFaturaBirimi, varsayilan?}` → 201. Yetki `StokDegistirme`. Aynı kartta (karta özel ya da birim setinde) aynı birim adı 409. e-Fatura birimi UN/ECE kodu olarak zorunlu (bilinçli fark: program boş bırakabiliyor).
+- `POST /entegrasyon/stok/liste` `{tur: grup|marka|renk|olcu, kod}` → 201 (yeni) ya da 200 (var olan döner). Yetki `StokEkleme`.
+- `PATCH /entegrasyon/stok/kart/{id}` `{satirVerNo, grupId?, markaId?, durum?: Aktif|Pasif, …}` → 200. Grup ve marka var olan liste değeri olmalı ve türü tutmalı (400). Eski `satirVerNo` 409.
+
+**Program izi (stokbirim-1, 2026-12-14)**, bölüm 9, 9b ve 9c ile aynı:
+
+- **Birim:** Birimler ızgarasında e-Fatura birimi sütunu da var; vakada `CT` girildi. İlk kayıtta yalnız `INSERT BIRIMTANIMDT` ve etiket temizliği yazıldı; `STOKKART` ve `TABLODEGKISI` değişmedi.
+- **Grup:** Özel Listeler penceresinde "Düzenlemeyi Etkinleştir" ile satır eklenince `INSERT OZELLIST` hemen yazılıyor (kart kaydından bağımsız). Kart kaydı şunları yazıyor:
+    - `UPDATE STOKKART SET ENVANTEREDERI, StokGrubu_FID`;
+    - `TABLODEGKISI`;
+    - birim satırlarını aynı değerlerle yeniden yazma;
+    - etiket temizliği.
+- **Pasif/aktif:** yalnız `DurumKodu` (ve `ENVANTEREDERI`) değişiyor.
+
+**Kanıt:** [`stokbirim-1`](../../data/esitlik/stokbirim-1.md) → **ERP = API = Günlük** (25/25 istek; 16–25 Codex düzeltmelerinin ret ve değişikliksiz yolları). `stokyasam-3` düzeltmelerden sonra yeniden koşuldu: yine ERP = API = Günlük. Bilinçli farklar `stokkart` kurallarıyla aynı: `ENVANTEREDERI` ve boş etiket temizliğinin `rpr_DELETEDRECORDS` izi. Kapsadığı işlemler:
+
+- KOLİ = 12 Adet birimi, OKUL grubu, grubu karta atama, pasif ve aktif yapma;
+- 403: yetkisiz birim ve liste değeri;
+- 409: ana birimi ve aynı birimi yeniden ekleme, eski sürümle düzenleme;
+- 400: geçersiz e-Fatura kodu, liste türü, olmayan grup, marka yerine grup değeri, geçersiz durum.
+
+**Codex denetimi** ([`kart-yazma-1`](../../data/denetim/kart-yazma-1.md)): 1 K, 9 Y, 10 O.
+
+| # | Bulgu | Durum |
+|---|---|---|
+| K1 | 🟧 `__STOKKART_Delete` kuyruktan `Kart_Id` = kart kimliği olan ticimax dışı her satırı siler; marka (`Oncelik` 1) ve kategori (2) aktarımları da `Kart_Id`'ye kendi kimliklerini yazdığından aynı sayıdaki markanın Woo aktarımı silinebilir | ✅ Silmeden önce `__AKTARIM`'da aynı kimlikli `Oncelik` 0/9 dışı ticimax-dışı satır varsa 409. **Trigger hatası ERP'de de var: düzeltme önerisi** (`Oncelik IN (0, 9)` koşulu eklenmeli) |
+| Y1 | Sürümsüz PATCH/DELETE iyimser kilidi atlıyor | ✅ PATCH ve DELETE'te `satirVerNo` zorunlu; eksik/boş/biçimsiz 400 (kart yoksa önce 404), eski 409 |
+| Y2 | Silme bağ listesi eksik (karta özel birim, 🟧 `__URETIMRCT`, etiket, resim…) | ✅ Bağlar artık katalogdan (`sys.columns`: `StokKart_FID`/`StokKart_ID`/`StokKart2_FID`) okunur; yalnız silme trigger'larının temizlediği tablolar (FIYAT, BARKOD, STOKBOYUT, ALTERNATIFSTOK) ve değişiklik günlükleri hariç. Tutucu: bağı olan kart 409 |
+| Y3 | Denetim ile DELETE arasında yarış | ✅ FK'siz bağ tabloları `UPDLOCK, HOLDLOCK` ile aranır; FK'li FATURADT, STOKFISIDT, SIPARISDT kilitsiz (FK 547 → 409). Sınır: indekssiz tabloda aralık kilidi tabloyu kısa süre kilitler |
+| Y4 | 🟧 `__J_STOK_UPDATE` üretim reçetesini `READPAST` ile günceller; kilitli reçete atlanabilir | ✅ Durum değişince `Orjinal` reçetelerin durumu doğrulanır; uyumsuzsa geri alınır, 409 |
+| Y5 | Trigger'ın sildiği fiyat/barkod günlükte yok | ✅ Silmeden önce kartın FIYAT ve BARKOD satırları da günlüğe (`Izle`). 🟧 `__AKTARIM`/`__URETIMRCT` yan etkileri günlük politikası dışında (yerel tablolar, `yazma-gunluk.md`) |
+| Y6 | ANSI dönüşümünde sessiz kayıp | ✅ Kod, ad, açıklama, birim, liste değeri: veritabanı kod sayfasına kayıpsız dönmeyen karakter 400, bayt sınırı denetimi |
+| Y7 | Eksik KDV 0 sayılıyor | ✅ Kart eklemede KDV zorunlu (eksik 400, açık 0 geçerli) |
+| Y8 | Liste değeri tekilliği ERP ile yarışta | 🟨 API tarafı `UPDLOCK, HOLDLOCK` ile; ERP'nin kendi ön denetimi kilitsiz olduğundan kalan risk programda da var (benzersizlik kısıtı yok) |
+| Y9 | `VerimSQL.BOSOLAMAZ` zorunlu alan kuralları uygulanmıyor | 🟨 Sınır: demoda boş, kural biçimi doğrulanmadı. Müşteride dolu ise kart ekleme/düzenleme ERP'nin reddedeceği kart açabilir; Faz 7'de müşteri verisiyle ele alınacak |
+| O1 | Varsayılan birim değişiminde sürüm yok | ✅ `varsayilan: true` iken `satirVerNo` zorunlu |
+| O2 | Ana birim adı doğrudan denetlenmiyor | ✅ Kartın `BIRIMA` adıyla aynı ek birim 409 |
+| O3 | Ana birim yalnız `CARPAN = 1` ile seçiliyor | 🟨 Sınır: programın da aynı kuralı izlediği izde görüldü; belirsiz set müşteri verisinde aranacak |
+| O4 | e-Fatura birimi yalnız biçimle doğrulanıyor | 🟨 Sınır: UN/ECE listesi üyeliği sonra (program boş bile kabul ediyor) |
+| O5 | Grup/marka doğrulaması kilitsiz | ✅ `OZELLIST` okuması kilitli |
+| O6 | Değişmeyen alan yeniden yazılıyor | ✅ Yalnız değişen alanlar; hiçbiri değişmediyse yazmadan güncel sürüm döner (`stokbirim-1` istek 23) |
+| O7 | Var olan liste değerinin kayıtlı yazımı dönmüyor | ✅ Kayıtlı `OZELKOD` döner (istek 24) |
+| O8 | Şema bağımlılıkları eksik | 🟨 Silme bağları artık çalışma anında katalogdan okunduğu için kolon adı değişikliği sorgu hatası değil eksik bağ olur; çekirdek bağ tabloları bekçide. Yerel nesneler bekçiye eklenmedi |
+| O9 | Silmenin sonucu doğrulanmıyor | ✅ Silmeden sonra kart, fiyat ve barkod kalmadığı denetlenir; kalırsa 409 |
+| O10 | e-Fatura kodu vaka tarifinde eksik | ✅ ERP adımında `CT` girildi (izde `INSERT BIRIMTANIMDT … CT`); vaka tarifi buna göre |
+
+**Sınanmayanlar:** marka ve kartın aynı kimlikte olduğu Woo kuyruğu (demoda `__AKTARIM` boş), kilitli üretim reçetesiyle pasif yapma, iki oturumlu silme yarışı, `BOSOLAMAZ` dolu müşteri, bağ türlerinin tek tek 409'u (kart 5 hareketli olduğundan istek 25 genel 409 döner).
+
 ## Uygulama (API, 2026-12-14): fiyat ve barkod (2.3)
 
 **Uçlar** (yetki `StokDegistirme`):
