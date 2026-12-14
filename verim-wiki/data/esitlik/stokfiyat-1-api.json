@@ -1,0 +1,388 @@
+{
+ "kosu": "20261214122124",
+ "baslangicUtc": "2026-12-14T09:21:24",
+ "bitisUtc": "2026-12-14T09:22:11",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz fiyat (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/4/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V78S:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'StokDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-521297f129cc88c364e510871d3eeaf1-085c0b3149959a12-02",
+    "kayitNo": "0HNQPOEC9V78S:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-0",
+   "sonra": "stokfiyat-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "olmayan kart (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/999999/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-2",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V78U:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Stok kartı 999999 yok.",
+    "traceId": "00-2d91a2179c0088b869ac6c6af37e9623-4cf741ff542b7e13-02",
+    "kayitNo": "0HNQPOEC9V78U:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-1",
+   "sonra": "stokfiyat-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "olmayan fiyat grubu (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/4/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V78V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Fiyat grubu 99 yok.",
+    "traceId": "00-aa0d3d8a88bcfd6dfd505d1b280e6186-eaa22443b82b9fac-02",
+    "kayitNo": "0HNQPOEC9V78V:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-2",
+   "sonra": "stokfiyat-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "eksi fiyat (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/4/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V790:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Birim fiyat 0 ya da pozitif olmalı (en çok 6 ondalık).",
+    "traceId": "00-57d8ffa90aaa4b6de8ca705b0a1a50b6-ca4b51f716c1fcd9-02",
+    "kayitNo": "0HNQPOEC9V790:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-3",
+   "sonra": "stokfiyat-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "satış fiyatı değiştirme (alış aynı, yazılmaz)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/4/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-5",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 1,
+   "kayitNo": "0HNQPOEC9V791:00000001",
+   "yanit": {
+    "kartId": 4,
+    "fiyatlar": [
+     {
+      "id": 1017,
+      "fiyatGrubuId": 1,
+      "fiyatTuru": "Satis_Fiyati",
+      "birimFiyat": 195,
+      "kdvDurumu": "Kdv_Dahil",
+      "yeni": false
+     },
+     {
+      "id": 1018,
+      "fiyatGrubuId": 2,
+      "fiyatTuru": "Alis_Fiyati",
+      "birimFiyat": 100,
+      "kdvDurumu": "Kdv_Haric",
+      "yeni": false
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFiyatYaz",
+    "tablolar": [
+     "FIYAT"
+    ]
+   },
+   "once": "stokfiyat-1-api-4",
+   "sonra": "stokfiyat-1-api-5",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPOEC9V792:00000001",
+    "sonra": "stokfiyat-1-api-5t"
+   }
+  },
+  {
+   "sira": 6,
+   "ad": "fiyatsız karta satış ve alış fiyatı",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/kart/5/fiyat",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-6",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQPOEC9V793:00000001",
+   "yanit": {
+    "kartId": 5,
+    "fiyatlar": [
+     {
+      "id": 1019,
+      "fiyatGrubuId": 1,
+      "fiyatTuru": "Satis_Fiyati",
+      "birimFiyat": 25,
+      "kdvDurumu": "Kdv_Dahil",
+      "yeni": true
+     },
+     {
+      "id": 1020,
+      "fiyatGrubuId": 2,
+      "fiyatTuru": "Alis_Fiyati",
+      "birimFiyat": 12,
+      "kdvDurumu": "Kdv_Haric",
+      "yeni": true
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFiyatYaz",
+    "tablolar": [
+     "FIYAT"
+    ]
+   },
+   "once": "stokfiyat-1-api-5t",
+   "sonra": "stokfiyat-1-api-6",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPOEC9V794:00000001",
+    "sonra": "stokfiyat-1-api-6t"
+   }
+  },
+  {
+   "sira": 7,
+   "ad": "boşluklu barkod (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-7",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V795:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Barkod yalnız ASCII harf, rakam ve işaret içerebilir (boşluksuz).",
+    "traceId": "00-a405e716f354b3ff49c384af0638abb9-bc2d5efdc45cfb6c-02",
+    "kayitNo": "0HNQPOEC9V795:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-6t",
+   "sonra": "stokfiyat-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "sonunda sekme olan barkod (ret, kırpılmaz)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-8",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V796:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Barkod yalnız ASCII harf, rakam ve işaret içerebilir (boşluksuz).",
+    "traceId": "00-498393fc0825514dbb15ac8b704699fe-6cdeea3e24f2342a-02",
+    "kayitNo": "0HNQPOEC9V796:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-7",
+   "sonra": "stokfiyat-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "kartta olmayan birim (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-9",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V797:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "'KUTU' kartın birimi değil (birimler: Adet).",
+    "traceId": "00-52c571cdf6b9023a4bdc797e67436b1c-a61bacea08c531e6-02",
+    "kayitNo": "0HNQPOEC9V797:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-8",
+   "sonra": "stokfiyat-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "başka kartın barkodu (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-10",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V798:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'8698097807774' barkodu kullanılıyor (stok kartı 1, Barkod_ID 4).",
+    "traceId": "00-04a8cceae8aa97c659a998784dfb2a80-e548c4da8045fbb1-02",
+    "kayitNo": "0HNQPOEC9V798:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-9",
+   "sonra": "stokfiyat-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "barkod ekleme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/5/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-11",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 3,
+   "kayitNo": "0HNQPOEC9V799:00000001",
+   "yanit": {
+    "id": 8,
+    "kartId": 5,
+    "barkod": "ESIT0000001",
+    "birim": "Adet",
+    "kartBarkodu": "ESIT0000001"
+   },
+   "gunluk": {
+    "islem": "StokBarkodEkle",
+    "tablolar": [
+     "STOKKART",
+     "BARKOD"
+    ]
+   },
+   "once": "stokfiyat-1-api-10",
+   "sonra": "stokfiyat-1-api-11",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPOEC9V79A:00000001",
+    "sonra": "stokfiyat-1-api-11t"
+   }
+  },
+  {
+   "sira": 12,
+   "ad": "aynı barkod başka karta (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/kart/4/barkod",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-12",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V79B:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "'ESIT0000001' barkodu kullanılıyor (stok kartı 5, Barkod_ID 8).",
+    "traceId": "00-9594129b94ddbe0323107305ee6983fd-a9becc909004078d-02",
+    "kayitNo": "0HNQPOEC9V79B:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-11t",
+   "sonra": "stokfiyat-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "başka kartın barkodunu silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/5/barkod/6",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-13",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPOEC9V79C:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Kart 5 üzerinde barkod 6 yok.",
+    "traceId": "00-3c3f13beb1ba43721c58d6a66ec4c888-c12f2a4ff6a08af8-02",
+    "kayitNo": "0HNQPOEC9V79C:00000001"
+   },
+   "gunluk": {},
+   "once": "stokfiyat-1-api-12",
+   "sonra": "stokfiyat-1-api-13"
+  },
+  {
+   "sira": 14,
+   "ad": "barkod silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/kart/4/barkod/5",
+   "anahtar": "esitlik-stokfiyat-1-20261214122124-14",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 4,
+   "kayitNo": "0HNQPOEC9V79D:00000001",
+   "yanit": {
+    "id": 5,
+    "kartId": 4,
+    "barkod": "8690000000017",
+    "birim": "Adet",
+    "kartBarkodu": "8690000010028"
+   },
+   "gunluk": {
+    "islem": "StokBarkodSil",
+    "tablolar": [
+     "BARKOD"
+    ]
+   },
+   "once": "stokfiyat-1-api-13",
+   "sonra": "stokfiyat-1-api-14",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPOEC9V79E:00000001",
+    "sonra": "stokfiyat-1-api-14t"
+   }
+  }
+ ]
+}

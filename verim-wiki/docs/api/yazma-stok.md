@@ -544,6 +544,41 @@ Böylece bölüm 5'teki açık soru kapandı: **fişe sayım farkı yazılıyor*
 - Çıkan ≠ giren depo. Çıkan depoda yeterli miktar denetimi programda görülmedi. **Karar (proje sahibi, 2026-12-12):** eksi depo mevcuduna izin verilebilir; API denetimi yapar ve **depo bazında ayarla** yönetilir (bazı depolarda izin, bazılarında engel → 409). Ayarın yeri (API ayarı mı, Verim'de bir alan mı) kodlamada belirlenecek.
 - Transfer fişini düzenleme/silme izlenmedi: silmede `TGR_StokFisi_InsteadOf_Delete` iki satırı da siliyor olmalı (bölüm 14 zinciri), doğrulanacak.
 
+## Uygulama (API, 2026-12-14): fiyat ve barkod (2.3)
+
+**Uçlar** (yetki `StokDegistirme`):
+
+- `PUT /entegrasyon/stok/kart/{id}/fiyat`: `{fiyatlar: [{fiyatGrubuId, birimFiyat}]}`. Fiyat grubu başına **genel** fiyat (`CariKart_FID` ve `CariGrubu_FID` NULL). Satır varsa ve fiyat farklıysa `UPDATE FIYAT SET StokKart_FID, BirimFiyati, Upt_Flg = -1, DegismeZamani`; yoksa `INSERT FIYAT` (tür, KDV durumu ve sıra `FIYATGRUBU`'ndan; kartın ana birimi ve onun `BIRIMTANIMDT`'si, çarpan 1, TL; `Upt_Flg` varsayılan 1). Gönderilmeyen gruplara dokunulmaz. `FIYAT_UPT`'i trigger yazar.
+- `POST /entegrasyon/stok/kart/{id}/barkod`: `{barkod, birim?}`. `UPDATE STOKKART SET BARKODU` (kartta görünen barkod son eklenen olur, program gibi) → `TABLODEGKISI` → `INSERT BARKOD (TURU '-', DEPARTMANID NULL)`.
+- `DELETE /entegrasyon/stok/kart/{id}/barkod/{barkodId}`: `INSERT SILINEN ('BARKOD', BagliKart_FID, Aciklama = barkod)` → kartın `BARKODU` kalan en büyük `Barkod_ID`'li barkod (yoksa NULL; aynıysa yazılmaz) → `TABLODEGKISI` → `DELETE BARKOD`.
+
+**Program izi (stokfiyat-1) reçeteyle aynı çıktı.** Yeni: fiyatsız karta fiyat kart ekranındaki "Stok Fiyat Ayarlama" penceresinden eklenir; kayıtta grup başına bir `INSERT FIYAT` (bölüm 2'deki kolonlar, `Upt_Flg` yazılmaz → 1).
+
+**Bilinçli farklar** (kural dosyasında): `ENVANTEREDERI` ve birim satırının yeniden yazılması, `STOKKARTETIKETDEGER` temizliği, tablo geneli `DELETE BARKOD WHERE StokKart_FID IS NULL` (E13) yapılmaz. `DegismeZamani` programda değerin ekranda girildiği istemci saati, API'de kayıt anı (saniye).
+
+**Varsayılan kararlar:**
+
+- Fiyat ≥ 0, en çok 6 ondalık; aynı grupta birden çok genel fiyat satırı varsa 409 (hangisi belirsiz). Cariye özel fiyat bu uçta yok.
+- Barkod yalnız görünür ASCII, boşluksuz (baş/son boşluk ya da sekme kırpılmaz, 400), ≤ 50; **bütün kartlarda tekil** (`sp_getapplock` + `UPDLOCK, HOLDLOCK`; tabloda tekillik indeksi yok, program kilitsiz denetler). `TRG_BARKOD_After_Insert_Update` sekme/satır sonundan sonrasını bütün tabloda kestiği için "ABC⇥123" varken "ABC" de 409 (Codex Y2).
+- Barkod birimi kartın birimlerinden biri (set ya da karta özel); verilmezse ana birim.
+- Yetki `StokDegistirme` (kart kaydı). Programdaki `StokFiyatIsleme` kodu kullanılmaz (proje sahibi, 2026-12-14: anlamı bilinmiyor, ayrı yetki gerekmez).
+
+**Kanıt:** [`stokfiyat-1`](../../data/esitlik/stokfiyat-1.md): ERP'de KURŞUN KALEM satış fiyatı 180 → 195; fiyatsız ESITLIK KALEM'e satış 25 ve alış 12; ESITLIK KALEM'e barkod `ESIT0000001`; KURŞUN KALEM'den barkod `8690000000017` silindi. API'de aynısı (satışla birlikte aynı alış fiyatı da gönderildi, yazılmadı) + 403 (yetkisiz), 404 (olmayan kart, başka kartın barkodu), 400 (olmayan grup, eksi fiyat, boşluklu ve sekmeli barkod, kartta olmayan birim), 409 (başka kartın barkodu, aynı barkod ikinci karta) → **ERP = API = Günlük**. İlk koşuda günlük politikasında `FIYAT`/`BARKOD` yoktu (500) ve kalan barkod değişmeyen silmede kart boş değişiklikle günlüğe düşüyordu; ikisi düzeltildi.
+
+**Codex denetimi** ([`stokfiyat-yazma-1`](../../data/denetim/stokfiyat-yazma-1.md), 0 K, 2 Y, 6 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| Y1 | Fiyat için ayrı yetki (`StokFiyatIsleme`) gerekebilir | Kapandı: proje sahibi kararı, ayrı yetki yok, `StokDegistirme` |
+| Y2 | Sekmeli eski barkod trigger'la kırpılınca tekillik bozulur | Düzeltildi: önek + sekme/satır sonu da çakışma sayılır |
+| O1 | Ana birim kimliği birim adıyla eşleştirilmiyor | Düzeltildi: `BIRIM = BIRIMA` ve çarpan 1 |
+| O2 | Güncellemede yanıt KDV durumu/türü gruptan | Düzeltildi: satırın kendi değerleri |
+| O3 | `TGR_FIYAT_After_Update` `TAKIMURUN`'a yazar, bağımlılıkta yok | Düzeltildi |
+| O4 | Baş/son sekme kırpılıp kabul ediliyor | Düzeltildi: kırpmadan önce denetim (vakaya sekmeli barkod reddi eklendi) |
+| O5, O6 | Kapsanmayan yollar | Aşağıda |
+
+**Sınanmayanlar:** dövizli ve pasif kartta fiyat, cariye özel fiyatın korunması, birden çok genel satır (409), farklı birimli mevcut fiyat, NULL fiyatın güncellenmesi (`TGR_FIYAT_After_Update` `<> NULL` karşılaştırması yüzünden `FIYAT_UPT` yazmaz), eşzamanlı barkod ekleme, karta özel birimli barkod, kartta görünen (son) barkodun silinmesi.
+
 ## Denetim bulguları (tur 1)
 
 **2026-12-12.** Bölüm 1–8 ve stok tablolarının 25 trigger/SP tanımı iki bağımsız denetçiye verildi: Codex (C, `data/denetim/stok-recete-1-codex.md`) ve öteki denetçiyi görmeyen bir Claude alt ajanı (A, `data/denetim/stok-recete-1-claude.md`). Her bulgu tanımdan ya da salt okunur katalog sorgusundan ayrıca doğrulandı. Süreç: [Yazma süreci](yazma-sureci.md).

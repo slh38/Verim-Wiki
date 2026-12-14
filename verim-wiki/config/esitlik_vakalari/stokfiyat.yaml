@@ -1,0 +1,93 @@
+# Eşitlik vakası: stok fiyatı (S5) ve barkod (S6) ekleme/değiştirme/silme (2.3). Standart: docs/api/yazma-dogrulama.md
+# Reçete: docs/api/yazma-stok.md bölüm 2 (fiyat ekleme kolonları), 10 (fiyat değiştirme), 11 (barkod ekleme), 11b (barkod silme).
+# Kart 4 = KURŞUN KALEM (satış 180 dahil, alış 100 hariç; barkod 5 = 8690000000017 Adet, 6 = 8690000010028 KUTU);
+# kart 5 = ESITLIK KALEM (fiyatsız, barkodsuz). Fiyat grupları: 1 Satış (Kdv_Dahil), 2 Alış (Kdv_Haric).
+islem: Stok fiyat ve barkod
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Stok Kartları > KURŞUN KALEM > Fiyat sekmesi: satış fiyatı 180 → 195. Kaydet.
+  2. ESITLIK KALEM > Fiyat sekmesi: satış fiyatı 25, alış fiyatı 12. Kaydet.
+  3. ESITLIK KALEM > Barkod sekmesi: barkod ESIT0000001, birim Adet. Kaydet.
+  4. KURŞUN KALEM > Barkod sekmesi: 8690000000017 > Barkod Sil > Evet. Kaydet.
+
+api:
+  # Yetkisiz: demoda Adisyon (3) için StokDegistirme kapalı (stokyasam, 2026-12-13).
+  - ad: yetkisiz fiyat (ret)
+    kullanici: 3
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/4/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: 195}]}
+    beklenen: 403
+  - ad: olmayan kart (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/999999/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: 1}]}
+    beklenen: 404
+  - ad: olmayan fiyat grubu (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/4/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 99, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: eksi fiyat (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/4/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: -1}]}
+    beklenen: 400
+  - ad: satış fiyatı değiştirme (alış aynı, yazılmaz)
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/4/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: 195}, {fiyatGrubuId: 2, birimFiyat: 100}]}
+    beklenen: 200
+    erp: 1
+    gunluk: {islem: StokFiyatYaz, tablolar: [FIYAT]}
+  - ad: fiyatsız karta satış ve alış fiyatı
+    yontem: PUT
+    yol: /entegrasyon/stok/kart/5/fiyat
+    govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: 25}, {fiyatGrubuId: 2, birimFiyat: 12}]}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: StokFiyatYaz, tablolar: [FIYAT]}
+  - ad: boşluklu barkod (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/barkod
+    govde: {barkod: "ESIT 01"}
+    beklenen: 400
+  - ad: sonunda sekme olan barkod (ret, kırpılmaz)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/barkod
+    govde: {barkod: "ESIT0000002\t"}
+    beklenen: 400
+  - ad: kartta olmayan birim (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/barkod
+    govde: {barkod: "ESIT0000009", birim: "KUTU"}
+    beklenen: 400
+  - ad: başka kartın barkodu (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/barkod
+    govde: {barkod: "8698097807774"}
+    beklenen: 409
+  - ad: barkod ekleme
+    yontem: POST
+    yol: /entegrasyon/stok/kart/5/barkod
+    govde: {barkod: "ESIT0000001", birim: "Adet"}
+    beklenen: 201
+    erp: 3
+    gunluk: {islem: StokBarkodEkle, tablolar: [STOKKART, BARKOD]}
+  - ad: aynı barkod başka karta (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/kart/4/barkod
+    govde: {barkod: "ESIT0000001"}
+    beklenen: 409
+  - ad: başka kartın barkodunu silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/5/barkod/6
+    beklenen: 404
+  - ad: barkod silme
+    yontem: DELETE
+    yol: /entegrasyon/stok/kart/4/barkod/5
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: StokBarkodSil, tablolar: [BARKOD]}

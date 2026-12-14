@@ -28,6 +28,11 @@ islemler:
     STOKKART.ENVANTEREDERI: "program her kayıtta yeniden yazıyor; API dokunmuyor (yazma-stok.md, varsayılan karar)"
   stokyasam:
     <<: *stokkart
+  stokfiyat:
+    <<: *stokkart
+    FIYAT.DegismeZamani: "program fiyatın ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 10, 2.3)"
+    BARKOD.DegismeZamani: "program barkodun ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 11, 2.3)"
+    FIYAT_UPT.UpdateZamani: "TGR_FIYAT_After_Update sunucu saati (her yazımda farklı)"
   fatura: &fatura
     EDITTEMP.*:
       gerekce: "programın belge kilidi (form açılınca yazılır); ardışık girilen faturalarda kayıttan sonra silinmeden kalabiliyor (F10 izi, kdvdahil-1, faturayuvarlama-1; fatura-1 ve satisfatura'da kalmadı, nedeni bilinmiyor). API belge kilidi tutmaz (yazma-fatura.md F10)"
