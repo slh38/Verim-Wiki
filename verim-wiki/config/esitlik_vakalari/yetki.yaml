@@ -1,0 +1,75 @@
+# Eşitlik vakası: T5 (Faz 1.4). Yetkisiz kullanıcıyla bütün yazma uçları 403, veride ve günlükte iz yok.
+# Standart: docs/api/yazma-dogrulama.md. Yetki kuralı: K14 (yazmada satır yoksa izinli, kapalı satır → 403).
+# Kullanıcı 4 (Yetkisiz Test): demoda ERP yetki ekranından "Yetki Güncelle" + "Tümünü Kaldır" ile bütün kodlar kapatıldı
+# (2026-12-14, proje sahibi onayı): VerimSQL.KULLANICIYETKI'de firma 1 için 905 satır, hepsi Yetki=0.
+# Gövdeler geçerli (başka bir kullanıcıyla 2xx dönecek istekler); kayıt kimlikleri demodaki mevcut kayıtlar.
+islem: Yazma yetkisi (T5)
+kullanici: 4
+firma: 1
+
+erp: |
+  ERP adımı yok: yetkisiz istekler hiçbir şey yazmamalı; son görüntü başlangıçla aynı olmalı.
+
+api:
+  - {ad: stok kart ekle, yontem: POST, yol: /entegrasyon/stok/kart, govde: {kod: YETKI001, ad: YETKI KART, birimTanimId: 1, kdv: 10}, beklenen: 403, hata: "StokEkleme"}
+  - {ad: stok kart düzenle, yontem: PATCH, yol: /entegrasyon/stok/kart/5, govde: {satirVerNo: "0x0000000000000001", ad: YETKI}, beklenen: 403, hata: "StokDegistirme"}
+  - {ad: stok kart sil, yontem: DELETE, yol: "/entegrasyon/stok/kart/9?satirVerNo=0x0000000000000001", beklenen: 403, hata: "StokSilme"}
+  - {ad: stok birim ekle, yontem: POST, yol: /entegrasyon/stok/kart/5/birim, govde: {birim: KOLI, carpan: 12, eFaturaBirimi: CT}, beklenen: 403, hata: "StokDegistirme"}
+  - {ad: stok fiyat, yontem: PUT, yol: /entegrasyon/stok/kart/4/fiyat, govde: {fiyatlar: [{fiyatGrubuId: 1, birimFiyat: 1}]}, beklenen: 403, hata: "StokDegistirme"}
+  - {ad: stok barkod ekle, yontem: POST, yol: /entegrasyon/stok/kart/5/barkod, govde: {barkod: YETKI0000001, birim: Adet}, beklenen: 403, hata: "StokDegistirme"}
+  - {ad: stok barkod sil, yontem: DELETE, yol: /entegrasyon/stok/kart/5/barkod/8, beklenen: 403, hata: "StokDegistirme"}
+  - {ad: stok liste değeri, yontem: POST, yol: /entegrasyon/stok/liste, govde: {tur: grup, kod: YETKI}, beklenen: 403, hata: "StokEkleme"}
+  - {ad: stok fiş ekle, yontem: POST, yol: /entegrasyon/stok/fis, govde: {tur: giris, depoId: 1, aciklama: YETKI, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 0}]}, beklenen: 403, hata: "ST_SairGirisEkleme"}
+  - {ad: stok fiş ekle (fiyatlı), yontem: POST, yol: /entegrasyon/stok/fis, govde: {tur: cikis, depoId: 1, aciklama: YETKI, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 10}]}, beklenen: 403, hata: "ST_SairCikisEkleme"}
+  - {ad: stok fiş düzenle, yontem: PUT, yol: /entegrasyon/stok/fis/38, govde: {satirlar: [{id: 39, miktar: 3, birimFiyat: 190}]}, beklenen: 403, hata: "ST_SairGirisDegistirme"}
+  - {ad: stok fiş sil, yontem: DELETE, yol: /entegrasyon/stok/fis/34, beklenen: 403, hata: "ST_SairGirisSilme"}
+  - {ad: sayım ekle, yontem: POST, yol: /entegrasyon/stok/sayim, govde: {depoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 5, sayilan: 5, birim: Adet}]}, beklenen: 403, hata: "ST_MalSayimiEkleme"}
+  - {ad: sayım aktar, yontem: POST, yol: /entegrasyon/stok/sayim/3/aktar, beklenen: 403, hata: "ST_MalSayimiEkleme"}
+  - {ad: sayım sil, yontem: DELETE, yol: /entegrasyon/stok/sayim/3, beklenen: 403, hata: "ST_MalSayimiSilme"}
+  - {ad: depo transferi, yontem: POST, yol: /entegrasyon/stok/transfer, govde: {cikisDepoId: 1, girisDepoId: 3, tarih: "2026-12-14", satirlar: [{stokId: 5, miktar: 1, birim: Adet}]}, beklenen: 403, hata: "ST_DepoTransferiEkleme"}
+  - {ad: cari kart ekle, yontem: POST, yol: /entegrasyon/cari/kart, govde: {kod: YETKI01, ad: YETKI CARI, tur: alicisatici}, beklenen: 403, hata: "CariEkleme"}
+  - {ad: cari kart düzenle, yontem: PATCH, yol: /entegrasyon/cari/kart/9, govde: {satirVerNo: "0x0000000000000001", ad: YETKI}, beklenen: 403, hata: "CariDegistirme"}
+  - {ad: cari kart sil, yontem: DELETE, yol: "/entegrasyon/cari/kart/9?satirVerNo=0x0000000000000001", beklenen: 403, hata: "CariSilme"}
+  - {ad: cari açılış ekle, yontem: POST, yol: /entegrasyon/cari/kart/9/acilis, govde: {borc: 10, aciklama: YETKI}, beklenen: 403, hata: "CariFisleriEkleme"}
+  - {ad: cari açılış sil, yontem: DELETE, yol: /entegrasyon/cari/acilis/1024, beklenen: 403, hata: "CariFisleriSilme"}
+  - {ad: kasa işlem ekle, yontem: POST, yol: /entegrasyon/kasa/islem, govde: {tur: tahsil, kasaId: 1, cariId: 4, tutar: 1, aciklama: YETKI}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa işlem düzenle, yontem: PATCH, yol: /entegrasyon/kasa/islem/156, govde: {tutar: 1}, beklenen: 403, hata: "KasaIslemleriDegistirme"}
+  - {ad: kasa işlem sil, yontem: DELETE, yol: /entegrasyon/kasa/islem/157, beklenen: 403, hata: "KasaIslemleriSilme"}
+  - {ad: kasa fiş ekle, yontem: POST, yol: /entegrasyon/kasa/fis, govde: {tur: tahsil, kasaId: 1, aciklama: YETKI, satirlar: [{cariId: 4, tutar: 1}]}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa fiş sil, yontem: DELETE, yol: /entegrasyon/kasa/fis/11, beklenen: 403, hata: "KasaIslemleriSilme"}
+  - {ad: kasa virman ekle, yontem: POST, yol: /entegrasyon/kasa/virman, govde: {kasaId: 1, karsiKasaId: 3, tutar: 1, aciklama: YETKI}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa virman sil, yontem: DELETE, yol: /entegrasyon/kasa/virman/99999, beklenen: 403, hata: "KasaIslemleriSilme"}
+  - {ad: kasa banka ekle, yontem: POST, yol: /entegrasyon/kasa/banka, govde: {tur: yatan, kasaId: 1, bankaId: 1, tutar: 1, aciklama: YETKI}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa banka sil, yontem: DELETE, yol: /entegrasyon/kasa/banka/132, beklenen: 403, hata: "KasaIslemleriSilme"}
+  - {ad: kasa döviz ekle, yontem: POST, yol: /entegrasyon/kasa/doviz, govde: {tur: alis, kasaId: 1, paraBirimi: "$", tutar: 1, kur: 35, aciklama: YETKI}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa kur, yontem: GET, yol: "/entegrasyon/kasa/kur?paraBirimi=%24", beklenen: 403, hata: "KasaIslemleriEkleme"}
+  - {ad: kasa döviz sil, yontem: DELETE, yol: /entegrasyon/kasa/doviz/153, beklenen: 403, hata: "KasaIslemleriSilme"}
+  - {ad: sipariş ekle, yontem: POST, yol: /entegrasyon/siparis, govde: {tur: alinan, cariId: 4, depoId: 1, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "SP_AlinanSiparisEkleme"}
+  - {ad: teklif ekle, yontem: POST, yol: /entegrasyon/siparis, govde: {tur: teklif, cariId: 4, depoId: 1, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "SP_VerilenTeklifEkleme"}
+  - {ad: sipariş düzenle, yontem: PUT, yol: /entegrasyon/siparis/1040, govde: {satirlar: []}, beklenen: 403, hata: "SP_AlinanSiparisDegistirme"}
+  - {ad: sipariş sil, yontem: DELETE, yol: /entegrasyon/siparis/1040, beklenen: 403, hata: "SP_AlinanSiparisSilme"}
+  - {ad: teklifi siparişe dönüştür, yontem: POST, yol: /entegrasyon/siparis/1033/siparise-donustur, beklenen: 403, hata: "SP_AlinanSiparisEkleme"}
+  - {ad: sipariş iptal, yontem: POST, yol: /entegrasyon/siparis/1040/iptal, beklenen: 403, hata: "SP_AlinanSiparisDegistirme"}
+  - {ad: fatura ekle, yontem: POST, yol: /entegrasyon/fatura, govde: {tur: alis, cariId: 4, depoId: 1, belgeSeri: Y, belgeNo: "1", satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "FT_AlisEkleme"}
+  - {ad: siparişten fatura, yontem: POST, yol: /entegrasyon/fatura, govde: {tur: satis, cariId: 4, depoId: 1, satirlar: [{siparisSatirId: 19, miktar: 1}]}, beklenen: 403, hata: "FT_SatisEkleme"}
+  - {ad: fatura düzenle, yontem: PUT, yol: /entegrasyon/fatura/29, govde: {satirlar: []}, beklenen: 403, hata: "FT_AlisDegistirme"}
+  # Fatura 30 satış faturası; kullanıcı 4 hiçbir türde silme yetkisi olmadığından belge okunmadan ilk türün kodu döner (Y1: tür sızmaz).
+  - {ad: fatura sil, yontem: DELETE, yol: /entegrasyon/fatura/30, beklenen: 403, hata: "FT_AlisSilme"}
+
+  # Depo yetkisi (1.3): kullanıcı 1'in DEPOYETKISI'nde depo 2 kapalı (Yetkisi=0). İşlem kodu izinli, depo kapalı → 403.
+  - {ad: kapalı depoya fatura, kullanici: 1, yontem: POST, yol: /entegrasyon/fatura, govde: {tur: alis, cariId: 4, depoId: 2, belgeSeri: Y, belgeNo: "1", satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "Depo 2"}
+  - {ad: kapalı depoya sipariş, kullanici: 1, yontem: POST, yol: /entegrasyon/siparis, govde: {tur: alinan, cariId: 4, depoId: 2, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "Depo 2"}
+  - {ad: kapalı depoya stok fişi, kullanici: 1, yontem: POST, yol: /entegrasyon/stok/fis, govde: {tur: giris, depoId: 2, aciklama: YETKI, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 0}]}, beklenen: 403, hata: "Depo 2"}
+  - {ad: kapalı depoda sayım, kullanici: 1, yontem: POST, yol: /entegrasyon/stok/sayim, govde: {depoId: 2, tarih: "2026-12-14", satirlar: [{stokId: 5, sayilan: 5, birim: Adet}]}, beklenen: 403, hata: "Depo 2"}
+  - {ad: kapalı depodan transfer, kullanici: 1, yontem: POST, yol: /entegrasyon/stok/transfer, govde: {cikisDepoId: 2, girisDepoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 5, miktar: 1, birim: Adet}]}, beklenen: 403, hata: "Depo 2"}
+  - {ad: kapalı depoya transfer, kullanici: 1, yontem: POST, yol: /entegrasyon/stok/transfer, govde: {cikisDepoId: 1, girisDepoId: 2, tarih: "2026-12-14", satirlar: [{stokId: 5, miktar: 1, birim: Adet}]}, beklenen: 403, hata: "Depo 2"}
+
+  # Codex yetki-yazma-1 düzeltmeleri.
+  # K1: satırı olmayan depo kapalı. Kullanıcı 3'ün DEPOYETKISI'nde yalnız depo 1 ve 3 (açık); depo 2 satırsız → 403 (eskiden bütün depolar açıktı).
+  - {ad: satırsız depoya sipariş, kullanici: 3, yontem: POST, yol: /entegrasyon/siparis, govde: {tur: alinan, cariId: 4, depoId: 2, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "Depo 2"}
+  # K3: nakit kapatma kasaya yazar; kullanıcı 3'te FT_SatisEkleme açık, KasaIslemleriEkleme kapalı → 403.
+  - {ad: kasa yetkisi kapalıyken nakit satış, kullanici: 3, yontem: POST, yol: /entegrasyon/fatura, govde: {tur: satis, cariId: 4, depoId: 1, kapatma: {tur: nakit, kasaId: 1}, satirlar: [{stokId: 5, miktar: 1, birimFiyat: 1, kdv: 20}]}, beklenen: 403, hata: "KasaIslemleriEkleme"}
+  # Y1: hiçbir türde yetkisi olmayan kullanıcı olmayan kaydın varlığını öğrenmez (404 yerine 403).
+  - {ad: olmayan faturayı düzenle, yontem: PUT, yol: /entegrasyon/fatura/99999, govde: {satirlar: []}, beklenen: 403, hata: "FT_AlisDegistirme"}
+  - {ad: olmayan siparişi sil, yontem: DELETE, yol: /entegrasyon/siparis/99999, beklenen: 403, hata: "SP_AlinanSiparisSilme"}
+  - {ad: olmayan stok fişini sil, yontem: DELETE, yol: /entegrasyon/stok/fis/99999, beklenen: 403, hata: "ST_SairGirisSilme"}

@@ -312,7 +312,7 @@ def api_calistir(ad: str, v: dict) -> None:
         s, g, h = _istek(ist["yontem"], yol, govde, tokenler[kul], {"Idempotency-Key": anahtar})
         demo_anlik.al(f"{ad}-api-{i}", ONEK)
         k = {"sira": i, "ad": ist.get("ad"), "yontem": ist["yontem"], "yol": yol, "anahtar": anahtar, "durum": s,
-             "beklenen": ist.get("beklenen"), "erp": ist.get("erp"), "kayitNo": h.get("x-kayit-no"), "yanit": g,
+             "beklenen": ist.get("beklenen"), "hata": ist.get("hata"), "erp": ist.get("erp"), "kayitNo": h.get("x-kayit-no"), "yanit": g,
              "gunluk": ist.get("gunluk") or {}, "once": son_goruntu, "sonra": f"{ad}-api-{i}"}
         son_goruntu = k["sonra"]
         if ist.get("tekrar", True) and s < 400:
@@ -488,6 +488,9 @@ def karsilastir(ad: str) -> int:
         for ist in kayit["istekler"]:
             n = f"{ist['sira']}. {ist['yontem']} {ist['yol'].split('?')[0]}"
             kontroller.append((f"{n}: HTTP {ist.get('beklenen')}", ist["durum"] == ist.get("beklenen"), str(ist["durum"])))
+            if ist.get("hata"):   # ret nedeni: yanıt metni beklenen kodu/depoyu içermeli (403 başka sebepten dönmesin)
+                metin = (ist.get("yanit") or {}).get("detail", "") if isinstance(ist.get("yanit"), dict) else str(ist.get("yanit"))
+                kontroller.append((f"{n}: ret nedeni '{ist['hata']}'", f"'{ist['hata']}'" in metin, metin[:120]))
             fark = adim_farki(ist["once"], ist["sonra"])
             if fark is None:
                 continue

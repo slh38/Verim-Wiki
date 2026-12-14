@@ -1,6 +1,6 @@
 # Eşitlik testi: satisfatura
 
-- Zaman: 2026-12-14 15:52
+- Zaman: 2026-12-13 23:39
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 16
 

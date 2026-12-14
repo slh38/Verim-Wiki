@@ -1,6 +1,6 @@
 # Eşitlik testi: siparis-1
 
-- Zaman: 2026-12-14 15:52
+- Zaman: 2026-12-13 22:07
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 19
 

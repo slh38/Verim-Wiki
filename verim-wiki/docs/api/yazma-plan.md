@@ -45,15 +45,35 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | # | İş | Durum |
 |---|---|---|
 | 1.1 | Giriş (kullanıcı, firma/yıl seçimi), oturum | ✅ rapor ürününde var; yazma için gözden geçirilecek |
-| 1.2 | Yazma yetkisi K14 (satır yoksa izinli, `Yetki=0` → 403, çift satırdan biri kapalıysa kapalı) | ⬜ |
-| 1.3 | Belge serisi kullanıcıya göre (`BELGESERISI`), depo/şube yetkisi | 🟨 seri yardımcısı `BelgeSerisi` (cari açılışta kullanılıyor); depo/şube yetkisi yok |
-| 1.4 | T5: yetkisiz kullanıcıyla her yazma ucu 403 ve iz yok | ⬜ |
+| 1.2 | Yazma yetkisi K14 (satır yoksa izinli, `Yetki=0` → 403, çift satırdan biri kapalıysa kapalı) | ✅ 2026-12-14: `YazmaYetki("Kod")` filtresi ve `YazmaVar` bütün yazma modüllerinde; rapor uçları eski kuralda. "Satır yoksa izinli" yolu demoda gerçek uçla sınanamadı (yazma kodlarının hepsinin kullanıcı 1–3'te satırı var) |
+| 1.3 | Belge serisi kullanıcıya göre (`BELGESERISI`), depo/şube yetkisi | ✅ seri: seri no üreten her yazma işlemi `BelgeSerisi` ile isteği yapan kullanıcının serisinden; depo: depolu her işlemde `DEPOYETKISI` (`yetki-1` 6 ret). 🟨 şube yetkisi (`SUBEYETKI`) yazmada uygulanmıyor (demoda boş) |
+| 1.4 | T5: yetkisiz kullanıcıyla her yazma ucu 403 ve iz yok | ✅ `yetki-1`: 40 ucun 40'ı 403 + doğru kapalı kod, depo ve Codex retleriyle 54/54; veri ve işlem günlüğünde iz yok |
+
+**Codex `yetki-yazma-1` (2026-12-14, 3 K / 7 Y / 6 O):**
+
+| # | Bulgu | Durum |
+|---|---|---|
+| K1 | Satırları hepsi açık kullanıcı, satırı olmayan depoya da yazabiliyordu (`Sec` "hepsi açıksa null") | ✅ Satır varsa yalnız `Yetkisi=1` depolar (programın depo listesiyle aynı, [yetki.md](yetki.md)). Rapor depo/şube süzgecine de yansır (belgelenen kurala uyar). `yetki-1` satırsız depo 2 → 403 |
+| K2 | Fatura düzenleme/silmede satır deposu denetlenmiyordu | ✅ `FATURADT.Depolar_FID` de yetkide olmalı. Başlık ile satır deposu ayrışan fatura demoda yok: ret vakası **sınanmadı** |
+| K3 | Nakit kapatmalı satış kasa yetkisi istemiyordu | ✅ `KasaIslemleriEkleme` de istenir (varsayılan karar, ERP izlenmedi); `yetki-1` kullanıcı 3 → 403 |
+| Y1 | Tür yetkisi belge okunup kilitlendikten sonra; yetkisiz kullanıcı 404/400 ile kaydın varlığını/türünü öğrenebiliyordu | ✅ Fatura, sipariş ve stok fişi düzenleme/silmede önce "olası hiçbir türde yetki yok" → 403 (ilk türün kodu). `yetki-1` olmayan kayıtlar 403 |
+| Y2 | Şube yetkisi (`SUBEYETKI`) yazmada yok | 🟨 Sınır: demoda boş, yeni belgelerde `Sube_FID` NULL. Şube kullanan müşteriden önce karar |
+| Y3 | Fatura silmede bağlı siparişin yalnız başlık deposu | ✅ Sipariş satırı deposu da denetlenir. Ret vakası sınanmadı (ayrışan sipariş yok) |
+| Y4 | Fiyat yazımı `StokFiyatIsleme` istemiyor | 🟨 Proje sahibi (2026-12-14): bu kod için ek yetki gerekmez, anlamı bilinmiyor |
+| Y5 | Fiş düzenlemede fiyatı sıfıra çekmek fiyat yetkisi istemiyordu | ✅ Her fiyat değişikliği `ST_Sair…BirimFiyat` ister |
+| Y6 | `FT_*BirimFiyat`, `SP_*SiparisFaturala` uygulanmıyor | ✅ `SP_…Faturala` açıkça kapalıysa 403 (demoda kimsede satırı yok → K14 izinli). 🟨 `FT_*BirimFiyat`: ERP'de ne zaman arandığı izlenmedi |
+| Y7 | Vaka ret nedenini kanıtlamıyordu | ✅ `esitlik.py` `hata:` alanı; 54 isteğin hepsi doğru kodla |
+| O1 | Yetki 5 dk önbellekte | 🟨 Sınır: kapatılan yetki en geç 5 dk sonra geçerli |
+| O2 | Kod kırpma gruplamadan sonra | ✅ SQL'de `LTRIM(RTRIM(YetkiKodu))` ile gruplanır |
+| O3–O6 | Sipariş iptalinde 409'un depo reddinden önce dönmesi, kasa alt kodları (`KS_*`), teklif dönüşümünde teklif değiştirme yetkisi, vakadaki gövdelerin olumlu karşılığı | 🟨 Sınır; kasa ve teklif alt kodları ERP izi gerektirir |
+
+Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit satış 201; siparişten fatura 201 → sipariş Karşılandı; fatura silme → Bekliyor; fiş fiyat düzenleme 200). Bu değişikliklerden sonra sipariş/fatura/fiş eşitlik vakaları yeniden **koşulmadı** ([yeniden koşu sınırı](yazma-dogrulama.md)).
 
 ### Faz 2: Stok
 
 | # | İşlem (reçete) | Kod | ERP = API | Codex |
 |---|---|---|---|---|
-| 2.1 | Kart ekle / düzenle / sil (S1–S4) | ✅ | ✅ `stokyasam-3` (ekle→düzenle→sil + retler) ve `stokbirim-1` (grup, pasif, aktif + Codex retleri), 2026-12-14 yeniden koşuldu | ✅ `kart-yazma-1` (K1, Y1–Y7, O1, O2, O5–O7, O9 kapandı; Y8, Y9, O3, O4, O8 sınır) |
+| 2.1 | Kart ekle / düzenle / sil (S1–S4) | ✅ | ✅ `stokyasam-3` (ekle→düzenle→sil + retler) ve `stokbirim-1` (grup, pasif, aktif + Codex retleri, 2026-12-14); `stokyasam-3` Codex düzeltmelerinden sonra yeniden koşulmadı ([sınır](yazma-dogrulama.md)) | ✅ `kart-yazma-1` (K1, Y1–Y7, O1, O2, O5–O7, O9 kapandı; Y8, Y9, O3, O4, O8 sınır) |
 | 2.2 | Birim, liste değeri (S4) | ✅ | ✅ `stokbirim-1` (25 istek, 2026-12-14) | ✅ `kart-yazma-1` |
 | 2.3 | Fiyat (S5), barkod (S6) | ✅ | ✅ `stokfiyat-1` | ✅ `stokfiyat-yazma-1` (Y1 proje sahibi kararı; Y2, O1–O4 kapandı) |
 | 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |

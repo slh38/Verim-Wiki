@@ -69,11 +69,11 @@ Stok modülünü ilgilendiren yetki kodları:
 
 ### Yazma API'si için öneri (1. madde karar: K14; diğerleri öneri)
 
-1. **Satır yoksa (K14, proje sahibi 2026-12-12):** program gibi **izinli**. Bu, rapor API'sindeki "satır yoksa kapalı" kuralının tersi; yazma uçlarında ayrı kural olur.
+1. **Satır yoksa (K14, proje sahibi 2026-12-12):** program gibi **izinli**. Bu, rapor API'sindeki "satır yoksa kapalı" kuralının tersi; yazma uçlarında ayrı kural olur. **Uygulandı (2026-12-14):** `KullaniciYetkileri.YazmaVar` / `.YazmaYetki("Kod")`; kanıt [`yetki-1`](yazma-dogrulama.md).
 2. **Ne zaman okunur:** API yetkiyi her istekte (ya da kısa önbellekle) okur; değişiklik programdan **daha erken** geçerli olur. Bilinçli fark: güvenlik açısından daha sıkı.
 3. **Ret:** 403 + kapanan yetki kodu (`FT_SatisSilme` gibi). Program mesaj göstermediği için metin API'de yazılır.
 4. **Belge numarası:** Seri, isteği yapan kullanıcının `BELGESERISI` kaydından alınır; seri boşsa program ne yapıyorsa o (henüz denenmedi: Hızlı Satış ile yeni fatura).
-5. **Depo:** `DEPOYETKISI.Yetkisi=1` olmayan depoya yazma reddedilir.
+5. **Depo:** `DEPOYETKISI.Yetkisi=1` olmayan depoya yazma reddedilir; satırı hiç olmayan depo da (programın depo listesi gibi; Codex `yetki-yazma-1` K1, 2026-12-14). Kullanıcının hiç depo satırı yoksa bütün depolar açık (varsayılan; program bu durumda boş liste gösterir, sınanmadı). Fatura satır deposu ve bağlı sipariş satırı deposu da denetlenir. Nakit kapatmalı satış faturası ayrıca `KasaIslemleriEkleme` ister (varsayılan karar).
 6. **Çift satır:** Herhangi biri kapalıysa kapalı (rapor API'siyle aynı).
 
 ## Güvenlik notları

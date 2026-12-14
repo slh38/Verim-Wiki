@@ -562,7 +562,7 @@ Böylece bölüm 5'teki açık soru kapandı: **fişe sayım farkı yazılıyor*
     - etiket temizliği.
 - **Pasif/aktif:** yalnız `DurumKodu` (ve `ENVANTEREDERI`) değişiyor.
 
-**Kanıt:** [`stokbirim-1`](../../data/esitlik/stokbirim-1.md) → **ERP = API = Günlük** (25/25 istek; 16–25 Codex düzeltmelerinin ret ve değişikliksiz yolları). `stokyasam-3` düzeltmelerden sonra yeniden koşuldu: yine ERP = API = Günlük. Bilinçli farklar `stokkart` kurallarıyla aynı: `ENVANTEREDERI` ve boş etiket temizliğinin `rpr_DELETEDRECORDS` izi. Kapsadığı işlemler:
+**Kanıt:** [`stokbirim-1`](../../data/esitlik/stokbirim-1.md) → **ERP = API = Günlük** (25/25 istek; 16–25 Codex düzeltmelerinin ret ve değişikliksiz yolları). `stokyasam-3` düzeltmelerden sonra **yeniden koşulmadı** ([yeniden koşu sınırı](yazma-dogrulama.md)); kart silmenin yeni kodu test kopyasında elle sınandı (fiyatlı ve barkodlu kart 204, fiyat ve barkod satırları günlükte; karta özel birimli kart 409). Bilinçli farklar `stokkart` kurallarıyla aynı: `ENVANTEREDERI` ve boş etiket temizliğinin `rpr_DELETEDRECORDS` izi. Kapsadığı işlemler:
 
 - KOLİ = 12 Adet birimi, OKUL grubu, grubu karta atama, pasif ve aktif yapma;
 - 403: yetkisiz birim ve liste değeri;
@@ -712,7 +712,7 @@ Bağ denetimleri kilit altındadır.
 - 404: olmayan fiş, silinmiş fişi yeniden silme;
 - 400: depo transferi fişini düzenleme ve silme, eksik satır.
 
-Ortak kilit eklendikten sonra `stokfis-1` yeniden koşuldu ve yine geçti.
+Ortak kilit eklendikten sonra `stokfis-1` yeniden koşulmadı (o günkü "geçti" eski API verisiyle üretilmişti; [yeniden koşu sınırı](yazma-dogrulama.md)).
 
 **Codex denetimi** ([`fisduzen-yazma-1`](../../data/denetim/fisduzen-yazma-1.md), 2 K, 8 Y, 6 O):
 
