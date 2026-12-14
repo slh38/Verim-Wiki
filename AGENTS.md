@@ -42,6 +42,7 @@ Kararlar ve yol haritası: `verim-wiki/docs/api/index.md` (K1, K2… numaralı k
 | `verim-wiki/config/esitlik_kurallari.yaml`, `config/esitlik_vakalari/` | Eşitlik testinin bilinçli fark kuralları (gerekçeli) ve vakaları | Evet |
 | `verim-wiki/data/esitlik/` | Eşitlik raporları (`<vaka>-<n>.md`) ve API istek kayıtları | **Hayır** (`esitlik.py`) |
 | `verim-wiki/data/demo-anlik/` | Demo/test kopyası anlık görüntüleri (gz) | **Hayır** (script) |
+| `verim-wiki/data/performans/` | Yazma API'si performans ve eşzamanlılık raporları | **Hayır** (`performans.py`) |
 | `verim-wiki/data/denetim/` | Codex denetim çıktıları ve gönderilen istemler | **Hayır** (`codex_denetim.py`) |
 | `verim-wiki/docs/` (diğer) | Rehber, iş akışları (`akislar/`), inceleme raporları | Evet |
 | `scriptler/` | Müşteri destek betikleri (ör. e-fatura birim düzeltme) | Evet |

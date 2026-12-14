@@ -38,7 +38,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | 0.11 | `VerimApi` kurulum/güncelleme betikleri, sürüm denetimi, SQL hesap ayrımı | 🟨 betik + roller hazır; müşteri kurulumuna bağlanmadı |
 | 0.12 | Saklama/temizlik, kapasite ve sağlık denetimi | 🟨 kod var; uzun süreli denenmedi |
 | 0.13 | Günlük altyapısı kabul testleri ([liste](yazma-gunluk.md#kabul-testleri-faz-013-yalnz-test-kopyalarnda)) | 🟨 11/14; Codex kod denetimi 26 bulgu işlendi ([sonuçlar](yazma-gunluk.md#uygulama-durumu-2026-12-12)) |
-| 0.5 | Performans ölçümü: uç başına süre, SQL komut sayısı; ERP'nin aynı işlemdeki komut sayısıyla kıyas | ⬜ |
+| 0.5 | Performans ölçümü: uç başına süre, SQL komut sayısı; ERP'nin aynı işlemdeki komut sayısıyla kıyas | ✅ 2026-12-14, [Faz 8 sonuçları](#faz-8-sonuclar-2026-12-14) |
 
 ### Faz 1: Giriş ve yetki
 
@@ -177,9 +177,45 @@ Aynı senaryo bir kez ERP'de, bir kez API'de baştan sona çalıştırılır ve 
 
 | # | İş | Durum |
 |---|---|---|
-| 8.1 | Uç başına süre hedefi (tek belge < 200 ms yerelde), SQL komut sayısı en az | ⬜ |
-| 8.2 | Eşzamanlı istek: aynı numara, aynı sipariş kalanı, aynı kart (kilit, 409) | ⬜ |
-| 8.3 | Büyük belge (100+ satır), çok kullanıcı | ⬜ |
+| 8.1 | Uç başına süre hedefi (tek belge < 200 ms yerelde), SQL komut sayısı en az | ✅ tek belge 1–10 ms (transaction), 8–30 komut; ERP aynı işte 70–250 istemci komutu |
+| 8.2 | Eşzamanlı istek: aynı numara, aynı sipariş kalanı, aynı kart (kilit, 409) | ✅ 8 senaryo × 3 koşu, hepsi beklenen sonuç; kilitlenme yok |
+| 8.3 | Büyük belge (100+ satır), çok kullanıcı | ✅ 100 satır 200–500 ms; süre çekirdek `SIPARISDT` trigger'ında (ERP ile aynı yol) |
+
+#### Faz 8 sonuçları (2026-12-14) {#faz-8-sonuclar-2026-12-14}
+
+Araç: `tools/performans.py` (yalnız yazma-test API'si, 5090 → `test_Verim_1`; sonuçlar doğrudan SQL ile okunur). Rapor: `data/performans/performans-1.md`. Bu Faz'da ürün kodu değişmedi.
+
+**Tek istek** (ısınmadan sonra, sıralı, her işlem 10 kez; transaction süresi günlükteki `SureMs`):
+
+| İşlem | Transaction ms (medyan / en çok) | API SQL komutu | ERP (`uctanuca-1` XE izi): istemci komutu (yazan) / trigger-SP deyimi |
+|---|---:|---:|---|
+| Stok kartı ekle | 1 / 2 | 11 | 106 (34) / 42 |
+| Cari kart ekle | 0 / 1 | 8 | 70 (29) / 207 |
+| Kasa tahsil / ödeme | 1 / 2 | 10 | 85 (42) / 249 (ödeme) |
+| Stok fişi, 2 satır | 5 / 6 | 16 | – |
+| Sipariş, 2 satır | 10 / 40 | 17 | 119 (46) / 519 (1 satır) |
+| Alış faturası, 2 satır | 6 / 6 | 20 | 180 (55) / 551 (1 satır) |
+| Satış faturası nakit, 2 satır | 7 / 8 | 30 | 251 (95) / 1119 (siparişten, 1 satır) |
+
+ERP sayıları ekran açılışı ve listeleri de içerir (yalnız yazma işi değil); trigger deyimleri her iki yolda ortaktır. API istemci komutları programınkinin yaklaşık onda biri.
+
+**Büyük belge** (100 satır, 3 kez): stok fişi ~200 ms (213 komut), alış faturası ~210 ms (315 komut), sipariş 310–490 ms (214 komut). Satır başına komut sayısı sabit (2–3). Siparişte süre, çekirdek `TGR_SiparisDT_After_Insert`'in her satırda o stokun bütün açık sipariş satırlarını toplayarak `REZERVMIKAR` ve `BEKLENENSIPARIS`'i yeniden hesaplamasından gelir (program da aynı trigger'ı çalıştırır; K13 gereği değiştirilmez). `SIPARISDT.StokKart_FID` üzerinde indeks yok: tablo her satırda taranır. tıpış boyutunda (`Verim_21`, 61.714 satır) bu sorgu ısınmış hâlde ~3 ms, satır başına ~6 ms → 100 satırlık sipariş tıpışta API'de de ERP'de de yaklaşık 0,6 sn. **Düzeltme önerisi (veritabanında uygulanmadı):** `SIPARISDT (StokKart_FID) INCLUDE (KALAN, REFCARP, DURUMKODU, Siparis_FID)` indeksi; müşteri onayıyla ve Verim güncellemeleriyle çakışmayacak biçimde.
+
+**Eşzamanlılık** (her senaryo aynı anda gönderildi; 3 koşuda da aynı sonuç):
+
+| Senaryo | Sonuç |
+|---|---|
+| 10 alış faturası (aynı seri) | 10 × 201, 10 farklı numara |
+| 10 kasa tahsili | 10 × 201, kasa `GIREN` tam +70 |
+| Aynı sipariş satırı (4) için 5 × 2 fatura | 2 × 201, 3 × 409; faturalanan 4, `KARSILANAN` 4, `KALAN` 0, sipariş Karşılandı |
+| Aynı stok kodu 5 kart / aynı cari kodu 5 kart | 1 × 201, 4 × 409; tek kart |
+| Aynı kart aynı sürümle 5 düzenleme | 1 × 200, 4 × 409 |
+| Aynı stok fişini 5 kez silme | 1 × 200, 4 × 404 |
+| 15 karışık belge (fatura, sipariş, fiş; aynı 3 stok ters sırada) | 15 × 201, kilitlenme yok (kilit sırası stok kimliğine göre) |
+
+Koşulardan sonra stok kartı ve kasa toplamları hareketlerle karşılaştırıldı: API'nin eklediği hareketler toplamlara birebir yansıdı. Stok 4'teki 10'luk ve kasa 1'deki 100/50'lik fark demodaki ERP verisinde de aynı (koşudan önce var olan, depo transferi ve kasa virmanının kart toplamına girmemesi).
+
+**Sınırlar:** Ölçüm demo sunucusunda (`PC\MASTER`, yerel) ve küçük demo verisinde; müşteri boyutunda yazma ölçülmedi (yalnız trigger sorgusu, salt okunur). Ağ üzerinden erişimde istemci süresine gidiş-dönüş eklenir. Çok kullanıcı testi tek API sürecinde 15 eşzamanlı istekle sınırlı.
 
 ## Performans ilkeleri
 
