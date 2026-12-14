@@ -27,6 +27,7 @@ api:
     yol: /entegrasyon/stok/fis/37
     govde: {satirlar: [{id: 1, miktar: 1, birimFiyat: 1}]}
     beklenen: 400
+  # 2.6'dan sonra depo transferi fişi DELETE ile silinebilir; bu vaka yeniden koşulursa bu istek 200 döner (fisduzen-1 2.5 kodunun kanıtı).
   - ad: depo transferi fişi bu uçla silinmez (ret)
     yontem: DELETE
     yol: /entegrasyon/stok/fis/37

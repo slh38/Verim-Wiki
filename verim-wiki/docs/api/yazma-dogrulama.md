@@ -158,4 +158,5 @@ satır seçilip **boşluk** tuşuyla değişiyor.
 | stokfiyat-1 | 2026-12-14 | satış fiyatı değiştirme, fiyatsız karta satış + alış fiyatı, barkod ekleme, barkod silme + 403 + 2 × 404 + 5 × 400 + 2 × 409 | ✅ ERP = API = Günlük (günlük politikası ve Codex düzeltmelerinden sonra) | `stokfiyat-1.md` |
 | stokfis-1 | 2026-12-14 | sair giriş (KUTU + Adet, iki satır), sair çıkış (fiyatlı + fiyatsız) + 2 × 403 + 404 + 3 × 400 | ✅ ERP = API = Günlük (`SEVIYE` gerekçeli; Codex düzeltmelerinden sonra yeniden) | `stokfis-1.md` |
 | fisduzen-1 | 2026-12-14 | sair giriş düzenleme (miktar + fiyat), sair çıkış silme, sair çıkış düzenleme + 2 × 403 + 2 × 404 + 3 × 400 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden; stokfis-1 da yeniden geçti) | `fisduzen-1.md` |
+| sayim-1 | 2026-12-14 | depo sayımı, stoğa aktarma, sayım fişi silme (bağ NULL: bilinçli fark), sayım silme, depo transferi ve silmesi + 6 × 403 + 2 × 409 + 3 × 400 + 1 × 404 | ✅ ERP = API = Günlük (Codex düzeltmelerinden sonra yeniden) | `sayim-1.md` |
 | kdvdahil-2 | 2026-12-14 | kdvdahil-1, maliyet düzeltmesi ve Codex O2'den sonra (düzenleme reddi iki satırla) | ✅ ERP = API = Günlük | `kdvdahil-2.md` |

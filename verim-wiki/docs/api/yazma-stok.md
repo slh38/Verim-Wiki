@@ -691,6 +691,78 @@ Ortak kilit eklendikten sonra `stokfis-1` yeniden koşuldu ve yine geçti.
 - eşzamanlı düzenleme;
 - KUTU birimli çıkış düzenlemesi.
 
+## Uygulama (API, 2026-12-14): sayım, aktarma ve depo transferi (2.6)
+
+**Uçlar:**
+
+- `POST /entegrasyon/stok/sayim` `{depoId, tarih?, satirlar: [{stokId, sayilan, birim}]}` → 201. Birim **zorunlu** (bölüm 15 birim tuzağı). Yetki `ST_MalSayimiEkleme`.
+- `POST /entegrasyon/stok/sayim/{id}/aktar` → 201 (oluşan `ST_MalSayimi` fişi). Yetki `ST_MalSayimiEkleme`. Aktarılmış sayım 409.
+- `DELETE /entegrasyon/stok/sayim/{id}` → 200. Yetki `ST_MalSayimiSilme`. Fişi duran sayım 409.
+- `POST /entegrasyon/stok/transfer` `{cikisDepoId, girisDepoId, tarih?, aciklama?, satirlar: [{stokId, miktar, birim?}]}` → 201. Yetki `ST_DepoTransferiEkleme`; iki depoda da depo yetkisi.
+- `DELETE /entegrasyon/stok/fis/{id}` artık mal sayımı ve depo transferi fişini de siler (yetki `ST_MalSayimiSilme` / `ST_DepoTransferiSilme`). Düzenleme (`PUT`) yalnız sair fişte kalır.
+- Hepsinde depo yetkisi (`DEPOYETKISI`) denetlenir. Sayım ve aktarma ayrı yetki kodu bulunmadığından `ST_MalSayimi…` kodlarını kullanır (varsayılan karar).
+
+**Program izi (sayim-1, 2026-12-14)** bölüm 15–16 ile aynı; yeni görülenler:
+
+- Sayım: program mevcudu `FN$StokHareketleri(stok) WHERE Depolar_FID = depo` ile hesaplar (fatura + stok fişi satırları). Satır değerleri ana birimde: `MEVCUTEDERI` = mevcut × kartın `ALISFIYATI`, `SAYIMEDERI` = sayım × alış, `SATISEDERI` = sayım × `SATISFIYATI`; `BIRIMFIYAT`/`ANABIRIMFIYAT` alış fiyatı, `SONSATISFIYATI` satış fiyatı. Kartta fiyat yoksa bu alanlar boş, değerler 0.
+- Başlıkta **`SATISEDERI` = Σ sayım değeri** (satırların satış değeri değil: 5700, satırlarda 90000). Program tutarsızlığı; API aynısını yazar, ürün okumaz.
+- Aktarma fişi fiyatlı: satır fiyatı sayımın alış fiyatı (yoksa 0), tutarlar ve KDV hesaplanır (KURŞUN −2 × 19 = −38, KDV −7,60). Başlıkta `ISLEMTIPI` ve `ACIKLAMA` yok; `ToplamMiktar` işaretli fark toplamı (0), `ToplamReferansMiktar` mutlak toplam (4).
+- Aktarma fişinin **her satırına `IR_SATIR = '0-00001'`** yazılıyor (program hatası); API aynısını yazar.
+- Satır biçimi: negatif farkta `CIKANMIKTAR`, `TOTALSTOK` = miktar, maliyet yalnız `TOPLAMMALIYET`; pozitif farkta `GIRENMIKTAR`, maliyet alanlarının hepsi, fiyatsızsa `ANABIRIMFIYAT` boş. `GC_Tipi` = 1 iki yönde de.
+- Transfer: program fiyat önerir (KUTU 101,53); vakada 0'a çekildi. API transferde fiyat yazmaz (0). Silmede `TGR_StokFisi_InsteadOf_Delete` iki satırı da siler (bölüm 16'daki açık nokta doğrulandı).
+- Sayım silme: `DELETE DEPOSAY` → `TGR_DEPOSAY_After_Delete` satırları siler → `SILINEN ('DEPOSAY', IslemKodu = '')`.
+
+**Varsayılan kararlar:**
+
+- Mevcut sunucuda, aynı fiş kilidi (`STOKFISI:YAZMA`) altında ve `UNION ALL` ile hesaplanır. Programın sorgusundaki `UNION` aynı değerli iki hareketi teke indirebilir; API bu hatayı taşımaz.
+- Farksız satır fişe yazılmaz. Farksız sayım aktarılamaz (400). Programda farksız satır izlenmedi.
+- **Bilinçli fark (proje sahibi kararı, E5):** sayım fişi silinince `DEPOSAY.StokFisi_FID` NULL yapılır; sayım yeniden aktarılabilir ya da silinebilir. Eşitlik kuralı `sayim: DEPOSAY.StokFisi_FID`.
+- Transferde trigger'ın giriş satırı aynı transaction'da denetlenir; yoksa 409 ve geri alma.
+- **Eksi depo stoku:** API ayarı `Verim:Yazma:EksiStokEngelliDepolar` (depo kimlikleri). Boşsa her depoda izin var (Verim gibi). Listedeki çıkış deposu transferle eksiye düşerse 409.
+- Fiş silme mal sayımı ve transfer fişinde de bölüm 2.5 kapsam ve bağ denetimlerini uygular. Transferde satırlar çıkış + bağlı giriş çifti olmalı.
+
+**Kanıt:** [`sayim-1`](../../data/esitlik/sayim-1.md) → **ERP = API = Günlük** (18/18 istek, Codex düzeltmelerinden sonra yeniden). Kapsadığı işlemler:
+
+- sayım (iki satır: −2 fiyatlı, +2 fiyatsız), aktarma, sayım fişini silme, sayımı silme;
+- depo transferi (1 KUTU, Merkez → Yan) ve silmesi;
+- 403: yetkisiz sayım, aktarma, sayım silme, transfer, transfer fişi silme; yetkisiz depo;
+- 409: ikinci aktarma, fişi duran sayımı silme;
+- 400: birimsiz sayım satırı, sayılanı eksik satır, aynı depoya transfer;
+- 404: silinmiş sayımı yeniden silme.
+
+**Codex denetimi** ([`sayim-yazma-1`](../../data/denetim/sayim-yazma-1.md), 1 K, 9 Y, 8 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| K1 | Sayım fişi silinirken fişe bağlı başka depodaki sayımın bağı çözülebiliyordu | Düzeltildi: bağlı sayım en çok bir ve fişin deposunda olmalı (409); bağ `StokFisi_FID = @fis` koşuluyla çözülür |
+| Y1 | Sayım satırlarının deposu denetlenmiyordu | Düzeltildi: satırlar başlığın deposunda değilse 409 |
+| Y2 | Aktarımda sayım satırları kilitsizdi | Düzeltildi (`UPDLOCK, HOLDLOCK`) |
+| Y3 | Sayım eklerken kart kilitsizdi (yetim satır) | Düzeltildi: kartlar kimlik sırasıyla kilitli; pasif kart 400 (O2 ile) |
+| Y4 | Transfer silmede çıkış/giriş eşleşmesi denetlenmiyordu | Düzeltildi: her çıkışın aynı kart ve miktarda tam bir giriş eşi (409) |
+| Y5 | Transfer eklemede trigger'ın satırı eksik denetleniyordu | Düzeltildi: tam bir eş (kart, depo, miktar, işlem kodu) ve fişte 2 × satır |
+| Y6 | Depo mevcudu ERP'nin eşzamanlı hareketlerine karşı kilitli değil | Bilinen sınır: ERP uygulama kilidini kullanmaz; hareket tablolarına aralık kilidi alınmadı |
+| Y7 | Kayıtlı `FARK` doğrulanmadan fişe geçiyordu | Düzeltildi: `SAYIMMEVCUDU = SAYILAN × REFCARP`, `FARK = SAYIMMEVCUDU − MEVCUT`, kartın ana birimi aynı; aksi 409 |
+| Y8 | H4 sonrası boşalan `ALISFIYATI` sayım değerine ve aktarım maliyetine giriyor | Program da aynı alanı okuyor (sayim-1 izi); ERP eşitliği için aynı. Sınanmayanlarda; 2.5'teki "API okumaz" notu artık yalnız düzenleme/silme için geçerli |
+| Y9 | Eksik `sayilan` 0 sayılabilirdi | Düzeltildi: alan zorunlu (400), açık 0 geçerli |
+| O1 | Silinmiş fişe bağlı (yetim) sayım yeniden aktarılıyor | Bilinçli: E5 kararıyla tutarlı, eski ERP kayıtları için |
+| O2 | Pasif kart sayılabiliyordu | Düzeltildi: sayımda ve aktarmada 400 |
+| O3 | Belge tarihi mevcut hesabına girmiyor | Bilinen sınır: mevcut bütün hareketlerden (program da tarihsiz topluyor) |
+| O4 | Değer alanlarında taşma denetimi yok | Düzeltildi: değer ≥ 10¹¹ ise 400 |
+| O5 | Aynı adlı iki birim tanımında ilk kayıt seçiliyor | Bilinen sınır: fiş ve faturadaki birim kuralıyla aynı |
+| O6 | Mal sayımı satırının yön ve işareti denetlenmiyordu | Düzeltildi: tek yön, `MIKTARI × REFCARP` = giren ya da −çıkan |
+| O7 | Dış bağ denetimi `StokFisi_FID` NULL satırı kaçırabiliyordu | Düzeltildi (`ISNULL`) |
+| O8 | Aktarım ve sayım fişi silme yanıtında alış fiyatı dönüyordu | Düzeltildi: maliyet görmeyen kullanıcıya tutarlar 0 |
+
+**Sınanmayanlar:**
+
+- eksi stok engelli depo (`EksiStokEngelliDepolar`) ret yolu;
+- KUTU birimle sayım ve fiyatlı pozitif fark;
+- farksız sayım (programda izlenmedi);
+- fiş silindikten sonra aynı sayımı yeniden aktarma;
+- çok satırlı transfer, eşzamanlı aktarım;
+- bağlı kayıt retleri (başka depodaki sayım, eşleşmeyen transfer satırı): demoda böyle kayıt yok; kodla sınırlı;
+- 2.5 vakası `fisduzen-1` yeniden koşulmadı: 2.6 ile transfer fişi silinebildiğinden 4. isteği artık 200 döner (vakaya not düşüldü). Sair fiş yolu O7 dışında değişmedi.
+
 ## Denetim bulguları (tur 1)
 
 **2026-12-12.** Bölüm 1–8 ve stok tablolarının 25 trigger/SP tanımı iki bağımsız denetçiye verildi: Codex (C, `data/denetim/stok-recete-1-codex.md`) ve öteki denetçiyi görmeyen bir Claude alt ajanı (A, `data/denetim/stok-recete-1-claude.md`). Her bulgu tanımdan ya da salt okunur katalog sorgusundan ayrıca doğrulandı. Süreç: [Yazma süreci](yazma-sureci.md).

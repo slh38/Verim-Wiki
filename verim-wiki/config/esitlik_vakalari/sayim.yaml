@@ -1,0 +1,112 @@
+# Eşitlik vakası: depo sayımı, stoğa aktarma, sayım fişi ve sayım silme, depo transferi ve silme (2.6). Standart: docs/api/yazma-dogrulama.md
+# Reçete: docs/api/yazma-stok.md bölüm 15 (sayım), 16 (transfer). Demo başlangıcı: KURŞUN KALEM (4) Merkez 302 / Yan 10, ESITLIK KALEM (5) Merkez 3.
+islem: Depo sayımı ve depo transferi
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Stok İşlemleri > Depo Sayımları > Yeni: Merkez Depo; KURŞUN KALEM sayılan 300 Adet, ESITLIK KALEM sayılan 5 Adet (birim elle Adet). Kaydet.
+  2. Sayımı aç > Mal Sayım Fiş Oluştur > Kaydet (fark fişi: KURŞUN −2, ESITLIK +2).
+  3. Stok Fişleri > 2. adımdaki Mal Sayımı fişi > Sil > Evet.
+  4. Depo Sayımları > 1. adımdaki sayım > Sil > Evet.
+  5. Stok Fişleri > sağ tık > Yeni > Depo Transferi: çıkan Merkez, giren Yan Depo; KURŞUN KALEM 1 KUTU. Kaydet.
+  6. Stok Fişleri > 5. adımdaki transfer fişi > Sil > Evet.
+
+api:
+  - ad: yetkisiz sayım (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/sayim
+    govde: {depoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 4, sayilan: 300, birim: Adet}]}
+    beklenen: 403
+  - ad: birimsiz sayım satırı (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/sayim
+    govde: {depoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 4, sayilan: 300}]}
+    beklenen: 400
+  - ad: sayılan eksik (ret; 0 sayılmaz)
+    yontem: POST
+    yol: /entegrasyon/stok/sayim
+    govde: {depoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 4, birim: Adet}]}
+    beklenen: 400
+  - ad: olmayan depo (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/sayim
+    govde: {depoId: 999, tarih: "2026-12-14", satirlar: [{stokId: 4, sayilan: 300, birim: Adet}]}
+    beklenen: 403
+  - ad: depo sayımı
+    yontem: POST
+    yol: /entegrasyon/stok/sayim
+    govde: {depoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 4, sayilan: 300, birim: Adet}, {stokId: 5, sayilan: 5, birim: Adet}]}
+    beklenen: 201
+    erp: 1
+    gunluk: {islem: StokSayimEkle, tablolar: [DEPOSAY, DEPOSAYDT]}
+  - ad: yetkisiz aktarma (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/sayim/5/aktar
+    beklenen: 403
+  - ad: sayımı stoğa aktar
+    yontem: POST
+    yol: /entegrasyon/stok/sayim/5/aktar
+    beklenen: 201
+    erp: 2
+    gunluk: {islem: StokSayimAktar, tablolar: [STOKFISI, STOKFISIDT, DEPOSAY]}
+  - ad: aktarılmış sayımı yeniden aktarma (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/sayim/5/aktar
+    beklenen: 409
+  - ad: fişi duran sayımı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/sayim/5
+    beklenen: 409
+  - ad: sayım fişini silme
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/40
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: StokFisSil, tablolar: [STOKFISI, STOKFISIDT, DEPOSAY]}
+  - ad: yetkisiz sayım silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/stok/sayim/5
+    beklenen: 403
+  - ad: sayımı silme
+    yontem: DELETE
+    yol: /entegrasyon/stok/sayim/5
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: StokSayimSil, tablolar: [DEPOSAY, DEPOSAYDT]}
+  - ad: aynı depoya transfer (ret)
+    yontem: POST
+    yol: /entegrasyon/stok/transfer
+    govde: {cikisDepoId: 1, girisDepoId: 1, tarih: "2026-12-14", satirlar: [{stokId: 4, miktar: 1, birim: KUTU}]}
+    beklenen: 400
+  - ad: yetkisiz transfer (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/stok/transfer
+    govde: {cikisDepoId: 1, girisDepoId: 3, tarih: "2026-12-14", satirlar: [{stokId: 4, miktar: 1, birim: KUTU}]}
+    beklenen: 403
+  - ad: depo transferi
+    yontem: POST
+    yol: /entegrasyon/stok/transfer
+    govde: {cikisDepoId: 1, girisDepoId: 3, tarih: "2026-12-14", satirlar: [{stokId: 4, miktar: 1, birim: KUTU}]}
+    beklenen: 201
+    erp: 5
+    gunluk: {islem: StokTransferEkle, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: yetkisiz transfer fişi silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/41
+    beklenen: 403
+  - ad: transfer fişini silme
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/41
+    beklenen: 200
+    erp: 6
+    gunluk: {islem: StokFisSil, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: silinmiş sayımı yeniden silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/sayim/5
+    beklenen: 404

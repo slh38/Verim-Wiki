@@ -33,6 +33,8 @@ islemler:
     FIYAT.DegismeZamani: "program fiyatın ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 10, 2.3)"
     BARKOD.DegismeZamani: "program barkodun ekranda girildiği istemci saatini yazar; API kayıt anını (saniye) yazar (yazma-stok.md 11, 2.3)"
     FIYAT_UPT.UpdateZamani: "TGR_FIYAT_After_Update sunucu saati (her yazımda farklı)"
+  sayim:
+    DEPOSAY.StokFisi_FID: "program sayım fişi silinince sayımın StokFisi_FID'ini silinen fişte bırakır (E5); API NULL yapar, sayım yeniden aktarılabilir (proje sahibi kararı 2026-12-12, yazma-stok.md 15)"
   stokfis:
     STOKFISIDT.SEVIYE: "program tutarlı yazmıyor: sair çıkışta bazı satırlarda -1 (demoda fiş 31–33 fiyatlı, stokfis-1'de fiyatsız satır), diğerlerinde NULL (fiş 27 fiyatsız); anlamı bilinmiyor, ürün okumaz, API yazmaz (SIPARISDT.SEVIYE ile aynı; yazma-stok.md 2.4)"
   fatura: &fatura

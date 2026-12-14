@@ -58,7 +58,7 @@ Durum işaretleri: ⬜ yapılmadı · 🟨 kısmen · ✅ kanıtlandı.
 | 2.3 | Fiyat (S5), barkod (S6) | ✅ | ✅ `stokfiyat-1` | ✅ `stokfiyat-yazma-1` (Y1 proje sahibi kararı; Y2, O1–O4 kapandı) |
 | 2.4 | Sair giriş/çıkış, çok satırlı, birimli fiş (S7–S8) | ✅ | ✅ `stokfis-1` | ✅ `stokfis-yazma-1` (O2, O3 kapandı; Y1, O1, O4 karar/sınır) |
 | 2.5 | Fiş düzenleme, silme (S9–S10) | ✅ | ✅ `fisduzen-1` | ✅ `fisduzen-yazma-1` (K1–K2, Y1–Y5, Y7–Y8, O1, O3–O6 kapandı; Y6 sınır, O2 sınanmadı) |
-| 2.6 | Sayım, aktarma, silme (S11–S13); depo transferi (S15) | ⬜ | ⬜ | ⬜ |
+| 2.6 | Sayım, aktarma, silme (S11–S13); depo transferi (S15) | ✅ | ✅ `sayim-1` | ✅ `sayim-yazma-1` (K1, Y1–Y5, Y7, Y9, O2, O4, O6–O8 kapandı; Y6, O3, O5 sınır; Y8 programla aynı; O1 bilinçli) |
 
 ### Faz 3: Cari
 

@@ -1,0 +1,586 @@
+{
+ "kosu": "20261214145208",
+ "baslangicUtc": "2026-12-14T11:52:08",
+ "bitisUtc": "2026-12-14T11:52:59",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz sayım (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim",
+   "anahtar": "esitlik-sayim-1-20261214145208-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRN8:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_MalSayimiEkleme' yetkisi gerekiyor.",
+    "traceId": "00-c6d33c0698edd2218aa306df47ab290e-3dd9b0fc1a0a4210-02",
+    "kayitNo": "0HNQPR2K7DRN8:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-0",
+   "sonra": "sayim-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "birimsiz sayım satırı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim",
+   "anahtar": "esitlik-sayim-1-20261214145208-2",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNA:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sayım satırında birim zorunlu (varsayılan birim kullanılmaz).",
+    "traceId": "00-b67b0ea94514e72af54e9fb5777ffb47-685f33f986dbb080-02",
+    "kayitNo": "0HNQPR2K7DRNA:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-1",
+   "sonra": "sayim-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "sayılan eksik (ret; 0 sayılmaz)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim",
+   "anahtar": "esitlik-sayim-1-20261214145208-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Sayılan zorunlu; 0 ya da pozitif olmalı (en çok 6 ondalık).",
+    "traceId": "00-2c0406cc81459361c1b4b51bdd850534-35ac5b817f989d98-02",
+    "kayitNo": "0HNQPR2K7DRNB:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-2",
+   "sonra": "sayim-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "olmayan depo (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim",
+   "anahtar": "esitlik-sayim-1-20261214145208-4",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNC:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'Depo 999' yetkisi gerekiyor.",
+    "traceId": "00-55650442badca6da874198a7be2bf406-6464ee960a6a659c-02",
+    "kayitNo": "0HNQPR2K7DRNC:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-3",
+   "sonra": "sayim-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "depo sayımı",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim",
+   "anahtar": "esitlik-sayim-1-20261214145208-5",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 1,
+   "kayitNo": "0HNQPR2K7DRND:00000001",
+   "yanit": {
+    "id": 5,
+    "depoId": 1,
+    "tarih": "2026-12-14",
+    "fisId": null,
+    "satirlar": [
+     {
+      "id": 5,
+      "stokId": 4,
+      "sayilan": 300,
+      "birim": "Adet",
+      "sayimMevcudu": 300,
+      "mevcut": 302.0,
+      "fark": -2.0
+     },
+     {
+      "id": 6,
+      "stokId": 5,
+      "sayilan": 5,
+      "birim": "Adet",
+      "sayimMevcudu": 5,
+      "mevcut": 3.0,
+      "fark": 2.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokSayimEkle",
+    "tablolar": [
+     "DEPOSAY",
+     "DEPOSAYDT"
+    ]
+   },
+   "once": "sayim-1-api-4",
+   "sonra": "sayim-1-api-5",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNE:00000001",
+    "sonra": "sayim-1-api-5t"
+   }
+  },
+  {
+   "sira": 6,
+   "ad": "yetkisiz aktarma (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim/5/aktar",
+   "anahtar": "esitlik-sayim-1-20261214145208-6",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNF:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_MalSayimiEkleme' yetkisi gerekiyor.",
+    "traceId": "00-1fdff0fbfe0d9b087aebeb3cbf41fdb7-14d23d1309046416-02",
+    "kayitNo": "0HNQPR2K7DRNF:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-5t",
+   "sonra": "sayim-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "sayımı stoğa aktar",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim/5/aktar",
+   "anahtar": "esitlik-sayim-1-20261214145208-7",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 2,
+   "kayitNo": "0HNQPR2K7DRNG:00000001",
+   "yanit": {
+    "id": 40,
+    "tur": "malsayimi",
+    "fisNo": "FİS0000000/00002",
+    "depoId": 1,
+    "toplam": -38.0,
+    "kdv": -7.6,
+    "genelToplam": -45.6,
+    "satirlar": [
+     {
+      "id": 43,
+      "stokId": 4,
+      "miktar": -2.0,
+      "birim": "Adet",
+      "anaMiktar": 2.0,
+      "birimFiyat": 19.0,
+      "kdv": 20.0,
+      "toplam": -38.0,
+      "kdvTutari": -7.6
+     },
+     {
+      "id": 44,
+      "stokId": 5,
+      "miktar": 2.0,
+      "birim": "Adet",
+      "anaMiktar": 2.0,
+      "birimFiyat": 0,
+      "kdv": 10.0,
+      "toplam": 0.0,
+      "kdvTutari": 0.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokSayimAktar",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT",
+     "DEPOSAY"
+    ]
+   },
+   "once": "sayim-1-api-6",
+   "sonra": "sayim-1-api-7",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNH:00000001",
+    "sonra": "sayim-1-api-7t"
+   }
+  },
+  {
+   "sira": 8,
+   "ad": "aktarılmış sayımı yeniden aktarma (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/sayim/5/aktar",
+   "anahtar": "esitlik-sayim-1-20261214145208-8",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNI:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Sayım 5 zaten aktarılmış (fiş 40).",
+    "traceId": "00-a1eba35661af70ebad48e95e15d96118-710ee24c1ed584c2-02",
+    "kayitNo": "0HNQPR2K7DRNI:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-7t",
+   "sonra": "sayim-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "fişi duran sayımı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/sayim/5",
+   "anahtar": "esitlik-sayim-1-20261214145208-9",
+   "durum": 409,
+   "beklenen": 409,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNJ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Sayım 5 aktarılmış (fiş 40); önce sayım fişini silin.",
+    "traceId": "00-6209fc189f1e0db1dde88c326ce240ba-835e9f6ed72dc091-02",
+    "kayitNo": "0HNQPR2K7DRNJ:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-8",
+   "sonra": "sayim-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "sayım fişini silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/40",
+   "anahtar": "esitlik-sayim-1-20261214145208-10",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQPR2K7DRNK:00000001",
+   "yanit": {
+    "id": 40,
+    "tur": "malsayimi",
+    "fisNo": "FİS0000000/00002",
+    "depoId": 1,
+    "toplam": -38.0,
+    "kdv": -7.6,
+    "genelToplam": -45.6,
+    "satirlar": [
+     {
+      "id": 43,
+      "stokId": 4,
+      "miktar": -2.0,
+      "birim": "Adet",
+      "anaMiktar": 2.0,
+      "birimFiyat": 19.0,
+      "kdv": 20.0,
+      "toplam": -38.0,
+      "kdvTutari": -7.6
+     },
+     {
+      "id": 44,
+      "stokId": 5,
+      "miktar": 2.0,
+      "birim": "Adet",
+      "anaMiktar": 2.0,
+      "birimFiyat": 0.0,
+      "kdv": 10.0,
+      "toplam": 0.0,
+      "kdvTutari": 0.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisSil",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT",
+     "DEPOSAY"
+    ]
+   },
+   "once": "sayim-1-api-9",
+   "sonra": "sayim-1-api-10",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNL:00000001",
+    "sonra": "sayim-1-api-10t"
+   }
+  },
+  {
+   "sira": 11,
+   "ad": "yetkisiz sayım silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/sayim/5",
+   "anahtar": "esitlik-sayim-1-20261214145208-11",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_MalSayimiSilme' yetkisi gerekiyor.",
+    "traceId": "00-6acd56087b508bbea6dcee6ee8581f65-5af6512d3be9f230-02",
+    "kayitNo": "0HNQPR2K7DRNM:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-10t",
+   "sonra": "sayim-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "sayımı silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/sayim/5",
+   "anahtar": "esitlik-sayim-1-20261214145208-12",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 4,
+   "kayitNo": "0HNQPR2K7DRNN:00000001",
+   "yanit": {
+    "id": 5,
+    "satirSayisi": 2
+   },
+   "gunluk": {
+    "islem": "StokSayimSil",
+    "tablolar": [
+     "DEPOSAY",
+     "DEPOSAYDT"
+    ]
+   },
+   "once": "sayim-1-api-11",
+   "sonra": "sayim-1-api-12",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNO:00000001",
+    "sonra": "sayim-1-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "aynı depoya transfer (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/transfer",
+   "anahtar": "esitlik-sayim-1-20261214145208-13",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Çıkan ve giren depo aynı olamaz.",
+    "traceId": "00-6fdda1485b2771f36072d331cdbf05e9-f6fea60f482e7ed1-02",
+    "kayitNo": "0HNQPR2K7DRNP:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-12t",
+   "sonra": "sayim-1-api-13"
+  },
+  {
+   "sira": 14,
+   "ad": "yetkisiz transfer (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/transfer",
+   "anahtar": "esitlik-sayim-1-20261214145208-14",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNQ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_DepoTransferiEkleme' yetkisi gerekiyor.",
+    "traceId": "00-ad8ccd13d7003e616e69aabe51b23c69-c43a3892b611186c-02",
+    "kayitNo": "0HNQPR2K7DRNQ:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-13",
+   "sonra": "sayim-1-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "depo transferi",
+   "yontem": "POST",
+   "yol": "/entegrasyon/stok/transfer",
+   "anahtar": "esitlik-sayim-1-20261214145208-15",
+   "durum": 201,
+   "beklenen": 201,
+   "erp": 5,
+   "kayitNo": "0HNQPR2K7DRNR:00000001",
+   "yanit": {
+    "id": 41,
+    "tur": "transfer",
+    "fisNo": "FİS0000000/00002",
+    "depoId": 1,
+    "toplam": 0,
+    "kdv": 0,
+    "genelToplam": 0,
+    "satirlar": [
+     {
+      "id": 45,
+      "stokId": 4,
+      "miktar": 1,
+      "birim": "KUTU",
+      "anaMiktar": 10.0,
+      "birimFiyat": 0,
+      "kdv": 20.0,
+      "toplam": 0,
+      "kdvTutari": 0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokTransferEkle",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "sayim-1-api-14",
+   "sonra": "sayim-1-api-15",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNS:00000001",
+    "sonra": "sayim-1-api-15t"
+   }
+  },
+  {
+   "sira": 16,
+   "ad": "yetkisiz transfer fişi silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/41",
+   "anahtar": "esitlik-sayim-1-20261214145208-16",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRNT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_DepoTransferiSilme' yetkisi gerekiyor.",
+    "traceId": "00-5159a5e3c0940932d8faf6ef1ba3be27-fd74dcc17dd61454-02",
+    "kayitNo": "0HNQPR2K7DRNT:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-15t",
+   "sonra": "sayim-1-api-16"
+  },
+  {
+   "sira": 17,
+   "ad": "transfer fişini silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/41",
+   "anahtar": "esitlik-sayim-1-20261214145208-17",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 6,
+   "kayitNo": "0HNQPR2K7DRNU:00000001",
+   "yanit": {
+    "id": 41,
+    "tur": "transfer",
+    "fisNo": "FİS0000000/00002",
+    "depoId": 1,
+    "toplam": 0.0,
+    "kdv": 0.0,
+    "genelToplam": 0.0,
+    "satirlar": [
+     {
+      "id": 45,
+      "stokId": 4,
+      "miktar": 1.0,
+      "birim": "KUTU",
+      "anaMiktar": 10.0,
+      "birimFiyat": 0.0,
+      "kdv": 20.0,
+      "toplam": 0.0,
+      "kdvTutari": 0.0
+     },
+     {
+      "id": 46,
+      "stokId": 4,
+      "miktar": 1.0,
+      "birim": "KUTU",
+      "anaMiktar": 10.0,
+      "birimFiyat": 0.0,
+      "kdv": 20.0,
+      "toplam": 0.0,
+      "kdvTutari": 0.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisSil",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "sayim-1-api-16",
+   "sonra": "sayim-1-api-17",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPR2K7DRNV:00000001",
+    "sonra": "sayim-1-api-17t"
+   }
+  },
+  {
+   "sira": 18,
+   "ad": "silinmiş sayımı yeniden silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/sayim/5",
+   "anahtar": "esitlik-sayim-1-20261214145208-18",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPR2K7DRO0:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Sayım 5 yok.",
+    "traceId": "00-cd903d04cc538ec8a7903066edea0bcc-0ff606265425b07d-02",
+    "kayitNo": "0HNQPR2K7DRO0:00000001"
+   },
+   "gunluk": {},
+   "once": "sayim-1-api-17t",
+   "sonra": "sayim-1-api-18"
+  }
+ ]
+}
