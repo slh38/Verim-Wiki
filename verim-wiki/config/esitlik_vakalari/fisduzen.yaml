@@ -1,0 +1,67 @@
+# Eşitlik vakası: stok fişi düzenleme (S9) ve silme (S10) (2.5). Standart: docs/api/yazma-dogrulama.md
+# Reçete: docs/api/yazma-stok.md bölüm 13 (düzenleme), 14 (silme). Fişler stokfis-1'de açıldı:
+# 38 = sair giriş (satır 1 KURŞUN KALEM 2 KUTU × 190, satır 2 ESITLIK KALEM 3 Adet × 10), 39 = sair çıkış (4 Adet × 20, 1 Adet fiyatsız).
+islem: Stok fişi düzenleme ve silme
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Stok fişleri > fiş 38 (Sair Giriş) aç: satır 1 miktar 2 → 3 KUTU, satır 2 fiyat 10 → 12. Kaydet.
+  2. Stok fişleri > fiş 39 (Sair Çıkış) > sağ tık > Sil > Evet.
+  3. Stok fişleri > fiş 30 (Sair Çıkış, KURŞUN KALEM 12 Adet × 20, SEVIYE NULL) aç: miktar 12 → 8, fiyat 20 → 25. Kaydet.
+
+api:
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 4
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/38
+    govde: {satirlar: [{id: 39, miktar: 3, birimFiyat: 190}, {id: 40, miktar: 3, birimFiyat: 12}]}
+    beklenen: 403
+  - ad: olmayan fiş (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/999999
+    govde: {satirlar: [{id: 1, miktar: 1, birimFiyat: 1}]}
+    beklenen: 404
+  - ad: depo transferi fişi bu uçla düzenlenmez (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/37
+    govde: {satirlar: [{id: 1, miktar: 1, birimFiyat: 1}]}
+    beklenen: 400
+  - ad: depo transferi fişi bu uçla silinmez (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/37
+    beklenen: 400
+  - ad: eksik satır (ret)
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/38
+    govde: {satirlar: [{id: 39, miktar: 3, birimFiyat: 190}]}
+    beklenen: 400
+  - ad: sair giriş düzenleme (miktar ve fiyat)
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/38
+    govde: {satirlar: [{id: 39, miktar: 3, birimFiyat: 190}, {id: 40, miktar: 3, birimFiyat: 12}]}
+    beklenen: 200
+    erp: 1
+    gunluk: {islem: StokFisDuzenle, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: yetkisiz silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/39
+    beklenen: 403
+  - ad: sair çıkış silme
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/39
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: StokFisSil, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: sair çıkış düzenleme (miktar ve fiyat)
+    yontem: PUT
+    yol: /entegrasyon/stok/fis/30
+    govde: {satirlar: [{id: 29, miktar: 8, birimFiyat: 25}]}
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: StokFisDuzenle, tablolar: [STOKFISI, STOKFISIDT]}
+  - ad: silinmiş fişi yeniden silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/stok/fis/39
+    beklenen: 404

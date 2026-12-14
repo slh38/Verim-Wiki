@@ -1,0 +1,330 @@
+{
+ "kosu": "20261214141752",
+ "baslangicUtc": "2026-12-14T11:17:52",
+ "bitisUtc": "2026-12-14T11:18:36",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/38",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-1",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TR7:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_SairGirisDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-8bc76b7ace5cdbe85c7f4bb22c31684c-de7b47b265aa0cef-02",
+    "kayitNo": "0HNQPQFEF4TR7:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-0",
+   "sonra": "fisduzen-1-api-1"
+  },
+  {
+   "sira": 2,
+   "ad": "olmayan fiş (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/999999",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-2",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TR9:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Stok fişi 999999 yok.",
+    "traceId": "00-52c0af2dc55d009b9c6a20a42ea12c9b-13b782616f720292-02",
+    "kayitNo": "0HNQPQFEF4TR9:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-1",
+   "sonra": "fisduzen-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "depo transferi fişi bu uçla düzenlenmez (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/37",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-3",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TRA:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok fişi 37 sair giriş ya da sair çıkış değil (ST_DepoTransferi); bu uçla değiştirilemez.",
+    "traceId": "00-7e00135af84b570ba56dcef7bcd8124f-383e72391971088e-02",
+    "kayitNo": "0HNQPQFEF4TRA:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-2",
+   "sonra": "fisduzen-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "depo transferi fişi bu uçla silinmez (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/37",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-4",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TRB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Stok fişi 37 sair giriş ya da sair çıkış değil (ST_DepoTransferi); bu uçla değiştirilemez.",
+    "traceId": "00-e74e01ed4fd272c14294250d90c5ed68-b55ba1e7fe012423-02",
+    "kayitNo": "0HNQPQFEF4TRB:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-3",
+   "sonra": "fisduzen-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "eksik satır (ret)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/38",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-5",
+   "durum": 400,
+   "beklenen": 400,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TRC:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Fişin bütün satırları (ve yalnız onlar) gönderilmeli; satır ekleme/çıkarma henüz desteklenmiyor.",
+    "traceId": "00-5a490bde43fcff886eb836518d0a5a24-89c02ae69d1be930-02",
+    "kayitNo": "0HNQPQFEF4TRC:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-4",
+   "sonra": "fisduzen-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "sair giriş düzenleme (miktar ve fiyat)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/38",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-6",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 1,
+   "kayitNo": "0HNQPQFEF4TRD:00000001",
+   "yanit": {
+    "id": 38,
+    "tur": "giris",
+    "fisNo": "0000000000000004",
+    "depoId": 1,
+    "toplam": 606,
+    "kdv": 117.6,
+    "genelToplam": 723.6,
+    "satirlar": [
+     {
+      "id": 39,
+      "stokId": 4,
+      "miktar": 3,
+      "birim": "KUTU",
+      "anaMiktar": 30.0,
+      "birimFiyat": 190,
+      "kdv": 20.0,
+      "toplam": 570,
+      "kdvTutari": 114.0
+     },
+     {
+      "id": 40,
+      "stokId": 5,
+      "miktar": 3,
+      "birim": "Adet",
+      "anaMiktar": 3.0,
+      "birimFiyat": 12,
+      "kdv": 10.0,
+      "toplam": 36,
+      "kdvTutari": 3.6
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisDuzenle",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "fisduzen-1-api-5",
+   "sonra": "fisduzen-1-api-6",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPQFEF4TRE:00000001",
+    "sonra": "fisduzen-1-api-6t"
+   }
+  },
+  {
+   "sira": 7,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/39",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-7",
+   "durum": 403,
+   "beklenen": 403,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TRF:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'ST_SairCikisSilme' yetkisi gerekiyor.",
+    "traceId": "00-295d9d2d7edc60122bdae68e18a36770-a109de2553e76e18-02",
+    "kayitNo": "0HNQPQFEF4TRF:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-6t",
+   "sonra": "fisduzen-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "sair çıkış silme",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/39",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-8",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 2,
+   "kayitNo": "0HNQPQFEF4TRG:00000001",
+   "yanit": {
+    "id": 39,
+    "tur": "cikis",
+    "fisNo": "0000000000000007",
+    "depoId": 1,
+    "toplam": 80.0,
+    "kdv": 16.0,
+    "genelToplam": 96.0,
+    "satirlar": [
+     {
+      "id": 41,
+      "stokId": 4,
+      "miktar": 4.0,
+      "birim": "Adet",
+      "anaMiktar": 4.0,
+      "birimFiyat": 20.0,
+      "kdv": 20.0,
+      "toplam": 80.0,
+      "kdvTutari": 16.0
+     },
+     {
+      "id": 42,
+      "stokId": 5,
+      "miktar": 1.0,
+      "birim": "Adet",
+      "anaMiktar": 1.0,
+      "birimFiyat": 0.0,
+      "kdv": 10.0,
+      "toplam": 0.0,
+      "kdvTutari": 0.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisSil",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "fisduzen-1-api-7",
+   "sonra": "fisduzen-1-api-8",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPQFEF4TRH:00000001",
+    "sonra": "fisduzen-1-api-8t"
+   }
+  },
+  {
+   "sira": 9,
+   "ad": "sair çıkış düzenleme (miktar ve fiyat)",
+   "yontem": "PUT",
+   "yol": "/entegrasyon/stok/fis/30",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-9",
+   "durum": 200,
+   "beklenen": 200,
+   "erp": 3,
+   "kayitNo": "0HNQPQFEF4TRI:00000001",
+   "yanit": {
+    "id": 30,
+    "tur": "cikis",
+    "fisNo": "0000000000000003",
+    "depoId": 1,
+    "toplam": 200,
+    "kdv": 20.0,
+    "genelToplam": 220.0,
+    "satirlar": [
+     {
+      "id": 29,
+      "stokId": 4,
+      "miktar": 8,
+      "birim": "Adet",
+      "anaMiktar": 8.0,
+      "birimFiyat": 25,
+      "kdv": 10.0,
+      "toplam": 200,
+      "kdvTutari": 20.0
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "StokFisDuzenle",
+    "tablolar": [
+     "STOKFISI",
+     "STOKFISIDT"
+    ]
+   },
+   "once": "fisduzen-1-api-8t",
+   "sonra": "fisduzen-1-api-9",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQPQFEF4TRJ:00000001",
+    "sonra": "fisduzen-1-api-9t"
+   }
+  },
+  {
+   "sira": 10,
+   "ad": "silinmiş fişi yeniden silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/stok/fis/39",
+   "anahtar": "esitlik-fisduzen-1-20261214141752-10",
+   "durum": 404,
+   "beklenen": 404,
+   "erp": null,
+   "kayitNo": "0HNQPQFEF4TRK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Stok fişi 39 yok.",
+    "traceId": "00-a22cc1bcc37c0294bddc1d4acdd4ca93-6142e5a5f26c7243-02",
+    "kayitNo": "0HNQPQFEF4TRK:00000001"
+   },
+   "gunluk": {},
+   "once": "fisduzen-1-api-9t",
+   "sonra": "fisduzen-1-api-10"
+  }
+ ]
+}

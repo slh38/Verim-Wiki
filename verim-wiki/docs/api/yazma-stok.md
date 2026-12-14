@@ -614,6 +614,83 @@ Böylece bölüm 5'teki açık soru kapandı: **fişe sayım farkı yazılıyor*
 
 **Sınanmayanlar:** fiyatsız giriş, KUTU birimli çıkış, kesirli fiyat ve KDV yuvarlaması, yalnız fiyat yetkisi kapalı kullanıcı, çıkış yetkisi reddi, eşzamanlı seri üretimi, firmanın ilk fişi (programın ilk numara genişliği, bölüm 6'da `0000000000000001`; API önek yoksa `00001` üretir), pazar yeri kuyruğu.
 
+## Uygulama (API, 2026-12-14): sair fiş düzenleme ve silme (2.5)
+
+**Uçlar:**
+
+- `PUT /entegrasyon/stok/fis/{id}` `{satirlar: [{id, miktar, birimFiyat}]}` → 200. Fişin bütün satırları gönderilir; yalnız miktar ve birim fiyat değişir. Yetki `ST_SairGirisDegistirme` / `ST_SairCikisDegistirme`; fiyatı sıfır dışı bir değere değiştirmek ayrıca `ST_Sair…BirimFiyat` ister.
+- `DELETE /entegrasyon/stok/fis/{id}` → 200 (silinen fişin özeti). Yetki `ST_SairGirisSilme` / `ST_SairCikisSilme`.
+- İkisinde de depo yetkisi (`DEPOYETKISI`) denetlenir.
+
+**Program izi (fisduzen-1, 2026-12-14)** bölüm 13–14 ile aynı:
+
+- Giriş düzenleme (fiş 38): `UPDATE STOKFISI` (tutarlar, iyimser kilit yok) → değişen satırlar tek batch'te ayrı `UPDATE STOKFISIDT` komutlarıyla → ayrı oturumdan `UPDATE TABLODEGKISI`.
+    - Yalnız miktarı değişen satırda fiyat kolonları yazılmaz.
+    - Fiyatı değişen satırda `BIRIMFIYAT`, `DVZBIRIMFIYAT`, `ANABIRIMFIYAT` yazılır.
+    - Maliyet kolonları her zaman yeniden yazılır.
+- Çıkış düzenleme (fiş 30, 12 × 20 → 8 × 25): maliyet kolonları yazılmaz, `SEVIYE` NULL'a çekilir, `TOTALSTOK` ana miktar olur.
+- Silme (fiş 39): yalnız `DELETE STOKFISI` → ayrı oturumdan `INSERT SILINEN`. Satırları, `_DEL` arşivini, `DEGISENSATIR`'ı ve kart toplamlarını trigger'lar yazar.
+
+**Kapsam (izlenen basit fiş):** API yalnız sair giriş/çıkış fişini kabul eder. Fiş TL, KDV hariç olmalı; masraf, indirim, ÖTV, tevkifat ve ek vergi içermemeli. Satırlar stok türünde, başlıkla aynı depo, işlem kodu ve giriş/çıkış tipinde olmalı. Aksi 400 döner.
+
+Başlıkta ya da satırda başka belgeye bağ varsa 409 döner:
+
+- belge bağları: fatura, irsaliye, sipariş/takım, üretim, depo talebi, fason, masraf, cari, seri, transfer karşı satırı;
+- fişe bağlı kayıtlar: sayım (`DEPOSAY`), `URETIM`, 🟧 `__URETIM`, 🟧 `__DEPOTRANSFER`, e-İrsaliye;
+- fişe ya da satırlarına bağlı seri, lot, alt stok kayıtları.
+
+Bağ denetimleri kilit altındadır.
+
+`ALTSTOK` satır kimliğiyle ayrıca aranır: düzenleme trigger'ı `ALTSTOK`'u `StokFisi_FID = satır kimliği` koşuluyla güncelliyor (H1). Bu koşul başka bir fişin alt stokunu değiştirebilir.
+
+**Varsayılan kararlar:**
+
+- Değişmeyen satır yazılmaz. Başlık o satırın kayıtlı tutarını, KDV'sini ve ana miktarını toplar. Hiçbir satır değişmediyse hiçbir şey yazılmaz; değiştiren kaydı da güncellenmez.
+- Fiş ekleme, düzenleme ve silme aynı uygulama kilidini (`STOKFISI:YAZMA`) alır. Böylece kart ve fiş kilitleri ters sırayla alınmaz.
+- İyimser kilit yok: `STOKFISI`/`STOKFISIDT`'de sürüm kolonu bulunmuyor. Aynı fişi iki istemci üst üste düzenlerse son yazan kazanır; program da böyle çalışır, fatura düzenleme de aynı.
+- Silmeden sonra başlık ve satırların gerçekten silindiği denetlenir. Trigger zinciri eksikse işlem geri alınır.
+- H4 (silmede kartın `ALISFIYATI`'nın boşalması) çekirdek davranışıdır. API kartı ayrıca düzeltmez ve bu alanı okumaz.
+
+**Kanıt:** [`fisduzen-1`](../../data/esitlik/fisduzen-1.md) → **ERP = API = Günlük**. Kapsadığı işlemler:
+
+- fiş 38 giriş: KUTU satırı 2 → 3, Adet satırı fiyat 10 → 12;
+- fiş 39 çıkış silme;
+- fiş 30 çıkış: 12 × 20 → 8 × 25;
+- 403: yetkisiz düzenleme ve silme;
+- 404: olmayan fiş, silinmiş fişi yeniden silme;
+- 400: depo transferi fişini düzenleme ve silme, eksik satır.
+
+Ortak kilit eklendikten sonra `stokfis-1` yeniden koşuldu ve yine geçti.
+
+**Codex denetimi** ([`fisduzen-yazma-1`](../../data/denetim/fisduzen-yazma-1.md), 2 K, 8 Y, 6 O):
+
+| # | Bulgu | Sonuç |
+|---|---|---|
+| K1 | Düzenleme trigger'ı başka fişin `ALTSTOK`'unu değiştirebilir (H1) | Düzeltildi: satır kimliğiyle eşleşen alt stok varsa 409 |
+| K2 | Seri/lot/alt stok yalnız başlıktan aranıyordu; trigger satır kimliğiyle siliyor | Düzeltildi: başlık ve satır kimliğiyle aranıyor |
+| Y1 | 🟧 `__DEPOTRANSFER` bağı denetlenmiyordu | Düzeltildi (409) |
+| Y2 | Satır bağları (sipariş, masraf, üretim, depo talebi, fatura…) denetlenmiyordu | Düzeltildi (409) |
+| Y3 | Satır deposu ve işlem kodu başlıkla karşılaştırılmıyordu | Düzeltildi (400) |
+| Y4 | Bağ denetimi kilitsizdi | Düzeltildi (`UPDLOCK, HOLDLOCK`) |
+| Y5 | Ekleme ile düzenleme/silmenin kilit sırası ters | Düzeltildi: ortak uygulama kilidi |
+| Y6 | İyimser kilit yok | Bilinen sınır: sürüm kolonu yok, program ve fatura düzenleme ile aynı |
+| Y7 | Silme stok dışı/dövizli satırı denetlemiyordu | Düzeltildi: kapsam denetimi ortak |
+| Y8 | Dövizli, KDV dahil, masraflı/indirimli fiş sıfırlanabilirdi | Düzeltildi (400) |
+| O1 | Değişmeyen satırın ana miktarı yeniden hesaplanıyordu | Düzeltildi: kayıtlı değer |
+| O2 | Fiyatlı giriş satırını sıfırlama izlenmedi (kartın son alış fiyatı) | Sınanmayanlarda |
+| O3 | Miktar değişikliğinde fiyat kolonları da yazılıyordu | Düzeltildi: yalnız fiyat değişince. `CARIKODU = ''` izde var, kaldı |
+| O4 | Şema bağımlılıkları eksikti | Düzeltildi (`FN$StokSonHareket`, `URETIM`, `__DEPOTRANSFER`…) |
+| O5 | Değişiklik yokken de yazıyordu | Düzeltildi |
+| O6 | Silmeden sonra satırlar denetlenmiyordu | Düzeltildi |
+
+**Sınanmayanlar:**
+
+- fiyatlı giriş satırını 0'a çekmek;
+- yalnız fiyat yetkisi kapalı kullanıcı;
+- bağlı fiş ret yolları: demoda bağlı sair fiş yok; 409 kodla ve şemayla sınırlı;
+- eşzamanlı düzenleme;
+- KUTU birimli çıkış düzenlemesi.
+
 ## Denetim bulguları (tur 1)
 
 **2026-12-12.** Bölüm 1–8 ve stok tablolarının 25 trigger/SP tanımı iki bağımsız denetçiye verildi: Codex (C, `data/denetim/stok-recete-1-codex.md`) ve öteki denetçiyi görmeyen bir Claude alt ajanı (A, `data/denetim/stok-recete-1-claude.md`). Her bulgu tanımdan ya da salt okunur katalog sorgusundan ayrıca doğrulandı. Süreç: [Yazma süreci](yazma-sureci.md).

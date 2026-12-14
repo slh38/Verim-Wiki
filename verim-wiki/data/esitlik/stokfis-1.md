@@ -1,6 +1,6 @@
 # Eşitlik testi: stokfis-1
 
-- Zaman: 2026-12-14 12:54
+- Zaman: 2026-12-14 14:18
 - Sonuç: **ERP = API = Günlük (açıklanmamış fark yok)**
 - Bilinçli/doğal farklar: 19
 
