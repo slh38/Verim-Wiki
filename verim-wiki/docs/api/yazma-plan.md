@@ -86,6 +86,7 @@ Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit sa
 |---|---|---|---|---|
 | 3.1 | Kart ekle / düzenle / sil (C1, C4, C5) | ✅ | ✅ ekle→düzenle→sil + 3 × 403 + 7 ret yolu, ERP = API = Günlük (`cariyasam-3`, 2026-12-13, denetim düzeltmelerinden sonra) | ✅ `cari-yazma-1` (Y4, Y5, O1–O3 kapandı) |
 | 3.2 | Açılış kartı (C3) | ✅ | ✅ ekle→sil + 2 × 403 + 4 ret yolu + tekrar, ERP = API = Günlük, kart toplamları dahil (`cariacilis-3`, 2026-12-13) | ✅ `cari-acilis-1` (Y1, Y3–Y5, O5 kapandı) |
+| 3.3 | Borç/alacak dekontu ekle / tutar düzenle / sil, cariler arası virman ekle/sil ([reçete](yazma-cari-dekont.md)) | ✅ | ✅ `caridekont-1` (2026-12-19, denetim düzeltmelerinden sonra yeniden) | ✅ `cari-dekont-1` (Y1, Y3, Y4, O1, O2, O4 kapandı; Y2 sınır; O3 veride yok) |
 
 ### Faz 4: Kasa
 
@@ -95,6 +96,27 @@ Düzeltmelerden sonra başarılı yollar test kopyasında elle denendi (nakit sa
 | 4.2 | Toplu tahsil/ödeme fişi ekle/sil, gider kartıyla ödeme (K5, K10); masraf carili fiş (K5b) yok | ✅ | ✅ `kasafis-1` (2026-12-13) | ✅ `kasa-fis-1` (Y1–Y3, O1–O3 kapandı) |
 | 4.3 | Virman ekle/sil, bankaya yatan/bankadan çekilen ekle/sil (K7, K8) | ✅ | ✅ `kasavirman-1` (2026-12-13) | ✅ `kasa-virman-1` (Y1–Y3, O1, O3 kapandı) |
 | 4.4 | Döviz alış/satış ekle/sil, TL kasada (K6); kur isteğe bağlı (tablodan günün kuru), `GET /kur` | ✅ | ✅ `kasadoviz-1` (2026-12-13) | ✅ `kasa-doviz-1` (Y1–Y3, O1, O2 kapandı) |
+
+### Faz 4b: Banka
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 4b.1 | Gelen/giden havale, POS kart tahsil/ödeme, banka işlemi, açılış; havale tutarı düzenleme; silme ([reçete](yazma-banka.md)) | ✅ | ✅ `banka-1` (2026-12-19, denetim düzeltmelerinden sonra yeniden) | ✅ `banka-yazma-1` (K1, Y1–Y5, O1, O2 kapandı; O3, O4 sınır; O5 veride yok) |
+| 4b.2 | Banka hesapları arası virman ekle/sil | ✅ | ✅ `banka-1` (2026-12-19) | ✅ `banka-yazma-1` (K1, Y1–Y5, O1, O2 kapandı; O3, O4 sınır; O5 veride yok) |
+
+### Faz 6b: İade faturaları
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 6b.1 | Satış ve alış iade faturası ekle / düzenle / sil, açık hesap ([reçete](yazma-iade-fatura.md)) | ✅ | ✅ `iadefatura-1` (2026-12-19, denetim düzeltmelerinden sonra yeniden) | ✅ `iade-fatura-1` (K1, K2, Y1–Y4, Y7, O2–O4 kapandı; Y5, Y6 çekirdek; Y8, Y9, O1, O5 sınır) |
+
+### Faz 6c: Çek ve senet
+
+| # | İşlem | Kod | ERP = API | Codex |
+|---|---|---|---|---|
+| 6c.1 | Çek/senet girişi, cariye çıkış (ciro, kendi çekimiz), bankaya verme, bankadan tahsil, kendi çekimizin ödenmesi, bordro silme ([reçete](yazma-cek.md)) | ✅ | ✅ `cek-1` (2026-12-19, denetim düzeltmelerinden sonra yeniden) | ✅ `cek-yazma-1` (K1–K3, Y1–Y3, O1–O4 kapandı; Y4, Y5, O5 sınır) |
+
+Sonraki modüller (önerilen sıra, 2026-12-19; proje sahibi bankayla başlattı): cari dekont ve virman (✅ Faz 3.3) → iade faturaları (✅ Faz 6b) → çek/senet (✅ Faz 6c) → ERP benzeri React arayüz.
 
 ### Faz 5: Sipariş ve teklif
 

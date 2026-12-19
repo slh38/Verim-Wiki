@@ -1,5 +1,5 @@
 ---
-ozet: "Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kart bordro satırı (CEKBORDRODT) eklenince oluşur ve her bordro hareketinde DURUMKODU, devir hesabı güncellenir."
+ozet: "Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kartı program bordro kaydında açar (giriş ya da kendi çekimiz); her bordro hareketinde (CEKBORDRODT) DURUMKODU, devir hesabı güncellenir."
 durum: taslak
 kolonlar:
   CekKart_ID:
@@ -9,7 +9,7 @@ kolonlar:
   DURUMKODU:
     genel: "Güncel durum: Portfoyde, Tahsilde, CiroEdildi, IadeVerildi, KendiCekimiz (V8'de hepsi görülüyor)."
   ISLEMKODU:
-    genel: "Son bordro işlemi: CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek."
+    genel: "Kartı açan bordro işlemi (sonraki hareketlerde değişmez): CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek."
   CEKNO:
     genel: Çek numarası.
   TARIH:
@@ -51,7 +51,7 @@ kolonlar:
   BankaKart_FID:
     genel: "Kendi çekimizin banka hesabı."
   SERINO:
-    genel: Çek sıra no.
+    genel: "Kart seri no. Program ISLEMKODU içinde SERINO'ya göre metin sıralayıp sonuncuyu bir artırır; 9'dan sonra hep 10 önerir (tekrarlı numaralar)."
   ACIKLAMA:
     genel: Açıklama.
     sektor:
@@ -61,7 +61,7 @@ kolonlar:
   DONEMNO:
     genel: Dönem.
   TMP_Serino:
-    genel: Geçici negatif ID (bordro satırıyla eşleşme için).
+    genel: "Formun geçici negatif numarası; trigger yeni kartı bununla bulur. Eski kartlarda aynı numara tekrarlanıyor (çakışma riski)."
   AnimsaTarih:
     genel: Hatırlatma tarihi.
   AnimsaSaat:

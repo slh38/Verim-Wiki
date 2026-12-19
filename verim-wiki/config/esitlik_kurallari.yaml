@@ -38,6 +38,16 @@ islemler:
     FIYAT_UPT.UpdateZamani: "TGR_FIYAT_After_Update sunucu saati (her yazımda farklı)"
   sayim:
     DEPOSAY.StokFisi_FID: "program sayım fişi silinince sayımın StokFisi_FID'ini silinen fişte bırakır (E5); API NULL yapar, sayım yeniden aktarılabilir (proje sahibi kararı 2026-12-12, yazma-stok.md 15)"
+  banka:
+    SILINEN.IslemKodu: "program hatası: banka ekranından silmede SILINEN.IslemKodu'na banka işleminin değil, başka listede seçili kaydın kodu yazılıyor (demoda KS_Tahsil; müşterilerde FT_Alis, FT_Satis, CR_*, KS_*); API işlemin kendi kodunu yazar (yazma-banka.md, Silme)"
+  cek:
+    TMP.*:
+      gerekce: "çek/senet formunun geçici numara tablosu (yeni evrak başına bir satır, hiç silinmez); API geçici numara kullanmaz (yazma-cek.md)"
+      yalniz_erp: {Belge: Cek}
+    CEKKART.TMP_Serino: "programın forma özgü geçici negatif numarası (TMP tablosu); trigger yeni kartı bununla bulur. Müşterilerde aynı numara eski kartlarda tekrarlanıyor; API satıra gerçek CekKart_FID yazar, geçici numara yazmaz (yazma-cek.md)"
+    CEKKART_upt.TMP_Serino: "CEKKART.TMP_Serino'nun güncelleme izindeki kopyası (yazma-cek.md)"
+    CEKKART_DEL.TMP_Serino: "CEKKART.TMP_Serino'nun silme izindeki kopyası (yazma-cek.md)"
+    CEKKART_upt.UpdateDate: "TGR_CekKart_After_Update sunucu saati (her yazımda farklı)"
   stokfis:
     STOKFISIDT.SEVIYE: "program tutarlı yazmıyor: sair çıkışta bazı satırlarda -1 (demoda fiş 31–33 fiyatlı, stokfis-1'de fiyatsız satır), diğerlerinde NULL (fiş 27 fiyatsız); anlamı bilinmiyor, ürün okumaz, API yazmaz (SIPARISDT.SEVIYE ile aynı; yazma-stok.md 2.4)"
   fatura: &fatura
@@ -49,6 +59,8 @@ islemler:
   satisfatura:
     <<: *fatura
   faturayuvarlama:
+    <<: *fatura
+  iadefatura:
     <<: *fatura
   kdvdahil:
     <<: *fatura

@@ -1,0 +1,253 @@
+# Eşitlik vakası: çek/senet bordroları. Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-cek.md.
+# Cariler: 00001 (1), 00002 (4, satıcı), 00003 (9, alıcı). Banka hesapları: 01 (1), 02 ESITLIK VADESIZ (2).
+islem: Çek/senet bordroları
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Çek Senetler > Yeni Çek Bordrosu > Çek Giriş: cari 00001; CK1001 (vade 20.01.2027, TEST BANK, MERKEZ, hesap 1234567, ödeme yeri ANKARA, 1500,50) ve CK1002 (vade 28.02.2027, TEST BANK, 800); Açıklama "cek giris denemesi". Kaydet (F2).
+  2. Çek Çıkış (Cari Hesaba): cari 00002; CK1001 seçilir + kendi çekimiz KC5001 (banka 02, vade 15.02.2027, 600). Kaydet.
+  3. Çek Çıkış (Banka Tahsil): banka 02; CK1002. Kaydet.
+  4. Çek Tahsil > Bankadan Çek Tahsil: banka 02; CK1002. Kaydet.
+  5. Çek Ödeme > Bankadan Cek Odeme: banka 02; KC5001. Kaydet.
+  6. Yeni Senet Bordrosu > Senet Giriş: cari 00003; SN3001 (vade 10.03.2027, kefil DENEME KEFIL, 450). Kaydet.
+  7. Senet Çıkış (Cari Hesaba): cari 00002; SN3001. Kaydet.
+  8. Bordro listesinde Senet Çıkış seçili, Ctrl+Del > Evet.
+  (Çek Giriş seçili, Ctrl+Del > Evet: "Çek bordrosunda hareket gören satırlar olduğundan silme iptal edildi.")
+  9. Bankadan Cek Odeme seçili, Ctrl+Del > Evet.
+  10. Senet Giriş seçili, Ctrl+Del > Evet.
+
+api:
+  - ad: çek girişi (iki çek)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde:
+      cariId: 1
+      aciklama: "cek giris denemesi"
+      satirlar:
+        - {"no": CK1001, vade: "2027-01-20", tutar: 1500.50, bankaAdi: TEST BANK, sube: MERKEZ, hesapNo: "1234567", odemeYeri: ANKARA}
+        - {"no": CK1002, vade: "2027-02-28", tutar: 800, bankaAdi: TEST BANK}
+    beklenen: 201
+    erp: 1
+    kaydet: {GIRIS: id, CK1: satirlar.0.kartId, CK2: satirlar.1.kartId}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  # Yetkisiz: kullanıcı 4'te (Yetkisiz Test) bütün kodlar kapalı (yetki-1).
+  - ad: yetkisiz giriş (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": X1, vade: "2027-01-20", tutar: 1}]}
+    beklenen: 403
+    hata: CekSenetEkleme
+  - ad: yetkisiz senet çıkışı (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/senet/cikis
+    govde: {cariId: 4, kartIdler: [1]}
+    beklenen: 403
+    hata: CekSenetEkleme
+  - ad: yetkisiz bankaya verme (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cek/bankaya-ver
+    govde: {bankaId: 2, kartIdler: [1]}
+    beklenen: 403
+    hata: CekSenetEkleme
+  - ad: yetkisiz çek tahsili (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cek/tahsil
+    govde: {bankaId: 2, kartIdler: [1]}
+    beklenen: 403
+    hata: CekTahsil
+  - ad: yetkisiz senet tahsili (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/senet/tahsil
+    govde: {bankaId: 2, kartIdler: [1]}
+    beklenen: 403
+    hata: SenetTahsil
+  - ad: yetkisiz çek ödemesi (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cek/odeme
+    govde: {bankaId: 2, kartIdler: [1]}
+    beklenen: 403
+    hata: CekOdeme
+  - ad: yetkisiz silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/cek/bordro/{GIRIS}
+    beklenen: 403
+    hata: CekSenetSilme
+  - ad: boş bordro (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: []}
+    beklenen: 400
+  - ad: numarasız çek (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{vade: "2027-01-20", tutar: 1}]}
+    beklenen: 400
+  - ad: vadesiz çek (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": X1, tutar: 1}]}
+    beklenen: 400
+  - ad: sıfır tutar (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": X1, vade: "2027-01-20", tutar: 0}]}
+    beklenen: 400
+  - ad: 10 karakteri aşan çek no (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": "12345678901", vade: "2027-01-20", tutar: 1}]}
+    beklenen: 400
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 9999, satirlar: [{"no": X1, vade: "2027-01-20", tutar: 1}]}
+    beklenen: 404
+  - ad: aynı çek ikinci kez (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": CK1001, vade: "2027-01-20", tutar: 1500.50}]}
+    beklenen: 409
+  - ad: kullanılmış kart seri no (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/giris
+    govde: {cariId: 1, satirlar: [{"no": X1, vade: "2027-01-20", tutar: 1, seriNo: "2"}]}
+    beklenen: 409
+  - ad: olmayan çek (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/cikis
+    govde: {cariId: 4, kartIdler: [99999]}
+    beklenen: 404
+  - ad: aynı çek iki kez seçilmiş (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/cikis
+    govde: {cariId: 4, kartIdler: ["{CK1}", "{CK1}"]}
+    beklenen: 400
+  - ad: senet ucunda çek (ret)
+    yontem: POST
+    yol: /entegrasyon/senet/cikis
+    govde: {cariId: 4, kartIdler: ["{CK1}"]}
+    beklenen: 400
+  - ad: senette kendi çekimiz (ret)
+    yontem: POST
+    yol: /entegrasyon/senet/cikis
+    govde: {cariId: 4, kendiCekler: [{bankaId: 2, "no": X1, vade: "2027-01-20", tutar: 1}]}
+    beklenen: 400
+  - ad: bankada olmayan çeki tahsil (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/tahsil
+    govde: {bankaId: 2, kartIdler: ["{CK2}"]}
+    beklenen: 409
+  - ad: çek çıkışı (ciro + kendi çekimiz)
+    yontem: POST
+    yol: /entegrasyon/cek/cikis
+    govde: {cariId: 4, kartIdler: ["{CK1}"], kendiCekler: [{bankaId: 2, "no": KC5001, vade: "2027-02-15", tutar: 600}]}
+    beklenen: 201
+    erp: 2
+    kaydet: {CIKIS: id, KC: satirlar.1.kartId}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  - ad: ciro edilmiş çeki yeniden ciro (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/cikis
+    govde: {cariId: 9, kartIdler: ["{CK1}"]}
+    beklenen: 409
+  - ad: aynı numaralı kendi çekimiz (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/cikis
+    govde: {cariId: 9, kendiCekler: [{bankaId: 2, "no": KC5001, vade: "2027-03-15", tutar: 50}]}
+    beklenen: 409
+  - ad: çeki tahsil için bankaya ver
+    yontem: POST
+    yol: /entegrasyon/cek/bankaya-ver
+    govde: {bankaId: 2, kartIdler: ["{CK2}"]}
+    beklenen: 201
+    erp: 3
+    kaydet: {BV: id}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  - ad: olmayan banka hesabı (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/tahsil
+    govde: {bankaId: 99, kartIdler: ["{CK2}"]}
+    beklenen: 404
+  - ad: başka bankadaki çeki tahsil (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/tahsil
+    govde: {bankaId: 1, kartIdler: ["{CK2}"]}
+    beklenen: 409
+  - ad: bankadan çek tahsil
+    yontem: POST
+    yol: /entegrasyon/cek/tahsil
+    govde: {bankaId: 2, kartIdler: ["{CK2}"]}
+    beklenen: 201
+    erp: 4
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT, BANKAISLEM]}
+  - ad: başka bankanın kendi çekimizini ödemesi (ret)
+    yontem: POST
+    yol: /entegrasyon/cek/odeme
+    govde: {bankaId: 1, kartIdler: ["{KC}"]}
+    beklenen: 409
+  - ad: bankadan çek ödeme
+    yontem: POST
+    yol: /entegrasyon/cek/odeme
+    govde: {bankaId: 2, kartIdler: ["{KC}"]}
+    beklenen: 201
+    erp: 5
+    kaydet: {ODEME: id, BN: bankaIslemId}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT, BANKAISLEM]}
+  - ad: senet girişi
+    yontem: POST
+    yol: /entegrasyon/senet/giris
+    govde: {cariId: 9, satirlar: [{"no": SN3001, vade: "2027-03-10", tutar: 450, kefil: DENEME KEFIL}]}
+    beklenen: 201
+    erp: 6
+    kaydet: {SGIRIS: id, SN: satirlar.0.kartId}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  - ad: senet çıkışı (ciro)
+    yontem: POST
+    yol: /entegrasyon/senet/cikis
+    govde: {cariId: 4, kartIdler: ["{SN}"]}
+    beklenen: 201
+    erp: 7
+    kaydet: {SCIKIS: id}
+    gunluk: {islem: CekBordroEkle, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  - ad: senet çıkışını sil
+    yontem: DELETE
+    yol: /entegrasyon/senet/bordro/{SCIKIS}
+    beklenen: 200
+    erp: 8
+    gunluk: {islem: CekBordroSil, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}
+  - ad: hareket görmüş girişi silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cek/bordro/{GIRIS}
+    beklenen: 409
+  - ad: çek ucundan senet bordrosu silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cek/bordro/{SGIRIS}
+    beklenen: 400
+  - ad: çek ödemesinin banka satırını bankadan silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/{BN}
+    beklenen: 400
+  - ad: çek ödemesini sil
+    yontem: DELETE
+    yol: /entegrasyon/cek/bordro/{ODEME}
+    beklenen: 200
+    erp: 9
+    gunluk: {islem: CekBordroSil, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT, BANKAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cek/bordro/{ODEME}
+    beklenen: 404
+  - ad: senet girişini sil
+    yontem: DELETE
+    yol: /entegrasyon/senet/bordro/{SGIRIS}
+    beklenen: 200
+    erp: 10
+    gunluk: {islem: CekBordroSil, tablolar: [CEKBORDRO, CEKKART, CEKBORDRODT]}

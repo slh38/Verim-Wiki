@@ -27,6 +27,10 @@
 1. Virman karşılık kaydında `SERINO` NULL kalır (seri no kodu yorum satırına alınmış).
 2. Tek satır varsayan trigger'lar.
 
+## Yazma (ERP izi, 2026-12-19)
+
+Programın yazdığı kolonlar, virman ve silme sırası: [Banka yazma reçeteleri](../../../api/yazma-banka.md). Banka ekranından silmede `SILINEN.IslemKodu` yanlış yazılıyor; silinen işlemin gerçek kodu `BANKAISLEM_DEL`'dedir.
+
 ## Kolonlar
 
 <small>Sağdaki sütunlar: o veritabanında kolonun **dolu** olduğu kayıt yüzdesi (metin: boş değil, sayı: sıfır değil, bit: 1). `–` = kolon yok, boş = tablo boş.</small>
@@ -55,7 +59,7 @@
 | 20 | `BORC` | decimal(18,6) | ✓ | Bankaya giriş — cari tarafında ALACAK. | **99.6** | **100.0** | **57.5** | **100.0** |  | **68.5** | 38.6 | **96.8** | 31.7 | 19.4 | 28.4 |
 | 21 | `ALACAK` | decimal(18,6) | ✓ | Bankadan çıkış — cari tarafında BORC. | 0.4 | · | 42.5 | · |  | 31.5 | **61.4** | 3.2 | **68.2** | **80.6** | **71.6** |
 | 22 | `TLBORC` | decimal(18,6) | ✓ |  | **99.6** | **100.0** | **57.5** | **100.0** |  | **68.5** | 38.6 | **96.8** | 31.7 | 19.4 | 28.4 |
-| 23 | `TLALACAK` | decimal(18,6) | ✓ |  | 0.4 | · | 42.5 | · |  | 31.5 | **61.4** | 3.2 | **68.2** | **80.6** | **71.0** |
+| 23 | `TLALACAK` | decimal(18,6) | ✓ | Çıkışın TL karşılığı. BN_CekOdemeBanka (kendi çekimizin ödenmesi) satırlarında 0: çek bordrosu trigger'ı yanlış kolonu yazıyor; tutar ALACAK'ta. | 0.4 | · | 42.5 | · |  | 31.5 | **61.4** | 3.2 | **68.2** | **80.6** | **71.0** |
 | 24 | `DOVIZBORC` | decimal(18,6) | ✓ |  | **99.5** | **100.0** | **57.5** | **100.0** |  | **68.1** | 38.6 | **94.4** | 30.8 | 17.8 | 28.4 |
 | 25 | `DOVIZALACAK` | decimal(18,6) | ✓ |  | 0.3 | · | 42.5 | · |  | 31.5 | **61.4** | · | **68.0** | **78.7** | **71.0** |
 | 26 | `PARABIRIMI` | varchar(5) | ✓ | İşlem dövizi (V8'de €, £, $ da var). | **100.0** | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** |
@@ -66,7 +70,7 @@
 | 31 | `MASRAF` | decimal(18,6) | ✓ | İşlem masrafı — BANKAKART.ALACAK'a eklenir (veride 0). | · | · | · | · |  | · | · | · | · | · | · |
 | 32 | `POSORANI` | decimal(18,6) | ✓ | POS komisyon oranı. | · | · | · | · |  | · | · | · | · | · | · |
 | 33 | `CARIHESAPADI` | varchar(75) | ✓ | Cari adı (maskeli). | **95.2** | **100.0** | **100.0** | **100.0** |  | **99.5** | **98.3** | **94.4** | **88.7** | **96.5** | **96.3** |
-| 34 | `IslemKodu` | varchar(25) | ✓ | İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; kodda ayrıca BN_VirmanBorc/Alacak, BN_GonderilenHavale. | **100.0** | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** |
+| 34 | `IslemKodu` | varchar(25) | ✓ | İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; BN_VirmanAlacak/Borc, BN_GonderilenHavale, BN_BankaIslemi (cari olmadan yatırılan/çekilen). | **100.0** | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** | **100.0** |
 | 35 | `DONEMNO` | varchar(10) | ✓ | Dönem. | **99.8** | **100.0** | **100.0** | **100.0** |  | **99.5** | **100.0** | **94.4** | **98.6** | **96.5** | **98.9** |
 | 36 | `SATICIADI` | varchar(30) | ✓ |  | · | · | · | · |  | · | · | · | · | · | · |
 | 37 | `ONAY` | varchar(1) | ✓ |  | · | · | · | · |  | · | · | · | · | · | · |
@@ -107,7 +111,7 @@
 | 72 | `MasrafHesapPlani_FID` | int | ✓ | → [HESAPPLANI](../tablolar/HESAPPLANI.md) _(ad kuralından tahmin)_ | · | · | · | · |  | · | · | · | · | · | · |
 | 73 | `Siparis_FID` | int | ✓ | → [SIPARIS](../tablolar/SIPARIS.md) _(SQL kodundan)_ | · | · | · | · |  | · | · | · | · | · | · |
 | 74 | `TaksitSayisi` | int | ✓ |  | · | · | · | · |  | · | · | · | · | · | · |
-| 75 | `TaksitliToplam` | decimal(18,6) | ✓ | Taksitli toplam (POS tahsilatında genelde tutarın aynısı). | **93.0** | **100.0** | 10.0 | **100.0** |  | 38.5 | 3.7 | · | · | · | · |
+| 75 | `TaksitliToplam` | decimal(18,6) | ✓ | Taksitli toplam (POS tahsil/ödemede taksitsizken program tutarın aynısını yazar; ERP izi, yazma-banka.md). | **93.0** | **100.0** | 10.0 | **100.0** |  | 38.5 | 3.7 | · | · | · | · |
 | 76 | `BankaIslem_FID` | int | ✓ | → [BANKAISLEM](../tablolar/BANKAISLEM.md) _(ad kuralından tahmin)_ | · | · | · | · |  | · | · | · | · | · | · |
 | 77 | `BankaIslem_UUID` | varchar(36) | ✓ |  | **95.8** | **100.0** | **100.0** | 36.5 |  | **99.5** | **100.0** | **71.2** | **98.8** | **96.5** | **100.0** |
 | 78 | `IndMasHiz_FID` | int | ✓ | → [INDMASHIZ](../tablolar/INDMASHIZ.md) _(ad kuralından tahmin)_ | · | · | · | · |  | · | · | · | · | · | · |

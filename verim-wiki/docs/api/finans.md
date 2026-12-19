@@ -32,6 +32,7 @@
 - **Döviz:**
     - `BORC/ALACAK` hareketin kendi dövizindedir (`PARABIRIMI`).
     - `TLBORC/TLALACAK` TL karşılığıdır.
+    - **İstisna (2026-12-19):** kendi çekimizin bankadan ödenmesinde (`BN_CekOdemeBanka`) Verim trigger'ı `TLALACAK`'a 0 yazıyor. API, TL satırda 0 ise `ALACAK`'ı alır (özet, nakit akışı, hesap TL bakiyesi, ekstre). Dövizli satır olduğu gibi kalır (örneği yok). Bağımsız hesapla Brango, Elitra (2 firma): aylık ödeme 33/33, hesap TL bakiyesi 195/195; düzelen tutar 52,69 mn, 0,25 mn ve 0,45 mn TL. tıpış'ta böyle satır yok, hesap bakiyesi 29/29. Ayrıntı: [çek reçetesi](yazma-cek.md), bulgu 1.
     - `DOVIZBORC/DOVIZALACAK` güvenilmez (bazı satırlarda TL tutar) → kullanılmaz.
 - **Kart bakiyesi:**
     - Verim (`TGR_KASAISLEM_After_Insert`) kasa toplamına yalnız **kart dövizindeki** hareketleri yazar. Bu kural 7 veritabanında kart toplamlarıyla birebir tutuyor (Altın ve Elitra'daki 7 kart hariç).

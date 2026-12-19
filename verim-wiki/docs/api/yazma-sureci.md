@@ -77,7 +77,8 @@ Proje sahibinin kapsamı (2026-12-12): stok ekleme, güncelleme, silme, değişt
 | C3 | Açılış kartı (borç, alacak) | ✅ | 🟨 Codex | `DEKONTISL` `CR_AcilisKarti`; pencere açılışı kartı güncelliyor |
 | C4 | Cari düzenleme (ünvan, telefon) | ✅ | 🟨 Codex | ad/kod değişince `SP$CariKoduVeyaAdiDegistir` bütün hareketleri güncelliyor |
 | C5 | Cari silme (hareketli red, açılış silme, kart silme) | ✅ | 🟨 Codex | ekstre + çek + sipariş + irsaliye denetimi; `SEVKADRES` cascade |
-| C2, C4b | Fiyat ayarlama, dekont (borç/alacak), personel/masraf carisi | ⬜ | ⬜ | Master videosunda yok; dekont kasa adımından sonra |
+| C4b | Borç/alacak dekontu (ekle, düzenle, sil), cariler arası virman (ekle, sil) | ✅ | ✅ Codex | [Reçete](yazma-cari-dekont.md); virman `DEKONTFISI` + satırlar, açıklama yalnız başlıkta |
+| C2 | Fiyat ayarlama, personel/masraf carisi | ⬜ | ⬜ | Master videosunda yok |
 
 | # | Kasa işlemi | İzlendi | Denetim | Not |
 |---|---|---|---|---|
@@ -95,6 +96,19 @@ Proje sahibinin kapsamı (2026-12-12): stok ekleme, güncelleme, silme, değişt
 | K6 | Döviz alış | ✅ | 🟨 Codex | `KS_DovizAlis` + trigger'ın TL ayna satırı; `KASAKART` döviz girişini tutmuyor |
 | K2, K6b, K7b, K9, K11 | Dövizli kasa, döviz satış, virman alacak, taksit, para sayma | ⬜ | ⬜ | sıradaki |
 
+| # | Banka işlemi | İzlendi | Denetim | Not |
+|---|---|---|---|---|
+| B1 | Gelen/giden havale, düzenleme, silme | ✅ | ✅ Codex | [Banka reçeteleri](yazma-banka.md): `BANKAISLEM` tek satır; ekran silmede `SILINEN.IslemKodu`'nu yanlış yazıyor |
+| B2 | POS kart tahsil/ödeme, banka işlemi (çekilen), açılış | ✅ | ✅ Codex | POS'ta `TaksitliToplam = tutar` |
+| B3 | Banka virmanı + silme | ✅ | ✅ Codex | tek satır (`BN_VirmanAlacak`), aynayı trigger açıyor |
+| B-diğer | Dövizli havale, masraf, POS düzenleme, banka fişi, kredi | ⬜ | ⬜ | |
+
+| # | Çek/senet işlemi | İzlendi | Denetim | Not |
+|---|---|---|---|---|
+| Ç1 | Çek girişi, cariye çıkış (ciro + kendi çekimiz), bankaya verme, bankadan tahsil, bankadan ödeme; ödeme bordrosunu silme | ✅ | ✅ Codex | [Çek/senet reçeteleri](yazma-cek.md): bordro + kart + hareket; ödemede `TLALACAK = 0` (trigger hatası) |
+| Ç2 | Senet girişi, ciro; ikisini silme | ✅ | ✅ Codex | çekin aynısı |
+| Ç-diğer | Kendi senedimiz, teminat, iadeler, karşılıksız, kasadan tahsil/ödeme, bordro düzenleme | ⬜ | ⬜ | müşterilerde çok az |
+
 | # | Fatura işlemi | İzlendi | Denetim | Not |
 |---|---|---|---|---|
 | F1–F3 | Alış faturası, açık hesap, birim (KUTU), satır indirimleri, dip iskonto satırı | ✅ | 🟨 Codex | [Fatura reçeteleri](yazma-fatura.md): otomatik irsaliyeyi trigger açıyor |
@@ -103,7 +117,8 @@ Proje sahibinin kapsamı (2026-12-12): stok ekleme, güncelleme, silme, değişt
 | F-dz | Fatura düzenleme | ✅ | 🟨 Codex | iyimser kilit yok; iskonto satırı tutarı bir kayıt geride |
 | F-sl | Fatura silme | ✅ | 🟨 Codex | 🟥 satırsız bütün irsaliyeleri siliyor; `__J_FATURADT_DELETE` |
 | F-ayar | Seçeneklere göre satış (KDV hariç; stok Uyar/Uyarma/Durdur; maliyet altı uyarısı; depo alanı) | ✅ | 🟨 Codex | [Firma seçenekleri](yazma-secenekler.md); silinen fatura numarası tekrar veriliyor |
-| F-diğer | Alış kapatma, iade, kapatmalı fatura silme, irsaliyeden fatura, dövizli fatura | ⬜ | ⬜ | sıradaki |
+| F-iade | Satış ve alış iade faturası: ekle, düzenle, sil | ✅ | ✅ Codex | [Reçete](yazma-iade-fatura.md): satış iadesi alış, alış iadesi maliyetsiz satış kalıbı |
+| F-diğer | Alış kapatma, kapatmalı fatura silme, irsaliyeden fatura, dövizli fatura | ⬜ | ⬜ | sıradaki |
 
 | # | Sipariş/teklif işlemi | İzlendi | Denetim | Not |
 |---|---|---|---|---|

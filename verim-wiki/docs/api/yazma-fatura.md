@@ -1,5 +1,7 @@
 # Yazma: fatura reçeteleri
 
+İade faturaları ayrı sayfada: [Satış ve alış iade faturası](yazma-iade-fatura.md).
+
 Yöntem stok/cari/kasa reçeteleriyle aynı ([Yazma: stok](yazma-stok.md) → Yöntem): Fornext Master demo (`Verim_1`), işlemleri **Claude ERP'yi kendisi kullanarak** yaptı (2026-12-12, 16:18–16:22), SQL izlemesi + anlık görüntü farkı (`oturum2-ara5` → `oturum2-ara10`). İşlem listesi: [Fornext tanıtım videoları](../inceleme/06-fornext-videolar.md) (F1–F3, F9). Fatura okuma tarafı: [Fatura iş akışı](../akislar/fatura.md).
 
 Başlangıç: cari 4 "Deneme Tedarikci AS" (satıcı, uydurma ad), cari 1 "PERAKENDE SATIŞ", stok 4 (KURŞUN KALEM, ana birim Adet, KUTU = 10 Adet), stok 1 (Deneme Ürün, Adet), kasa 1 NAKİT.

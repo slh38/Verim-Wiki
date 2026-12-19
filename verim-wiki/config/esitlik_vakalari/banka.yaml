@@ -1,0 +1,193 @@
+# Eşitlik vakası: banka işlemleri. Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-banka.md.
+# Banka hesapları: 01 KREDİ KARTI (BankaKart_ID 1, POS'lu), 02 ESITLIK VADESIZ (2). Cariler: 00002 (4, satıcı), 00003 (9, alıcı).
+# Virmanın ayna satırını trigger açar; karşılaştırmaya girer.
+islem: Banka işlemleri
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Bankalar: 02 seçili > Gelen Havale: cari 00003, Açıklama "ESITLIK GELEN", 3000. Kaydet.
+  2. Banka işlemlerinde bu satır seçili, Enter > tutar 3500. Kaydet.
+  3. 02 > Giden Havale: cari 00002, Açıklama "ESITLIK GIDEN", 1200. Kaydet.
+  4. Bu satır seçili, Ctrl+Del > Evet.
+  5. 02 > Banka Virmanı: karşı hesap 01, Açıklama "ESITLIK VIRMAN", 700. Kaydet.
+  6. Bu satır seçili, Ctrl+Del > Evet.
+  7. 02 > Banka İşlemi: Açıklama "ESITLIK MASRAF", çıkış 50. Kaydet.
+  8. 01 > Pos Kart Tahsil: cari 00003, Açıklama "ESITLIK POSTAHSIL", 400. Kaydet.
+  9. 01 > Pos Kart Ödeme: cari 00002, Açıklama "ESITLIK POSODEME", 250. Kaydet.
+  10. 02 > Açılış Kartı: Açıklama "ESITLIK ACILIS", 10000. Kaydet.
+
+api:
+  - ad: gelen havale
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: gelen, bankaId: 2, cariId: 9, tutar: 3000, aciklama: "ESITLIK GELEN"}
+    beklenen: 201
+    erp: 1
+    kaydet: {GEL: id}
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  # Yetkisiz: kullanıcı 4'te (Yetkisiz Test) bütün kodlar kapalı (yetki-1).
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: gelen, bankaId: 2, cariId: 9, tutar: 1}
+    beklenen: 403
+    hata: BankaIslemleriEkleme
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 4
+    yontem: PATCH
+    yol: /entegrasyon/banka/islem/{GEL}
+    govde: {tutar: 1}
+    beklenen: 403
+    hata: BankaIslemleriDegistirme
+  - ad: yetkisiz silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/{GEL}
+    beklenen: 403
+    hata: BankaIslemleriSilme
+  - ad: carisiz havale (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: gelen, bankaId: 2, tutar: 1}
+    beklenen: 400
+  - ad: carili banka işlemi (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: cekilen, bankaId: 2, cariId: 9, tutar: 1}
+    beklenen: 400
+  - ad: geçersiz tür (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: havale, bankaId: 2, cariId: 9, tutar: 1}
+    beklenen: 400
+  - ad: sıfır tutar (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: gelen, bankaId: 2, cariId: 9, tutar: 0}
+    beklenen: 400
+  - ad: olmayan banka (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: gelen, bankaId: 99, cariId: 9, tutar: 1}
+    beklenen: 404
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: giden, bankaId: 2, cariId: 9999, tutar: 1}
+    beklenen: 404
+  - ad: gelen havaleyi düzenle
+    yontem: PATCH
+    yol: /entegrasyon/banka/islem/{GEL}
+    govde: {tutar: 3500}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: BankaIslemDuzenle, tablolar: [BANKAISLEM]}
+  - ad: giden havale
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: giden, bankaId: 2, cariId: 4, tutar: 1200, aciklama: "ESITLIK GIDEN"}
+    beklenen: 201
+    erp: 3
+    kaydet: {GID: id}
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  - ad: giden havaleyi sil
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/{GID}
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: BankaIslemSil, tablolar: [BANKAISLEM]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/{GID}
+    beklenen: 404
+  - ad: virman (02 → 01)
+    yontem: POST
+    yol: /entegrasyon/banka/virman
+    govde: {bankaId: 2, karsiBankaId: 1, tutar: 700, aciklama: "ESITLIK VIRMAN"}
+    beklenen: 201
+    erp: 5
+    kaydet: {VIR: id, AYNA: karsiIslemId}
+    gunluk: {islem: BankaVirmanEkle, tablolar: [BANKAISLEM]}
+  - ad: aynı hesaba virman (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/virman
+    govde: {bankaId: 2, karsiBankaId: 2, tutar: 1}
+    beklenen: 400
+  - ad: olmayan karşı hesap (ret)
+    yontem: POST
+    yol: /entegrasyon/banka/virman
+    govde: {bankaId: 2, karsiBankaId: 99, tutar: 1}
+    beklenen: 404
+  - ad: yetkisiz virman (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/banka/virman
+    govde: {bankaId: 2, karsiBankaId: 1, tutar: 1}
+    beklenen: 403
+    hata: BankaIslemleriEkleme
+  - ad: yetkisiz virman silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/banka/virman/{VIR}
+    beklenen: 403
+    hata: BankaIslemleriSilme
+  - ad: virmanın ayna satırını silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/banka/virman/{AYNA}
+    beklenen: 400
+  - ad: virmanı tekil uçla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/{VIR}
+    beklenen: 400
+  - ad: virmanı tekil uçla düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/banka/islem/{VIR}
+    govde: {tutar: 1}
+    beklenen: 400
+  - ad: virmanı sil
+    yontem: DELETE
+    yol: /entegrasyon/banka/virman/{VIR}
+    beklenen: 200
+    erp: 6
+    gunluk: {islem: BankaVirmanSil, tablolar: [BANKAISLEM]}
+  - ad: banka işlemi (çekilen)
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: cekilen, bankaId: 2, tutar: 50, aciklama: "ESITLIK MASRAF"}
+    beklenen: 201
+    erp: 7
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  - ad: pos kart tahsil
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: posTahsil, bankaId: 1, cariId: 9, tutar: 400, aciklama: "ESITLIK POSTAHSIL"}
+    beklenen: 201
+    erp: 8
+    kaydet: {POS: id}
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  - ad: pos düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/banka/islem/{POS}
+    govde: {tutar: 1}
+    beklenen: 400
+  - ad: pos kart ödeme
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: posOdeme, bankaId: 1, cariId: 4, tutar: 250, aciklama: "ESITLIK POSODEME"}
+    beklenen: 201
+    erp: 9
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  - ad: banka açılışı
+    yontem: POST
+    yol: /entegrasyon/banka/islem
+    govde: {tur: acilis, bankaId: 2, tutar: 10000, aciklama: "ESITLIK ACILIS"}
+    beklenen: 201
+    erp: 10
+    gunluk: {islem: BankaIslemEkle, tablolar: [BANKAISLEM]}
+  # Kasadan yatan satırı (BankaIslem 1, 2026-12-12 demo kaydı) kasa uçlarıyla silinir.
+  - ad: kasa bağlı satırı silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/banka/islem/1
+    beklenen: 400

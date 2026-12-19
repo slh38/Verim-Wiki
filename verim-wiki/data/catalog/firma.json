@@ -1,5 +1,5 @@
 {
- "uretim": "2026-12-12T15:49:40",
+ "uretim": "2026-12-19T17:29:42",
  "kaynaklar": [
   {
    "key": "local-verim21",
@@ -115598,7 +115598,9 @@
       "decimal(18,6)"
      ],
      "null": true,
-     "aciklama": null
+     "aciklama": {
+      "genel": "Çıkışın TL karşılığı. BN_CekOdemeBanka (kendi çekimizin ödenmesi) satırlarında 0: çek bordrosu trigger'ı yanlış kolonu yazıyor; tutar ALACAK'ta."
+     }
     },
     {
      "ad": "DOVIZBORC",
@@ -115697,7 +115699,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; kodda ayrıca BN_VirmanBorc/Alacak, BN_GonderilenHavale."
+      "genel": "İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; BN_VirmanAlacak/Borc, BN_GonderilenHavale, BN_BankaIslemi (cari olmadan yatırılan/çekilen)."
      }
     },
     {
@@ -116036,7 +116038,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Taksitli toplam (POS tahsilatında genelde tutarın aynısı)."
+      "genel": "Taksitli toplam (POS tahsil/ödemede taksitsizken program tutarın aynısını yazar; ERP izi, yazma-banka.md)."
      }
     },
     {
@@ -122572,7 +122574,7 @@
    "sql_tipi": "U",
    "modul": "finans",
    "koken": "cekirdek",
-   "ozet": "Çek bordrosu (başlık) — bir seferde yapılan çek giriş/çıkış işlemi: müşteriden çek alma, cariye ciro, bankaya tahsile verme, iade. Satırları CEKBORDRODT; her satır bir CEKKART'ı oluşturur ya da durumunu değiştirir. Başlık cariye, gerekirse kasa/bankaya kayıt yazar.",
+   "ozet": "Çek bordrosu (başlık) — bir seferde yapılan çek giriş/çıkış işlemi: müşteriden çek alma, cariye ciro, bankaya tahsile verme, iade. Satırları CEKBORDRODT; her satır bir CEKKART'ın durumunu değiştirir (kartı program açar). Başlık cariye, gerekirse kasa/bankaya kayıt yazar.",
    "durum": "taslak",
    "not_dosyasi": "notes/firma/CEKBORDRO.md",
    "sayfa": "docs/ref/firma/tablolar/CEKBORDRO.md",
@@ -124298,7 +124300,7 @@
    "sql_tipi": "U",
    "modul": "finans",
    "koken": "cekirdek",
-   "ozet": "Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kart bordro satırı (CEKBORDRODT) eklenince oluşur ve her bordro hareketinde DURUMKODU, devir hesabı güncellenir.",
+   "ozet": "Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kartı program bordro kaydında açar (giriş ya da kendi çekimiz); her bordro hareketinde (CEKBORDRODT) DURUMKODU, devir hesabı güncellenir.",
    "durum": "taslak",
    "not_dosyasi": "notes/firma/CEKKART.md",
    "sayfa": "docs/ref/firma/tablolar/CEKKART.md",
@@ -124633,7 +124635,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Çek sıra no."
+      "genel": "Kart seri no. Program ISLEMKODU içinde SERINO'ya göre metin sıralayıp sonuncuyu bir artırır; 9'dan sonra hep 10 önerir (tekrarlı numaralar)."
      }
     },
     {
@@ -124749,7 +124751,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Son bordro işlemi: CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek."
+      "genel": "Kartı açan bordro işlemi (sonraki hareketlerde değişmez): CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek."
      }
     },
     {
@@ -124795,7 +124797,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Geçici negatif ID (bordro satırıyla eşleşme için)."
+      "genel": "Formun geçici negatif numarası; trigger yeni kartı bununla bulur. Eski kartlarda aynı numara tekrarlanıyor (çakışma riski)."
      }
     },
     {
@@ -137459,7 +137461,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Satır kârı (satır tutarı − maliyet)."
+      "genel": "Satır kârı (satır tutarı − maliyet). Alış iadesinde program maliyeti 0, kârı satır tutarının tamamı yazar; satış iadesinde NULL (iadefatura-1)."
      }
     },
     {
@@ -181477,7 +181479,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Giriş toplamı (iade dahil)."
+      "genel": "Giriş toplamı (iade dahil). TGR_FaturaDT_After_Delete bu kolonu geri almıyor; silinen faturalar yüzünden GIREN ile ayrışır, kullanılmaz."
      }
     },
     {
@@ -181487,7 +181489,7 @@
      ],
      "null": true,
      "aciklama": {
-      "genel": "Çıkış toplamı."
+      "genel": "Çıkış toplamı. Fatura satırı silinince geri alınmıyor; CIKAN ile ayrışır, kullanılmaz."
      }
     },
     {

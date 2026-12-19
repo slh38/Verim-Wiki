@@ -110,9 +110,9 @@ kolonlar:
   TedarikciMevcudu:
     genel: Tedarikçideki stok (dropshipping).
   GirenMiktarToplam:
-    genel: Giriş toplamı (iade dahil).
+    genel: "Giriş toplamı (iade dahil). TGR_FaturaDT_After_Delete bu kolonu geri almıyor; silinen faturalar yüzünden GIREN ile ayrışır, kullanılmaz."
   CikanMiktarToplam:
-    genel: Çıkış toplamı.
+    genel: "Çıkış toplamı. Fatura satırı silinince geri alınmıyor; CIKAN ile ayrışır, kullanılmaz."
   AlisMiktari:
     genel: Satış iadesi hariç giriş miktarı — ortalama maliyetin paydası.
   DovizToplamMaliyet:

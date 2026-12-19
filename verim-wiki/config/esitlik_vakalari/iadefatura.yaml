@@ -1,0 +1,153 @@
+# Eşitlik vakası: satış ve alış iade faturası (ekle, düzenle, sil). Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-iade-fatura.md.
+islem: İade faturaları
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Faturalar > Diğer Faturalar > Satış İade Faturası; cari 00001. Satır 1: stok 00003, 2 KUTU × 287,35, İND 7, KDV 20;
+     satır 2: stok 00001, 3 Adet × 33,33, KDV 10. KDV hariç, açık hesap. Kaydet.
+  2. Alış İade Faturası; cari 00002. Satır 1: 00003, 3 KUTU × 127,45, İND 3; satır 2: 00001, 2 Adet × 17,77. Kaydet.
+     (Önce miktar 5000 denendi: "Stok mevcudu yeterli değil. devam edilsin mi?" → Hayır.)
+  3. 1. adımın faturası: 00003 miktarı 2 → 3 KUTU. Kaydet.
+  4. 2. adımın faturası: 00003 miktarı 3 → 2 KUTU. Kaydet.
+  5. Satış İade Faturası, Kdv Durumu Dahil; cari 00003; 00003, 1 KUTU × 333,33, İND 5. Kaydet.
+  6. Alış İade Faturası, Kdv Durumu Dahil; cari 00002; 00003, 1 KUTU × 211,11, İND 4. Kaydet.
+  7. 5. adımın faturası: listede Ctrl+Del → Evet.
+  8. 6. adımın faturası: listede Ctrl+Del → Evet.
+
+api:
+  - ad: yetkisiz satisiade (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 1, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 403
+    hata: FT_SatisIadeEkleme
+  - ad: yetkisiz alisiade (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 1, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 403
+    hata: FT_AlisIadeEkleme
+  - ad: bilinmeyen tür (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: iade, cariId: 1, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: iadede dip iskonto (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 1, depoId: 1, dipIskonto: 5, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: satış iadesinde kapatma (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 1, depoId: 1, kapatma: {tur: nakit, kasaId: 1}, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: alış iadesinde kapatma (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 4, depoId: 1, kapatma: {tur: nakit, kasaId: 1}, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 400
+  - ad: iadeye sipariş bağı (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20, siparisSatirId: 1}]}
+    beklenen: 400
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 99999, depoId: 1, satirlar: [{stokId: 1, miktar: 1, birimFiyat: 20}]}
+    beklenen: 404
+  - ad: satış iade faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 1, depoId: 1, satirlar: [{stokId: 4, miktar: 2, birim: KUTU, birimFiyat: 287.35, kdv: 20, ind: 7}, {stokId: 1, miktar: 3, birimFiyat: 33.33, kdv: 10}]}
+    beklenen: 201
+    erp: 1
+    kaydet: {SI: id}
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  # Program alış iadesinde de stok mevcudunu soruyor (5000 Adet, "devam edilsin mi?"): onaysız istek 409.
+  - ad: alış iadesinde stok mevcudu yetersiz (uyarı)
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 4, depoId: 1, satirlar: [{stokId: 1, miktar: 5000, birimFiyat: 17.27}]}
+    beklenen: 409
+  - ad: alış iade faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 4, depoId: 1, satirlar: [{stokId: 4, miktar: 3, birim: KUTU, birimFiyat: 127.45, kdv: 20, ind: 3}, {stokId: 1, miktar: 2, birimFiyat: 17.77, kdv: 10}]}
+    beklenen: 201
+    erp: 2
+    kaydet: {AI: id}
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: yetkisiz iade düzenleme (ret)
+    kullanici: 4
+    yontem: PUT
+    yol: /entegrasyon/fatura/{SI}
+    govde: {satirlar: [{id: 1089, miktar: 3, birimFiyat: 287.35}, {id: 1090, miktar: 3, birimFiyat: 33.33}]}
+    beklenen: 403
+  - ad: eksik satırla düzenleme (ret)
+    yontem: PUT
+    yol: /entegrasyon/fatura/{SI}
+    govde: {satirlar: [{id: 1089, miktar: 3, birimFiyat: 287.35}]}
+    beklenen: 400
+  - ad: satış iadesini düzenle
+    yontem: PUT
+    yol: /entegrasyon/fatura/{SI}
+    govde: {satirlar: [{id: 1089, miktar: 3, birimFiyat: 287.35}, {id: 1090, miktar: 3, birimFiyat: 33.33}]}
+    beklenen: 200
+    erp: 3
+    gunluk: {islem: FaturaDuzenle, tablolar: [FATURA, FATURADT]}
+  - ad: alış iadesini düzenle
+    yontem: PUT
+    yol: /entegrasyon/fatura/{AI}
+    govde: {satirlar: [{id: 1091, miktar: 2, birimFiyat: 127.45}, {id: 1092, miktar: 2, birimFiyat: 17.77}]}
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: FaturaDuzenle, tablolar: [FATURA, FATURADT]}
+  # Değişiklik yoksa API hiçbir şey yazmaz (Codex iade-fatura-1 Y4); ERP adımı yok.
+  - ad: değişikliksiz düzenleme
+    yontem: PUT
+    yol: /entegrasyon/fatura/{SI}
+    govde: {satirlar: [{id: 1089, miktar: 3, birimFiyat: 287.35}, {id: 1090, miktar: 3, birimFiyat: 33.33}]}
+    beklenen: 200
+    gunluk: {islem: FaturaDuzenle, degisiklik_yok: true}
+  - ad: KDV dahil satış iade faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: satisiade, cariId: 9, depoId: 1, kdvDahil: true, satirlar: [{stokId: 4, miktar: 1, birim: KUTU, birimFiyat: 333.33, kdv: 20, ind: 5}]}
+    beklenen: 201
+    erp: 5
+    kaydet: {SI2: id}
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: KDV dahil alış iade faturası
+    yontem: POST
+    yol: /entegrasyon/fatura
+    govde: {tur: alisiade, cariId: 4, depoId: 1, kdvDahil: true, satirlar: [{stokId: 4, miktar: 1, birim: KUTU, birimFiyat: 211.11, kdv: 20, ind: 4}]}
+    beklenen: 201
+    erp: 6
+    kaydet: {AI2: id}
+    gunluk: {islem: FaturaEkle, tablolar: [FATURA, FATURADT]}
+  - ad: yetkisiz iade silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/fatura/{SI2}
+    beklenen: 403
+  - ad: satış iadesini sil
+    yontem: DELETE
+    yol: /entegrasyon/fatura/{SI2}
+    beklenen: 200
+    erp: 7
+    gunluk: {islem: FaturaSil, tablolar: [FATURA, FATURADT]}
+  - ad: alış iadesini sil
+    yontem: DELETE
+    yol: /entegrasyon/fatura/{AI2}
+    beklenen: 200
+    erp: 8
+    gunluk: {islem: FaturaSil, tablolar: [FATURA, FATURADT]}
+  - ad: silinen iadeyi tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/fatura/{SI2}
+    beklenen: 404

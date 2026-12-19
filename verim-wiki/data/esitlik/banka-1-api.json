@@ -1,0 +1,794 @@
+{
+ "kosu": "20261219154417",
+ "baslangicUtc": "2026-12-19T12:44:17",
+ "bitisUtc": "2026-12-19T12:45:18",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "gelen havale",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-1",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 1,
+   "kayitNo": "0HNQTPN1G64BI:00000001",
+   "yanit": {
+    "id": 5,
+    "tur": "gelen",
+    "bankaId": 2,
+    "cariId": 9,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 3000
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-0",
+   "sonra": "banka-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64BJ:00000001",
+    "sonra": "banka-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-2",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "BankaIslemleriEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BL:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'BankaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-660796940c76acbe3302ebb12c440118-03f13e3b7756c53c-02",
+    "kayitNo": "0HNQTPN1G64BL:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-1t",
+   "sonra": "banka-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/banka/islem/5",
+   "anahtar": "esitlik-banka-1-20261219154417-3",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "BankaIslemleriDegistirme",
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BM:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'BankaIslemleriDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-e632d2b0f59732f188ef51ca809e18e4-369878b8f1b7bd3c-02",
+    "kayitNo": "0HNQTPN1G64BM:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-2",
+   "sonra": "banka-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/5",
+   "anahtar": "esitlik-banka-1-20261219154417-4",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "BankaIslemleriSilme",
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BN:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'BankaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-059dbd3d181f1eb6a47909d786c566c6-69788e465aa2bddd-02",
+    "kayitNo": "0HNQTPN1G64BN:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-3",
+   "sonra": "banka-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "carisiz havale (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-5",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BO:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Cari hesap belirtilmedi.",
+    "traceId": "00-fa8065a570df52fdb4d894c15b2fdef7-08a33a68ba65523a-02",
+    "kayitNo": "0HNQTPN1G64BO:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-4",
+   "sonra": "banka-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "carili banka işlemi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-6",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Banka işlemi ve açılışta cari olmaz.",
+    "traceId": "00-438760e99289548289940561aa08185b-7c9cb6ed77986d85-02",
+    "kayitNo": "0HNQTPN1G64BP:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-5",
+   "sonra": "banka-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "geçersiz tür (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-7",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BQ:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür şunlardan biri olmalı: gelen, giden, posTahsil, posOdeme, yatirilan, cekilen, acilis, acilisKredi.",
+    "traceId": "00-d4a32787efa39e243c067a1c55aa5d74-188300724f90adc2-02",
+    "kayitNo": "0HNQTPN1G64BQ:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-6",
+   "sonra": "banka-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "sıfır tutar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-8",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BR:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tutar pozitif olmalı (en çok 2 ondalık).",
+    "traceId": "00-bc5432accf51c4aa8d2db142adf02598-af78186456a0da43-02",
+    "kayitNo": "0HNQTPN1G64BR:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-7",
+   "sonra": "banka-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "olmayan banka (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-9",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BS:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Banka hesabı 99 yok.",
+    "traceId": "00-ad9ef1fb43b1597b03ec061a2363a391-efbf6e708757e22f-02",
+    "kayitNo": "0HNQTPN1G64BS:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-8",
+   "sonra": "banka-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-10",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64BT:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 9999 yok.",
+    "traceId": "00-97b15568269cb30824e6f0a9da9ef0b1-c386934270d9f02f-02",
+    "kayitNo": "0HNQTPN1G64BT:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-9",
+   "sonra": "banka-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "gelen havaleyi düzenle",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/banka/islem/5",
+   "anahtar": "esitlik-banka-1-20261219154417-11",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 2,
+   "kayitNo": "0HNQTPN1G64BU:00000001",
+   "yanit": {
+    "id": 5,
+    "tur": "gelen",
+    "bankaId": 2,
+    "cariId": 9,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 3500
+   },
+   "gunluk": {
+    "islem": "BankaIslemDuzenle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-10",
+   "sonra": "banka-1-api-11",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64BV:00000001",
+    "sonra": "banka-1-api-11t"
+   }
+  },
+  {
+   "sira": 12,
+   "ad": "giden havale",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-12",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 3,
+   "kayitNo": "0HNQTPN1G64C0:00000001",
+   "yanit": {
+    "id": 6,
+    "tur": "giden",
+    "bankaId": 2,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 1200
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-11t",
+   "sonra": "banka-1-api-12",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64C1:00000001",
+    "sonra": "banka-1-api-12t"
+   }
+  },
+  {
+   "sira": 13,
+   "ad": "giden havaleyi sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/6",
+   "anahtar": "esitlik-banka-1-20261219154417-13",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 4,
+   "kayitNo": "0HNQTPN1G64C2:00000001",
+   "yanit": {
+    "id": 6,
+    "tur": "giden",
+    "bankaId": 2,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 1200.0
+   },
+   "gunluk": {
+    "islem": "BankaIslemSil",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-12t",
+   "sonra": "banka-1-api-13",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64C3:00000001",
+    "sonra": "banka-1-api-13t"
+   }
+  },
+  {
+   "sira": 14,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/6",
+   "anahtar": "esitlik-banka-1-20261219154417-14",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64C4:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Banka işlemi 6 yok.",
+    "traceId": "00-24c888a55ae293f83860fc5648d76265-e6d64251d02eaf47-02",
+    "kayitNo": "0HNQTPN1G64C4:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-13t",
+   "sonra": "banka-1-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "virman (02 → 01)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/virman",
+   "anahtar": "esitlik-banka-1-20261219154417-15",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 5,
+   "kayitNo": "0HNQTPN1G64C5:00000001",
+   "yanit": {
+    "id": 7,
+    "bankaId": 2,
+    "karsiBankaId": 1,
+    "karsiIslemId": 8,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 700
+   },
+   "gunluk": {
+    "islem": "BankaVirmanEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-14",
+   "sonra": "banka-1-api-15",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64C6:00000001",
+    "sonra": "banka-1-api-15t"
+   }
+  },
+  {
+   "sira": 16,
+   "ad": "aynı hesaba virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/virman",
+   "anahtar": "esitlik-banka-1-20261219154417-16",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64C7:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Virmanda iki banka hesabı farklı olmalı.",
+    "traceId": "00-a46d33e9bb828a75f0edf9d4f87ee847-3a506392468ab42b-02",
+    "kayitNo": "0HNQTPN1G64C7:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-15t",
+   "sonra": "banka-1-api-16"
+  },
+  {
+   "sira": 17,
+   "ad": "olmayan karşı hesap (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/virman",
+   "anahtar": "esitlik-banka-1-20261219154417-17",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64C8:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Banka hesabı 99 yok.",
+    "traceId": "00-9f27eaeec0530ce3e37de887fd80df8f-14f3957499f7d9a0-02",
+    "kayitNo": "0HNQTPN1G64C8:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-16",
+   "sonra": "banka-1-api-17"
+  },
+  {
+   "sira": 18,
+   "ad": "yetkisiz virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/virman",
+   "anahtar": "esitlik-banka-1-20261219154417-18",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "BankaIslemleriEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64C9:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'BankaIslemleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-1112e09563898a10f3423e38e3500ad8-69e9ef0a66a8a08e-02",
+    "kayitNo": "0HNQTPN1G64C9:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-17",
+   "sonra": "banka-1-api-18"
+  },
+  {
+   "sira": 19,
+   "ad": "yetkisiz virman silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/virman/7",
+   "anahtar": "esitlik-banka-1-20261219154417-19",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "BankaIslemleriSilme",
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CA:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'BankaIslemleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-2da24b74ba5f407454fb918d88382035-80a28f276d19e18b-02",
+    "kayitNo": "0HNQTPN1G64CA:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-18",
+   "sonra": "banka-1-api-19"
+  },
+  {
+   "sira": 20,
+   "ad": "virmanın ayna satırını silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/virman/8",
+   "anahtar": "esitlik-banka-1-20261219154417-20",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CB:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 8 bir banka virmanının ana satırı değil ya da başka bir işleme bağlı (bu uçla silinemez).",
+    "traceId": "00-47ef384408670546ca00bedcbc6a87e7-ff9a78605474e79f-02",
+    "kayitNo": "0HNQTPN1G64CB:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-19",
+   "sonra": "banka-1-api-20"
+  },
+  {
+   "sira": 21,
+   "ad": "virmanı tekil uçla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/7",
+   "anahtar": "esitlik-banka-1-20261219154417-21",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CC:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 7 tekil bir banka işlemi değil ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-5f80c752b4ba5b97d10558cb1b290950-4d55c79c3528809f-02",
+    "kayitNo": "0HNQTPN1G64CC:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-20",
+   "sonra": "banka-1-api-21"
+  },
+  {
+   "sira": 22,
+   "ad": "virmanı tekil uçla düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/banka/islem/7",
+   "anahtar": "esitlik-banka-1-20261219154417-22",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CD:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 7 tekil bir banka işlemi değil ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-2a908b03a2344c4b0b042a0e11090f2b-bfdf79ec5181e8c1-02",
+    "kayitNo": "0HNQTPN1G64CD:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-21",
+   "sonra": "banka-1-api-22"
+  },
+  {
+   "sira": 23,
+   "ad": "virmanı sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/virman/7",
+   "anahtar": "esitlik-banka-1-20261219154417-23",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 6,
+   "kayitNo": "0HNQTPN1G64CE:00000001",
+   "yanit": {
+    "id": 7,
+    "bankaId": 2,
+    "karsiBankaId": 1,
+    "karsiIslemId": 8,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 700.0
+   },
+   "gunluk": {
+    "islem": "BankaVirmanSil",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-22",
+   "sonra": "banka-1-api-23",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64CF:00000001",
+    "sonra": "banka-1-api-23t"
+   }
+  },
+  {
+   "sira": 24,
+   "ad": "banka işlemi (çekilen)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-24",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 7,
+   "kayitNo": "0HNQTPN1G64CG:00000001",
+   "yanit": {
+    "id": 9,
+    "tur": "cekilen",
+    "bankaId": 2,
+    "cariId": null,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 50
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-23t",
+   "sonra": "banka-1-api-24",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64CH:00000001",
+    "sonra": "banka-1-api-24t"
+   }
+  },
+  {
+   "sira": 25,
+   "ad": "pos kart tahsil",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-25",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 8,
+   "kayitNo": "0HNQTPN1G64CI:00000001",
+   "yanit": {
+    "id": 10,
+    "tur": "posTahsil",
+    "bankaId": 1,
+    "cariId": 9,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 400
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-24t",
+   "sonra": "banka-1-api-25",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64CJ:00000001",
+    "sonra": "banka-1-api-25t"
+   }
+  },
+  {
+   "sira": 26,
+   "ad": "pos düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/banka/islem/10",
+   "anahtar": "esitlik-banka-1-20261219154417-26",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CK:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "POS işlemi düzenlenemez; silip yeniden girin.",
+    "traceId": "00-a5c7103b55bd5f6e63b92abb42709f0b-97d2ca884c38f13a-02",
+    "kayitNo": "0HNQTPN1G64CK:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-25t",
+   "sonra": "banka-1-api-26"
+  },
+  {
+   "sira": 27,
+   "ad": "pos kart ödeme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-27",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 9,
+   "kayitNo": "0HNQTPN1G64CL:00000001",
+   "yanit": {
+    "id": 11,
+    "tur": "posOdeme",
+    "bankaId": 1,
+    "cariId": 4,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 250
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-26",
+   "sonra": "banka-1-api-27",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64CM:00000001",
+    "sonra": "banka-1-api-27t"
+   }
+  },
+  {
+   "sira": 28,
+   "ad": "banka açılışı",
+   "yontem": "POST",
+   "yol": "/entegrasyon/banka/islem",
+   "anahtar": "esitlik-banka-1-20261219154417-28",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 10,
+   "kayitNo": "0HNQTPN1G64CN:00000001",
+   "yanit": {
+    "id": 12,
+    "tur": "acilis",
+    "bankaId": 2,
+    "cariId": null,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 10000
+   },
+   "gunluk": {
+    "islem": "BankaIslemEkle",
+    "tablolar": [
+     "BANKAISLEM"
+    ]
+   },
+   "once": "banka-1-api-27t",
+   "sonra": "banka-1-api-28",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPN1G64CO:00000001",
+    "sonra": "banka-1-api-28t"
+   }
+  },
+  {
+   "sira": 29,
+   "ad": "kasa bağlı satırı silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/1",
+   "anahtar": "esitlik-banka-1-20261219154417-29",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPN1G64CP:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1 tekil bir banka işlemi değil ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-70151df6178a5f385166572cd67b448f-e263dece8c1a4f32-02",
+    "kayitNo": "0HNQTPN1G64CP:00000001"
+   },
+   "gunluk": {},
+   "once": "banka-1-api-28t",
+   "sonra": "banka-1-api-29"
+  }
+ ]
+}

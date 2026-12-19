@@ -74,3 +74,57 @@ Sonra (istek gelince): risk (`View_CariRiskToplamlari`: teminat, çek/senet, irs
 1. **Pazar yeri carileri:** Trendyol ve Hepsiburada carilerine 2026'da 59,6 ve 30,3 milyon TL borç yazılmış, ama alacak (tahsilat) neredeyse hiç işlenmemiş (Trendyol 16 bin TL). Vade analizinde tamamı 90+ gün gecikmiş görünüyor. Pazar yeri ödemeleri büyük olasılıkla başka bir cariye ya da doğrudan bankaya işleniyor. Raporlar Verim'deki kaydı olduğu gibi gösterir. **Soru:** pazar yeri tahsilatları hangi hesaba işleniyor?
 2. **Müşteri kırılımı:** tıpış tıpış'ta 2026'da satış yapılan cari sayısı 5.000'den fazla; "ilk N" en çok 5.000.
 3. Doğrulama yalnız tıpış tıpış (2026) üzerinde; dövizli cari bu firmada yok. Dövizli müşterilerde (DB Mobilya, Elitra…) kart ↔ hareket bakiyesi SQL ile tutuyor (§1), API ile ayrıca denenmedi.
+
+## 5. ERP düzeninde cari hesap ekstresi (2026-12-15)
+
+Proje sahibinin ERP ekranı örnek alındı: cari listesinde sağ tık → "İki Tarih Arası Cari Hesap Ekstresi" penceresi (Cari Kodu, Cari Adı, İşlem Özelkod, İlk Tarih, Son Tarih; seçenekler Fatura Detaylı, Bordro Detaylı, Sipariş Detaylı, Fatura Stok Özeti, Belge Özelkod Özeti) → "CARİ HESAP EXTRESİ" çıktısı.
+
+**API:** `GET /rapor/cari/{id}/ekstre` yeni parametreler `ozelKod` (işlem özel kodu süzgeci) ve `faturaDetay=true` (fatura satırları). Satırlara eklenenler:
+
+- `seri`: ERP'deki "Fatura No"; faturada FATURANO, diğerlerinde SERINO.
+- `no` (BELGENO), `saat`, `ozelKod`.
+- `kalemler`: stok kodu, stok adı (yoksa satır açıklaması), miktar, birim, birim fiyat, tutar, para birimi.
+
+Yanıta eklenenler: `kod`, `ad`, `ozelKodlar` (carinin hareketlerinde geçen özel kodlar, pencere listesi), `detayYetkisiz`.
+
+**Ekran:** `/cari/{id}/ekstre`.
+
+- Önce parametre penceresi, sonra ERP çıktısı düzeninde rapor: başlık bloğu, Önceki Bakiye satırı, belge satırları, fatura detayında kırmızı çizgili kalem satırları, Toplamlar, bakiye `[B]`/`[A]`.
+- Girişler: cari listesinde sağ tık → "Cari Hesap Ekstresi", ayrıca cari kartı → Ekstre sekmesindeki düğme.
+- Parametreler adres satırında durur; Yazdır ile A4 olarak basılır.
+
+**Kurallar:**
+
+- Kaynak ve tutar `FN$CariHesapExtresi` ile aynı: 7 kaynak, cari dövizinde DOVIZBORC/DOVIZALACAK; kasa, banka ve POS ters.
+- İşlem Türü = `VerimSQL.ISLEMKODU.Aciklama`.
+- Özel kod: OZELLIST'ten (`OzelKod_FID`), taksitte OZELKOD kolonu.
+- Fatura kalemi tutarı FATURADT.TOPLAM = MIKTARI × BIRIMFIYAT, satırın kendi dövizinde. Tıpış'ta 108.559 stok satırının 108.539'unda tutuyor; dövizli 43 satırın hepsinde BIRIMFIYAT ile tutuyor.
+- Fatura kalemleri yalnız kullanıcının `{ISLEMKODU}Izleme` yetkisi olan fatura türlerinde gösterilir (fatura modülü kuralı).
+
+**Varsayılan kararlar** (ERP'de doğrulanmadı, proje sahibine sorulacak):
+
+1. Özel kod süzgecinde önceki bakiye de yalnız o özel kodlu hareketlerden hesaplanır.
+2. Toplamlar satırına önceki bakiye de girer (borç − alacak = son bakiye).
+3. Sıra tarih, kaynak, belge no'dur; saat sıraya girmez.
+4. Kalem tutarı KDV hariç satır tutarıdır. Örnek çıktıda kalemlerin toplamı fatura tutarına eşit; KDV'li faturada eşit olmaz.
+5. "Belge Türü" sütunu konmadı: örnekte boş ve kaynağı bilinmiyor.
+
+Bordro Detaylı, Sipariş Detaylı, Fatura Stok Özeti ve Belge Özelkod Özeti seçenekleri pencerede pasif. Her biri için ERP çıktısı örneği bekleniyor.
+
+**Doğrulama** (yalnız SELECT; API ↔ `FN$CariHesapExtresi` + FATURADT, 2026-03-01 – 2026-10-01, cari başına):
+
+| Veritabanı | Cari | Sonuç |
+|---|---|---|
+| Verim_21 (tıpış) | 40 | 38/40 birebir. Kalan 2 cari 5.000 satır sınırını aşıyor (bilinen sınır, kesilme). 15.987 fatura kalemi ve 10.733 özel kodlu satır tutuyor. |
+| brango_Verim_34 | 40 | 40/40 birebir (5.894 kalem, 3.208 özel kodlu satır) |
+| elitra_Verim_25 | 40 | 40/40 birebir (2.915 kalem; özel kod yok) |
+
+Karşılaştırılan alanlar:
+
+- önceki bakiye
+- satır sayısı
+- her satırda işlem türü, fatura no (SERINO), özel kod, borç ve alacak
+- her faturada kalem sayısı ve kalem tutarı toplamı
+- özel kod süzgecinde satır sayısı
+
+Örnek ERP çıktısının firması yerelde yok, bu yüzden o cari rakam rakam karşılaştırılamadı; düzen ekran görüntüsüyle karşılaştırıldı.

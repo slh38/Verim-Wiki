@@ -1,0 +1,154 @@
+# Eşitlik vakası: cari dekont ve cariler arası virman. Standart: docs/api/yazma-dogrulama.md, reçete: docs/api/yazma-cari-dekont.md.
+# Cariler: 00002 (4, satıcı), 00003 (9, alıcı).
+islem: Cari dekont ve virman
+kullanici: 1
+firma: 1
+
+erp: |
+  1. Cari 00003 > Borç Dekontu: Açıklama "ESITLIK BORC", 150. Kaydet.
+  2. Bu satır seçili, Enter > tutar 175. Kaydet.
+  3. Cari 00002 > Alacak Dekontu: Açıklama "ESITLIK ALACAK", 90. Kaydet.
+  4. Bu satır seçili, Ctrl+Del > Evet.
+  5. Cari Virman: 00003 borç 300, 00002 alacak 300, Açıklama "ESITLIK VIRMAN". Kaydet.
+  6. Virmanı sil.
+
+api:
+  - ad: borç dekontu
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: borc, cariId: 9, tutar: 150, aciklama: "ESITLIK BORC"}
+    beklenen: 201
+    erp: 1
+    kaydet: {BOR: id}
+    gunluk: {islem: CariDekontEkle, tablolar: [DEKONTISL]}
+  # Yetkisiz: kullanıcı 4'te (Yetkisiz Test) bütün kodlar kapalı (yetki-1).
+  - ad: yetkisiz ekleme (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: borc, cariId: 9, tutar: 1}
+    beklenen: 403
+    hata: CariFisleriEkleme
+  - ad: yetkisiz düzenleme (ret)
+    kullanici: 4
+    yontem: PATCH
+    yol: /entegrasyon/cari/dekont/{BOR}
+    govde: {tutar: 1}
+    beklenen: 403
+    hata: CariFisleriDegistirme
+  - ad: yetkisiz silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/cari/dekont/{BOR}
+    beklenen: 403
+    hata: CariFisleriSilme
+  - ad: geçersiz tür (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: virman, cariId: 9, tutar: 1}
+    beklenen: 400
+  - ad: sıfır tutar (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: borc, cariId: 9, tutar: 0}
+    beklenen: 400
+  - ad: üç ondalıklı tutar (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: borc, cariId: 9, tutar: 1.005}
+    beklenen: 400
+  - ad: olmayan cari (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: alacak, cariId: 9999, tutar: 1}
+    beklenen: 404
+  - ad: olmayan dekontu düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/cari/dekont/999999
+    govde: {tutar: 1}
+    beklenen: 404
+  - ad: borç dekontunu düzenle
+    yontem: PATCH
+    yol: /entegrasyon/cari/dekont/{BOR}
+    govde: {tutar: 175}
+    beklenen: 200
+    erp: 2
+    gunluk: {islem: CariDekontDuzenle, tablolar: [DEKONTISL]}
+  # 1024: demodaki açılış kartı (2026-12-12); dekont uçlarıyla değişmez.
+  - ad: açılış kartını dekont ucuyla düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/cari/dekont/1024
+    govde: {tutar: 1}
+    beklenen: 400
+  - ad: açılış kartını dekont ucuyla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/dekont/1024
+    beklenen: 400
+  - ad: alacak dekontu
+    yontem: POST
+    yol: /entegrasyon/cari/dekont
+    govde: {tur: alacak, cariId: 4, tutar: 90, aciklama: "ESITLIK ALACAK"}
+    beklenen: 201
+    erp: 3
+    kaydet: {ALA: id}
+    gunluk: {islem: CariDekontEkle, tablolar: [DEKONTISL]}
+  - ad: alacak dekontunu sil
+    yontem: DELETE
+    yol: /entegrasyon/cari/dekont/{ALA}
+    beklenen: 200
+    erp: 4
+    gunluk: {islem: CariDekontSil, tablolar: [DEKONTISL]}
+  - ad: silineni tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/dekont/{ALA}
+    beklenen: 404
+  - ad: virman (00003 borç, 00002 alacak)
+    yontem: POST
+    yol: /entegrasyon/cari/virman
+    govde: {borcluCariId: 9, alacakliCariId: 4, tutar: 300, aciklama: "ESITLIK VIRMAN"}
+    beklenen: 201
+    erp: 5
+    kaydet: {VIR: id, VBOR: borcIslemId}
+    gunluk: {islem: CariVirmanEkle, tablolar: [DEKONTFISI, DEKONTISL]}
+  - ad: aynı cariye virman (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/virman
+    govde: {borcluCariId: 9, alacakliCariId: 9, tutar: 1}
+    beklenen: 400
+  - ad: olmayan cariye virman (ret)
+    yontem: POST
+    yol: /entegrasyon/cari/virman
+    govde: {borcluCariId: 9, alacakliCariId: 9999, tutar: 1}
+    beklenen: 404
+  - ad: yetkisiz virman (ret)
+    kullanici: 4
+    yontem: POST
+    yol: /entegrasyon/cari/virman
+    govde: {borcluCariId: 9, alacakliCariId: 4, tutar: 1}
+    beklenen: 403
+    hata: CariFisleriEkleme
+  - ad: yetkisiz virman silme (ret)
+    kullanici: 4
+    yontem: DELETE
+    yol: /entegrasyon/cari/virman/{VIR}
+    beklenen: 403
+    hata: CariFisleriSilme
+  - ad: virman satırını dekont ucuyla düzenleme (ret)
+    yontem: PATCH
+    yol: /entegrasyon/cari/dekont/{VBOR}
+    govde: {tutar: 1}
+    beklenen: 400
+  - ad: virman satırını dekont ucuyla silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/dekont/{VBOR}
+    beklenen: 400
+  - ad: virmanı sil
+    yontem: DELETE
+    yol: /entegrasyon/cari/virman/{VIR}
+    beklenen: 200
+    erp: 6
+    gunluk: {islem: CariVirmanSil, tablolar: [DEKONTFISI, DEKONTISL]}
+  - ad: silinen virmanı tekrar silme (ret)
+    yontem: DELETE
+    yol: /entegrasyon/cari/virman/{VIR}
+    beklenen: 404

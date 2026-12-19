@@ -143,8 +143,10 @@ def _bit(x):
 OZET = re.compile(r"^#[0-9a-f]{12}$")
 # API GunlukVeriPolitikasi'ndaki Gizli kolonlar (günlükte değer yerine özet). Yeni gizli kolon orada eklenince burada da eklenir.
 GIZLI = {"CARIKART": ("HESAPADI", "VDAIRESI", "VNO", "TELEFON_1"), "DEKONTISL": ("HESAPADI", "ACIKLAMA"),
-         "KASAISLEM": ("HESAPADI", "ACIKLAMA"), "KASAFISI": ("ACIKLAMA",),
-         "BANKAISLEM": ("BANKAHESAPADI", "ACIKLAMA"), "SIPARIS": ("HESAPADI", "ACIKLAMA"), "SIPARISDT": ("CARIADI",), "FATURA": ("HESAPADI", "ACIKLAMA"), "FATURADT": ("CARIADI",)}
+         "KASAISLEM": ("HESAPADI", "ACIKLAMA"), "KASAFISI": ("ACIKLAMA",), "DEKONTFISI": ("ACIKLAMA",),
+         "BANKAISLEM": ("BANKAHESAPADI", "CARIHESAPADI", "ACIKLAMA"), "SIPARIS": ("HESAPADI", "ACIKLAMA"), "SIPARISDT": ("CARIADI",), "FATURA": ("HESAPADI", "ACIKLAMA"), "FATURADT": ("CARIADI",),
+         "CEKBORDRO": ("HESAPADI", "ACIKLAMA"), "CEKBORDRODT": ("DVRHESAPADI",),
+         "CEKKART": ("HESAPADI", "BORCLUADI", "DEVIRHESAPADI")}
 
 
 def _gesit(db, gunluk) -> bool:

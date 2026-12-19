@@ -133,8 +133,12 @@ nav:
       - Yazma süreci (izleme, çift denetim): api/yazma-sureci.md
       - Stok yazma reçeteleri: api/yazma-stok.md
       - Cari yazma reçeteleri: api/yazma-cari.md
+      - Cari dekont ve virman: api/yazma-cari-dekont.md
       - Kasa yazma reçeteleri: api/yazma-kasa.md
+      - Banka yazma reçeteleri: api/yazma-banka.md
       - Fatura yazma reçeteleri: api/yazma-fatura.md
+      - Satış ve alış iade faturası: api/yazma-iade-fatura.md
+      - Çek ve senet yazma reçeteleri: api/yazma-cek.md
       - Sipariş ve teklif yazma reçeteleri: api/yazma-siparis.md
       - "Yazma API faz planı ve ERP eşitlik testi": api/yazma-plan.md
       - "Yazma API işlem ve hata günlüğü": api/yazma-gunluk.md

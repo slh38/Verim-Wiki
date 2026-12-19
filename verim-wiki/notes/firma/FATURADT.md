@@ -118,7 +118,7 @@ kolonlar:
   DVZTOPLAMMALIYET:
     genel: Döviz toplam maliyet. Alış/müstahsilde STOKKART.DovizToplamMaliyet'e eklenir.
   SATIRKARI:
-    genel: Satır kârı (satır tutarı − maliyet).
+    genel: "Satır kârı (satır tutarı − maliyet). Alış iadesinde program maliyeti 0, kârı satır tutarının tamamı yazar; satış iadesinde NULL (iadefatura-1)."
   SATIRKARORANI:
     genel: Kâr oranı (%).
   KarDurum:

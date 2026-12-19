@@ -322,6 +322,40 @@ Sayılar doğrudan SQL ile karşılaştırıldı, aynı.
 
 Belge birim fiyatı dövizli faturada belge dövizindedir; karşılaştırma TL ana birim maliyetiyle yapılır.
 
+## 4. ERP düzeninde stok ekstresi (2026-12-15)
+
+Proje sahibinin ERP'deki "Stok Extresi" çıktısı örnek alındı. Parametre penceresi de ERP'deki "Stok Ekstresi" penceresine göre düzenlendi (2026-12-19): Stok Kodu ve Stok Adı (yazarak arayıp başka stok seçilebilir), Depo No ve Depo Adı (birlikte değişir, "-" = bütün depolar), İlk Tarih (yıl başı), Son Tarih (yıl sonu), Tamam / İptal.
+
+**API:** `GET /rapor/stok/{id}/ekstre?bas&bit&depo` (yetki `StokHareketleriIzleme`; `bit` hariç). Döner: `kod`, `ad`, `devreden` (önceki mal mevcudu), `satirlar[]` (`kaynak`, `satirId`, `belgeId`, `tarih`, `islem`, `belgeNo`, `hesapAdi`, `depoId`, `birim`, `giren`, `cikan`, `alis`, `birimFiyat`, `tutar`, `paraBirimi`, `mevcut`, `birimMaliyet`, `envanterTutari`), `toplamlar[]` (para birimine göre giren, alış tutarı, çıkan, satış tutarı; bütün aralığın), `kesildi` (5.000 satır sınırı; ilk 5.000 satır döner).
+
+**Ekran:** stok listesinde sağ tık → "Stok Extresi" (stok kartı Hareketler sekmesinde de düğme var) → `/stok/{id}/ekstre`. Sütunlar ERP'deki gibi: İşlem Tarihi, Hesap Adı, İşlem Türü, Depo No, Birimi, Giren Miktar, Alış Birim Fiyatı, Alış Tutarı, Çıkan Miktar, Satış Birim Fiyatı, Satış Tutarı, Para Birimi, Mal Mevcudu; ilk satır "ilk tarih − 1 gün" ve önceki mal mevcudu, sonda Genel Toplamlar.
+
+**Kurallar**
+
+- Kaynak Verim `FN$StokHareketleri` ile aynı: `FATURADT` + `STOKFISIDT` satırları, iptal dahil (fonksiyon süzmez).
+- İşlem Türü = `VerimSQL.ISLEMKODU.Aciklama` (fonksiyonun `ISLEMTIPI`'si). Hesap Adı = `CARIKART.HESAPADI`, yoksa satırdaki `CARIADI`.
+- Fiyat `BIRIMFIYAT`, tutar `TOPLAM` (satırın dövizinde, KDV hariç, iskonto öncesi). Mal mevcudu `GIRENMIKTAR − CIKANMIKTAR`'ın yürüyen toplamı. Depo süzgeci ve kullanıcının depo yetkisi önceki mevcuda da uygulanır.
+
+**Varsayılan kararlar (1 onaylandı, diğerleri proje sahibi onayı bekliyor)**
+
+1. **Onaylandı (proje sahibi, 2026-12-19):** sıra tarihe göre; aynı günde kaynak (fatura önce), sonra satır no. ERP örneğinde satırlar tarih sırasında değil (muhtemelen kayıt sırası); bilinçli fark.
+2. Giren satır alış sütunlarına, çıkan satır satış sütunlarına yazılır. Miktarı 0 olan satır işlem koduna göre: alış, satış iadesi, giriş, müstahsil, devir → alış; diğerleri → satış.
+3. Birim maliyet ve envanter tutarı ekranda gizli. Satırdaki `BIRIMMALIYET` (Verim'in yazdığı) satıştan satışa tutarsız sıçrıyor (ör. tıpış'ta aynı stokta 344, 464, 361, 0); ERP örneğinde iki sütun da 0. API maliyet yetkisiyle `BIRIMMALIYET` ve `mevcut × BIRIMMALIYET` döndürür, doğrulanmadı.
+4. Toplamlar para birimine göre ayrı satır (ERP tek satırda topluyor; döviz karışınca anlamsız olmasın diye).
+5. Birimi satırın birimi (`BIRIMI`), miktar ise ana birimdeki `GIRENMIKTAR`/`CIKANMIKTAR`. Satır birimi ana birimden farklıysa ikisi uyuşmayabilir.
+
+**Doğrulama (2026-12-15):** API, ERP'nin kendi `FN$StokHareketleri` fonksiyonuyla satır satır karşılaştırıldı (önceki mevcut, satır sırası ve sayısı, işlem türü, giren/çıkan, fiyat, tutar, para birimi, birim, depo, hesap adı, yürüyen mevcut, taraf, para birimine göre toplamlar, depo süzgeci). Aralık 01.03.2026–01.10.2026, her müşteride en çok hareketli 20 + rastgele 20 stok.
+
+| Müşteri | Stok | Hata | Karşılaştırılan satır | Not |
+|---|---|---|---|---|
+| Tıpış (Verim_21) | 40 | 0 | 17.161 | |
+| Brango (brango_Verim_34) | 40 | 0 | 1.988 | |
+| Elitra (elitra_Verim_25) | 40 | 0 | 51.743 | 9 hammadde 5.000 satır sınırını aştı (üretim çıkışı); karşılaştırmaya alınmadı |
+
+Pencere denemesi (2026-12-19, tıpış): adla aranıp başka stok seçildi, depo 1 ile bütün yıl; 31 satır, giren 32, çıkan 31, `FN$StokHareketleri` ile aynı.
+
+Denenmedi: yetkisiz kullanıcıyla 403.
+
 ## Yapılacaklar
 
 - [x] Veri kontrolü (2026-11-19)

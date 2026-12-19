@@ -64,3 +64,7 @@ kaynaklar:
 
 1. UPDATE'te cari NULL'dan değere ya da değerden NULL'a değişirse `<>` karşılaştırması NULL döner; değerden NULL'a geçişte eski carinin bakiyesi düşülmez.
 2. Tek satır varsayan trigger'lar.
+
+## Yazma (ERP izi, 2026-12-19)
+
+Dekont ve virmanda programın yazdığı kolonlar, sıra ve silme: [Cari dekont ve virman](../../../api/yazma-cari-dekont.md). Virmanın açıklaması yalnız `DEKONTFISI.ACIKLAMA`'dadır; satırda boş.

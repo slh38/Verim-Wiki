@@ -1,0 +1,1161 @@
+{
+ "kosu": "20261219172803",
+ "baslangicUtc": "2026-12-19T14:28:03",
+ "bitisUtc": "2026-12-19T14:29:11",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "çek girişi (iki çek)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-1",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 1,
+   "kayitNo": "0HNQTRH2J2L5O:00000001",
+   "yanit": {
+    "id": 65,
+    "islemKodu": "CK_CekGiris",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 1,
+    "bankaId": null,
+    "toplam": 2300.5,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 82,
+      "no": "CK1001",
+      "seriNo": "1",
+      "tutar": 1500.5,
+      "durum": "Portfoyde"
+     },
+     {
+      "kartId": 83,
+      "no": "CK1002",
+      "seriNo": "2",
+      "tutar": 800,
+      "durum": "Portfoyde"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-0",
+   "sonra": "cek-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L5P:00000001",
+    "sonra": "cek-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz giriş (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-2",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekSenetEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L5R:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekSenetEkleme' yetkisi gerekiyor.",
+    "traceId": "00-f29194f34d12d2eee84b71293539eeb1-bd896dbd8d153ff7-02",
+    "kayitNo": "0HNQTRH2J2L5R:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-1t",
+   "sonra": "cek-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz senet çıkışı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-3",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekSenetEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L5S:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekSenetEkleme' yetkisi gerekiyor.",
+    "traceId": "00-78106837c4862b32ede1fb9f710e9b40-1fea080986608f13-02",
+    "kayitNo": "0HNQTRH2J2L5S:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-2",
+   "sonra": "cek-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "yetkisiz bankaya verme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/bankaya-ver",
+   "anahtar": "esitlik-cek-1-20261219172803-4",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekSenetEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L5T:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekSenetEkleme' yetkisi gerekiyor.",
+    "traceId": "00-f389ddf17cb063f0d670a09344234d5d-d8fcd25a0d9d0959-02",
+    "kayitNo": "0HNQTRH2J2L5T:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-3",
+   "sonra": "cek-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "yetkisiz çek tahsili (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-5",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekTahsil",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L5U:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekTahsil' yetkisi gerekiyor.",
+    "traceId": "00-d682abe37fd362207c92183f217962ed-0bfa5b4de80fb579-02",
+    "kayitNo": "0HNQTRH2J2L5U:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-4",
+   "sonra": "cek-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "yetkisiz senet tahsili (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-6",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "SenetTahsil",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L5V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'SenetTahsil' yetkisi gerekiyor.",
+    "traceId": "00-204868118e2ddec2073d0fa2e3c85f53-48ab1eebd9844727-02",
+    "kayitNo": "0HNQTRH2J2L5V:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-5",
+   "sonra": "cek-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "yetkisiz çek ödemesi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/odeme",
+   "anahtar": "esitlik-cek-1-20261219172803-7",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekOdeme",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L60:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekOdeme' yetkisi gerekiyor.",
+    "traceId": "00-08b4c3c4d255a73d32e9b07afafb07d1-a681f91d55e99a92-02",
+    "kayitNo": "0HNQTRH2J2L60:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-6",
+   "sonra": "cek-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cek/bordro/65",
+   "anahtar": "esitlik-cek-1-20261219172803-8",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CekSenetSilme",
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L61:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CekSenetSilme' yetkisi gerekiyor.",
+    "traceId": "00-4bf2a8fcc37498b47efb7b0d187f2431-7d38313e0525586f-02",
+    "kayitNo": "0HNQTRH2J2L61:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-7",
+   "sonra": "cek-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "boş bordro (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-9",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L62:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Bordro boş olarak kaydedilemez.",
+    "traceId": "00-a2f7ec0d193d64e0374361258848eba8-99f8cbe8862f015c-02",
+    "kayitNo": "0HNQTRH2J2L62:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-8",
+   "sonra": "cek-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "numarasız çek (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-10",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L63:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "No belirtilmedi.",
+    "traceId": "00-070b863aede0f0b413720826656d2fa5-edcf813a4459ca92-02",
+    "kayitNo": "0HNQTRH2J2L63:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-9",
+   "sonra": "cek-1-api-10"
+  },
+  {
+   "sira": 11,
+   "ad": "vadesiz çek (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-11",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L64:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Vade belirtilmedi.",
+    "traceId": "00-a1460f0263361dfc2e673179cabe95d2-e5cc7c6371bdb1d3-02",
+    "kayitNo": "0HNQTRH2J2L64:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-10",
+   "sonra": "cek-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "sıfır tutar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-12",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L65:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tutar pozitif olmalı (en çok 2 ondalık).",
+    "traceId": "00-9562e3d3e4b1c8cf83392a907fc0c2ef-ec1070175d72f147-02",
+    "kayitNo": "0HNQTRH2J2L65:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-11",
+   "sonra": "cek-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "10 karakteri aşan çek no (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-13",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L66:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "No en çok 10 karakter olabilir.",
+    "traceId": "00-bcc7728379d9b736089867229b2a258b-6ef7732059e3bbf2-02",
+    "kayitNo": "0HNQTRH2J2L66:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-12",
+   "sonra": "cek-1-api-13"
+  },
+  {
+   "sira": 14,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-14",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L67:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 9999 yok.",
+    "traceId": "00-e2b68de421387fd5ce8c8a2d5b4e5aaa-bf3dee84ab6aaa6a-02",
+    "kayitNo": "0HNQTRH2J2L67:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-13",
+   "sonra": "cek-1-api-14"
+  },
+  {
+   "sira": 15,
+   "ad": "aynı çek ikinci kez (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-15",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L68:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "CK1001 numaralı çek zaten kayıtlı (kart 82).",
+    "traceId": "00-7af4efa3ab87ea853b393db4e4c14a88-72de7ea90f80de41-02",
+    "kayitNo": "0HNQTRH2J2L68:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-14",
+   "sonra": "cek-1-api-15"
+  },
+  {
+   "sira": 16,
+   "ad": "kullanılmış kart seri no (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-16",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L69:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Seri no 2 kullanılmış.",
+    "traceId": "00-98194afb7c91b04876b5d7494a0a62b1-f425b6ac7949a3c7-02",
+    "kayitNo": "0HNQTRH2J2L69:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-15",
+   "sonra": "cek-1-api-16"
+  },
+  {
+   "sira": 17,
+   "ad": "olmayan çek (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-17",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6A:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Çek/senet kartı 99999 yok.",
+    "traceId": "00-ed8b18afa8ce33f87774415cd4926950-519179f63f839f03-02",
+    "kayitNo": "0HNQTRH2J2L6A:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-16",
+   "sonra": "cek-1-api-17"
+  },
+  {
+   "sira": 18,
+   "ad": "aynı çek iki kez seçilmiş (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-18",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6B:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Aynı çek/senet bordroda iki kez seçilmiş.",
+    "traceId": "00-5740b15559775699b9dd5ca19d3f5fcc-fdaa5b059dceec83-02",
+    "kayitNo": "0HNQTRH2J2L6B:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-17",
+   "sonra": "cek-1-api-18"
+  },
+  {
+   "sira": 19,
+   "ad": "senet ucunda çek (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-19",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6C:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kart 82 bu işleme uygun türde değil (CK_MusteriCeki).",
+    "traceId": "00-fd3742f87086cedd7b3dfa33690cc032-1305784dade29638-02",
+    "kayitNo": "0HNQTRH2J2L6C:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-18",
+   "sonra": "cek-1-api-19"
+  },
+  {
+   "sira": 20,
+   "ad": "senette kendi çekimiz (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-20",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6D:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Senet çıkışında yalnız portföydeki senetler ciro edilir (kendi senedimiz desteklenmiyor).",
+    "traceId": "00-e45663b9561d212c88fc369427a09c4f-29996bcdd91665ee-02",
+    "kayitNo": "0HNQTRH2J2L6D:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-19",
+   "sonra": "cek-1-api-20"
+  },
+  {
+   "sira": 21,
+   "ad": "bankada olmayan çeki tahsil (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-21",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6E:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart 83 (CK1002) bu işleme uygun değil: durumu Portfoyde ya da başka bir banka hesabında.",
+    "traceId": "00-d4e58ccf6055bd8e90a635860f7fc20f-1eb1fa9a9673fad5-02",
+    "kayitNo": "0HNQTRH2J2L6E:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-20",
+   "sonra": "cek-1-api-21"
+  },
+  {
+   "sira": 22,
+   "ad": "çek çıkışı (ciro + kendi çekimiz)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-22",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 2,
+   "kayitNo": "0HNQTRH2J2L6F:00000001",
+   "yanit": {
+    "id": 66,
+    "islemKodu": "CK_CekCikisCH",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 4,
+    "bankaId": null,
+    "toplam": 2100.5,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 82,
+      "no": "CK1001",
+      "seriNo": "1",
+      "tutar": 1500.5,
+      "durum": "CiroEdildi"
+     },
+     {
+      "kartId": 84,
+      "no": "KC5001",
+      "seriNo": "1",
+      "tutar": 600,
+      "durum": "KendiCekimiz"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-21",
+   "sonra": "cek-1-api-22",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6G:00000001",
+    "sonra": "cek-1-api-22t"
+   }
+  },
+  {
+   "sira": 23,
+   "ad": "ciro edilmiş çeki yeniden ciro (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-23",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6H:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart 82 (CK1001) bu işleme uygun değil: durumu CiroEdildi ya da başka bir banka hesabında.",
+    "traceId": "00-c20e58ef72487e1df2af130b2bbddf2e-5557e964b179df0c-02",
+    "kayitNo": "0HNQTRH2J2L6H:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-22t",
+   "sonra": "cek-1-api-23"
+  },
+  {
+   "sira": 24,
+   "ad": "aynı numaralı kendi çekimiz (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-24",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6I:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "KC5001 numaralı çek zaten kayıtlı (kart 84).",
+    "traceId": "00-b7c0f9bf2c1e52b04856420d1a4c141c-89b094dfb59cfa49-02",
+    "kayitNo": "0HNQTRH2J2L6I:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-23",
+   "sonra": "cek-1-api-24"
+  },
+  {
+   "sira": 25,
+   "ad": "çeki tahsil için bankaya ver",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/bankaya-ver",
+   "anahtar": "esitlik-cek-1-20261219172803-25",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 3,
+   "kayitNo": "0HNQTRH2J2L6J:00000001",
+   "yanit": {
+    "id": 67,
+    "islemKodu": "CK_CekCikisBT",
+    "seriNo": "FİS0000000/00001",
+    "cariId": null,
+    "bankaId": 2,
+    "toplam": 800.0,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 83,
+      "no": "CK1002",
+      "seriNo": "2",
+      "tutar": 800.0,
+      "durum": "Tahsilde"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-24",
+   "sonra": "cek-1-api-25",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6K:00000001",
+    "sonra": "cek-1-api-25t"
+   }
+  },
+  {
+   "sira": 26,
+   "ad": "olmayan banka hesabı (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-26",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6L:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Banka hesabı 99 yok.",
+    "traceId": "00-5974c36d3903cd4ee0e8609c65cabb9b-0107214074e6bc10-02",
+    "kayitNo": "0HNQTRH2J2L6L:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-25t",
+   "sonra": "cek-1-api-26"
+  },
+  {
+   "sira": 27,
+   "ad": "başka bankadaki çeki tahsil (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-27",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6M:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart 83 (CK1002) bu işleme uygun değil: durumu Tahsilde ya da başka bir banka hesabında.",
+    "traceId": "00-6039e782c87c42b2636aae016424c633-1324fe9392c15130-02",
+    "kayitNo": "0HNQTRH2J2L6M:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-26",
+   "sonra": "cek-1-api-27"
+  },
+  {
+   "sira": 28,
+   "ad": "bankadan çek tahsil",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/tahsil",
+   "anahtar": "esitlik-cek-1-20261219172803-28",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 4,
+   "kayitNo": "0HNQTRH2J2L6N:00000001",
+   "yanit": {
+    "id": 68,
+    "islemKodu": "CK_CekTahsilBanka",
+    "seriNo": "FİS0000000/00001",
+    "cariId": null,
+    "bankaId": 2,
+    "toplam": 800.0,
+    "bankaIslemId": 13,
+    "satirlar": [
+     {
+      "kartId": 83,
+      "no": "CK1002",
+      "seriNo": "2",
+      "tutar": 800.0,
+      "durum": "TahsilEdildi"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "cek-1-api-27",
+   "sonra": "cek-1-api-28",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6O:00000001",
+    "sonra": "cek-1-api-28t"
+   }
+  },
+  {
+   "sira": 29,
+   "ad": "başka bankanın kendi çekimizini ödemesi (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/odeme",
+   "anahtar": "esitlik-cek-1-20261219172803-29",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L6P:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Kart 84 (KC5001) bu işleme uygun değil: durumu KendiCekimiz ya da başka bir banka hesabında.",
+    "traceId": "00-327dc8f42b8faca459940003fca6509b-05dbe8c1395cf3ab-02",
+    "kayitNo": "0HNQTRH2J2L6P:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-28t",
+   "sonra": "cek-1-api-29"
+  },
+  {
+   "sira": 30,
+   "ad": "bankadan çek ödeme",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cek/odeme",
+   "anahtar": "esitlik-cek-1-20261219172803-30",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 5,
+   "kayitNo": "0HNQTRH2J2L6Q:00000001",
+   "yanit": {
+    "id": 69,
+    "islemKodu": "CK_CekOdemeBanka",
+    "seriNo": "00001",
+    "cariId": null,
+    "bankaId": 2,
+    "toplam": 600.0,
+    "bankaIslemId": 14,
+    "satirlar": [
+     {
+      "kartId": 84,
+      "no": "KC5001",
+      "seriNo": "1",
+      "tutar": 600.0,
+      "durum": "Odendi"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "cek-1-api-29",
+   "sonra": "cek-1-api-30",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6R:00000001",
+    "sonra": "cek-1-api-30t"
+   }
+  },
+  {
+   "sira": 31,
+   "ad": "senet girişi",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/giris",
+   "anahtar": "esitlik-cek-1-20261219172803-31",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 6,
+   "kayitNo": "0HNQTRH2J2L6S:00000001",
+   "yanit": {
+    "id": 70,
+    "islemKodu": "CK_SenetGiris",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 9,
+    "bankaId": null,
+    "toplam": 450,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 85,
+      "no": "SN3001",
+      "seriNo": "1",
+      "tutar": 450,
+      "durum": "Portfoyde"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-30t",
+   "sonra": "cek-1-api-31",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6T:00000001",
+    "sonra": "cek-1-api-31t"
+   }
+  },
+  {
+   "sira": 32,
+   "ad": "senet çıkışı (ciro)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/senet/cikis",
+   "anahtar": "esitlik-cek-1-20261219172803-32",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 7,
+   "kayitNo": "0HNQTRH2J2L6U:00000001",
+   "yanit": {
+    "id": 71,
+    "islemKodu": "CK_SenetCikisCH",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 4,
+    "bankaId": null,
+    "toplam": 450.0,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 85,
+      "no": "SN3001",
+      "seriNo": "1",
+      "tutar": 450.0,
+      "durum": "CiroEdildi"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroEkle",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-31t",
+   "sonra": "cek-1-api-32",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L6V:00000001",
+    "sonra": "cek-1-api-32t"
+   }
+  },
+  {
+   "sira": 33,
+   "ad": "senet çıkışını sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/senet/bordro/71",
+   "anahtar": "esitlik-cek-1-20261219172803-33",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 8,
+   "kayitNo": "0HNQTRH2J2L70:00000001",
+   "yanit": {
+    "id": 71,
+    "islemKodu": "CK_SenetCikisCH",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 4,
+    "bankaId": null,
+    "toplam": 450.0,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 85,
+      "no": "SN3001",
+      "seriNo": "1",
+      "tutar": 450.0,
+      "durum": "CiroEdildi"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroSil",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-32t",
+   "sonra": "cek-1-api-33",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L71:00000001",
+    "sonra": "cek-1-api-33t"
+   }
+  },
+  {
+   "sira": 34,
+   "ad": "hareket görmüş girişi silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cek/bordro/65",
+   "anahtar": "esitlik-cek-1-20261219172803-34",
+   "durum": 409,
+   "beklenen": 409,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L72:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.10",
+    "title": "Çakışma",
+    "status": 409,
+    "detail": "Çek bordrosunda hareket gören satırlar olduğundan silme iptal edildi.",
+    "traceId": "00-4f64f19adabfc9dd69e475c161e2ecda-1a10becd3129dad5-02",
+    "kayitNo": "0HNQTRH2J2L72:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-33t",
+   "sonra": "cek-1-api-34"
+  },
+  {
+   "sira": 35,
+   "ad": "çek ucundan senet bordrosu silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cek/bordro/70",
+   "anahtar": "esitlik-cek-1-20261219172803-35",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L73:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Bordro 70 bu uçla silinemez (türü ya da bağlantıları desteklenmiyor).",
+    "traceId": "00-d0517dd5855844cdadf8cf5f417e6eb9-00f46ec93f145828-02",
+    "kayitNo": "0HNQTRH2J2L73:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-34",
+   "sonra": "cek-1-api-35"
+  },
+  {
+   "sira": 36,
+   "ad": "çek ödemesinin banka satırını bankadan silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/banka/islem/14",
+   "anahtar": "esitlik-cek-1-20261219172803-36",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L74:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 14 tekil bir banka işlemi değil ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-5b618efa22f6cc707d17dc834b0d2912-2d340b4f3ce24e6e-02",
+    "kayitNo": "0HNQTRH2J2L74:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-35",
+   "sonra": "cek-1-api-36"
+  },
+  {
+   "sira": 37,
+   "ad": "çek ödemesini sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cek/bordro/69",
+   "anahtar": "esitlik-cek-1-20261219172803-37",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 9,
+   "kayitNo": "0HNQTRH2J2L75:00000001",
+   "yanit": {
+    "id": 69,
+    "islemKodu": "CK_CekOdemeBanka",
+    "seriNo": "00001",
+    "cariId": null,
+    "bankaId": 2,
+    "toplam": 600.0,
+    "bankaIslemId": 14,
+    "satirlar": [
+     {
+      "kartId": 84,
+      "no": "KC5001",
+      "seriNo": "1",
+      "tutar": 600.0,
+      "durum": "Odendi"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroSil",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT",
+     "BANKAISLEM"
+    ]
+   },
+   "once": "cek-1-api-36",
+   "sonra": "cek-1-api-37",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L76:00000001",
+    "sonra": "cek-1-api-37t"
+   }
+  },
+  {
+   "sira": 38,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cek/bordro/69",
+   "anahtar": "esitlik-cek-1-20261219172803-38",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTRH2J2L77:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Bordro 69 yok.",
+    "traceId": "00-1c7d7bb01ad043388d0ce148cfb8512c-9d39f71ac87aa731-02",
+    "kayitNo": "0HNQTRH2J2L77:00000001"
+   },
+   "gunluk": {},
+   "once": "cek-1-api-37t",
+   "sonra": "cek-1-api-38"
+  },
+  {
+   "sira": 39,
+   "ad": "senet girişini sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/senet/bordro/70",
+   "anahtar": "esitlik-cek-1-20261219172803-39",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 10,
+   "kayitNo": "0HNQTRH2J2L78:00000001",
+   "yanit": {
+    "id": 70,
+    "islemKodu": "CK_SenetGiris",
+    "seriNo": "FİS0000000/00001",
+    "cariId": 9,
+    "bankaId": null,
+    "toplam": 450.0,
+    "bankaIslemId": null,
+    "satirlar": [
+     {
+      "kartId": 85,
+      "no": "SN3001",
+      "seriNo": "1",
+      "tutar": 450.0,
+      "durum": "Portfoyde"
+     }
+    ]
+   },
+   "gunluk": {
+    "islem": "CekBordroSil",
+    "tablolar": [
+     "CEKBORDRO",
+     "CEKKART",
+     "CEKBORDRODT"
+    ]
+   },
+   "once": "cek-1-api-38",
+   "sonra": "cek-1-api-39",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTRH2J2L79:00000001",
+    "sonra": "cek-1-api-39t"
+   }
+  }
+ ]
+}

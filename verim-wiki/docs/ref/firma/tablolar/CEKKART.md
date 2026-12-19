@@ -2,7 +2,7 @@
 
 **Tür:** Tablo · **Köken:** 🟦 Verim çekirdek · **Modül:** [Kasa / Banka / Çek-Senet / Dekont / Taksit / POS Tahsilat / Kur](../moduller/finans.md) · **Belge durumu:** ✏️ taslak
 
-> Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kart bordro satırı (CEKBORDRODT) eklenince oluşur ve her bordro hareketinde DURUMKODU, devir hesabı güncellenir.
+> Çek / senet kartı — bir çekin tüm hayatı (portföyde, tahsilde, ciro edildi, iade, kendi çekimiz). Kartı program bordro kaydında açar (giriş ya da kendi çekimiz); her bordro hareketinde (CEKBORDRODT) DURUMKODU, devir hesabı güncellenir.
 
 ## Açıklama
 
@@ -50,7 +50,7 @@ Durum değişiklikleri bordrolarla yapılır; bkz. [CEKBORDRO](CEKBORDRO.md) ve 
 | 27 | `CARIKURU` | decimal(18,6) | ✓ |  | · |  | · |  | · | · | · |  | 3.7 | · | · |
 | 28 | `CARIDOVIZI` | varchar(5) | ✓ |  | · |  | · |  | · | · | · |  | · | **67.3** | 1.5 |
 | 29 | `FATURANO` | int | ✓ |  | · |  | · |  | · | · | · |  | · | · | · |
-| 30 | `SERINO` | varchar(20) | ✓ | Çek sıra no. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **99.6** | **100.0** |
+| 30 | `SERINO` | varchar(20) | ✓ | Kart seri no. Program ISLEMKODU içinde SERINO'ya göre metin sıralayıp sonuncuyu bir artırır; 9'dan sonra hep 10 önerir (tekrarlı numaralar). | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **99.6** | **100.0** |
 | 31 | `PROVIZYON` | decimal(18,6) | ✓ |  | · |  | · |  | · | · | · |  | · | · | · |
 | 32 | `KEFIL` | varchar(30) | ✓ |  | · |  | · |  | · | · | · |  | · | 0.9 | 0.1 |
 | 33 | `BankaKart_FID` | int | ✓ | Kendi çekimizin banka hesabı.<br>→ [BANKAKART](../tablolar/BANKAKART.md) _(SQL kodundan)_ | **100.0** |  | · |  | · | 13.2 | · |  | 3.2 | 7.1 | 10.1 |
@@ -62,12 +62,12 @@ Durum değişiklikleri bordrolarla yapılır; bkz. [CEKBORDRO](CEKBORDRO.md) ve 
 | 39 | `DONEMNO` | varchar(10) | ✓ | Dönem. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** |
 | 40 | `CariKart_FID` | int | ✓ | Çeki aldığımız / verdiğimiz cari.<br>→ [CARIKART](../tablolar/CARIKART.md) _(SQL kodundan)_ | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **99.7** | **100.0** |
 | 41 | `DEVIRHESAPNO` | int | ✓ | Son devir hesabının ID'si. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | 33.6 | **99.9** |
-| 42 | `ISLEMKODU` | varchar(25) | ✓ | Son bordro işlemi: CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** |
+| 42 | `ISLEMKODU` | varchar(25) | ✓ | Kartı açan bordro işlemi (sonraki hareketlerde değişmez): CK_CekGiris, CK_CekCikisCH (cari hesaba ciro), CK_CekCikisBT (bankaya tahsile), CK_IadeAlinanCek, CK_IadeVerilenCek. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** |
 | 43 | `TURKODU` | varchar(25) | ✓ | CK_MusteriCeki (alınan) / CK_KendiCekimiz (verilen). | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | **100.0** | **100.0** |
 | 44 | `OzelKod_FID` | int | ✓ | → [OZELLIST](../tablolar/OZELLIST.md) _(SQL kodundan)_ | · |  | · |  | · | · | · |  | 1.6 | · | · |
 | 45 | `TCNO` | varchar(20) | ✓ | Keşideci kimlik no (maskeli; V8'de seyrek). | · |  | · |  | · | 0.4 | · |  | **99.5** | 1.6 | **97.2** |
 | 46 | `SECIM` | bit | ✓ |  | · |  | · |  | · | · | · |  | · | · | · |
-| 47 | `TMP_Serino` | int | ✓ | Geçici negatif ID (bordro satırıyla eşleşme için). | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | 32.7 | **100.0** |
+| 47 | `TMP_Serino` | int | ✓ | Formun geçici negatif numarası; trigger yeni kartı bununla bulur. Eski kartlarda aynı numara tekrarlanıyor (çakışma riski). | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **100.0** | 32.7 | **100.0** |
 | 48 | `Sube_FID` | int | ✓ | → [SUBE](../tablolar/SUBE.md) _(ad kuralından tahmin)_ | · |  | · |  | · | · | · |  | · | · | · |
 | 49 | `Animsatici` | bit | ✓ |  | · |  | · |  | · | · | · |  | · | · | · |
 | 50 | `AnimsaTarih` | datetime | ✓ | Hatırlatma tarihi. | **100.0** |  | **100.0** |  | **100.0** | **100.0** | **100.0** |  | **99.5** | 32.7 | **100.0** |

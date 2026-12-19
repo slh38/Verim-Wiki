@@ -173,8 +173,8 @@ graph LR
 | 108 | `AlisKdvOrani` | decimal(18,6) | ✓ |  | · | · | · | · | · | · | 0.2 | · | 17.1 | · | · |
 | 109 | `RETAILSIRA` | smallint | ✓ | POS ekranındaki sıra.<br>**restoran:** Ürün butonunun kategori içindeki sırası. | · | **50.8** | · | · | · | · | · | · | · | · | · |
 | 110 | `DovizToplamMaliyet` | decimal(18,8) | ✓ | Alış/müstahsil girişlerinin döviz cinsinden toplam maliyeti. | 17.4 | · | · | · | · | 9.9 | 47.5 | **86.1** | 21.7 | 33.2 | 32.7 |
-| 111 | `GirenMiktarToplam` | decimal(18,8) | ✓ | Giriş toplamı (iade dahil). | **92.3** | · | **63.6** | 0.4 | 25.2 | 25.4 | 20.8 | **85.3** | 42.6 | 39.3 | 47.3 |
-| 112 | `CikanMiktarToplam` | decimal(18,8) | ✓ | Çıkış toplamı. | **93.1** | **99.2** | **62.4** | **86.2** | 49.5 | **79.9** | 41.3 | **70.7** | 31.5 | 25.6 | 7.0 |
+| 111 | `GirenMiktarToplam` | decimal(18,8) | ✓ | Giriş toplamı (iade dahil). TGR_FaturaDT_After_Delete bu kolonu geri almıyor; silinen faturalar yüzünden GIREN ile ayrışır, kullanılmaz. | **92.3** | · | **63.6** | 0.4 | 25.2 | 25.4 | 20.8 | **85.3** | 42.6 | 39.3 | 47.3 |
+| 112 | `CikanMiktarToplam` | decimal(18,8) | ✓ | Çıkış toplamı. Fatura satırı silinince geri alınmıyor; CIKAN ile ayrışır, kullanılmaz. | **93.1** | **99.2** | **62.4** | **86.2** | 49.5 | **79.9** | 41.3 | **70.7** | 31.5 | 25.6 | 7.0 |
 | 113 | `Takip` | bit | ✓ | Stok takibi yapılıyor mu.<br>**restoran:** %77 — takip edilen ürünler (içecek gibi); yemekler takip dışı. | · | **77.4** | · | 8.6 | · | · | · | · | · | · | · |
 | 114 | `StokKategori2_FID` | int | ✓ | 2. kategori → STOKKATEGORI.<br>→ [STOKKATEGORI](../tablolar/STOKKATEGORI.md) _(SQL kodundan)_ | 25.7 | · | · | · | · | · | · | · | · | · | · |
 | 115 | `StokKategori3_FID` | int | ✓ | 3. kategori → STOKKATEGORI.<br>→ [STOKKATEGORI](../tablolar/STOKKATEGORI.md) _(SQL kodundan)_ | 23.9 | · | · | · | · | · | · | · | · | · | · |

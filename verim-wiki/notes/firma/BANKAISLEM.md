@@ -7,19 +7,21 @@ kolonlar:
   BankaKart_FID:
     genel: "Banka hesabı → BANKAKART (restoranda ödeme tipi: kredi kartı, yemek kartı)."
   IslemKodu:
-    genel: "İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; kodda ayrıca BN_VirmanBorc/Alacak, BN_GonderilenHavale."
+    genel: "İşlem türü. Veride: BN_PosKartTahsil, BN_GelenHavale, BN_KasadanYatan, BN_KasayaAktarilan, BN_AcilisKarti, BN_PosKartOdeme; BN_VirmanAlacak/Borc, BN_GonderilenHavale, BN_BankaIslemi (cari olmadan yatırılan/çekilen)."
   ISLEMTIPI:
     genel: "Tür metni ('Pos Kart Tahsil', 'Gelen Havale'…); 'Pos Kart Odeme'/'Ödeme' karışık."
   BORC:
     genel: Bankaya giriş — cari tarafında ALACAK.
   ALACAK:
     genel: Bankadan çıkış — cari tarafında BORC.
+  TLALACAK:
+    genel: "Çıkışın TL karşılığı. BN_CekOdemeBanka (kendi çekimizin ödenmesi) satırlarında 0: çek bordrosu trigger'ı yanlış kolonu yazıyor; tutar ALACAK'ta."
   MASRAF:
     genel: "İşlem masrafı — BANKAKART.ALACAK'a eklenir (veride 0)."
   POSORANI:
     genel: POS komisyon oranı.
   TaksitliToplam:
-    genel: "Taksitli toplam (POS tahsilatında genelde tutarın aynısı)."
+    genel: "Taksitli toplam (POS tahsil/ödemede taksitsizken program tutarın aynısını yazar; ERP izi, yazma-banka.md)."
   VADESI:
     genel: Vade (V1 %2.5).
   CariKart_FID:
@@ -87,3 +89,7 @@ kaynaklar:
 
 1. Virman karşılık kaydında `SERINO` NULL kalır (seri no kodu yorum satırına alınmış).
 2. Tek satır varsayan trigger'lar.
+
+## Yazma (ERP izi, 2026-12-19)
+
+Programın yazdığı kolonlar, virman ve silme sırası: [Banka yazma reçeteleri](../../../api/yazma-banka.md). Banka ekranından silmede `SILINEN.IslemKodu` yanlış yazılıyor; silinen işlemin gerçek kodu `BANKAISLEM_DEL`'dedir.

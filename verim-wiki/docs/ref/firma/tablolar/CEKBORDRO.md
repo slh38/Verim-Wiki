@@ -2,7 +2,7 @@
 
 **Tür:** Tablo · **Köken:** 🟦 Verim çekirdek · **Modül:** [Kasa / Banka / Çek-Senet / Dekont / Taksit / POS Tahsilat / Kur](../moduller/finans.md) · **Belge durumu:** ✏️ taslak
 
-> Çek bordrosu (başlık) — bir seferde yapılan çek giriş/çıkış işlemi: müşteriden çek alma, cariye ciro, bankaya tahsile verme, iade. Satırları CEKBORDRODT; her satır bir CEKKART'ı oluşturur ya da durumunu değiştirir. Başlık cariye, gerekirse kasa/bankaya kayıt yazar.
+> Çek bordrosu (başlık) — bir seferde yapılan çek giriş/çıkış işlemi: müşteriden çek alma, cariye ciro, bankaya tahsile verme, iade. Satırları CEKBORDRODT; her satır bir CEKKART'ın durumunu değiştirir (kartı program açar). Başlık cariye, gerekirse kasa/bankaya kayıt yazar.
 
 ## Açıklama
 
@@ -13,13 +13,14 @@
 | Başlık INSERT | `TGR_CEKBORDRO_After_Insert` 🟦 | CARIKART borç/alacak; `CK_CekTahsilKasa/Banka`, `CK_CekOdemeKasa/Banka` (ve senet karşılıkları) ise KASAISLEM / BANKAISLEM kaydı |
 | Başlık UPDATE | `TGR_CEKBORDRO_After_Update` 🟦 | Cari, kasa/banka kayıtlarını ve BAGLIPROJEDT'yi eşitler |
 | Başlık DELETE | `TGR_CEKBORDRO_After_Delete` 🟦 | Satırları, kasa/banka kayıtlarını ve proje bağını siler, cariden düşer, CEKBORDRO_DEL arşivi |
-| Satır INSERT | `TGR_CEKBORDRODT_After_Insert` 🟦 | CEKKART oluşturur/günceller (durum, devir hesabı); satır başına kasa/banka kaydı |
+| Satır INSERT | `TGR_CEKBORDRODT_After_Insert` 🟦 | CEKKART'ı günceller (durum, devir hesabı; kartı program açar), aynı evrakın önceki hareketlerini `CanDelete = 0` yapar. Kasa/banka kaydı yalnız bordrosuz satırda (`CekBordro_FID` NULL) |
 | Satır DELETE | `TGR_CEKBORDRODT_After_Delete` 🟦 | Çekin önceki bordro satırı varsa çeki o durumuna döndürür ve önceki satırı silinebilir yapar (`CanDelete = 1`); yoksa (ilk giriş) CEKKART'ı ve muhasebe hareketini (MUHHAREKET, `CK_%`) siler; CEKBORDRODT_DEL arşivi |
 
 ## Bilinen sorunlar
 
 1. **`SP$SilmiCekBordro` hatalı:** imleç `SELECT @CekBordro_ID FROM CEKBORDRODT` ile parametrenin kendisini tablodaki satır sayısı kadar döndürür (filtre yok); her turda aynı sorguyu çalıştırıp bordro satırlarından yalnız birinin (son okunan) `CanDelete` değerini alır; tüm tabloyu boşuna dolaşır. "Bordro silinebilir mi" kontrolü yanlış/yavaş.
 2. Tek satır varsayan trigger'lar (satır silme instead-of imleçle güvenli).
+3. `CK_CekOdemeBanka`: `TGR_CEKBORDRO_After_Insert` banka satırının `DOVIZALACAK/TLALACAK` kolonlarına `DOVIZBORC`'u (boş → 0) yazar; `ALACAK` doğru. TL karşılığını okuyan rapor çek ödemelerini görmez ([reçete](../../../api/yazma-cek.md)).
 
 ## Kolonlar
 

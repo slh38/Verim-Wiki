@@ -188,3 +188,7 @@ Eskiden `esitlik.py api-yeniden <ad>` yalnız **son `hazirla` edilen** vakada ç
 | satisfatura-2 | 2026-12-14 | satisfatura'nın yeniden koşusu (maliyet altı satış) | ✅ ERP = API = Günlük (`FATURADT.KarDurum` gerekçeli) | `satisfatura-2.md` |
 | kdvdahil-3 | 2026-12-14 | kdvdahil-2'nin yeniden koşusu | ✅ ERP = API = Günlük | `kdvdahil-3.md` |
 | siparisfatura-4 | 2026-12-14 | siparisfatura-1'in yeniden koşusu (tam, birim değiştirerek kısmi, kapanış + retler) | ✅ ERP = API = Günlük | `siparisfatura-4.md` |
+| banka-1 | 2026-12-19 | gelen havale → düzenle, giden havale → sil, virman → sil, banka işlemi (çekilen), POS kart tahsil ve ödeme, açılış + 5 × 403 + 4 × 404 + 10 × 400 | ✅ ERP = API = Günlük (`SILINEN.IslemKodu` gerekçeli) | `banka-1.md` |
+| caridekont-1 | 2026-12-19 | borç dekontu → düzenle, alacak dekontu → sil, cariler arası virman → sil + 5 × 403 + 5 × 404 + 8 × 400 | ✅ ERP = API = Günlük | `caridekont-1.md` |
+| iadefatura-1 | 2026-12-19 | satış ve alış iade faturası → düzenle, KDV dahil satış ve alış iadesi → sil, değişikliksiz düzenleme + 4 × 403 + 6 × 400 + 2 × 404 + 1 × 409 | ✅ ERP = API = Günlük (`EDITTEMP`, `KimlikTmp` gerekçeli) | `iadefatura-1.md` |
+| cek-1 | 2026-12-19 | çek girişi (2 çek), cariye çıkış (ciro + kendi çekimiz), bankaya verme, bankadan tahsil, bankadan ödeme → sil, senet girişi → sil, senet cirosu → sil + 7 × 403 + 10 × 400 + 4 × 404 + 8 × 409 | ✅ ERP = API = Günlük (`CEKKART.TMP_Serino`, `TMP` gerekçeli) | `cek-1.md` |

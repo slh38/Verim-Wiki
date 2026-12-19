@@ -1,0 +1,631 @@
+{
+ "kosu": "20261219155838",
+ "baslangicUtc": "2026-12-19T12:58:38",
+ "bitisUtc": "2026-12-19T12:59:33",
+ "istekler": [
+  {
+   "sira": 1,
+   "ad": "borç dekontu",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-1",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 1,
+   "kayitNo": "0HNQTPV2A763C:00000001",
+   "yanit": {
+    "id": 1030,
+    "tur": "borc",
+    "cariId": 9,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 150
+   },
+   "gunluk": {
+    "islem": "CariDekontEkle",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-0",
+   "sonra": "caridekont-1-api-1",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A763D:00000001",
+    "sonra": "caridekont-1-api-1t"
+   }
+  },
+  {
+   "sira": 2,
+   "ad": "yetkisiz ekleme (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-2",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CariFisleriEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763F:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-cf4bded2d7f91625a168d8dc2d91e6d9-ae7032a876ee4b7f-02",
+    "kayitNo": "0HNQTPV2A763F:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-1t",
+   "sonra": "caridekont-1-api-2"
+  },
+  {
+   "sira": 3,
+   "ad": "yetkisiz düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/dekont/1030",
+   "anahtar": "esitlik-caridekont-1-20261219155838-3",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CariFisleriDegistirme",
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763G:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriDegistirme' yetkisi gerekiyor.",
+    "traceId": "00-9d8e290ea8e58602e3099545180c4dd4-b5fe71bc4f065298-02",
+    "kayitNo": "0HNQTPV2A763G:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-2",
+   "sonra": "caridekont-1-api-3"
+  },
+  {
+   "sira": 4,
+   "ad": "yetkisiz silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/dekont/1030",
+   "anahtar": "esitlik-caridekont-1-20261219155838-4",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CariFisleriSilme",
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763H:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-10d77d1341bc08f60295711c59274ff1-e448c246978762ad-02",
+    "kayitNo": "0HNQTPV2A763H:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-3",
+   "sonra": "caridekont-1-api-4"
+  },
+  {
+   "sira": 5,
+   "ad": "geçersiz tür (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-5",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763I:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tür şunlardan biri olmalı: borc, alacak.",
+    "traceId": "00-677d36a2e2ed8d755d4b6dca3e7809cc-cad4d4572b24c590-02",
+    "kayitNo": "0HNQTPV2A763I:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-4",
+   "sonra": "caridekont-1-api-5"
+  },
+  {
+   "sira": 6,
+   "ad": "sıfır tutar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-6",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763J:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tutar pozitif olmalı (en çok 2 ondalık).",
+    "traceId": "00-4620e37df4e933e12903cb6ebe7edef6-80f5c5d325eb585b-02",
+    "kayitNo": "0HNQTPV2A763J:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-5",
+   "sonra": "caridekont-1-api-6"
+  },
+  {
+   "sira": 7,
+   "ad": "üç ondalıklı tutar (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-7",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763K:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Tutar pozitif olmalı (en çok 2 ondalık).",
+    "traceId": "00-77a8efdf1e304db7b38d00e1e11b5f4f-bcaea3fcedbbb9fb-02",
+    "kayitNo": "0HNQTPV2A763K:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-6",
+   "sonra": "caridekont-1-api-7"
+  },
+  {
+   "sira": 8,
+   "ad": "olmayan cari (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-8",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763L:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 9999 yok.",
+    "traceId": "00-15f8e94ba6e633fad082acf55182b9bb-130ba9ce379fdcde-02",
+    "kayitNo": "0HNQTPV2A763L:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-7",
+   "sonra": "caridekont-1-api-8"
+  },
+  {
+   "sira": 9,
+   "ad": "olmayan dekontu düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/dekont/999999",
+   "anahtar": "esitlik-caridekont-1-20261219155838-9",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763M:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Dekont 999999 yok.",
+    "traceId": "00-6f8e07a3f37100b72b4ae17108385cb2-8f3df5ef2fec1003-02",
+    "kayitNo": "0HNQTPV2A763M:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-8",
+   "sonra": "caridekont-1-api-9"
+  },
+  {
+   "sira": 10,
+   "ad": "borç dekontunu düzenle",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/dekont/1030",
+   "anahtar": "esitlik-caridekont-1-20261219155838-10",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 2,
+   "kayitNo": "0HNQTPV2A763N:00000001",
+   "yanit": {
+    "id": 1030,
+    "tur": "borc",
+    "cariId": 9,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 175
+   },
+   "gunluk": {
+    "islem": "CariDekontDuzenle",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-9",
+   "sonra": "caridekont-1-api-10",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A763O:00000001",
+    "sonra": "caridekont-1-api-10t"
+   }
+  },
+  {
+   "sira": 11,
+   "ad": "açılış kartını dekont ucuyla düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/dekont/1024",
+   "anahtar": "esitlik-caridekont-1-20261219155838-11",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763P:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1024 tekil bir TL borç/alacak dekontu değil, onaylı ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-7be79bf74bdfb57dadf894c5034be25a-bf54b048fc8b3a1b-02",
+    "kayitNo": "0HNQTPV2A763P:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-10t",
+   "sonra": "caridekont-1-api-11"
+  },
+  {
+   "sira": 12,
+   "ad": "açılış kartını dekont ucuyla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/dekont/1024",
+   "anahtar": "esitlik-caridekont-1-20261219155838-12",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763Q:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1024 tekil bir TL borç/alacak dekontu değil, onaylı ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-b442ad0d3e176e1b4f1538c4ef0c9d0d-1d4ddb6abffb9da2-02",
+    "kayitNo": "0HNQTPV2A763Q:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-11",
+   "sonra": "caridekont-1-api-12"
+  },
+  {
+   "sira": 13,
+   "ad": "alacak dekontu",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/dekont",
+   "anahtar": "esitlik-caridekont-1-20261219155838-13",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 3,
+   "kayitNo": "0HNQTPV2A763R:00000001",
+   "yanit": {
+    "id": 1031,
+    "tur": "alacak",
+    "cariId": 4,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 90
+   },
+   "gunluk": {
+    "islem": "CariDekontEkle",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-12",
+   "sonra": "caridekont-1-api-13",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A763S:00000001",
+    "sonra": "caridekont-1-api-13t"
+   }
+  },
+  {
+   "sira": 14,
+   "ad": "alacak dekontunu sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/dekont/1031",
+   "anahtar": "esitlik-caridekont-1-20261219155838-14",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 4,
+   "kayitNo": "0HNQTPV2A763T:00000001",
+   "yanit": {
+    "id": 1031,
+    "tur": "alacak",
+    "cariId": 4,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 90.0
+   },
+   "gunluk": {
+    "islem": "CariDekontSil",
+    "tablolar": [
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-13t",
+   "sonra": "caridekont-1-api-14",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A763U:00000001",
+    "sonra": "caridekont-1-api-14t"
+   }
+  },
+  {
+   "sira": 15,
+   "ad": "silineni tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/dekont/1031",
+   "anahtar": "esitlik-caridekont-1-20261219155838-15",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A763V:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Dekont 1031 yok.",
+    "traceId": "00-33398977f6e5a4695214270fb07832ad-88ffa253fe5e0c22-02",
+    "kayitNo": "0HNQTPV2A763V:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-14t",
+   "sonra": "caridekont-1-api-15"
+  },
+  {
+   "sira": 16,
+   "ad": "virman (00003 borç, 00002 alacak)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/virman",
+   "anahtar": "esitlik-caridekont-1-20261219155838-16",
+   "durum": 201,
+   "beklenen": 201,
+   "hata": null,
+   "erp": 5,
+   "kayitNo": "0HNQTPV2A7640:00000001",
+   "yanit": {
+    "id": 2,
+    "borcluCariId": 9,
+    "alacakliCariId": 4,
+    "borcIslemId": 1033,
+    "alacakIslemId": 1032,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 300
+   },
+   "gunluk": {
+    "islem": "CariVirmanEkle",
+    "tablolar": [
+     "DEKONTFISI",
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-15",
+   "sonra": "caridekont-1-api-16",
+   "tekrar": {
+    "durum": 201,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A7641:00000001",
+    "sonra": "caridekont-1-api-16t"
+   }
+  },
+  {
+   "sira": 17,
+   "ad": "aynı cariye virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/virman",
+   "anahtar": "esitlik-caridekont-1-20261219155838-17",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7642:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Virmanda iki cari farklı olmalı.",
+    "traceId": "00-c0624430d2840194c4d1c95e84ed4da7-11fe1c01bb837396-02",
+    "kayitNo": "0HNQTPV2A7642:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-16t",
+   "sonra": "caridekont-1-api-17"
+  },
+  {
+   "sira": 18,
+   "ad": "olmayan cariye virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/virman",
+   "anahtar": "esitlik-caridekont-1-20261219155838-18",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7643:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Cari kart 9999 yok.",
+    "traceId": "00-715c17579daec2d64896e63c3ed8a608-12b469a1d0b540ba-02",
+    "kayitNo": "0HNQTPV2A7643:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-17",
+   "sonra": "caridekont-1-api-18"
+  },
+  {
+   "sira": 19,
+   "ad": "yetkisiz virman (ret)",
+   "yontem": "POST",
+   "yol": "/entegrasyon/cari/virman",
+   "anahtar": "esitlik-caridekont-1-20261219155838-19",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CariFisleriEkleme",
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7644:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriEkleme' yetkisi gerekiyor.",
+    "traceId": "00-f68fd2aa0fa59fd501e2e4027c1f2d7e-2f9487b2275a3511-02",
+    "kayitNo": "0HNQTPV2A7644:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-18",
+   "sonra": "caridekont-1-api-19"
+  },
+  {
+   "sira": 20,
+   "ad": "yetkisiz virman silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/virman/2",
+   "anahtar": "esitlik-caridekont-1-20261219155838-20",
+   "durum": 403,
+   "beklenen": 403,
+   "hata": "CariFisleriSilme",
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7645:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.4",
+    "title": "Yetki yok",
+    "status": 403,
+    "detail": "Bu işlem için 'CariFisleriSilme' yetkisi gerekiyor.",
+    "traceId": "00-81c48af7f4ed37fcec5cd526fbd2bdce-0cca1e25ef657185-02",
+    "kayitNo": "0HNQTPV2A7645:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-19",
+   "sonra": "caridekont-1-api-20"
+  },
+  {
+   "sira": 21,
+   "ad": "virman satırını dekont ucuyla düzenleme (ret)",
+   "yontem": "PATCH",
+   "yol": "/entegrasyon/cari/dekont/1033",
+   "anahtar": "esitlik-caridekont-1-20261219155838-21",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7646:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1033 tekil bir TL borç/alacak dekontu değil, onaylı ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-4353dffe563839818a052a9cff564208-9c2089c862a48ba7-02",
+    "kayitNo": "0HNQTPV2A7646:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-20",
+   "sonra": "caridekont-1-api-21"
+  },
+  {
+   "sira": 22,
+   "ad": "virman satırını dekont ucuyla silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/dekont/1033",
+   "anahtar": "esitlik-caridekont-1-20261219155838-22",
+   "durum": 400,
+   "beklenen": 400,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A7647:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+    "title": "Geçersiz istek",
+    "status": 400,
+    "detail": "Kayıt 1033 tekil bir TL borç/alacak dekontu değil, onaylı ya da başka bir işleme bağlı (bu uçla değiştirilemez).",
+    "traceId": "00-c9dab7beba0300fa9c80e3f35a92a871-ef2ebc0970231cba-02",
+    "kayitNo": "0HNQTPV2A7647:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-21",
+   "sonra": "caridekont-1-api-22"
+  },
+  {
+   "sira": 23,
+   "ad": "virmanı sil",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/virman/2",
+   "anahtar": "esitlik-caridekont-1-20261219155838-23",
+   "durum": 200,
+   "beklenen": 200,
+   "hata": null,
+   "erp": 6,
+   "kayitNo": "0HNQTPV2A7648:00000001",
+   "yanit": {
+    "id": 2,
+    "borcluCariId": 9,
+    "alacakliCariId": 4,
+    "borcIslemId": 1033,
+    "alacakIslemId": 1032,
+    "seriNo": "FİS0000000/00001",
+    "tutar": 300.0
+   },
+   "gunluk": {
+    "islem": "CariVirmanSil",
+    "tablolar": [
+     "DEKONTFISI",
+     "DEKONTISL"
+    ]
+   },
+   "once": "caridekont-1-api-22",
+   "sonra": "caridekont-1-api-23",
+   "tekrar": {
+    "durum": 200,
+    "baslik": "evet",
+    "ayni": true,
+    "kayitNo": "0HNQTPV2A7649:00000001",
+    "sonra": "caridekont-1-api-23t"
+   }
+  },
+  {
+   "sira": 24,
+   "ad": "silinen virmanı tekrar silme (ret)",
+   "yontem": "DELETE",
+   "yol": "/entegrasyon/cari/virman/2",
+   "anahtar": "esitlik-caridekont-1-20261219155838-24",
+   "durum": 404,
+   "beklenen": 404,
+   "hata": null,
+   "erp": null,
+   "kayitNo": "0HNQTPV2A764A:00000001",
+   "yanit": {
+    "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+    "title": "Bulunamadı",
+    "status": 404,
+    "detail": "Dekont fişi 2 yok.",
+    "traceId": "00-55610fb7c6a1b30713de163fe7c745d6-e7370ee9bfe94e1d-02",
+    "kayitNo": "0HNQTPV2A764A:00000001"
+   },
+   "gunluk": {},
+   "once": "caridekont-1-api-23t",
+   "sonra": "caridekont-1-api-24"
+  }
+ ]
+}
